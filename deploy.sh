@@ -120,6 +120,14 @@ done
 # IndexNowキーファイル(.txt)
 for f in *.txt; do vput "$f" || FAILED=$((FAILED+1)); done
 
+# 検索エンジンの所有権確認ファイル（置かれていれば転送する／無ければ何もしない）
+#   Google Search Console の「HTMLファイル」方式 : googleXXXXXXXX.html
+#   Bing Webmaster Tools                        : BingSiteAuth.xml
+for f in google*.html BingSiteAuth.xml; do
+    [ -e "$f" ] || continue
+    vput "$f" || FAILED=$((FAILED+1))
+done
+
 # --- Step 2: サービス/LPページ ---
 echo -e "${GREEN}[2/3] サービス/LPページ...${NC}"
 for f in advisory-and-outside-director-consulting.html ai-talent-development-consulting.html \
@@ -128,7 +136,8 @@ for f in advisory-and-outside-director-consulting.html ai-talent-development-con
          early-management-improvement-lp.html early-management-improvement-contact.html \
          early-management-improvement-privacy.html mitasu-consul.html \
          top-seller-advance-lp.html trust-forge-lp.html service-subsidy-support-consulting.html \
-         fde-lp.html fde-chat.php; do
+         fde-lp.html fde-chat.php \
+         fde-academy-lp.html fde-academy-chat.php; do
     vput "$f" || FAILED=$((FAILED+1))
 done
 

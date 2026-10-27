@@ -1,0 +1,49 @@
+DirectoryIndex index.html index.php
+
+# 独自エラーページ
+ErrorDocument 404 /404.html
+
+# ------------------------------------------------------------------
+# お客様の情報が外から読まれないようにする
+#   contact-log.csv : 問い合わせの記録（メールが届かなかった場合の保険）
+#   *.bak / *.backup-* : 編集前の控え
+# ------------------------------------------------------------------
+<FilesMatch "(^contact-log\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# gzip圧縮（表示高速化）
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml
+</IfModule>
+
+# ------------------------------------------------------------------
+# HTMLは毎回サーバーに確認させる
+#   ページを更新しても古い表示が残り、見る側に再読み込みを
+#   お願いすることになるため。中身が変わっていなければ
+#   サーバーが「変更なし」と返すので、通信量はほとんど増えない。
+# ------------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ブラウザキャッシュ（再訪問の高速化）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
