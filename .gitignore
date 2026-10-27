@@ -18,3 +18,11 @@ shirasaka/
 urbanlive/
 trustep-backup-*.html
 admin.html
+
+# --- 接続情報・鍵（端末の外へ出さない）---
+# ひな形の .deploy-credentials.example は記録対象に含めます。
+.deploy-credentials
+.indexnow-key
+.env
+.env.*
+!.deploy-credentials.example
