@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIを活用した経営改善計画の作り方｜早期経営改善計画の策定プロセスを半分に短縮する方法 | TRUSTEP JAPAN</title>
+<meta name="description" content="早期経営改善計画の策定に生成AI（Claude等）を活用する方法を完全解説。資金繰り表・損益シミュレーション・金融機関向け資料作成を効率化し、策定プロセスを半分に短縮する実践手順を紹介。">
+<meta name="theme-color" content="#0a1428">
+<link rel="canonical" href="../blog/2026-05-20-ai-keiei-kaizen-keikaku.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="生成AIを活用した経営改善計画の作り方｜早期経営改善計画の策定プロセスを半分に短縮する方法">
+<meta property="og:description" content="早期経営改善計画の策定に生成AIを活用し、策定プロセスを半分に短縮する実践手順を解説。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"BlogPosting",
+  "headline":"生成AIを活用した経営改善計画の作り方｜早期経営改善計画の策定プロセスを半分に短縮する方法",
+  "description":"早期経営改善計画の策定に生成AIを活用し、策定プロセスを半分に短縮する実践手順を解説。",
+  "datePublished":"2026-05-20","dateModified":"2026-05-20",
+  "author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社"},
+  "publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社"},
+  "mainEntityOfPage":"https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html",
+  "articleSection":"AI・DX"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://trustep-japan.co.jp/blog.html" },
+    { "@type": "ListItem", "position": 3, "name": "生成AIを活用した経営改善計画の作り方", "item": "https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html" }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">生成AIを活用した<br><em>経営改善計画</em>の作り方｜策定プロセスを半分に短縮</h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.05.20</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">生成AIで変わる<br><span class="em">経営改善計画</span>の作り方</div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<p>「早期経営改善計画を作りたいけど、何から手をつけていいか分からない」「金融機関に出す資料が膨大で、策定に数ヶ月かかってしまう」——中小企業の経営者にとって、経営改善計画の策定は重い負担です。</p>
+
+<p>本記事では、認定経営革新等支援機関である TRUSTEP JAPAN が、<strong>生成AI（Claude等）を活用して早期経営改善計画の策定プロセスを半分に短縮する実践的な方法</strong>を解説します。</p>
+
+<div class="callout">
+  <div class="callout-title">📌 本記事のポイント</div>
+  <p>・早期経営改善計画は<strong>資金繰り悪化前に策定</strong>する「予防型」の計画<br>・生成AIで<strong>資金繰り表・損益シミュレーション・アクションプラン</strong>のドラフト作成を効率化<br>・策定プロセスを従来の<strong>3〜4ヶ月から約1.5〜2ヶ月に短縮</strong>可能<br>・認定支援機関との連携で<strong>策定費用の2/3を補助金でカバー</strong>できる</p>
+</div>
+
+<h2>1. 早期経営改善計画とは何か</h2>
+
+<p>早期経営改善計画とは、<strong>資金繰りが悪化する前の段階で、自社の経営課題を整理し、改善の道筋を立てる計画</strong>です。中小企業庁の「早期経営改善計画策定支援事業」に基づき、認定経営革新等支援機関と連携して策定します。</p>
+
+<h3>通常の経営改善計画との違い</h3>
+
+<ul>
+  <li><strong>早期経営改善計画</strong>：資金繰りに深刻な問題が生じる前の「予防」段階。金融機関への返済条件変更（リスケ）は不要</li>
+  <li><strong>経営改善計画（405事業）</strong>：すでに返済が困難になっている段階。金融機関との調整が必要</li>
+</ul>
+
+<p>早期経営改善計画は、いわば<strong>「経営の健康診断＋改善処方箋」</strong>です。問題が深刻化する前に手を打つことで、金融機関からの信頼も維持できます。</p>
+
+<h3>策定に必要な主要書類</h3>
+
+<ul>
+  <li>ビジネスモデル俯瞰図</li>
+  <li>資金繰り表（実績＋計画）</li>
+  <li>損益計画（3〜5年）</li>
+  <li>アクションプラン（具体的な施策と数値目標）</li>
+  <li>金融機関向け説明資料</li>
+</ul>
+
+<h2>2. なぜ策定に時間がかかるのか——3つのボトルネック</h2>
+
+<p>多くの中小企業が経営改善計画の策定に<strong>3〜4ヶ月</strong>を要しています。その主な原因は以下の3つです。</p>
+
+<h3>ボトルネック①：財務データの整理・分析</h3>
+
+<p>過去3期分の決算書・試算表から主要指標を抽出し、トレンドを分析する作業は、経理担当者にとって大きな負担です。特に月次試算表が整っていない企業では、データ整理だけで数週間かかります。</p>
+
+<h3>ボトルネック②：将来予測のシミュレーション</h3>
+
+<p>売上予測・原価率の変動・人件費の推移など、複数のシナリオで損益シミュレーションを行う必要があります。Excelでの手作業では、前提条件を変えるたびに再計算が発生し、非効率です。</p>
+
+<h3>ボトルネック③：文書作成・資料整形</h3>
+
+<p>金融機関向けの説明資料、ビジネスモデル俯瞰図、アクションプランの文章化——これらの資料作成に膨大な時間がかかります。</p>
+
+<h2>3. 生成AIが経営改善計画の策定を変える</h2>
+
+<p>生成AI（Claude、ChatGPT等）を活用することで、上記3つのボトルネックを大幅に解消できます。</p>
+
+<div class="fact-box">
+  <div class="fact-box-item">
+    <div class="fact-box-num">50%</div>
+    <div class="fact-box-label">策定期間の短縮率</div>
+  </div>
+  <div class="fact-box-item">
+    <div class="fact-box-num">3倍</div>
+    <div class="fact-box-label">シナリオ分析の速度向上</div>
+  </div>
+  <div class="fact-box-item">
+    <div class="fact-box-num">2/3</div>
+    <div class="fact-box-label">補助金でカバーできる費用</div>
+  </div>
+</div>
+
+<h3>活用領域①：財務分析の自動化</h3>
+
+<p>決算書のデータをClaudeに入力し、主要な経営指標（売上高経常利益率、自己資本比率、流動比率、借入金月商倍率など）を自動算出させます。さらに、業界平均との比較コメントや改善ポイントの示唆まで一度に得られます。</p>
+
+<h3>活用領域②：損益シミュレーションのドラフト</h3>
+
+<p>前提条件（売上成長率、原価率改善目標、人件費計画など）を指定すれば、Claudeが<strong>3〜5年分の損益計画のドラフト</strong>を生成します。楽観・標準・悲観の3シナリオを同時に作成でき、シナリオ間の差分比較も可能です。</p>
+
+<h3>活用領域③：アクションプランの文章化</h3>
+
+<p>箇条書きのメモや打ち合わせ議事録から、<strong>金融機関向けに整った文章のアクションプラン</strong>を生成できます。「いつまでに・誰が・何を・どこまで」を明確にした具体的な施策文書に仕上げます。</p>
+
+<h2>4. AI活用の具体的な5ステップ</h2>
+
+<p>実際に生成AIを活用して経営改善計画を策定する際の、具体的な手順を紹介します。</p>
+
+<h3>Step 1：現状分析（AI活用で1週間→3日）</h3>
+
+<ul>
+  <li>過去3期分の決算書データをClaudeに入力</li>
+  <li>主要経営指標の自動算出と業界比較</li>
+  <li>強み・弱み・課題の整理（SWOT分析のドラフト）</li>
+</ul>
+
+<h3>Step 2：ビジネスモデル俯瞰図の作成（AI活用で3日→1日）</h3>
+
+<ul>
+  <li>事業構造・収益モデル・顧客セグメントの整理</li>
+  <li>Claudeで俯瞰図の構成要素を洗い出し</li>
+  <li>図解のテキストベースを自動生成</li>
+</ul>
+
+<h3>Step 3：損益シミュレーション（AI活用で2週間→5日）</h3>
+
+<ul>
+  <li>売上予測の前提条件設定</li>
+  <li>3シナリオでの損益計画ドラフト生成</li>
+  <li>資金繰り表への反映</li>
+</ul>
+
+<h3>Step 4：アクションプラン策定（AI活用で2週間→5日）</h3>
+
+<ul>
+  <li>課題に対する改善施策の洗い出し</li>
+  <li>KPI設定と実行スケジュールの策定</li>
+  <li>担当者・期限の明確化</li>
+</ul>
+
+<h3>Step 5：金融機関向け資料の仕上げ（AI活用で1週間→3日）</h3>
+
+<ul>
+  <li>全体の整合性チェック</li>
+  <li>説明資料のブラッシュアップ</li>
+  <li>認定支援機関によるレビュー・修正</li>
+</ul>
+
+<h2>5. AI活用時の注意点——やってはいけないこと</h2>
+
+<p>生成AIは強力なツールですが、使い方を誤ると逆効果になります。以下の点に注意してください。</p>
+
+<h3>注意点①：AIの出力をそのまま提出しない</h3>
+
+<p>AIが生成した数値や文章は、あくまで<strong>ドラフト</strong>です。必ず認定支援機関や税理士と一緒に内容を精査し、自社の実態に合っているか確認してください。</p>
+
+<h3>注意点②：機密情報の取り扱い</h3>
+
+<p>決算書や取引先情報をAIに入力する際は、<strong>セキュリティポリシーの確認</strong>が必須です。エンタープライズ版のAIツールを使用する、個人情報を匿名化するなどの対策を講じましょう。</p>
+
+<h3>注意点③：数値の整合性チェック</h3>
+
+<p>AIは計算ミスをすることがあります。特に資金繰り表や損益計画の数値は、<strong>手作業でのクロスチェック</strong>を必ず実施してください。</p>
+
+<h3>注意点④：金融機関の目線を忘れない</h3>
+
+<p>経営改善計画は金融機関が読む書類です。AIで効率化しても、<strong>「実現可能性」と「経営者のコミットメント」</strong>が伝わる内容にすることが最も重要です。</p>
+
+<h2>6. 認定支援機関を活用する3つのメリット</h2>
+
+<p>早期経営改善計画の策定には、<strong>認定経営革新等支援機関（認定支援機関）</strong>の関与が制度上必要です。認定支援機関を活用するメリットは費用補助だけではありません。</p>
+
+<h3>メリット①：策定費用の2/3が補助される</h3>
+
+<p>早期経営改善計画策定支援事業では、認定支援機関への支払報酬の<strong>2/3（上限25万円）</strong>が国から補助されます。さらにモニタリング費用も<strong>2/3（上限5万円）</strong>が補助対象です。</p>
+
+<h3>メリット②：金融機関との橋渡し</h3>
+
+<p>認定支援機関は金融機関との交渉経験が豊富です。計画書の内容が金融機関目線で適切かどうか、第三者としてチェックし、必要に応じて説明の場に同席することもできます。</p>
+
+<h3>メリット③：策定後のモニタリング支援</h3>
+
+<p>計画は策定して終わりではありません。認定支援機関による<strong>定期的なモニタリング（進捗確認・計画修正）</strong>を受けることで、計画の実効性が大幅に向上します。</p>
+
+<p>TRUSTEP JAPANは認定経営革新等支援機関として、生成AIを活用した経営改善計画の策定支援を行っています。AIによる効率化と、専門家による品質担保の両方を実現します。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">無料相談 受付中</div>
+  <div class="cta-card-title">早期経営改善計画の策定を、<br>AI活用×認定支援機関でスピード支援します。</div>
+  <a href="../contact.html" class="cta-card-btn">無料相談を申し込む <span>→</span></a>
+</div>
+
+<h2>7. まとめ</h2>
+
+<p>早期経営改善計画は、資金繰りが悪化する前の「予防」段階で策定する計画です。従来3〜4ヶ月かかっていた策定プロセスを、<strong>生成AIの活用により約1.5〜2ヶ月に短縮</strong>できます。</p>
+
+<p>ただし、AIの出力はあくまでドラフトです。認定支援機関と連携し、数値の整合性・実現可能性・金融機関目線でのチェックを経て、はじめて実効性のある計画になります。策定費用の2/3は補助金でカバーできるため、コスト面のハードルも低くなっています。</p>
+
+<p>TRUSTEP JAPANでは、<a href="../souki-keiei-kaizen-keikaku-lp.html" style="color:var(--gold-a);text-decoration:underline;">早期経営改善計画策定支援</a>を通じて、中小企業の経営改善をワンストップでサポートしています。まずはお気軽にご相談ください。</p>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html&text=生成AIを活用した経営改善計画の作り方" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">T</div>
+  <div>
+    <div class="author-name">TRUSTEP JAPAN 編集部</div>
+    <div class="author-bio">認定経営革新等支援機関として1,000件超の補助金・助成金申請を支援。中小企業の経営課題を、補助金活用 × AI × 営業改革で本気で解決するパートナー。</div>
+  </div>
+</div>
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="contact">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-05-20-ai-keiei-kaizen-keikaku">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_05_20_ai_keiei_kaizen_keikaku-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-05-18-hojokin-calendar-2026-latter.html" class="related-card">
+      <span class="related-cat">SUBSIDY</span>
+      <div class="related-title">【2026年後半】中小企業が狙うべき補助金・助成金カレンダー｜申請スケジュールと採択のコツ</div>
+    </a>
+    <a href="2026-05-12-claude-prompt-5gensoku.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">中小企業のためのClaudeプロンプト設計5原則｜業務効率を3倍にする実務テンプレート</div>
+    </a>
+    <a href="2026-05-14-zero-to-one-framework.html" class="related-card">
+      <span class="related-cat cat-insight">INSIGHT</span>
+      <div class="related-title">中小企業の新規事業開発｜失敗確率を下げる「0→1」フレームワークと伴走支援の活用法</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../ai-talent-development-consulting.html">人材育成 × AI</a></li><li><a href="../corporate-custom-ai-training.html">法人向け AI 研修</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li><li><a href="../claude-training-lp.html">Claude Training Program</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js" defer></script>
+</body>
+</html>

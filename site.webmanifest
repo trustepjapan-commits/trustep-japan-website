@@ -1,0 +1,14 @@
+{
+  "name": "TRUSTEP JAPAN",
+  "short_name": "TRUSTEP",
+  "description": "中小企業の経営課題を、本気で解決する経営パートナー",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1428",
+  "theme_color": "#0a1428",
+  "icons": [
+    { "src": "/assets/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

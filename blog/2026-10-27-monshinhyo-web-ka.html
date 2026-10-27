@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリニックの問診票Web化と予約見直し｜受付の待ち時間と転記を減らす進め方</title>
+<meta name="description" content="紙の問診票と電話予約を見直し、受付の待ち時間と転記の手間を減らす手順を整理しました。項目の棚卸しなど紙のままできる改善、要配慮個人情報としての扱い、医療情報システムの安全管理に関するガイドラインを踏まえたWeb化の順番まで。院長と事務長が読む実務記事です。">
+<meta name="keywords" content="問診票 web化,web問診,問診票 電子化,クリニック 予約システム,クリニック 受付 業務改善,医院 待ち時間 対策,問診票 テンプレート 見直し,電話予約 削減,要配慮個人情報 問診票,医療情報システムの安全管理に関するガイドライン,クリニック 事務 効率化,問診票 転記 削減">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="紙の問診票と電話予約を見直す｜受付の待ち時間と転記を減らす進め方">
+<meta property="og:description" content="紙の問診票と電話予約を見直し、受付の待ち時間と転記の手間を減らす手順を整理しました。項目の棚卸しなど紙のままできる改善、要配慮個人情報としての扱い、医療情報システムの安全管理に関するガイドラインを踏まえたWeb化の順番まで。院長と事務長が読む実務記事です。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"紙の問診票と電話予約を見直す｜受付の待ち時間と転記を減らす進め方","description":"紙の問診票と電話予約を見直し、受付の待ち時間と転記の手間を減らす手順を整理しました。項目の棚卸しなど紙のままできる改善、要配慮個人情報としての扱い、医療情報システムの安全管理に関するガイドラインを踏まえたWeb化の順番まで。院長と事務長が読む実務記事です。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"問診票 web化,web問診,問診票 電子化,クリニック 予約システム,クリニック 受付 業務改善,医院 待ち時間 対策,問診票 テンプレート 見直し,電話予約 削減,要配慮個人情報 問診票,医療情報システムの安全管理に関するガイドライン,クリニック 事務 効率化,問診票 転記 削減"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"電子カルテを入れ替えないと、Web問診は使えませんか。","acceptedAnswer":{"@type":"Answer","text":"入れ替えは必要ありません。問診票の回答を受付の画面で一覧にし、印刷してカルテに綴じるだけでも転記は減ります。CSVの取り込みができる院内システムであれば、書き出したファイルを渡す形でつなげます。まず問診票だけを独立して動かし、連携は後から足すほうが、受付の混乱が小さくて済みます。"}},{"@type":"Question","name":"高齢の患者さんが多く、スマートフォンでの入力は難しそうです。","acceptedAnswer":{"@type":"Answer","text":"全員にWebで入力していただく前提にしないことです。窓口にタブレットを置いて受付が横で手伝う、紙に書いていただいて受付が代わりに入力する、紙のまま綴じる。この三つを並行して残します。どの経路でも同じ項目がそろうようにしておけば集計は崩れません。大事なのは、二つの受付手順を文章にして全員で共有することです。"}},{"@type":"Question","name":"問診票の回答を外部のサービスに保存しても問題ありませんか。","acceptedAnswer":{"@type":"Answer","text":"病歴を含むため要配慮個人情報として扱う必要があり、保存場所や見られる人の範囲、閲覧記録の残し方を決めておきます。判断のよりどころは厚生労働省の医療情報システムの安全管理に関するガイドラインです。改定されるため、契約前に最新版の版数で確認してください。外部に預けても、委託先を監督する義務は医院側に残ります。"}},{"@type":"Question","name":"記入済みの問診票は何年保存すればよいですか。","acceptedAnswer":{"@type":"Answer","text":"医師法では診療録の保存期間が五年と定められています。紙の問診票をカルテに綴じて診療録の一部として扱っている場合は、それに合わせて保存している医院が多いです。別の書類として扱う場合の期間は院内規程で決めることになります。どちらの扱いにするかは自院の運用に応じた判断が必要で、この点は要検証としてください。"}},{"@type":"Question","name":"問診の回答から、受診科や急ぎ具合を振り分けることはできますか。","acceptedAnswer":{"@type":"Answer","text":"事務の仕組みとしては行いません。問診票の内容から重症度を判定したり受診すべき科を示したりする機能は、診療の判断に関わるため、薬機法のプログラム医療機器の領域に踏み込みます。当社が作るのは、回答を集めて一覧にし、印刷や書き出しで院内に渡すところまでです。判断は医師が行い、仕組みは材料を並べる役に徹します。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"紙の問診票と電話予約を見直す","item":"https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">紙の問診票と電話予約を見直す<br><em>受付の待ち時間と転記を減らす進め方</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">問診票は、集めて渡すまでが受付の仕事<br><span class="em">集めて渡すまで</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・問診票のWeb化で最初に減るのは、患者さんが書く時間ではなく<strong>受付が打ち直す時間</strong>です。目的をそこに置くと、作るべき画面が決まります。<br>・紙のままでも改善できます。問診票の項目を数え、カルテに打ち直している項目だけを残す。誰も見ていない欄を削るだけで受付の負担は変わります。<br>・問診票の中身は病歴を含むため、個人情報保護法の<strong>要配慮個人情報</strong>にあたります。取得にあたっては本人の同意が必要で、院内の誰が見られるかも決めておきます。<br>・電話予約を全部やめなくてかまいません。Webで受ける枠と電話で受ける枠を分け、電話は<strong>変更と相談だけ</strong>に寄せるのが現実的な第一歩です。<br>・問診票の回答から重症度を判定する、受診科を提示する。これは診療の判断です。事務の仕組みは<strong>集める・集計する・印刷する</strong>までで線を引きます。</p>
+</div>
+
+<h2>1. 受付でよく起きている三つの詰まり</h2>
+<p>朝の受付で最初に起きるのは、紙の往復です。来院した方に問診票を渡し、待合で書いてもらい、受付が回収する。書き終わるまで呼べないので、診察の順番は問診票の記入速度に引っぱられます。字が読み取れない欄があれば、もう一度声をかけに行く。アレルギーや服用中の薬のように、空欄のまま出てくる項目は毎日ほぼ同じです。ここで<strong>待たせているのは診察ではなく紙の受け渡し</strong>であることが多いのですが、待合から見ると区別がつきません。</p>
+<p>次が電話です。診療時間中の電話は、ほとんどが予約の取得と変更、それに診療時間と持ち物の確認に集中します。受付が電話を取っている間、窓口の列は止まります。取り次ぎのために診察室へ入ることもあります。そして電話には記録が残りません。誰がいつどの枠を受けたのかを後から確かめられないので、二重予約が起きたときに原因をたどれない。結果として、台帳に鉛筆で書いて消すという運用が続きます。</p>
+<p>三つめが転記です。問診票に書かれた内容を、受付か看護師がカルテに打ち直す。住所や連絡先は保険証と二重に確認する。この作業は患者さんの目の前では起きないので、院内の誰も<strong>どれだけ時間を使っているかを数えていない</strong>のが普通です。まずはここを数えるのが出発点になります。一日に何人分を、一人あたり何分で打ち直しているか。付箋に書き留めるだけで十分です。一週間分あれば、見直す価値があるかどうかは判断できます。</p>
+<ul>
+  <li>問診票の記入待ちが発生し、診察の呼び出し順が後ろにずれていく</li>
+  <li>字が読み取れない欄や空欄があり、受付が待合まで聞き直しに行く</li>
+  <li>予約の電話応対をしている間、窓口の列と会計が止まったままになる</li>
+  <li>電話で受けた予約は記録が残らないため、二重予約の原因をたどれない</li>
+  <li>問診票からカルテへの打ち直しが、毎日の見えない残業になっている</li>
+</ul>
+
+<h2>2. なぜ転記がなくならないのか</h2>
+<p>紙の問診票は、たいてい「書いてもらう用紙」として作られています。後工程、つまり受付が何をするかは考えられていません。しかも項目は増築で育ちます。感染症の流行、自費メニューの追加、同意書の差し替え。そのたびに欄が足され、消される欄はありません。結果として、<strong>今は誰も見ていない欄が紙の三分の一を占める</strong>状態になりがちです。患者さんはそれを律儀に埋め、受付はそれを読み飛ばします。</p>
+<p>もうひとつの原因は、問診票の項目とカルテに入力する項目がそろっていないことです。問診票では「お薬手帳をお持ちですか」と聞き、カルテには服薬内容を入れる。問診票では自由記述で書いてもらい、カルテでは決まった選択肢から選ぶ。項目の形が違えば、あいだに必ず人の読み替えが入ります。転記は担当者の手際の問題ではなく、<strong>様式の不一致から自動的に発生する作業</strong>です。ここを直さずに人を増やしても、増えた人がまた打ち直すだけになります。</p>
+<p>そして、この紙は誰の担当でもありません。院長は診療中で、事務長は請求と人の手配に追われ、電子カルテやレセプトコンピュータのベンダーは紙の問診票まで面倒を見ません。改善の担当者が決まっていないので、毎年同じ不便が持ち越されます。逆にいえば、<strong>担当者と見直す日を決めた時点で半分は進みます</strong>。棚卸しそのものは、院内の誰でもできる作業です。</p>
+<ul>
+  <li>問診票は記入用に作られ、受付が後で何をするかが考えられていない</li>
+  <li>流行や新メニューのたびに欄が足され、削られる欄がないまま増築される</li>
+  <li>問診票の項目とカルテの入力項目が違うため、人の読み替えが必ず入る</li>
+  <li>紙の様式を見直す担当者が決まっておらず、毎年そのまま持ち越される</li>
+</ul>
+
+<h2>3. 紙のままでも今日からできること</h2>
+<p>最初にやるのは項目の棚卸しです。今の問診票を一枚印刷して、欄ごとに三色で印をつけます。カルテに打ち直している項目、その場で読むだけの項目、誰も見ていない項目。所要時間は十五分ほどです。誰も見ていない項目はその場で削れます。これだけで患者さんの記入時間は短くなり、読み取る側の視線も減ります。削る判断がつかない欄は、<strong>一か月だけ残して誰かが使ったかを確かめる</strong>と決めてしまえば先に進めます。</p>
+<p>次に、渡すタイミングを前に出します。初診の方向けにホームページへ問診票のPDFを置き、印刷して記入のうえ持参していただけるよう案内する。印刷できない方のために、受付で渡す紙も当然そのまま残します。再診の方には、前回の内容を控えとして渡しておき、変わった点だけを書いていただく。これは仕組みを入れ替えなくてもできます。<strong>待合で白紙から書き始める人を減らす</strong>のが狙いです。</p>
+<p>電話についても、まず中身を数えます。一週間だけ、受付の手元に用紙を置き、一件ごとに「新規予約」「変更・キャンセル」「診療時間や持ち物の確認」「その他」の四つに印をつけます。確認の電話が多ければ、その答えをホームページの目立つ位置とお知らせ欄に出します。駐車場、保険証とマイナンバーカードの扱い、初診の受付時刻、休診日。<strong>よく聞かれる順に並べるだけ</strong>で、電話の総数は動きます。</p>
+<p>最後に、様式を書きやすい形に寄せます。自由記述を減らし、選択肢に置き換える。たとえば「気になる症状」を自由記述から選択式へ変えると、患者さんは選ぶだけになり、受付は読み取りに迷わなくなります。選択肢の中身は院内で決める言葉でそろえ、カルテに入力するときの言い方と一致させる。ここまで紙でそろえておくと、あとでWeb化するときに<strong>画面の項目をそのまま写すだけ</strong>で済みます。</p>
+<ul>
+  <li>問診票を一枚印刷し、欄ごとに「打ち直す・読むだけ・見ていない」で印をつける</li>
+  <li>誰も見ていない欄を削り、判断に迷う欄は一か月だけ残して使用実績を見る</li>
+  <li>初診向けの問診票PDFをホームページに置き、記入して持参する選択肢を作る</li>
+  <li>再診の方には前回の控えを渡し、変わった点だけを書いてもらう形にする</li>
+  <li>電話を一週間分、予約・変更・確認・その他の四種類に分類して数える</li>
+  <li>自由記述を選択式に置き換え、選択肢の言葉をカルテの言い方とそろえる</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">医療・クリニックの業務システム</div>
+  <div class="cta-card-title">医療・クリニック向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/medical.html" class="cta-card-btn">医療・クリニックの業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 問診票は要配慮個人情報です</h2>
+<p>問診票には病歴や服薬の内容が書かれます。これは個人情報保護法で<strong>要配慮個人情報</strong>と位置づけられている情報で、取得にあたっては原則として本人の同意が必要です。あわせて、何のために使うかという利用目的を特定し、本人が分かる形で通知または公表しておく義務があります。紙でもWebでも、この義務は同じです。Web化のときに見落としやすいのは、同意を取る画面と文面です。送信ボタンの前に、何を取得し何に使うのかを置いておく。これは画面設計の話として、作る前に決めてしまうのが安全です。</p>
+<p>回答をWebで集めるなら、通信の暗号化、保存する場所、見られる人の範囲、そして誰がいつ見たかの記録を決めます。判断のよりどころになるのは、厚生労働省の「医療情報システムの安全管理に関するガイドライン」です。あわせて、事業者側に求められる内容が総務省・経済産業省のガイドラインに整理されています。いずれも改定されるため、<strong>契約前に最新版の版数を確かめる</strong>のが実務です。外部の事業者に預ける場合は、委託先を監督する義務が医院側に残る点も押さえておきます。</p>
+<p>もうひとつ気をつけるのが、案内文の書き方です。医院のホームページは医療広告ガイドラインの対象になります。患者さんの体験談を広告に使うこと、治療の前後を比べる写真を無条件に載せることには制限があります。Web問診を始めたときの案内文も、ホームページに載せれば同じ土俵に乗ります。<strong>書きやすくなりました、という事実の説明にとどめる</strong>のが無難です。待ち時間が何割短くなる、といった書き方は根拠を示せないかぎり避けます。</p>
+<p>最後に線引きです。薬機法では、診断や治療の判断に関わるプログラムはプログラム医療機器として規制の対象になりえます。問診票の回答から重症度を判定する、受診すべき科を自動で示す、といった機能はこの領域に踏み込みます。事務の仕組みとして作るなら、<strong>集める・集計する・印刷する</strong>までで止める。判断は医師が行い、仕組みは材料を並べるだけ。この線を最初に紙の上で引いておくと、開発の途中で迷いません。</p>
+<ul>
+  <li>問診票の病歴は要配慮個人情報にあたり、取得には本人の同意が必要になる</li>
+  <li>何のために使うかという利用目的を特定し、本人に分かる形で通知または公表する</li>
+  <li>医療情報システムの安全管理に関するガイドラインを、最新版の版数で確認する</li>
+  <li>外部の事業者に預けた場合でも、委託先を監督する義務は医院側に残る</li>
+  <li>ホームページの案内文は医療広告ガイドラインの対象。体験談や比較写真に注意</li>
+  <li>重症度の判定や受診科の提示には踏み込まず、集計と印刷までで線を引く</li>
+</ul>
+
+<h2>5. 仕組みにするなら何から始めるか</h2>
+<p>予約と問診票を同時に変えないことをお勧めします。両方いっぺんに替えると、受付の手順が一日で全部変わり、慣れる前に紙に戻ります。先に動かすのは問診票です。理由は、効果が受付の手元に直接出るからです。打ち直しがなくなる、空欄を聞き直さなくなる。目に見える変化が先に来ると、次の予約の見直しにスタッフが付き合ってくれます。予約を先にすると、電話は減っても受付の作業量はあまり変わらず、<strong>手応えのないまま次に進めなくなる</strong>ことが多いです。</p>
+<p>作る順番は四つです。一つめ、項目を確定する。前の章の棚卸しがそのまま仕様になります。二つめ、患者さんが入力する画面。スマートフォンで指が届く大きさ、選択肢中心、途中で中断しても困らない作り。三つめ、受付が見る一覧。来院予定の方の回答が、名前と受付時刻で並ぶ画面です。四つめ、書き出し。<strong>印刷と、CSVでの受け渡し</strong>を用意します。電子カルテやレセプトコンピュータを入れ替える必要はありません。多くの院内システムはCSVの取り込みができますし、できなければ一覧を印刷してカルテに綴じる運用で足ります。</p>
+<p>そして、紙を残す前提で設計します。スマートフォンを使わない方は必ずいらっしゃいます。窓口にタブレットを置く、紙で書いていただいて受付が代わりに入力する、紙のまま綴じる。どの経路でも同じ項目がそろうようにしておけば、集計は崩れません。むしろ難しいのは<strong>二つの受付手順を文章にして、全員が同じ順で動けるようにする</strong>ことです。ここを決めずに機器だけ入れると、入力済みの方と未記入の方が待合で混ざり、受付が余計に混乱します。</p>
+<p>当社TRUSTEP JAPANは経営コンサルティングを本業とし、社内のエンジニアが医院の事務業務に合わせたシステムを作っています。扱うのは院内の事務と運営に限り、電子カルテやレセプトコンピュータ、プログラム医療機器は作りません。問診票の収集と集計、印刷、既存システムへのCSV受け渡しまでが範囲です。進め方の詳細は業種ページ（/industries/medical.html）に整理しています。</p>
+<ul>
+  <li>予約と問診票は同時に変えず、効果が受付に直接出る問診票から始める</li>
+  <li>項目の確定、入力画面、受付の一覧、印刷とCSV書き出しの順に作る</li>
+  <li>電子カルテは入れ替えず、CSVの受け渡しか一覧の印刷でつなぐ</li>
+  <li>スマートフォンを使わない方のために、窓口での入力と紙の経路を残す</li>
+  <li>紙とWebの二つの受付手順を文章にして、全員が同じ順で動けるようにする</li>
+</ul>
+
+<h2>6. まとめ：集めて渡すまでを設計する</h2>
+<p>問診票のWeb化は、患者さんに便利になってもらう話として語られがちです。ただ実際に院内で最初に変わるのは、受付が打ち直す時間と、空欄を聞き直す往復です。だから設計の出発点は、画面の見栄えではなく<strong>今どの項目をどこへ打ち直しているか</strong>になります。この一覧は院内でしか作れません。逆にこれができていれば、仕組みの作り方は後から決められます。</p>
+<p>進め方をもう一度並べます。項目を棚卸しして削る。渡すタイミングを来院前に出す。電話の中身を一週間数える。自由記述を選択式に寄せる。ここまでは今の紙のままできます。そのうえでWeb化するなら、要配慮個人情報としての同意と利用目的、安全管理のガイドライン、案内文の書き方を先に固める。そして<strong>診療の判断には触れず、集めて集計して印刷するまで</strong>で線を引く。この順で進めれば、途中で紙に戻ることはほとんどありません。</p>
+<ul>
+  <li>変えるのは診療ではなく、問診票を集めて受付が渡すまでの事務の手順</li>
+  <li>紙の棚卸し、来院前の配布、電話の分類、選択式への変更は今日からできる</li>
+  <li>Web化の前に、同意の取り方と安全管理のよりどころを文章で固めておく</li>
+  <li>判断は医師が行い、仕組みは集計と印刷までを担うという線を最初に引く</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>電子カルテを入れ替えないと、Web問診は使えませんか。</summary><p>入れ替えは必要ありません。問診票の回答を受付の画面で一覧にし、印刷してカルテに綴じるだけでも転記は減ります。CSVの取り込みができる院内システムであれば、書き出したファイルを渡す形でつなげます。まず問診票だけを独立して動かし、連携は後から足すほうが、受付の混乱が小さくて済みます。</p></details>
+<details class="qa"><summary>高齢の患者さんが多く、スマートフォンでの入力は難しそうです。</summary><p>全員にWebで入力していただく前提にしないことです。窓口にタブレットを置いて受付が横で手伝う、紙に書いていただいて受付が代わりに入力する、紙のまま綴じる。この三つを並行して残します。どの経路でも同じ項目がそろうようにしておけば集計は崩れません。大事なのは、二つの受付手順を文章にして全員で共有することです。</p></details>
+<details class="qa"><summary>問診票の回答を外部のサービスに保存しても問題ありませんか。</summary><p>病歴を含むため要配慮個人情報として扱う必要があり、保存場所や見られる人の範囲、閲覧記録の残し方を決めておきます。判断のよりどころは厚生労働省の医療情報システムの安全管理に関するガイドラインです。改定されるため、契約前に最新版の版数で確認してください。外部に預けても、委託先を監督する義務は医院側に残ります。</p></details>
+<details class="qa"><summary>記入済みの問診票は何年保存すればよいですか。</summary><p>医師法では診療録の保存期間が五年と定められています。紙の問診票をカルテに綴じて診療録の一部として扱っている場合は、それに合わせて保存している医院が多いです。別の書類として扱う場合の期間は院内規程で決めることになります。どちらの扱いにするかは自院の運用に応じた判断が必要で、この点は要検証としてください。</p></details>
+<details class="qa"><summary>問診の回答から、受診科や急ぎ具合を振り分けることはできますか。</summary><p>事務の仕組みとしては行いません。問診票の内容から重症度を判定したり受診すべき科を示したりする機能は、診療の判断に関わるため、薬機法のプログラム医療機器の領域に踏み込みます。当社が作るのは、回答を集めて一覧にし、印刷や書き出しで院内に渡すところまでです。判断は医師が行い、仕組みは材料を並べる役に徹します。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">医療・クリニックの業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/medical.html#contact" class="cta-card-btn">医療・クリニックの無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-monshinhyo-web-ka.html&text=%E7%B4%99%E3%81%AE%E5%95%8F%E8%A8%BA%E7%A5%A8%E3%81%A8%E9%9B%BB%E8%A9%B1%E4%BA%88%E7%B4%84%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%99" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-monshinhyo-web-ka.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-monshinhyo-web-ka.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

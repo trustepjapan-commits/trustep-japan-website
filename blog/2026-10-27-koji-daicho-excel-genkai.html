@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工事台帳をExcelで管理する限界｜原価が締めてから分かる状態を直す手順</title>
+<meta name="description" content="建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。">
+<meta name="keywords" content="工事台帳 エクセル,工事台帳 Excel 限界,建設業 原価管理 システム,工事原価管理 エクセル,実行予算 管理,建設業 工事台帳 作り方,建設業 原価 見える化,専門工事業 原価管理,建設業法 帳簿 備付け,建設業 インボイス 対応,工事別 粗利 管理,建設業 決算変更届 工事経歴書">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="工事台帳がExcelのままだと｜原価は締めた後にしか分からない">
+<meta property="og:description" content="建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"工事台帳がExcelのままだと｜原価は締めた後にしか分からない","description":"建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"工事台帳 エクセル,工事台帳 Excel 限界,建設業 原価管理 システム,工事原価管理 エクセル,実行予算 管理,建設業 工事台帳 作り方,建設業 原価 見える化,専門工事業 原価管理,建設業法 帳簿 備付け,建設業 インボイス 対応,工事別 粗利 管理,建設業 決算変更届 工事経歴書"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excelの工事台帳は、結局すべて捨てるべきですか","acceptedAnswer":{"@type":"Answer","text":"捨てる必要はありません。目安として工事件数が常時10件を下回り、入力する人が1〜2人なら、見込み列の追加と週次の日報入力で十分に回ります。判断の分かれ目は、同時編集で入力が消えたことがあるか、月締めから粗利が出るまで1週間以上かかっているか。この二つに当てはまってから検討しても間に合います。"}},{"@type":"Question","name":"原価を月の途中で見るには、まず何から変えればよいですか","acceptedAnswer":{"@type":"Answer","text":"注文書です。注文書を出した日に、その金額を台帳の「注文書発行額」列へ入れる。請求書が来るのを待たない。外注費の比率が高い専門工事業なら、これだけで月の途中の着地がおおよそ見えます。あわせて実行予算から発行額と請求確定額を引いた残り予算を自動計算にすれば、現場代理人も同じ数字を見られます。"}},{"@type":"Question","name":"現場の職長に入力してもらうのは難しいのではないですか","acceptedAnswer":{"@type":"Answer","text":"入力項目を絞れば続きます。工事名の選択、人数、時間、使った材料の四つに限定し、30秒で終わる形にする。写真や安全書類を同じ画面に載せると止まります。定着したかは「先週分が金曜までに全現場から出ているか」で判断し、出ていなければ機能を足すのではなく、入力の手数を減らしてください。"}},{"@type":"Question","name":"インボイスや電子帳簿保存法は、工事台帳とどう関係しますか","acceptedAnswer":{"@type":"Answer","text":"仕入側の処理に直接関わります。適格請求書には登録番号や税率ごとの対価の額などの記載が必要で、免税事業者からの課税仕入れは経過措置の控除割合が段階的に下がります。電子で受け取った請求書は電子のまま保存するのが原則です。台帳に取引先の登録状況と税区分の列を持たせ、該当する要件は顧問税理士に確認してください。"}},{"@type":"Question","name":"システムを入れる前に、社内で決めておくべきことは何ですか","acceptedAnswer":{"@type":"Answer","text":"四つです。工事番号の付け方（受注年＋連番など）、金額を税抜きで持つか税込みで持つか、追加工事を別の工事にするか同じ工事に足すか、そして誰がどの列をいつ埋めるか。これを決めずに導入すると、画面が変わっただけで同じ混乱が再発します。紙1枚に書き出してから相談に進むのが早道です。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"工事台帳がExcelのままだと","item":"https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">工事台帳がExcelのままだと<br><em>原価は締めた後にしか分からない</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">工事台帳をExcelで回す<br><span class="em">限界と直し方</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・原価が遅れるのは担当者の能力ではなく、請求書が届くまで外注費と材料費が確定しない「情報の順番」が原因です。<br>・Excelのままでも、注文書を出した時点の金額を見込み原価として台帳に入れれば、月の途中でも着地が読めます。<br>・限界は、ファイルの同時編集、消費税の区分、保存と検索、外部に出す書類の四つの場面で必ず表に出ます。<br>・システム化は全部入れ替えではなく、注文書の発行と仕入請求書の照合という一本の流れから始めるのが安全です。<br>・建設業法の帳簿備付け、決算変更届の工事経歴書、インボイス、電子帳簿保存法は、同じ台帳から出せる形にしておく。</p>
+</div>
+
+<h2>1. 「締めてから分かる」が普通になっている</h2>
+<p>月初に前月の請求書が届き、経理が入力し、Excelの工事台帳に転記して、ようやく現場ごとの粗利が出る。見えたときには、その工事はもう次の工程に進んでいる。中小の建設会社・専門工事会社の多くが、この順番で回しています。社長が「あの現場、どうだ」と聞いても、現場代理人の答えは「たぶん、まだ余裕はあります」。数字ではなく感覚で返ってくる。これは現場が悪いのではなく、<strong>数字が現場に届いていない</strong>からです。</p>
+<p>典型的なのは、こんな状態です。工事台帳は工事ごとに1シート。シートが増えるたびに前の工事をコピーして作る。見積と実行予算は別ファイル。注文書はWordで作り、金額は手で台帳に書き写す。日報は紙かメッセージアプリで集まり、月末にまとめて労務費に換算する。請求書はファイルに綴じて、入力は経理が月初に一気にやる。どれが最新か分からなくなるので、ファイル名の末尾に日付と「最新」が増えていく。</p>
+<p>この状態の一番の問題は、赤字が「発生した時」ではなく「集計した時」に判明することです。追加工事を口約束で受けてしまった、材料の歩留まりが悪かった、応援を多く入れた。どれも起きたその週に分かれば打ち返せますが、翌月に分かると、できるのは反省だけです。しかも反省は次の見積に反映されないまま、同じ単価で次を受注してしまいます。</p>
+<ul>
+  <li>工事ごとの粗利が出るのが、月締めから1〜2週間後になっている</li>
+  <li>見積・実行予算・工事台帳・請求書の金額が、別のファイルに散っている</li>
+  <li>注文書の金額を、発行した時ではなく請求書が来てから台帳に入れている</li>
+  <li>日報の人工（にんく）を、月末にまとめて一括で労務費へ換算している</li>
+  <li>社長と現場担当者とで、同じ工事の残り予算の認識がずれたままになる</li>
+</ul>
+
+<h2>2. なぜExcelだと原価が遅れるのか</h2>
+<p>遅れをExcelの機能のせいにすると、対策を間違えます。正体は、建設業の原価が四つの違う経路から、違うタイミングで入ってくることです。材料費は納品書と仕入請求書、労務費は日報と給与計算、外注費は注文書と下請の請求書、経費は立替精算と現場での支払い。このうち台帳に早く届くのは日報だけで、残る三つは相手の請求サイクルに引きずられます。つまり<strong>台帳の更新速度は、社内の努力ではなく取引先の締め日で決まっている</strong>わけです。</p>
+<p>もう一つは、Excelの台帳が「結果を記録する紙」として作られていることです。請求書が来たら書く、支払ったら書く。これは経理の帳簿の作り方で、それ自体は間違いではありません。ただ、経営判断に必要なのは結果ではなく、まだ確定していない約束も含めた「今の着地」です。注文書を出した瞬間に、外注費は実質確定しています。請求書を待つ必要はない。ところが多くの台帳には、注文書の金額を書く列がありません。</p>
+<p>三つ目は、Excelが一人用の道具だという点です。同じファイルを現場と事務所で同時に触れないので、更新は「誰か一人が代表してやる」形になります。その一人が多忙になれば台帳は止まる。止まっても誰も気づかない。結果として、台帳は月に一度だけ動く書類になります。これはソフトの問題ではなく、更新の役割が一人に集中している仕事の渡し方の問題です。</p>
+<ul>
+  <li>材料費・労務費・外注費・経費が、別の経路と別の速度で入ってくる</li>
+  <li>台帳に早く届くのは日報だけで、他は取引先の締め日に左右される</li>
+  <li>注文書を出した時点の金額を書く列が、そもそも台帳に用意されていない</li>
+  <li>同じファイルを同時に開けないため、更新が一人に集中して止まる</li>
+  <li>シートを複製して作るので、工事ごとに式や項目名が少しずつ違う</li>
+</ul>
+
+<h2>3. Excelのままで今週からできる手当て</h2>
+<p>システムを入れる前に、Excelのままで効く手当てがあります。最初にやるべきは、台帳に<strong>「見込み」の列を作る</strong>ことです。一つの工事行に、見積金額、実行予算、注文書発行額、請求確定額の四つを並べる。注文書を出したらその日に発行額を入れる。請求書が来たら確定額を入れる。これだけで、請求書を待たずに外注費の着地が見えます。残り予算は「実行予算−注文書発行額−請求確定額」で計算できます。</p>
+<p>次に、日報の集計を週単位に変えます。月末に一括で人工を数えるのをやめ、金曜に今週分だけ入力する。入力するのは現場でなく事務所でも構いません。大事なのは頻度です。週に一度でも労務費が入れば、工期の半分を過ぎた時点で「このままだと足りない」が見えます。入力項目は、工事名・日付・氏名・工数・作業内容の五つに絞ること。項目を増やすと続きません。</p>
+<p>三つ目は、ファイルを「工事ごと」から「台帳1枚」に変えることです。1行1工事で、1枚のシートに全工事を縦に並べる。見た目は貧弱ですが、これで合計・並べ替え・絞り込みが一発でできます。工事ごとの内訳は別シートに1行1明細で、工事番号を付けて縦に積む。工事番号は受注年＋連番の固定桁（例：2026-014）にして、見積から請求まで同じ番号を使う。<strong>番号が揃うだけで探す時間が大きく減ります</strong>。</p>
+<p>最後に、入力ルールを1枚の紙にして台帳の近くに貼ること。誰が、いつ、どの列を埋めるか。金額は税抜きで入れるか税込みか。消費税の区分はどう書くか。追加工事は新しい行を起こすか既存の行に足すか。この四つを決めておけば、担当が変わっても台帳は壊れません。やり方が人の頭の中にしかないことが、Excelの台帳が崩れる最大の理由です。</p>
+<ul>
+  <li>見積・実行予算・注文書発行額・請求確定額の4列を、1行に並べる</li>
+  <li>注文書を出したその日のうちに、発行額を台帳へ入れる運用に変える</li>
+  <li>日報の人工の入力を、月末の一括から毎週金曜の週次入力に変える</li>
+  <li>工事番号を受注年＋連番で固定し、見積から請求まで通して使い回す</li>
+  <li>1行1工事の工事台帳と、1行1明細の原価シートの2枚構成にする</li>
+  <li>誰がいつどの列を埋めるかを1枚の紙に書いて、台帳の近くに貼る</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">建設・工事業の業務システム</div>
+  <div class="cta-card-title">建設・工事業向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/construction.html" class="cta-card-btn">建設・工事業の業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. それでも限界が来る四つの場面</h2>
+<p>手当てをしても、ある規模を超えるとExcelは必ず詰まります。一つ目は同時編集です。工事が常時10件を超え、触る人が3人以上になると、「誰かが開いていて保存できない」が日常になります。共有フォルダの排他やクラウド同期で一時的にはしのげますが、行の挿入と同時更新が重なると、どちらかの入力が黙って消えます。消えたことに気づくのは、数字が合わなくなった月末です。</p>
+<p>二つ目は消費税とインボイスです。適格請求書等保存方式では、請求書に登録番号、税率ごとに区分して合計した対価の額とその税率、消費税額などの記載が必要です。免税事業者からの課税仕入れには経過措置があり、2026年10月1日から2029年9月30日までは仕入税額相当額の50％が控除対象になります（それ以前の期間は80％）。Excel台帳でこれを扱うと、<strong>取引先ごとの登録の有無と控除割合を人が覚えて計算する</strong>ことになり、必ず抜けが出ます。</p>
+<p>三つ目は保存と検索です。電子帳簿保存法では、メールやWeb経由で受け取った請求書などの電子取引データは、電子のまま保存するのが原則です。保存にあたっては、取引年月日・取引金額・取引先で検索できる状態が求められます。事業者の規模や状況によって求められる要件は変わるため、自社がどこに当たるかは顧問税理士に確認してください。いずれにしても、フォルダにPDFを置いただけでは足りません。</p>
+<p>四つ目は、台帳から外に出す書類です。建設業法では、建設業者は営業所ごとに帳簿を備え、契約の相手方、工事の名称と場所、請負代金の額、着工と完成の年月日などを記載して保存する義務があります。また建設業許可を受けていれば、事業年度終了後4か月以内に決算変更届を提出し、工事経歴書を添付します。これらは工事ごとの金額と日付が整っていれば機械的に作れる書類です。逆に台帳が崩れていると、毎年この時期に全社で探し物が始まります。</p>
+<ul>
+  <li>工事が常時10件、触る人が3人を超えると同時編集で詰まり始める</li>
+  <li>免税事業者からの仕入れの控除割合を、人の記憶に頼って計算している</li>
+  <li>電子で受け取った請求書を、検索できる形のまま保存できていない</li>
+  <li>建設業法の帳簿や決算変更届の工事経歴書を、毎年手作りしている</li>
+  <li>数年前の似た工事の実績原価を、見積をつくるときに探し出せない</li>
+</ul>
+
+<h2>5. システム化は、どこから始めるか</h2>
+<p>入れ替えるなら、全部を一度に置き換えないことです。建設業の流れは、見積→実行予算→注文書→出来高→請求→入金と長い。ここを一括で変えると、現場が覚えられずに元のExcelが復活します。最初に切り出すのは、<strong>注文書の発行と仕入請求書の照合</strong>という一本だけで十分です。この一本が回ると、外注費と材料費が発生した時点で台帳に乗り、原価の大きい部分が月の途中で見えるようになります。</p>
+<p>次に足すのは、現場からの日報入力です。スマートフォンで工事名を選び、人数と時間、使った材料を送るだけ。ここで欲張って写真・安全書類・検査記録まで一度に載せると、現場は使いません。入力は30秒で終わる範囲に抑え、定着してから広げる。定着したかどうかは「先週分が金曜までに全現場から出ているか」で判断します。出ていなければ、原因は機能ではなく入力の手数です。</p>
+<p>選ぶときの基準は、見た目や機能数ではありません。確認したいのは四つです。工事番号で見積から請求・入金まで一本につながるか。注文書の発行額を、未確定のまま原価に反映できるか。建設業法の帳簿や工事経歴書に必要な項目（契約の相手方、工事の名称と場所、請負代金の額、着工・完成の年月日など）をそのまま持てるか。そして、やめるときに自社のデータをCSVなどで全件持ち出せるか。最後の一つを聞かない会社が多く、後で動けなくなります。</p>
+<p>ここまでは、自社でも進められる話です。判断に迷うのは、既存のExcelをどこまで引き継ぐか、どの業務を手作業のまま残すかという線引きで、ここは会社の人数と工事の組み方で答えが変わります。TRUSTEP JAPANでは、経営支援の立場で現状の台帳と帳票を見てから、作るものと作らないものを分ける進め方をとっています。</p>
+<ul>
+  <li>最初の対象は、注文書の発行と仕入請求書の照合の一本だけに絞る</li>
+  <li>工事番号で、見積から請求・入金まで一本につながるかを確認する</li>
+  <li>注文書の発行額を、未確定の段階で原価へ反映できるかを確認する</li>
+  <li>建設業法の帳簿に必要な記載項目を、そのまま持てるかを確認する</li>
+  <li>解約するとき自社データをCSVなどで全件持ち出せるか、契約前に聞く</li>
+  <li>現場での入力は30秒で終わる範囲に抑え、定着してから項目を足す</li>
+</ul>
+
+<h2>6. まとめ：締めを待たない台帳へ</h2>
+<p>原価が締めてからしか分からないのは、Excelが悪いからではありません。確定した数字だけを、確定した後に書く台帳になっているからです。順番を変えて、約束した時点の金額を先に書く。それだけで、台帳は記録する紙から<strong>判断する道具</strong>に変わります。ここまでは、新しい道具を買わなくても、今あるファイルのままで今週から始められる話です。</p>
+<p>そして、人数と工事件数が増えると、同時編集・消費税の区分・保存と検索・外部に出す書類の四つで必ず壁に当たります。壁に当たってから慌てるのではなく、どの壁がいつ来るかを先に知っておけば、入れ替えは小さく始められます。工事番号を揃える、注文書の金額を先に書く、週に一度日報を入れる。この三つは、どんなシステムを選んでも必ず土台になります。</p>
+<p>最後に一つ。台帳を直す目的は、きれいな資料を作ることではありません。工期の途中で「この現場は危ない」と言えるようにすることです。言えるようになれば、追加工事の交渉も、応援の投入も、次の見積の単価も、その場で判断できます。建設・工事業での具体的な整え方は、業種ページ（/industries/construction.html）にまとめています。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>Excelの工事台帳は、結局すべて捨てるべきですか</summary><p>捨てる必要はありません。目安として工事件数が常時10件を下回り、入力する人が1〜2人なら、見込み列の追加と週次の日報入力で十分に回ります。判断の分かれ目は、同時編集で入力が消えたことがあるか、月締めから粗利が出るまで1週間以上かかっているか。この二つに当てはまってから検討しても間に合います。</p></details>
+<details class="qa"><summary>原価を月の途中で見るには、まず何から変えればよいですか</summary><p>注文書です。注文書を出した日に、その金額を台帳の「注文書発行額」列へ入れる。請求書が来るのを待たない。外注費の比率が高い専門工事業なら、これだけで月の途中の着地がおおよそ見えます。あわせて実行予算から発行額と請求確定額を引いた残り予算を自動計算にすれば、現場代理人も同じ数字を見られます。</p></details>
+<details class="qa"><summary>現場の職長に入力してもらうのは難しいのではないですか</summary><p>入力項目を絞れば続きます。工事名の選択、人数、時間、使った材料の四つに限定し、30秒で終わる形にする。写真や安全書類を同じ画面に載せると止まります。定着したかは「先週分が金曜までに全現場から出ているか」で判断し、出ていなければ機能を足すのではなく、入力の手数を減らしてください。</p></details>
+<details class="qa"><summary>インボイスや電子帳簿保存法は、工事台帳とどう関係しますか</summary><p>仕入側の処理に直接関わります。適格請求書には登録番号や税率ごとの対価の額などの記載が必要で、免税事業者からの課税仕入れは経過措置の控除割合が段階的に下がります。電子で受け取った請求書は電子のまま保存するのが原則です。台帳に取引先の登録状況と税区分の列を持たせ、該当する要件は顧問税理士に確認してください。</p></details>
+<details class="qa"><summary>システムを入れる前に、社内で決めておくべきことは何ですか</summary><p>四つです。工事番号の付け方（受注年＋連番など）、金額を税抜きで持つか税込みで持つか、追加工事を別の工事にするか同じ工事に足すか、そして誰がどの列をいつ埋めるか。これを決めずに導入すると、画面が変わっただけで同じ混乱が再発します。紙1枚に書き出してから相談に進むのが早道です。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">建設・工事業の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/construction.html#contact" class="cta-card-btn">建設・工事業の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-koji-daicho-excel-genkai.html&text=%E5%B7%A5%E4%BA%8B%E5%8F%B0%E5%B8%B3%E3%81%8CExcel%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%A0%E3%81%A8" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-koji-daicho-excel-genkai.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-koji-daicho-excel-genkai.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

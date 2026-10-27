@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法 | TRUSTEP JAPAN</title>
+<meta name="description" content="FDE（フォワード・デプロイド・エンジニア）とは何かを、中小企業の経営者向けにわかりやすく解説。受託開発・コンサル・AI研修との違い、なぜ今FDEが注目されるのか、中小企業が次世代型FDEでシステムを最短1〜2週間でつくり、使いこなせるまで定着させる進め方と費用の考え方をまとめます。">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法">
+<meta property="og:description" content="FDE（フォワード・デプロイド・エンジニア）とは何か、受託開発やAI研修との違い、中小企業が次世代型FDEでシステムを一緒につくり定着させる方法を解説します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-26T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法",
+  "description": "FDE（フォワード・デプロイド・エンジニア）とは何かを、中小企業の経営者向けにわかりやすく解説。受託開発・コンサル・AI研修との違い、なぜ今FDEが注目されるのか、中小企業が次世代型FDEでシステムを最短1〜2週間でつくり、使いこなせるまで定着させる進め方と費用の考え方をまとめます。",
+  "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+  "datePublished": "2026-10-26",
+  "dateModified": "2026-10-26",
+  "author": {
+    "@type": "Person",
+    "name": "飛田 昌邦",
+    "jobTitle": "代表取締役",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "TRUSTEP JAPAN株式会社"
+    },
+    "url": "https://trustep-japan.co.jp/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TRUSTEP JAPAN株式会社",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://trustep-japan.co.jp/assets/trustep-logo-white.png"
+    }
+  },
+  "mainEntityOfPage": "https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html",
+  "articleSection": "AI・DX",
+  "keywords": "FDE,フォワードデプロイドエンジニア,Forward Deployed Engineer,FDEとは,次世代型FDE,中小企業 システム開発,AI 定着",
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "FDEとは何の略ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FDEはForward Deployed Engineer（フォワード・デプロイド・エンジニア）の略です。お客様の現場に近いところで業務を理解し、実際に使われるシステムをつくり、成果が出るまで伴走するエンジニアの働き方を指します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FDEと受託開発の違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "受託開発は決まった仕様どおりにつくって納品するのが中心です。FDEは「何をつくるべきか」の整理から、開発、現場で使いこなせるまでを一貫して担う点が違います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中小企業でもFDEに依頼できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。TRUSTEPの次世代型FDEは中小企業向けに、単月契約・月30万円のみ、最短1〜2週間での開発、平均3ヶ月での社内定着を目安に提供しています。費用・期間は規模・内容により異なります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "契約前にどんなシステムになるか確かめられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。2回目のお打ち合わせで御社専用のデモシステムを無料で操作していただき、ご納得いただいてからのご契約です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ITに詳しい社員がいなくても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "大丈夫です。専門用語は日常の言葉に置き換えて進め、使う人の教育と運用の型づくりまで伴走します。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://trustep-japan.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://trustep-japan.co.jp/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "FDEとは",
+      "item": "https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html"
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.cmp{width:100%;border-collapse:collapse;margin:22px 0 8px;font-size:14.5px;line-height:1.7}
+.cmp th,.cmp td{border:1px solid rgba(184,150,62,.35);padding:12px 14px;vertical-align:top;text-align:left}
+.cmp thead th{background:rgba(184,150,62,.14);font-weight:700}
+.cmp td.hl{background:rgba(184,150,62,.10);font-weight:700}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.def{border-left:4px solid var(--gold-a);padding:10px 16px;margin:18px 0;font-size:16px;line-height:1.9}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">FDE（フォワード・デプロイド・エンジニア）とは？<br><em>中小企業が「次世代型FDE」でシステムをつくる方法</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.26</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">外注でも、研修でもない。<br><span class="em">一緒につくる</span>という選択肢。</div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<p>「FDEという言葉を最近よく聞くが、何をしてくれる人なのか分からない」「システム会社に頼むのと何が違うのか」——2026年に入り、AI業界を中心に<strong>FDE（フォワード・デプロイド・エンジニア）</strong>という働き方が急速に広がっています。本記事では「FDE とは」「フォワードデプロイドエンジニア 意味」で調べている中小企業の経営者に向けて、FDEの意味と、受託開発・コンサル・AI研修との違い、そして中小企業が使える<strong>「次世代型FDE」</strong>という選択肢を、経営・営業の現場を支援してきた立場からまとめます。</p>
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>FDE（Forward Deployed Engineer）とは、お客様の現場で業務を理解し、その場で使えるシステムをつくり、成果が出るまで伴走するエンジニア</strong>のこと<br>・受託開発は「仕様どおりにつくって納品」、コンサルは「助言」、AI研修は「学ぶ」が中心。FDEは<strong>「何をつくるか」から「使いこなせるまで」</strong>を一貫して担う点が違う<br>・TRUSTEPの<strong>次世代型FDE</strong>は、経営・営業・人材育成のプロとエンジニアが<strong>御社と案を出し合いながら一緒につくる</strong>スタイル<br>・目安は<strong>最短1〜2週間で開発、平均3ヶ月で社内に定着、単月契約・月30万円のみ</strong>。契約前にデモシステムを無料で確かめられる<br>※費用・期間はシステムの規模・内容により異なります。</p>
+</div>
+
+<h2>1. FDE（フォワード・デプロイド・エンジニア）とは</h2>
+<div class="def"><strong>FDE（フォワード・デプロイド・エンジニア／Forward Deployed Engineer）とは、お客様の現場に近いところで業務と課題を理解し、実際に使われるシステムをその場でつくり、成果が出るまで伴走するエンジニアの働き方です。</strong></div>
+<p>もともとは2010年代初頭に、データ分析企業のPalantirが生んだ職種と言われています。一般的なエンジニアが自社の製品をつくるのに対し、FDEは<strong>顧客の業務やデータと向き合いながら</strong>、「本当に使われる仕組み」を形にするのが仕事です。生成AIの普及で「AIはつくれるようになったのに、現場で使われない」という問題が目立つようになり、その差を埋める役割としてAI企業を中心に注目が高まっています。</p>
+
+<h2>2. 受託開発・コンサル・AI研修との違い</h2>
+<p>「外部に頼む」という点では同じでも、FDEは関わり方と成果物が大きく異なります。</p>
+<div class="cmp-wrap"><table class="cmp">
+<thead><tr><th></th><th>AI研修・AI顧問</th><th>受託開発</th><th>コンサル</th><th>次世代型FDE（TRUSTEP）</th></tr></thead>
+<tbody>
+<tr><th>主な成果物</th><td>知識・ノウハウ</td><td>仕様どおりのシステム</td><td>戦略・提案資料</td><td class="hl">実際に使われるシステムと、使いこなせる社内体制</td></tr>
+<tr><th>何をつくるか</th><td>自社で考える</td><td>発注側が決める</td><td>提案はするが作らない</td><td class="hl">御社と案を出し合って一緒に決める</td></tr>
+<tr><th>期間の目安</th><td>受講期間</td><td>半年〜1年が多い</td><td>数ヶ月〜</td><td class="hl">最短1〜2週間で開発、平均3ヶ月で定着</td></tr>
+<tr><th>導入後</th><td>使いこなしは現場まかせ</td><td>運用は顧客まかせになりやすい</td><td>実行は別会社へ</td><td class="hl">使いこなせるまで伴走</td></tr>
+</tbody></table></div>
+<p>特に中小企業では、「何をシステムにすればいいか分からない」段階で止まっているケースが多く見られます。受託開発は仕様が決まっていないと動けず、コンサルや研修は手を動かしません。<strong>その"あいだ"を埋めるのがFDE</strong>です。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">契約前のデモシステムは無料</div>
+  <div class="cta-card-title">「何をつくればいいか分からない」段階から、<br>一緒に案を出し合います。</div>
+  <div class="cta-card-sub">経営・営業・人材育成のプロとエンジニアが、御社専用のデモシステムを無料でつくってお見せします。</div>
+  <a href="../fde-lp.html" class="cta-card-btn">次世代型FDEの詳細を見る <span>&rarr;</span></a>
+</div>
+
+<h2>3. なぜ今、FDEが注目されているのか</h2>
+<p>理由はシンプルで、<strong>AIやシステムを「つくること」より「現場で使われること」のほうが難しくなった</strong>からです。高機能なツールを導入しても、業務の流れに合わなければ使われません。言われたとおりにつくっても、本当に困っていたことが別のところにあれば、成果は出ません。</p>
+<ul>
+  <li><strong>ツールは買ったが、誰も使っていない</strong>：現場の業務に合わず放置される</li>
+  <li><strong>研修は受けたが、業務は変わらない</strong>：何から手をつけるかで止まる</li>
+  <li><strong>開発を頼んだが、本質がずれていた</strong>：仕様は満たしたが課題は解決しない</li>
+</ul>
+<p>こうした「導入したのに成果が出ない」を構造的に防ぐのが、現場と一緒につくるFDEの考え方です。AIに何を任せるかの整理から始めたい方は、<a href="2026-10-16-ai-gyomu-tanaoroshi.html" style="color:var(--gold-a);text-decoration:underline;">AI活用は業務の棚卸しから</a>もあわせてご覧ください。</p>
+
+<h2>4. TRUSTEPの「次世代型FDE」とは</h2>
+<div class="def"><strong>次世代型FDEとは、経営・営業・人材育成のプロとエンジニアがチームとなり、お客様と案を出し合いながら一緒にシステムをつくり、社員の皆さまが使いこなせるまで伴走するスタイルです。</strong></div>
+<p>一般的なFDEが「エンジニアが現場に入って作る」働き方だとすると、TRUSTEPの次世代型FDEは<strong>「経営と営業がわかるチームが、お客様と一緒に考えて作る」</strong>ことに重きを置いています。システムの機能だけでなく、「これを入れると会社の数字や営業の動きがどう変わるか」から一緒に考えるため、つくったものが経営に効く形になります。</p>
+<ul>
+  <li><strong>一緒に考える（Co-Think）</strong>：会議や業務に同席し、実際の使われ方を一緒に見ながら課題を言葉にする</li>
+  <li><strong>案を出し合う（Co-Create）</strong>：言語化しにくい「本当のボトルネック」を一緒に掘り当てる</li>
+  <li><strong>一緒につくる（Co-Build）</strong>：担当者様と案を出し合いながら、その場で動くシステムに仕上げる</li>
+  <li><strong>使いこなせるまで（Master）</strong>：人材育成のプロとして、使う人の教育と運用の型づくりまで伴走する</li>
+</ul>
+
+<h2>5. 中小企業が次世代型FDEを使うときの進め方</h2>
+<ol>
+  <li><strong>1回目のお打ち合わせ（無料）</strong>：30分ほどで業務と困りごとを伺い、システムにすると効くところを一緒に整理します。</li>
+  <li><strong>2回目のお打ち合わせ（無料）</strong>：御社専用のデモシステムを実際に操作していただきます。費用対効果も見える化します。</li>
+  <li><strong>社内でご検討</strong>：デモを社内に持ち帰り、ご納得いただいてからご契約です。</li>
+  <li><strong>開発（最短1〜2週間）</strong>：単月契約・月30万円のみ。週1回のお打ち合わせで動くものを見ながら改善します。</li>
+  <li><strong>定着（平均3ヶ月）</strong>：使う人の教育と運用の型づくりまで伴走し、御社だけで回せる状態にします。</li>
+</ol>
+<p>単月契約なので、続けるかどうかは毎月ご判断いただけます。費用の考え方は<a href="2026-10-26-system-kaihatsu-hiyou-souba.html" style="color:var(--gold-a);text-decoration:underline;">システム開発の費用相場と、1,000万円の見積もりを100万円以下にする進め方</a>で詳しく解説しています。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">FDEで何ができるか、<br>御社の業務でデモシステムをお見せします。</div>
+  <div class="cta-card-sub">単月契約・月30万円のみ。最短1〜2週間で開発、平均3ヶ月で社内に定着するまで伴走します。<br>※費用・期間はシステムの規模・内容により異なります。</div>
+  <a href="../contact.html" class="cta-card-btn">30分で無料デモシステムを相談する <span>&rarr;</span></a>
+</div>
+
+<h2>6. まとめ——FDEは「頼む」から「一緒につくる」への転換</h2>
+<p>FDE（フォワード・デプロイド・エンジニア）は、システムを「発注して納品してもらう」のではなく、<strong>現場と一緒に何をつくるかを決め、使われるところまで責任を持つ</strong>働き方です。TRUSTEPの次世代型FDEは、そこに経営・営業・人材育成の視点を掛け合わせ、中小企業の身の丈に合った費用と期間で提供しています。「AIやシステムで何かできそうだが、何から始めればいいか分からない」という段階こそ、お気軽にご相談ください。サービスの詳細は<a href="../fde-lp.html" style="color:var(--gold-a);text-decoration:underline;">次世代型FDEのご案内</a>をご覧ください。</p>
+
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>FDEとは何の略ですか？</summary><p>FDEはForward Deployed Engineer（フォワード・デプロイド・エンジニア）の略です。お客様の現場に近いところで業務を理解し、実際に使われるシステムをつくり、成果が出るまで伴走するエンジニアの働き方を指します。</p></details>
+<details class="qa"><summary>FDEと受託開発の違いは何ですか？</summary><p>受託開発は決まった仕様どおりにつくって納品するのが中心です。FDEは「何をつくるべきか」の整理から、開発、現場で使いこなせるまでを一貫して担う点が違います。</p></details>
+<details class="qa"><summary>中小企業でもFDEに依頼できますか？</summary><p>はい。TRUSTEPの次世代型FDEは中小企業向けに、単月契約・月30万円のみ、最短1〜2週間での開発、平均3ヶ月での社内定着を目安に提供しています。費用・期間は規模・内容により異なります。</p></details>
+<details class="qa"><summary>契約前にどんなシステムになるか確かめられますか？</summary><p>はい。2回目のお打ち合わせで御社専用のデモシステムを無料で操作していただき、ご納得いただいてからのご契約です。</p></details>
+<details class="qa"><summary>ITに詳しい社員がいなくても大丈夫ですか？</summary><p>大丈夫です。専門用語は日常の言葉に置き換えて進め、使う人の教育と運用の型づくりまで伴走します。</p></details>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html&text=FDEとは" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロとエンジニアによる「次世代型FDE × コンサル」で、中小企業のシステムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="contact">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_10_26_fde_towa" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-10-26-fde-towa">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_26_fde_towa-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_26_fde_towa-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_10_26_fde_towa-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_10_26_fde_towa-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_26_fde_towa-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_26_fde_towa-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_26_fde_towa-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_10_26_fde_towa-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_10_26_fde_towa-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 養成講座へのご案内（記事本文・申込フォームより後ろに置く）-->
+<section class="tj-sec tj-sec--dark">
+  <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
+    <p class="tj-eyebrow">FDE ACADEMY</p>
+    <h2 class="tj-h2">この仕事を、ご自身でやってみたい方へ。</h2>
+    <p class="tj-lead">記事でご紹介した次世代型FDEの仕事そのものを、当社の実案件のなかでお教えする養成講座を開講しています。プログラミング未経験から受講でき、修了後は当社の案件をご紹介します。独立をお考えの個人の方も、新規事業として立ち上げたい法人様も。</p>
+    <a href="../fde-academy-lp.html" class="tj-btn tj-btn--gold" style="margin-top:10px;">次世代型FDE養成講座を見る →</a>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-26-ai-teichaku-shinai-riyu.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI研修・AIコンサルで社内が変わらない理由｜「学ぶより、まずつくる」でAIを定着させる方法</div>
+    </a>
+    <a href="2026-10-26-system-kaihatsu-hiyou-souba.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方</div>
+    </a>
+    <a href="2026-10-16-ai-gyomu-tanaoroshi.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI活用は「業務の棚卸し」から｜中小企業が何にAIを使うべきかを決める方法</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li><li><a href="../early-management-improvement-lp.html">早期経営改善計画</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js" defer></script>
+</body>
+</html>

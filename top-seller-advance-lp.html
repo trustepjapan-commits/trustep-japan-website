@@ -53,7 +53,8 @@
     <link rel="dns-prefetch" href="https://trustep-japan.co.jp" />
 
     <!-- Preload Hero Logo (LCP) -->
-    <link rel="preload" as="image" href="https://suguruma-glass-lp-package.vercel.app/assets/images/250508_top_seller_advance.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="https://trustep-japan.co.jp/assets/images/250508_top_seller_advance.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80" />
 
     <!-- Google Fonts -->
     <link
@@ -154,7 +155,7 @@
               "name": "対応業種に制限はありますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "IT/SaaS、人材、不動産、製造業、保険金融など10業種以上で実績があります。BtoB・BtoCどちらも対応可能です。"
+                "text": "IT/SaaS、人材、不動産、製造業、保険金融、建設、卸売など、特にBtoB領域で多数の実績があります。"
               }
             },
             {
@@ -355,7 +356,7 @@
         position: relative; padding: 4px 0;
       }
       .logo img {
-        height: 68px; width: auto; display: block;
+        height: 56px; width: auto; display: block;
         transition: transform 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), filter 0.4s var(--ease-out-expo);
         filter: drop-shadow(0 4px 10px rgba(26, 47, 94, 0.12));
       }
@@ -363,10 +364,11 @@
         transform: scale(1.05) rotate(-1deg);
         filter: drop-shadow(0 8px 18px rgba(26, 47, 94, 0.22));
       }
-      header.scrolled .logo img { height: 58px; }
-      @media (max-width: 520px) { .logo img { height: 52px; } }
+      header.scrolled .logo img { height: 48px; }
+      @media (max-width: 520px) { .logo img { height: 44px; } }
       .nav-links {
-        display: flex; gap: 28px; font-size: 14px; font-weight: 500; align-items: center;
+        display: flex; gap: 22px; font-size: 13.5px; font-weight: 500; align-items: center;
+        white-space: nowrap;
       }
       .nav-links a { color: var(--primary-color); position: relative; padding: 6px 0; }
       .nav-links a:not(.header-cta)::after {
@@ -378,8 +380,8 @@
       .nav-links a:not(.header-cta):hover::after { width: 100%; }
       .header-cta {
         background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
-        color: white !important; padding: 12px 24px; border-radius: 50px;
-        font-weight: 700; position: relative; overflow: hidden;
+        color: white !important; padding: 10px 22px; border-radius: 50px;
+        font-weight: 700; font-size: 13px; position: relative; overflow: hidden;
         box-shadow: 0 6px 20px rgba(229, 75, 75, 0.35);
       }
       .header-cta::before {
@@ -399,7 +401,7 @@
          Mobile Floating CTA
       ================================== */
       .floating-cta {
-        position: fixed; right: 18px; bottom: 22px; z-index: 950;
+        position: fixed; right: 18px; bottom: 100px; z-index: 950;
         display: none; align-items: center; gap: 10px;
         padding: 14px 22px; border-radius: 50px;
         background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
@@ -450,6 +452,87 @@
       /* ================================
          Scroll Progress
       ================================== */
+      /* Urgency Bar */
+      .urgency-bar {
+        position: fixed; top: 80px; left: 0; width: 100%; z-index: 999;
+        background: linear-gradient(90deg, #050d1f, #0d1f3c, #050d1f);
+        border-bottom: 1px solid rgba(229, 75, 75, 0.2);
+        padding: 10px 0;
+        display: none; /* shown by JS after scroll */
+        transform: translateY(-100%);
+        transition: transform 0.4s var(--ease-out-expo);
+      }
+      .urgency-bar.visible { display: block; transform: translateY(0); }
+      header.scrolled + .urgency-bar,
+      .urgency-bar.scrolled-header { top: 68px; }
+      .urgency-bar-inner {
+        max-width: 1180px; margin: 0 auto; padding: 0 24px;
+        display: flex; align-items: center; justify-content: center;
+        gap: 16px; flex-wrap: wrap;
+      }
+      .urgency-bar-pulse {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--sales-red); flex-shrink: 0;
+        animation: urgencyPulse 1.5s ease-in-out infinite;
+      }
+      @keyframes urgencyPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(229, 75, 75, 0.6); }
+        50% { box-shadow: 0 0 0 6px rgba(229, 75, 75, 0); }
+      }
+      .urgency-bar-text {
+        font-size: 13px; font-weight: 700; color: #fff;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .urgency-bar-text .price-old {
+        text-decoration: line-through; color: rgba(255,255,255,0.4);
+        font-size: 12px;
+      }
+      .urgency-bar-text .price-new {
+        color: var(--accent-glow); font-size: 15px; font-weight: 900;
+        font-family: var(--font-serif);
+      }
+      .urgency-bar-text .remaining {
+        background: var(--sales-red); color: #fff;
+        padding: 3px 10px; border-radius: 4px;
+        font-size: 11px; font-weight: 900; letter-spacing: 0.05em;
+        animation: urgencyFlash 2s ease-in-out infinite;
+      }
+      @keyframes urgencyFlash {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+      .urgency-bar-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 20px; border-radius: 30px;
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
+        color: #fff; font-size: 12px; font-weight: 900;
+        text-decoration: none; letter-spacing: 0.05em;
+        transition: all 0.3s var(--ease-out-expo);
+        position: relative; overflow: hidden;
+        box-shadow: 0 4px 12px rgba(229, 75, 75, 0.35);
+      }
+      .urgency-bar-btn::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: btnCtaShine 2.5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .urgency-bar-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(229, 75, 75, 0.5);
+      }
+      .urgency-bar-close {
+        background: none; border: none; color: rgba(255,255,255,0.3);
+        font-size: 18px; cursor: pointer; padding: 0 4px; line-height: 1;
+        transition: color 0.2s; flex-shrink: 0;
+      }
+      .urgency-bar-close:hover { color: rgba(255,255,255,0.7); }
+      @media (max-width: 700px) {
+        .urgency-bar-text { font-size: 11.5px; }
+        .urgency-bar-inner { gap: 10px; }
+      }
+
       .scroll-progress {
         position: fixed; top: 0; left: 0; width: 0%; height: 3px;
         background: linear-gradient(90deg, var(--sales-red), var(--accent-glow), var(--sales-orange));
@@ -469,7 +552,9 @@
       ================================== */
       .hero {
         margin-top: 80px; position: relative; min-height: 100vh;
-        background: linear-gradient(135deg, #1a2f5e 0%, #0d1f3c 50%, #050d1f 100%);
+        background:
+          linear-gradient(135deg, rgba(26,47,94,0.92) 0%, rgba(13,31,60,0.88) 40%, rgba(5,13,31,0.94) 100%),
+          url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80') center/cover no-repeat;
         color: var(--white);
         display: flex; align-items: center; justify-content: center; text-align: center;
         overflow: hidden; padding: 120px 0 140px;
@@ -590,7 +675,117 @@
       .hero .hero-text { opacity: 0; animation: heroFadeIn 1.2s cubic-bezier(0.19, 1, 0.22, 1) 1.8s forwards; }
       .hero .btn-cta { opacity: 0; transform: translateY(20px); animation: heroFadeInUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) 2.1s forwards; }
       .hero .btn-sub { opacity: 0; transform: translateY(20px); animation: heroFadeInUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) 2.2s forwards; }
-      .hero .hero-kpi-strip { opacity: 0; animation: heroFadeIn 1.2s cubic-bezier(0.19, 1, 0.22, 1) 2.5s forwards; }
+      .hero .hero-impact-row { opacity: 0; animation: heroFadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1) 2s forwards; }
+      .hero .hero-only-one { opacity: 0; animation: heroFadeIn 1.2s cubic-bezier(0.19, 1, 0.22, 1) 2.8s forwards; }
+
+      /* Impact Numbers Row */
+      .hero-impact-row {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+        margin: 40px auto 36px; max-width: 800px;
+      }
+      .hero-impact { text-align: center; }
+      .hero-impact-num {
+        font-family: var(--font-serif); font-weight: 900;
+        font-size: clamp(32px, 5vw, 48px);
+        background: linear-gradient(135deg, #fff 30%, var(--accent-glow));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.1; margin-bottom: 8px;
+      }
+      .hero-impact-bar {
+        width: 100%; height: 4px; border-radius: 2px;
+        background: rgba(255,255,255,0.1); overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .hero-impact-bar span {
+        display: block; height: 100%; border-radius: 2px;
+        background: linear-gradient(90deg, var(--sales-red), var(--sales-orange));
+        animation: barGrow 1.5s cubic-bezier(0.19, 1, 0.22, 1) 2.2s both;
+      }
+      .hero-impact-bar.gold span {
+        background: linear-gradient(90deg, var(--accent-color), var(--accent-glow));
+      }
+      .hero-impact-bar.blue span {
+        background: linear-gradient(90deg, #4a6bc7, #6ea8fe);
+      }
+      @keyframes barGrow {
+        from { width: 0 !important; }
+      }
+      .hero-impact-label {
+        font-size: 12px; color: rgba(255,255,255,0.55);
+        font-weight: 600; letter-spacing: 0.02em;
+      }
+
+      /* Only One Badge */
+      .hero-only-one {
+        margin-top: 44px; padding: 36px 40px;
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.12), rgba(184, 150, 62, 0.03));
+        border: 2px solid rgba(184, 150, 62, 0.3);
+        border-radius: 20px; backdrop-filter: blur(12px);
+        text-align: center;
+        max-width: 860px; margin-left: auto; margin-right: auto;
+        position: relative; overflow: hidden;
+      }
+      .hero-only-one::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        background: linear-gradient(90deg, var(--accent-color), var(--accent-glow), var(--sales-orange));
+        background-size: 200% 100%;
+        animation: flowGradient 3s linear infinite;
+      }
+      @keyframes flowGradient {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 200% 50%; }
+      }
+      .hero-only-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 24px; border-radius: 30px;
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff; font-size: 14px; font-weight: 900;
+        letter-spacing: 0.1em; white-space: nowrap;
+        box-shadow: 0 8px 28px rgba(184, 150, 62, 0.5);
+        margin-bottom: 18px;
+        animation: badgePulse 3s ease-in-out infinite;
+      }
+      @keyframes badgePulse {
+        0%, 100% { box-shadow: 0 8px 28px rgba(184, 150, 62, 0.5); }
+        50% { box-shadow: 0 8px 36px rgba(184, 150, 62, 0.75), 0 0 0 8px rgba(184, 150, 62, 0.08); }
+      }
+      .hero-only-headline {
+        font-size: clamp(20px, 2.8vw, 28px);
+        font-weight: 900; line-height: 1.5;
+        color: #fff; margin-bottom: 12px;
+      }
+      .hero-only-headline em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-only-sub {
+        font-size: 15px; line-height: 1.8;
+        color: rgba(255,255,255,0.7); margin: 0 0 20px;
+      }
+      .hero-only-steps {
+        display: flex; justify-content: center; align-items: center;
+        gap: 6px; flex-wrap: wrap;
+      }
+      .hero-only-step {
+        padding: 7px 16px; border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        font-size: 13px; font-weight: 700;
+        color: rgba(255,255,255,0.8);
+      }
+      .hero-only-step.highlight {
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.2), rgba(184, 150, 62, 0.08));
+        border-color: rgba(184, 150, 62, 0.4);
+        color: var(--accent-glow);
+      }
+      .hero-only-arrow { color: rgba(255,255,255,0.3); font-size: 16px; }
+      @media (max-width: 600px) {
+        .hero-impact-row { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+        .hero-only-one { padding: 28px 20px; }
+      }
       @keyframes heroFadeIn { to { opacity: 1; } }
       @keyframes heroFadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -620,13 +815,18 @@
       .hero-text p { margin: 0; }
 
       .hero-btn-row {
-        display: inline-flex; flex-wrap: wrap; justify-content: center;
-        gap: 18px; margin-bottom: 68px;
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+        gap: 16px; margin-bottom: 68px; width: 100%;
+      }
+      .hero-btn-row .btn-cta,
+      .hero-btn-row .btn-sub-outline {
+        min-width: 240px; justify-content: center;
       }
 
       .btn-cta {
         display: inline-flex; align-items: center; gap: 12px;
         background: linear-gradient(135deg, var(--sales-red) 0%, var(--sales-orange) 100%);
+        background-size: 200% 200%;
         color: var(--white); padding: 20px 52px;
         font-size: 17px; font-weight: 700; border-radius: 60px;
         position: relative; overflow: hidden;
@@ -635,19 +835,60 @@
           0 0 0 0 rgba(229, 75, 75, 0.6);
         transition: all 0.4s var(--ease-out-expo);
         letter-spacing: 0.05em;
+        animation: btnCtaPulse 2.5s ease-in-out infinite, btnCtaShift 4s ease-in-out infinite;
       }
       .btn-cta::before {
         content: ''; position: absolute; top: 0; left: -100%;
-        width: 100%; height: 100%;
+        width: 60%; height: 100%;
         background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-        transition: left 0.7s var(--ease-out-expo);
+        animation: btnCtaShine 3s ease-in-out infinite;
+        pointer-events: none;
       }
-      .btn-cta:hover::before { left: 100%; }
+      .btn-cta:hover::before { animation: none; left: 100%; transition: left 0.7s var(--ease-out-expo); }
       .btn-cta:hover {
         transform: translateY(-4px) scale(1.02);
         box-shadow:
           0 20px 50px rgba(229, 75, 75, 0.55),
           0 0 0 8px rgba(229, 75, 75, 0.12);
+        animation: none;
+      }
+      @keyframes btnCtaPulse {
+        0%, 100% { box-shadow: 0 10px 30px rgba(229, 75, 75, 0.4), 0 0 0 0 rgba(229, 75, 75, 0.5); }
+        50% { box-shadow: 0 10px 30px rgba(229, 75, 75, 0.5), 0 0 0 12px rgba(229, 75, 75, 0); }
+      }
+      @keyframes btnCtaShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      @keyframes btnCtaShine {
+        0% { left: -100%; }
+        55% { left: 150%; }
+        100% { left: 150%; }
+      }
+      .fc-cta-glow {
+        animation: fcCtaPulse 2.5s ease-in-out infinite, fcCtaShift 4s ease-in-out infinite;
+        background-size: 200% 200% !important;
+        font-size: 18px !important; padding: 22px 56px !important;
+      }
+      .fc-cta-glow::after {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        animation: fcCtaShine 2.8s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes fcCtaPulse {
+        0%, 100% { box-shadow: 0 10px 30px rgba(184, 150, 62, 0.4), 0 0 0 0 rgba(184, 150, 62, 0.5); }
+        50% { box-shadow: 0 10px 30px rgba(184, 150, 62, 0.5), 0 0 0 14px rgba(184, 150, 62, 0); }
+      }
+      @keyframes fcCtaShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      @keyframes fcCtaShine {
+        0% { left: -100%; }
+        55% { left: 150%; }
+        100% { left: 150%; }
       }
       .btn-cta.gold {
         background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
@@ -666,11 +907,31 @@
         color: #fff; font-weight: 600; font-size: 15px; letter-spacing: 0.05em;
         background: rgba(255,255,255,0.04); backdrop-filter: blur(8px);
         transition: all 0.4s var(--ease-out-expo);
+        position: relative; overflow: hidden;
+        animation: btnOutlinePulse 3s ease-in-out infinite;
+      }
+      .btn-sub-outline::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        animation: btnOutlineShine 3.5s ease-in-out infinite;
+        pointer-events: none;
       }
       .btn-sub-outline:hover {
         border-color: var(--accent-glow); color: var(--accent-glow);
         background: rgba(232, 199, 106, 0.08);
         transform: translateY(-3px);
+        animation: none;
+      }
+      .btn-sub-outline:hover::before { animation: none; }
+      @keyframes btnOutlinePulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); }
+        50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+      }
+      @keyframes btnOutlineShine {
+        0% { left: -100%; }
+        50% { left: 150%; }
+        100% { left: 150%; }
       }
 
       /* Hero KPI strip */
@@ -727,6 +988,341 @@
         50% { transform: scaleY(1); transform-origin: top; }
         51% { transform-origin: bottom; }
         100% { transform: scaleY(0); transform-origin: bottom; }
+      }
+
+      /* ================================
+         System Announce Banner (Hero直下)
+      ================================== */
+      .sys-announce {
+        background: linear-gradient(135deg, #050d1f 0%, #0d1f3c 50%, #1a2f5e 100%);
+        color: #fff; position: relative; overflow: hidden;
+        padding: 80px 0 88px;
+      }
+      .sys-announce::before {
+        content: ''; position: absolute;
+        top: -150px; right: -100px;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(184, 150, 62, 0.12), transparent 60%);
+        animation: orbFloat1 18s ease-in-out infinite;
+      }
+      .sys-announce .container { position: relative; z-index: 2; }
+
+      .sa-layout {
+        display: grid; grid-template-columns: 1fr 420px; gap: 48px;
+        align-items: center;
+      }
+      .sa-text-side {}
+      .sa-badge-row {
+        display: flex; flex-wrap: wrap; gap: 10px;
+        margin-bottom: 20px;
+      }
+      .sa-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 16px; border-radius: 30px;
+        font-size: 11.5px; font-weight: 900; letter-spacing: 0.08em;
+      }
+      .sa-badge.gold {
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(184, 150, 62, 0.4);
+      }
+      .sa-badge.red {
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(229, 75, 75, 0.35);
+      }
+      .sa-headline {
+        font-size: clamp(22px, 3.2vw, 34px);
+        font-weight: 900; line-height: 1.45;
+        margin-bottom: 16px;
+      }
+      .sa-headline em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .sa-desc {
+        font-size: 15px; line-height: 2;
+        color: rgba(255,255,255,0.8);
+        margin-bottom: 28px;
+      }
+      .sa-pills {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin-bottom: 28px;
+      }
+      .sa-pill {
+        padding: 8px 16px; border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        font-size: 13px; font-weight: 700;
+        display: inline-flex; align-items: center; gap: 7px;
+        transition: all 0.3s var(--ease-out-quart);
+      }
+      .sa-pill:hover {
+        background: rgba(184, 150, 62, 0.12);
+        border-color: rgba(184, 150, 62, 0.3);
+        transform: translateY(-2px);
+      }
+      .sa-pill .ic { font-size: 15px; }
+      .sa-cta-row {
+        display: flex; gap: 14px; flex-wrap: wrap;
+      }
+      .sa-btn-primary {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff; padding: 15px 36px;
+        font-size: 15px; font-weight: 700; border-radius: 50px;
+        box-shadow: 0 8px 24px rgba(184, 150, 62, 0.4);
+        transition: all 0.4s var(--ease-out-expo);
+        letter-spacing: 0.03em; position: relative; overflow: hidden;
+      }
+      .sa-btn-primary::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s var(--ease-out-expo);
+      }
+      .sa-btn-primary:hover::before { left: 100%; }
+      .sa-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 36px rgba(184, 150, 62, 0.55);
+      }
+      .sa-btn-primary .arrow { display: inline-block; transition: transform 0.4s var(--ease-out-expo); }
+      .sa-btn-primary:hover .arrow { transform: translateX(5px); }
+
+      .sa-btn-demo {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 14px 30px; border-radius: 50px;
+        border: 1.5px solid rgba(255,255,255,0.3);
+        color: rgba(255,255,255,0.9); font-weight: 600; font-size: 14px;
+        background: rgba(255,255,255,0.04);
+        transition: all 0.4s var(--ease-out-expo);
+      }
+      .sa-btn-demo:hover {
+        border-color: var(--accent-glow); color: var(--accent-glow);
+        background: rgba(184, 150, 62, 0.08);
+        transform: translateY(-3px);
+      }
+
+      /* Visual side */
+      .sa-visual {
+        position: relative;
+      }
+
+      /* AI Robot + Chat */
+      .sa-ai-chat {
+        display: flex; align-items: flex-start; gap: 14px;
+        margin-bottom: 20px;
+      }
+      .sa-robot {
+        width: 64px; height: 64px; flex-shrink: 0;
+        animation: robotBounce 3s ease-in-out infinite;
+      }
+      @keyframes robotBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+      .sa-chat-bubble {
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.15), rgba(184, 150, 62, 0.05));
+        border: 1px solid rgba(184, 150, 62, 0.25);
+        border-radius: 14px 14px 14px 4px;
+        padding: 14px 18px;
+        font-size: 13px; line-height: 1.7;
+        color: rgba(255,255,255,0.85);
+        position: relative;
+        animation: chatFadeIn 1s ease-out;
+      }
+      @keyframes chatFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sa-chat-bubble strong { color: var(--accent-glow); }
+      .sa-chat-name {
+        font-size: 10.5px; font-weight: 900;
+        color: var(--accent-glow); letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .sa-typing {
+        display: inline-flex; gap: 4px; margin-left: 4px;
+        vertical-align: middle;
+      }
+      .sa-typing span {
+        width: 5px; height: 5px; border-radius: 50%;
+        background: var(--accent-glow); opacity: 0.4;
+        animation: typingDot 1.4s ease-in-out infinite;
+      }
+      .sa-typing span:nth-child(2) { animation-delay: 0.2s; }
+      .sa-typing span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes typingDot {
+        0%, 60%, 100% { opacity: 0.3; transform: scale(1); }
+        30% { opacity: 1; transform: scale(1.3); }
+      }
+      .sa-screen {
+        border-radius: 14px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08);
+        background: #0c1526;
+      }
+      .sa-screen-bar {
+        display: flex; align-items: center; gap: 7px;
+        padding: 10px 14px;
+        background: linear-gradient(90deg, #0f1a2e, #162040);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .sa-screen-dot { width: 8px; height: 8px; border-radius: 50%; }
+      .sa-screen-dot.r { background: #ff5f57; }
+      .sa-screen-dot.y { background: #ffbd2e; }
+      .sa-screen-dot.g { background: #28c840; }
+      .sa-screen-url {
+        margin-left: 10px; font-size: 10.5px;
+        color: rgba(255,255,255,0.35); font-weight: 500;
+      }
+      .sa-screen-body {
+        padding: 20px; min-height: 260px;
+        background: linear-gradient(160deg, #111d35, #0f1a2e);
+      }
+      .sa-screen-row {
+        display: flex; gap: 10px; margin-bottom: 12px;
+      }
+      .sa-screen-kpi {
+        flex: 1; background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 8px; padding: 12px 10px;
+      }
+      .sa-screen-kpi-label { font-size: 9.5px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+      .sa-screen-kpi-val { font-size: 18px; font-weight: 900; font-family: var(--font-serif); }
+      .sa-screen-kpi-val.g1 { color: var(--accent-glow); }
+      .sa-screen-kpi-val.g2 { color: #6ea8fe; }
+      .sa-screen-kpi-val.g3 { color: var(--sales-orange); }
+
+      .sa-screen-task {
+        display: flex; align-items: center; gap: 8px;
+        padding: 7px 10px; border-radius: 6px;
+        background: rgba(255,255,255,0.025);
+        margin-bottom: 5px; font-size: 11px;
+        color: rgba(255,255,255,0.6);
+        border: 1px solid rgba(255,255,255,0.04);
+      }
+      .sa-screen-task .dot {
+        width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      }
+      .sa-screen-task .dot.green { background: #28c840; }
+      .sa-screen-task .dot.gold { background: var(--accent-glow); }
+      .sa-screen-task .dot.blue { background: #6ea8fe; }
+      .sa-screen-ai-bar {
+        margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.1), rgba(184, 150, 62, 0.03));
+        border: 1px solid rgba(184, 150, 62, 0.15);
+        font-size: 10.5px; color: rgba(255,255,255,0.55);
+      }
+      .sa-screen-ai-bar strong {
+        color: var(--accent-glow); font-weight: 700;
+      }
+
+      /* Floating glow behind screen */
+      .sa-glow {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 110%; height: 110%;
+        background: radial-gradient(ellipse, rgba(184, 150, 62, 0.08) 0%, transparent 70%);
+        pointer-events: none; z-index: -1;
+      }
+
+      @media (max-width: 900px) {
+        .sa-layout { grid-template-columns: 1fr; }
+        .sa-visual { max-width: 480px; margin: 0 auto; }
+        .sys-announce { padding: 60px 0 64px; }
+      }
+
+      /* ================================
+         Mid CTA Bar
+      ================================== */
+      .mid-cta {
+        padding: 28px 0;
+        background: linear-gradient(90deg, rgba(184,150,62,0.06), rgba(184,150,62,0.12), rgba(184,150,62,0.06));
+        border-top: 1px solid rgba(184,150,62,0.12);
+        border-bottom: 1px solid rgba(184,150,62,0.12);
+        text-align: center;
+      }
+      .mid-cta-inner {
+        display: flex; align-items: center; justify-content: center;
+        gap: 16px; flex-wrap: wrap;
+        max-width: 800px; margin: 0 auto; padding: 0 24px;
+      }
+      .mid-cta-text {
+        font-size: 15px; font-weight: 700;
+        color: var(--primary-color);
+      }
+      .mid-cta-text em {
+        font-style: normal; color: var(--sales-red);
+      }
+      .mid-cta-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 28px; border-radius: 50px;
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
+        background-size: 200% 200%;
+        color: #fff; font-size: 14px; font-weight: 700;
+        text-decoration: none; letter-spacing: 0.03em;
+        box-shadow: 0 6px 20px rgba(229, 75, 75, 0.3);
+        transition: all 0.4s var(--ease-out-expo);
+        position: relative; overflow: hidden;
+        animation: btnCtaPulse 2.5s ease-in-out infinite, btnCtaShift 4s ease-in-out infinite;
+      }
+      .mid-cta-btn::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: btnCtaShine 3s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .mid-cta-btn:hover::before { animation: none; left: 100%; transition: left 0.6s var(--ease-out-expo); }
+      .mid-cta-btn:hover { animation: none; }
+      .mid-cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(229, 75, 75, 0.45);
+      }
+      .mid-cta-btn .arrow { transition: transform 0.3s; }
+      .mid-cta-btn:hover .arrow { transform: translateX(4px); }
+
+      .mid-cta.dark {
+        background: linear-gradient(90deg, rgba(26,47,94,0.15), rgba(26,47,94,0.25), rgba(26,47,94,0.15));
+        border-color: rgba(26,47,94,0.12);
+      }
+
+      /* Industry Cards */
+      .industry-cards {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px; margin-top: 32px;
+      }
+      .industry-card {
+        background: var(--white); padding: 28px 24px;
+        border-radius: 14px; position: relative; overflow: hidden;
+        box-shadow: 0 4px 20px rgba(10, 25, 60, 0.04);
+        border: 1px solid rgba(26, 47, 94, 0.06);
+        transition: all 0.5s var(--ease-out-expo);
+      }
+      .industry-card::before {
+        content: ''; position: absolute; top: 0; left: 0;
+        width: 100%; height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        opacity: 0; transition: opacity 0.4s;
+      }
+      .industry-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(10, 25, 60, 0.1);
+      }
+      .industry-card:hover::before { opacity: 1; }
+      .industry-card-icon { font-size: 28px; margin-bottom: 12px; }
+      .industry-card h4 {
+        font-size: 16px; font-weight: 900; color: var(--primary-color);
+        margin-bottom: 8px;
+      }
+      .industry-card-issue {
+        font-size: 13px; color: var(--sales-red); font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .industry-card p {
+        font-size: 13px; color: #555; line-height: 1.75;
       }
 
       /* ================================
@@ -840,7 +1436,9 @@
          Metrics Section
       ================================== */
       .metrics-bg {
-        background: linear-gradient(135deg, #1a2f5e 0%, #0d1f3c 50%, #050d1f 100%);
+        background:
+          linear-gradient(135deg, rgba(26,47,94,0.93) 0%, rgba(13,31,60,0.9) 50%, rgba(5,13,31,0.95) 100%),
+          url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80') center/cover no-repeat;
         color: #fff; position: relative;
       }
       .metrics-bg::before {
@@ -1158,6 +1756,398 @@
       .support-item p { font-size: 13.5px; color: #555; line-height: 1.75; }
 
       /* ================================
+         Custom System Development
+      ================================== */
+      .custom-system-bg {
+        background: linear-gradient(160deg, #050d1f 0%, #0d1f3c 40%, #1a2f5e 100%);
+        color: #fff; position: relative; overflow: hidden;
+        padding: 140px 0 120px;
+      }
+      .custom-system-bg::before {
+        content: ''; position: absolute;
+        top: -300px; right: -200px;
+        width: 800px; height: 800px;
+        background: radial-gradient(circle, rgba(184, 150, 62, 0.15), transparent 60%);
+        animation: orbFloat1 20s ease-in-out infinite;
+      }
+      .custom-system-bg::after {
+        content: ''; position: absolute;
+        bottom: -250px; left: -150px;
+        width: 700px; height: 700px;
+        background: radial-gradient(circle, rgba(229, 75, 75, 0.12), transparent 60%);
+        animation: orbFloat2 24s ease-in-out infinite;
+      }
+      .custom-system-bg .container { position: relative; z-index: 2; }
+
+      .cs-badge-row {
+        display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .cs-japan-first {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 22px; border-radius: 40px;
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff; font-size: 12.5px; font-weight: 900;
+        letter-spacing: 0.1em;
+        box-shadow: 0 8px 24px rgba(184, 150, 62, 0.45);
+      }
+      .cs-speed-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 22px; border-radius: 40px;
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
+        color: #fff; font-size: 12.5px; font-weight: 900;
+        letter-spacing: 0.1em;
+        box-shadow: 0 8px 24px rgba(229, 75, 75, 0.45);
+      }
+      .cs-headline {
+        font-size: clamp(26px, 3.8vw, 44px);
+        font-weight: 900; line-height: 1.4;
+        margin-bottom: 16px; letter-spacing: 0.02em;
+        text-align: center;
+      }
+      .cs-headline em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cs-sub {
+        font-size: 16.5px; line-height: 2;
+        color: rgba(255,255,255,0.8); max-width: 720px;
+        text-align: center; margin: 0 auto 52px;
+      }
+
+      /* Mock UI */
+      .cs-mock-wrap {
+        max-width: 980px; margin: 0 auto 56px;
+        border-radius: 16px; overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+        background: #0c1526;
+      }
+      .cs-mock-bar {
+        display: flex; align-items: center; gap: 8px;
+        padding: 12px 18px;
+        background: linear-gradient(90deg, #0f1a2e, #162040);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .cs-mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+      .cs-mock-dot.r { background: #ff5f57; }
+      .cs-mock-dot.y { background: #ffbd2e; }
+      .cs-mock-dot.g { background: #28c840; }
+      .cs-mock-bar-title {
+        margin-left: 12px; font-size: 12px; color: rgba(255,255,255,0.45);
+        font-weight: 500; letter-spacing: 0.05em;
+      }
+      .cs-mock-body {
+        display: grid; grid-template-columns: 200px 1fr;
+        min-height: 380px;
+      }
+      .cs-mock-sidebar {
+        background: linear-gradient(180deg, #0f1a2e, #111d35);
+        padding: 20px 0;
+        border-right: 1px solid rgba(255,255,255,0.06);
+      }
+      .cs-mock-nav-item {
+        display: flex; align-items: center; gap: 10px;
+        padding: 10px 20px; font-size: 12.5px;
+        color: rgba(255,255,255,0.5);
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .cs-mock-nav-item.active {
+        color: #fff; font-weight: 700;
+        background: rgba(184, 150, 62, 0.15);
+        border-left: 3px solid var(--accent-glow);
+        padding-left: 17px;
+      }
+      .cs-mock-nav-item .nav-ic { font-size: 15px; width: 20px; text-align: center; }
+      .cs-mock-main {
+        padding: 24px 28px;
+        background: linear-gradient(160deg, #111d35, #0f1a2e);
+      }
+      .cs-mock-main-head {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 20px;
+      }
+      .cs-mock-greeting { font-size: 15px; font-weight: 700; color: #fff; }
+      .cs-mock-greeting span {
+        font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.5);
+        display: block; margin-top: 2px;
+      }
+      .cs-mock-ai-badge {
+        font-size: 10.5px; padding: 5px 12px; border-radius: 20px;
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.2), rgba(184, 150, 62, 0.08));
+        border: 1px solid rgba(184, 150, 62, 0.3);
+        color: var(--accent-glow); font-weight: 700;
+      }
+      .cs-mock-cards {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+        margin-bottom: 20px;
+      }
+      .cs-mock-kpi {
+        background: rgba(255,255,255,0.04); border-radius: 10px;
+        padding: 16px 14px; border: 1px solid rgba(255,255,255,0.06);
+      }
+      .cs-mock-kpi-label { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-bottom: 6px; }
+      .cs-mock-kpi-val {
+        font-size: 22px; font-weight: 900;
+        font-family: var(--font-serif);
+      }
+      .cs-mock-kpi-val.gold { color: var(--accent-glow); }
+      .cs-mock-kpi-val.red { color: var(--sales-orange); }
+      .cs-mock-kpi-val.blue { color: #6ea8fe; }
+      .cs-mock-tasks { margin-bottom: 16px; }
+      .cs-mock-tasks-head {
+        font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.7);
+        margin-bottom: 10px;
+      }
+      .cs-mock-task-row {
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 12px; border-radius: 8px;
+        background: rgba(255,255,255,0.025);
+        margin-bottom: 6px; font-size: 12px;
+        border: 1px solid rgba(255,255,255,0.04);
+      }
+      .cs-mock-task-check {
+        width: 16px; height: 16px; border-radius: 4px;
+        border: 1.5px solid rgba(255,255,255,0.2); flex-shrink: 0;
+      }
+      .cs-mock-task-check.done {
+        background: linear-gradient(135deg, #28c840, #1fa835);
+        border-color: transparent;
+        position: relative;
+      }
+      .cs-mock-task-check.done::after {
+        content: '✓'; position: absolute; top: -1px; left: 2px;
+        font-size: 11px; color: #fff; font-weight: 900;
+      }
+      .cs-mock-task-text { color: rgba(255,255,255,0.7); flex: 1; }
+      .cs-mock-task-text.done-text { color: rgba(255,255,255,0.35); text-decoration: line-through; }
+      .cs-mock-task-badge {
+        font-size: 9.5px; padding: 2px 8px; border-radius: 10px;
+        font-weight: 700;
+      }
+      .cs-mock-task-badge.ai { background: rgba(184, 150, 62, 0.2); color: var(--accent-glow); }
+      .cs-mock-task-badge.urgent { background: rgba(229, 75, 75, 0.2); color: var(--sales-orange); }
+      .cs-mock-coach {
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.08), rgba(184, 150, 62, 0.03));
+        border: 1px solid rgba(184, 150, 62, 0.15);
+        border-radius: 10px; padding: 14px 16px;
+      }
+      .cs-mock-coach-head {
+        font-size: 11px; font-weight: 900; color: var(--accent-glow);
+        margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+      }
+      .cs-mock-coach-text { font-size: 11.5px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+      /* 3 Points */
+      .cs-points {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        margin-bottom: 52px;
+      }
+      .cs-point {
+        text-align: center; padding: 32px 20px;
+        background: linear-gradient(140deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        transition: all 0.5s var(--ease-out-expo);
+      }
+      .cs-point:hover {
+        transform: translateY(-6px);
+        border-color: rgba(184, 150, 62, 0.25);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      }
+      .cs-point-icon {
+        font-size: 36px; margin-bottom: 16px;
+        display: block;
+      }
+      .cs-point h3 {
+        font-size: 17px; font-weight: 900; margin-bottom: 10px;
+        color: #fff;
+      }
+      .cs-point p {
+        font-size: 13.5px; line-height: 1.8;
+        color: rgba(255,255,255,0.65);
+      }
+
+      /* CTA area */
+      .cs-cta-area {
+        text-align: center;
+        max-width: 700px; margin: 0 auto;
+      }
+      .cs-cta-lead {
+        font-size: clamp(18px, 2.4vw, 24px);
+        font-weight: 900; margin-bottom: 24px;
+        line-height: 1.5;
+      }
+      .cs-cta-lead em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .btn-demo {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 18px 40px; border-radius: 60px;
+        border: 1.5px solid rgba(184, 150, 62, 0.6);
+        color: var(--accent-glow); font-weight: 700; font-size: 15px;
+        letter-spacing: 0.05em;
+        background: rgba(184, 150, 62, 0.06);
+        backdrop-filter: blur(8px);
+        transition: all 0.4s var(--ease-out-expo);
+      }
+      .btn-demo:hover {
+        border-color: var(--accent-glow);
+        background: rgba(184, 150, 62, 0.14);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(184, 150, 62, 0.2);
+      }
+      .btn-demo .arrow { display: inline-block; transition: transform 0.4s var(--ease-out-expo); }
+      .btn-demo:hover .arrow { transform: translateX(6px); }
+
+      /* Before → After */
+      .cs-ba-section { margin-bottom: 56px; }
+      .cs-ba-title {
+        text-align: center; font-size: clamp(18px, 2.4vw, 24px);
+        font-weight: 900; margin-bottom: 32px;
+        color: #fff;
+      }
+      .cs-ba-title em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cs-ba-grid {
+        display: grid; grid-template-columns: 1fr auto 1fr; gap: 0;
+        align-items: stretch; max-width: 900px; margin: 0 auto;
+      }
+      .cs-ba-card {
+        padding: 32px 28px; border-radius: 16px;
+        position: relative;
+      }
+      .cs-ba-card.before {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      .cs-ba-card.after {
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.1), rgba(184, 150, 62, 0.03));
+        border: 1px solid rgba(184, 150, 62, 0.25);
+      }
+      .cs-ba-label {
+        display: inline-block; padding: 4px 14px; border-radius: 20px;
+        font-size: 11px; font-weight: 900; letter-spacing: 0.1em;
+        margin-bottom: 16px;
+      }
+      .cs-ba-card.before .cs-ba-label {
+        background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6);
+      }
+      .cs-ba-card.after .cs-ba-label {
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff;
+      }
+      .cs-ba-list { list-style: none; }
+      .cs-ba-list li {
+        padding: 8px 0; font-size: 14px; line-height: 1.7;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        display: flex; align-items: flex-start; gap: 8px;
+      }
+      .cs-ba-list li:last-child { border-bottom: none; }
+      .cs-ba-card.before .cs-ba-list li { color: rgba(255,255,255,0.55); }
+      .cs-ba-card.after .cs-ba-list li { color: rgba(255,255,255,0.9); }
+      .cs-ba-list .ic { flex-shrink: 0; font-size: 15px; margin-top: 2px; }
+      .cs-ba-arrow {
+        display: flex; align-items: center; justify-content: center;
+        padding: 0 16px; font-size: 32px;
+        color: var(--accent-glow);
+      }
+      .cs-ba-metrics {
+        display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .cs-ba-metric {
+        text-align: center;
+      }
+      .cs-ba-metric-val {
+        font-family: var(--font-serif); font-size: 36px; font-weight: 900;
+        line-height: 1;
+      }
+      .cs-ba-metric-val.gold {
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cs-ba-metric-label {
+        font-size: 12px; color: rgba(255,255,255,0.6);
+        margin-top: 6px; font-weight: 600;
+      }
+
+      /* ROI */
+      .cs-roi {
+        max-width: 800px; margin: 0 auto 56px;
+        background: linear-gradient(140deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px; padding: 40px 36px;
+        text-align: center;
+      }
+      .cs-roi-title {
+        font-size: 18px; font-weight: 900; margin-bottom: 28px;
+      }
+      .cs-roi-compare {
+        display: grid; grid-template-columns: 1fr auto 1fr; gap: 0;
+        align-items: center; margin-bottom: 24px;
+      }
+      .cs-roi-box { padding: 20px; border-radius: 12px; }
+      .cs-roi-box.other {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      .cs-roi-box.ours {
+        background: linear-gradient(135deg, rgba(184, 150, 62, 0.12), rgba(184, 150, 62, 0.04));
+        border: 1px solid rgba(184, 150, 62, 0.3);
+      }
+      .cs-roi-box-label {
+        font-size: 12px; color: rgba(255,255,255,0.5);
+        margin-bottom: 8px; font-weight: 600;
+      }
+      .cs-roi-box.ours .cs-roi-box-label { color: var(--accent-glow); }
+      .cs-roi-box-price {
+        font-family: var(--font-serif); font-weight: 900; line-height: 1.1;
+      }
+      .cs-roi-box.other .cs-roi-box-price {
+        font-size: 28px; color: rgba(255,255,255,0.4);
+        text-decoration: line-through;
+        text-decoration-color: var(--sales-red);
+      }
+      .cs-roi-box.ours .cs-roi-box-price {
+        font-size: 32px;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cs-roi-vs {
+        font-size: 20px; color: rgba(255,255,255,0.3); padding: 0 14px;
+      }
+      .cs-roi-note {
+        font-size: 14px; line-height: 1.8;
+        color: rgba(255,255,255,0.65);
+      }
+      .cs-roi-note strong { color: var(--accent-glow); font-weight: 700; }
+
+      @media (max-width: 900px) {
+        .cs-points { grid-template-columns: 1fr; }
+        .cs-mock-body { grid-template-columns: 1fr; }
+        .cs-mock-sidebar { display: none; }
+        .cs-mock-cards { grid-template-columns: 1fr; }
+        .custom-system-bg { padding: 100px 0 80px; }
+        .cs-ba-grid { grid-template-columns: 1fr; gap: 12px; }
+        .cs-ba-arrow { transform: rotate(90deg); padding: 8px 0; }
+        .cs-roi-compare { grid-template-columns: 1fr; gap: 12px; }
+        .cs-roi-vs { transform: rotate(90deg); padding: 8px 0; }
+      }
+
+      /* ================================
          Comparison
       ================================== */
       .comparison-bg { background-color: var(--white); position: relative; }
@@ -1192,11 +2182,12 @@
         animation: shineMove 3s linear infinite;
       }
       @keyframes shineMove { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-      .comparison-table tbody th { background-color: #f9fafc; color: var(--primary-color); font-weight: 700; }
-      .comparison-table tbody td:first-of-type { background-color: #fafafa; color: #666; }
+      .comparison-table tbody th { background-color: #f9fafc; color: var(--primary-color); font-weight: 700; font-size: 14.5px; }
+      .comparison-table tbody td:first-of-type { background-color: #fafafa; color: #555; font-size: 14.5px; }
       .comparison-table tbody td:last-child {
         background: linear-gradient(135deg, #fff4f1, #fffaf4);
         font-weight: 700; color: var(--primary-color);
+        font-size: 14.5px;
         position: relative;
       }
       .comparison-table tbody td:last-child::before {
@@ -1279,7 +2270,9 @@
          Campaign
       ================================== */
       .campaign-bg {
-        background: linear-gradient(135deg, #050d1f 0%, #0d1f3c 50%, #1a2f5e 100%);
+        background:
+          linear-gradient(135deg, rgba(5,13,31,0.92) 0%, rgba(13,31,60,0.88) 50%, rgba(26,47,94,0.92) 100%),
+          url('https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1920&q=80') center/cover no-repeat;
         color: #fff; position: relative; overflow: hidden;
       }
       .campaign-bg::before {
@@ -1656,10 +2649,332 @@
       }
 
       /* ================================
+         Testimonials (お客様の声)
+      ================================== */
+      .voice-bg {
+        background: linear-gradient(180deg, #f8f8f8 0%, #f0f4fa 100%);
+        position: relative;
+      }
+      .voice-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+      }
+      .voice-card {
+        background: var(--white); padding: 32px 28px;
+        border-radius: 16px; position: relative;
+        box-shadow: 0 6px 24px rgba(10, 25, 60, 0.05);
+        border: 1px solid rgba(26, 47, 94, 0.06);
+        transition: all 0.5s var(--ease-out-expo);
+      }
+      .voice-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(10, 25, 60, 0.1);
+      }
+      .voice-card-head {
+        display: flex; align-items: center; gap: 14px;
+        margin-bottom: 16px; padding-bottom: 16px;
+        border-bottom: 1px solid rgba(26, 47, 94, 0.06);
+      }
+      .voice-avatar {
+        width: 48px; height: 48px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), #2a4580);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 18px; font-weight: 900;
+        flex-shrink: 0;
+      }
+      .voice-meta {}
+      .voice-role { font-size: 14px; font-weight: 700; color: var(--primary-color); }
+      .voice-industry { font-size: 12px; color: var(--text-muted); }
+      .voice-text {
+        font-size: 14.5px; line-height: 1.9;
+        color: #444; position: relative;
+        padding-left: 20px;
+      }
+      .voice-text::before {
+        content: '\201C'; position: absolute; left: -4px; top: -8px;
+        font-size: 48px; font-family: var(--font-serif);
+        color: var(--accent-color); opacity: 0.3; line-height: 1;
+      }
+      .voice-text em {
+        font-style: normal; font-weight: 700;
+        background: linear-gradient(transparent 60%, rgba(184, 150, 62, 0.15) 60%);
+      }
+      .voice-result {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-top: 14px; padding: 6px 14px; border-radius: 20px;
+        background: linear-gradient(135deg, rgba(229, 75, 75, 0.08), rgba(255, 120, 71, 0.06));
+        border: 1px solid rgba(229, 75, 75, 0.12);
+        font-size: 12.5px; font-weight: 700;
+        color: var(--sales-red);
+      }
+      @media (max-width: 700px) {
+        .voice-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ================================
+         Representative Message (代表メッセージ)
+      ================================== */
+      .rep-bg {
+        background:
+          linear-gradient(160deg, rgba(26,47,94,0.93) 0%, rgba(13,31,60,0.9) 50%, rgba(5,13,31,0.95) 100%),
+          url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=80') center/cover no-repeat;
+        color: #fff; position: relative; overflow: hidden;
+      }
+      .rep-bg::before {
+        content: ''; position: absolute;
+        bottom: -200px; right: -100px;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(184, 150, 62, 0.12), transparent 60%);
+        animation: orbFloat2 20s ease-in-out infinite;
+      }
+      .rep-bg .container { position: relative; z-index: 2; }
+
+      .rep-section-title {
+        text-align: center; margin-bottom: 56px;
+      }
+      .rep-section-label {
+        font-family: var(--font-serif);
+        font-size: 13px; letter-spacing: 6px; text-transform: uppercase;
+        color: var(--accent-glow); display: block; margin-bottom: 12px;
+      }
+      .rep-section-h2 {
+        font-size: clamp(26px, 3.5vw, 38px);
+        font-weight: 900; color: #fff;
+        display: inline-block; position: relative;
+      }
+      .rep-section-h2::after {
+        content: ''; display: block; width: 80px; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        margin: 16px auto 0;
+      }
+
+      .rep-layout {
+        display: grid; grid-template-columns: 280px 1fr; gap: 56px;
+        align-items: center; max-width: 1000px; margin: 0 auto;
+      }
+      .rep-avatar-wrap {
+        text-align: center;
+      }
+      .rep-avatar {
+        width: 240px; height: 240px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), #2a4580);
+        margin: 0 auto 20px;
+        border: 4px solid rgba(184, 150, 62, 0.4);
+        box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 8px rgba(184, 150, 62, 0.08);
+        overflow: hidden;
+      }
+      .rep-avatar img {
+        width: 100%; height: 100%; object-fit: cover;
+        object-position: center 20%;
+      }
+      .rep-name {
+        font-size: 24px; font-weight: 900; color: #fff;
+        letter-spacing: 0.08em;
+      }
+      .rep-title-text {
+        font-size: 13px; color: rgba(255,255,255,0.5);
+        margin-top: 6px; line-height: 1.6;
+      }
+      .rep-body {}
+      .rep-quote {
+        font-size: clamp(22px, 3vw, 32px);
+        font-weight: 900; line-height: 1.5;
+        margin-bottom: 24px;
+      }
+      .rep-quote em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .rep-message {
+        font-size: 16.5px; line-height: 2.1;
+        color: rgba(255,255,255,0.8);
+      }
+      .rep-message strong { color: var(--accent-glow); }
+      @media (max-width: 700px) {
+        .rep-layout { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+        .rep-avatar { width: 200px; height: 200px; }
+      }
+
+      /* ================================
+         Franchise
+      ================================== */
+      .franchise-bg {
+        background:
+          linear-gradient(160deg, rgba(5,13,31,0.94) 0%, rgba(13,31,60,0.9) 50%, rgba(26,47,94,0.94) 100%),
+          url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=80') center/cover no-repeat;
+        color: #fff; position: relative; overflow: hidden;
+      }
+      .franchise-bg::before {
+        content: ''; position: absolute;
+        top: -200px; left: -100px;
+        width: 600px; height: 600px;
+        background: radial-gradient(circle, rgba(184, 150, 62, 0.15), transparent 60%);
+        animation: orbFloat2 22s ease-in-out infinite;
+      }
+      .franchise-bg .container { position: relative; z-index: 2; }
+
+      .fc-header {
+        text-align: center; margin-bottom: 56px;
+      }
+      .fc-label {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 18px 48px; border-radius: 60px;
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange), #ff9a5c);
+        background-size: 200% 200%;
+        animation: fcLabelShift 3s ease-in-out infinite, fcLabelPulse 2.5s ease-in-out infinite;
+        color: #fff; font-size: 18px; font-weight: 900;
+        letter-spacing: 0.12em;
+        box-shadow:
+          0 10px 30px rgba(229, 75, 75, 0.5),
+          0 0 0 0 rgba(255, 120, 71, 0.5);
+        margin-bottom: 28px;
+        text-decoration: none;
+        cursor: pointer;
+        position: relative; overflow: hidden;
+        transition: transform 0.4s var(--ease-out-expo);
+      }
+      .fc-label:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow:
+          0 16px 40px rgba(229, 75, 75, 0.6),
+          0 0 0 10px rgba(255, 120, 71, 0.1);
+      }
+      .fc-label::before {
+        content: ''; position: absolute; top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: fcShine 2.5s ease-in-out infinite;
+      }
+      @keyframes fcShine {
+        0% { left: -100%; }
+        60% { left: 150%; }
+        100% { left: 150%; }
+      }
+      @keyframes fcLabelShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+      @keyframes fcLabelPulse {
+        0%, 100% {
+          box-shadow: 0 10px 30px rgba(229, 75, 75, 0.5), 0 0 0 0 rgba(255, 120, 71, 0.5);
+        }
+        50% {
+          box-shadow: 0 10px 30px rgba(229, 75, 75, 0.6), 0 0 0 14px rgba(255, 120, 71, 0);
+        }
+      }
+      .fc-label .fc-sparkle {
+        position: absolute; width: 6px; height: 6px;
+        background: #fff; border-radius: 50%;
+        opacity: 0; pointer-events: none;
+        animation: fcSparkle 3s ease-in-out infinite;
+      }
+      .fc-label .fc-sparkle:nth-child(2) { top: 8px; right: 30px; animation-delay: 0.5s; width: 4px; height: 4px; }
+      .fc-label .fc-sparkle:nth-child(3) { bottom: 6px; left: 40px; animation-delay: 1s; width: 5px; height: 5px; }
+      .fc-label .fc-sparkle:nth-child(4) { top: 12px; left: 60px; animation-delay: 1.5s; width: 3px; height: 3px; }
+      @keyframes fcSparkle {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1.5); }
+      }
+      .fc-headline {
+        font-size: clamp(24px, 3.5vw, 40px);
+        font-weight: 900; line-height: 1.4;
+        margin-bottom: 16px;
+      }
+      .fc-headline em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .fc-sub {
+        font-size: 16px; line-height: 2;
+        color: rgba(255,255,255,0.75);
+        max-width: 700px; margin: 0 auto;
+      }
+
+      .fc-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        margin-bottom: 48px;
+      }
+      .fc-card {
+        background: linear-gradient(140deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 18px; padding: 32px 24px;
+        text-align: center;
+        transition: all 0.5s var(--ease-out-expo);
+        position: relative; overflow: hidden;
+      }
+      .fc-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--accent-color), var(--accent-glow));
+        opacity: 0; transition: opacity 0.4s;
+      }
+      .fc-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(184, 150, 62, 0.3);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      }
+      .fc-card:hover::before { opacity: 1; }
+      .fc-card-icon { font-size: 36px; margin-bottom: 16px; }
+      .fc-card h3 {
+        font-size: 17px; font-weight: 900; color: #fff;
+        margin-bottom: 10px;
+      }
+      .fc-card p {
+        font-size: 13.5px; line-height: 1.8;
+        color: rgba(255,255,255,0.7);
+      }
+
+      .fc-bottom {
+        max-width: 800px; margin: 0 auto;
+        background: linear-gradient(140deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px; padding: 40px 36px;
+        text-align: center;
+      }
+      .fc-bottom-title {
+        font-size: clamp(18px, 2.4vw, 24px);
+        font-weight: 900; margin-bottom: 12px;
+      }
+      .fc-bottom-title em {
+        font-style: normal;
+        background: linear-gradient(135deg, var(--accent-glow), var(--sales-orange));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .fc-bottom-desc {
+        font-size: 14.5px; line-height: 1.9;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 24px;
+      }
+      .fc-steps {
+        display: flex; justify-content: center; align-items: center;
+        gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+      }
+      .fc-step {
+        padding: 8px 18px; border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        font-size: 13px; font-weight: 700;
+        color: rgba(255,255,255,0.8);
+      }
+      .fc-arrow { color: rgba(255,255,255,0.3); font-size: 16px; }
+
+      @media (max-width: 900px) {
+        .fc-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        .fc-bottom { padding: 28px 20px; }
+      }
+
+      /* ================================
          Closing
       ================================== */
       .closing-bg {
-        background: linear-gradient(135deg, #1a2f5e 0%, #0d1f3c 50%, #050d1f 100%);
+        background:
+          linear-gradient(135deg, rgba(26,47,94,0.9) 0%, rgba(13,31,60,0.88) 50%, rgba(5,13,31,0.92) 100%),
+          url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80') center/cover no-repeat;
         color: var(--white); text-align: center;
         position: relative; overflow: hidden;
       }
@@ -1764,7 +3079,7 @@
       /* ================================
          Responsive
       ================================== */
-      @media (max-width: 900px) {
+      @media (max-width: 1100px) {
         .nav-links { display: none; }
         .mobile-menu-btn { display: block; }
         section { padding: 80px 0; }
@@ -1796,11 +3111,15 @@
         .hero-orb, .campaign-bg::before, .campaign-bg::after, .closing-bg::before, .closing-bg::after { animation: none !important; }
       }
     </style>
-  </head>
+  <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+<link rel="stylesheet" href="/assets/css/industry.css">
+</head>
   <body class="is-loading">
     <!-- Loading Curtain -->
     <div class="loader" id="loader" aria-hidden="true">
-      <img class="loader-logo" src="https://suguruma-glass-lp-package.vercel.app/assets/images/250508_top_seller_advance.png" alt="" aria-hidden="true" />
+      <img class="loader-logo" src="https://trustep-japan.co.jp/assets/images/250508_top_seller_advance.png" alt="" aria-hidden="true" />
       <div class="loader-line"></div>
       <div class="loader-word">Top Seller Advance</div>
     </div>
@@ -1813,17 +3132,19 @@
       <a href="#service" data-target="service"><span class="label">Top Seller Advanceとは</span></a>
       <a href="#reason" data-target="reason"><span class="label">選ばれる理由</span></a>
       <a href="#support" data-target="support"><span class="label">支援内容</span></a>
+      <a href="#custom-system" data-target="custom-system"><span class="label">システム開発</span></a>
       <a href="#comparison" data-target="comparison"><span class="label">他社との違い</span></a>
       <a href="#cases" data-target="cases"><span class="label">導入事例</span></a>
       <a href="#campaign" data-target="campaign"><span class="label">診断キャンペーン</span></a>
       <a href="#dekisugikun" data-target="dekisugikun"><span class="label">DEKISUGIKUN</span></a>
       <a href="#flow" data-target="flow"><span class="label">導入の流れ</span></a>
       <a href="#faq" data-target="faq"><span class="label">よくある質問</span></a>
+      <a href="#franchise" data-target="franchise"><span class="label">FC募集</span></a>
       <a href="#contact" data-target="contact"><span class="label">無料相談</span></a>
     </nav>
 
     <!-- Mobile Floating CTA -->
-    <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="floating-cta" id="floatingCta" aria-label="無料相談を申し込む">
+    <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="floating-cta" id="floatingCta" aria-label="無料相談を申し込む">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
       </svg>
@@ -1841,20 +3162,39 @@
     <header id="header">
       <div class="container">
         <a href="#top" class="logo" aria-label="Top Seller Advance｜TRUSTEP JAPAN株式会社">
-          <img src="https://suguruma-glass-lp-package.vercel.app/assets/images/250508_top_seller_advance.png" alt="Top Seller Advance" decoding="async" fetchpriority="high" />
+          <img src="https://trustep-japan.co.jp/assets/images/250508_top_seller_advance.png" alt="Top Seller Advance" decoding="async" fetchpriority="high" />
         </a>
         <nav class="nav-links" aria-label="主要ナビゲーション">
-          <a href="#service">3つの改革柱</a>
+          <a href="#service">サービス内容</a>
           <a href="#reason">選ばれる理由</a>
+          <a href="#custom-system">AIシステム開発</a>
           <a href="#cases">導入事例</a>
+          <a href="#voices">お客様の声</a>
           <a href="#campaign">診断キャンペーン</a>
-          <a href="#flow">導入の流れ</a>
-          <a href="blog.html">Blog</a>
-          <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="header-cta">無料相談</a>
+          <a href="#franchise">FC募集</a>
+          <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="header-cta">無料相談</a>
         </nav>
         <button class="mobile-menu-btn" aria-label="メニューを開く">☰</button>
       </div>
     </header>
+
+    <!-- Urgency Bar -->
+    <div class="urgency-bar" id="urgencyBar">
+      <div class="urgency-bar-inner">
+        <span class="urgency-bar-pulse"></span>
+        <span class="urgency-bar-text">
+          <span>営業構造可視化診断</span>
+          <span class="price-old">&yen;300,000</span>
+          <span>&rarr;</span>
+          <span class="price-new">&yen;100,000</span>
+          <span class="remaining">残り5社</span>
+        </span>
+        <a href="#campaign" class="urgency-bar-btn">
+          診断を申し込む <span>&rarr;</span>
+        </a>
+        <button class="urgency-bar-close" id="urgencyBarClose" aria-label="閉じる">&times;</button>
+      </div>
+    </div>
 
     <!-- Hero -->
     <section id="top" class="hero">
@@ -1864,46 +3204,198 @@
       <div class="hero-orb three"></div>
       <div class="hero-grid-overlay"></div>
       <div class="container">
-        <div class="hero-badge"><span class="dot"></span>Top Seller Advance｜Sales Transformation Program</div>
-        <span class="hero-subtitle-small">Next-Gen Sales Consulting</span>
-        <h1 data-split>属人化の営業を、<span class="hl">仕組み化</span>の営業へ。</h1>
-        <h2>「人・AI・組織」を同時に変える、次世代型営業コンサルティング。</h2>
-        <div class="hero-text">
-          <p>戦略を描いて終わり、研修をして終わりの営業支援は、もう要らない。</p>
-          <p>TRUSTEP JAPANは、<strong>戦略立案 → 現場実行 → 定着</strong>まで一気通貫で伴走する。</p>
-          <p>属人化した営業を、AIと仕組みで標準化し、成果が"続く"営業組織へ変える。</p>
+        <div class="hero-badge"><span class="dot"></span>営業コンサル × 自社専用AIシステム開発｜国内唯一</div>
+        <span class="hero-subtitle-small">The Only One in Japan</span>
+        <h1 data-split>「売れない」は、<br><span class="hl">仕組み</span>で解決できる。</h1>
+        <h2 style="font-size:clamp(16px,2.2vw,22px);max-width:700px;margin-left:auto;margin-right:auto;">
+          戦略も、育成も、AIシステムも、全部うちがやる。<br>
+          だから<strong style="color:var(--accent-glow);">成約率1.8倍</strong>、<strong style="color:var(--accent-glow);">事務80%削減</strong>、<strong style="color:var(--accent-glow);">継続率95%</strong>。
+        </h2>
+
+        <!-- Impact Numbers -->
+        <div class="hero-impact-row">
+          <div class="hero-impact">
+            <div class="hero-impact-num" data-count="80" data-suffix="%">0%</div>
+            <div class="hero-impact-bar"><span style="width:80%"></span></div>
+            <div class="hero-impact-label">事務作業を削減</div>
+          </div>
+          <div class="hero-impact">
+            <div class="hero-impact-num" data-count="1.8" data-suffix="倍" data-decimal="1">0</div>
+            <div class="hero-impact-bar gold"><span style="width:90%"></span></div>
+            <div class="hero-impact-label">成約率が向上</div>
+          </div>
+          <div class="hero-impact">
+            <div class="hero-impact-num" data-count="2" data-suffix="週間">0</div>
+            <div class="hero-impact-bar blue"><span style="width:60%"></span></div>
+            <div class="hero-impact-label">でAIシステム納品</div>
+          </div>
+          <div class="hero-impact">
+            <div class="hero-impact-num" data-count="95" data-suffix="%">0%</div>
+            <div class="hero-impact-bar"><span style="width:95%"></span></div>
+            <div class="hero-impact-label">の企業が継続</div>
+          </div>
         </div>
+
         <div class="hero-btn-row">
-          <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="btn-cta">
-            <span>まずは無料相談する</span>
+          <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-cta">
+            <span>無料で相談する</span>
             <span class="arrow">→</span>
           </a>
-          <a href="#campaign" class="btn-sub-outline">
-            <span>営業構造可視化診断を見る</span>
-            <span class="arrow">↓</span>
+          <a href="https://topseller-ai-os.vercel.app/today" target="_blank" rel="noopener noreferrer" class="btn-sub-outline">
+            <span>AIシステムのデモを体験</span>
+            <span class="arrow">→</span>
           </a>
         </div>
-        <div class="hero-kpi-strip" role="list" aria-label="実績サマリー">
-          <div class="kpi" role="listitem">
-            <div class="kpi-num" data-count="80" data-suffix="%">0%</div>
-            <div class="kpi-label">事務作業削減</div>
-          </div>
-          <div class="kpi" role="listitem">
-            <div class="kpi-num" data-count="1.5" data-suffix="倍" data-decimal="1">0</div>
-            <div class="kpi-label">コア業務比率</div>
-          </div>
-          <div class="kpi" role="listitem">
-            <div class="kpi-num" data-count="3" data-suffix="ヶ月">0</div>
-            <div class="kpi-label">平均で成果実感</div>
-          </div>
-          <div class="kpi" role="listitem">
-            <div class="kpi-num" data-count="95" data-suffix="%">0%</div>
-            <div class="kpi-label">顧客継続率</div>
+
+        <!-- Only One -->
+        <div class="hero-only-one">
+          <div class="hero-only-badge">&#x1F1EF;&#x1F1F5; 国内唯一</div>
+          <h3 class="hero-only-headline">
+            営業コンサルの中で<br><em>御社専用AIシステムまで構築</em>できるのは、<br>日本でここだけです。
+          </h3>
+          <p class="hero-only-sub">オーダーメイドのシステム構築までセットで、<strong style="color:var(--accent-glow);">圧倒的なコストパフォーマンス</strong>。<br>別途の外注・追加費用は一切不要です。</p>
+          <div class="hero-only-steps">
+            <span class="hero-only-step">戦略立案</span>
+            <span class="hero-only-arrow">→</span>
+            <span class="hero-only-step">現場実行</span>
+            <span class="hero-only-arrow">→</span>
+            <span class="hero-only-step">定着</span>
+            <span class="hero-only-arrow">→</span>
+            <span class="hero-only-step highlight">AIシステム構築</span>
           </div>
         </div>
       </div>
       <div class="hero-scroll-indicator">SCROLL</div>
     </section>
+
+    <!-- System Announce Banner -->
+    <div class="sys-announce">
+      <div class="container">
+        <div class="sa-layout">
+          <div class="sa-text-side">
+            <div class="sa-badge-row">
+              <span class="sa-badge gold">&#x1F1EF;&#x1F1F5; 営業特化システム開発 国内初</span>
+              <span class="sa-badge red">&#x26A1; 最短2週間で納品</span>
+            </div>
+            <h3 class="sa-headline">
+              営業コンサルに、<br />
+              <em>自社専用オリジナルAIシステム開発</em>がセットで付く。
+            </h3>
+            <p class="sa-desc">
+              戦略を渡して終わりではありません。コンサルの中で見えた課題を、<br />
+              そのまま御社専用のAIシステムとして構築。これが実現できるのは国内初です。
+            </p>
+            <div class="sa-pills">
+              <span class="sa-pill"><span class="ic">&#x1F4C8;</span>売上向上</span>
+              <span class="sa-pill"><span class="ic">&#x1F393;</span>教育・育成</span>
+              <span class="sa-pill"><span class="ic">&#x1F465;</span>顧客管理</span>
+              <span class="sa-pill"><span class="ic">&#x1F4C4;</span>資料作成自動化</span>
+              <span class="sa-pill"><span class="ic">&#x2699;&#xFE0F;</span>業務効率化</span>
+              <span class="sa-pill"><span class="ic">&#x1F91D;</span>人材定着</span>
+              <span class="sa-pill"><span class="ic">&#x1F916;</span>AI営業コーチ</span>
+              <span class="sa-pill"><span class="ic">&#x1F4CA;</span>商談・案件管理</span>
+              <span class="sa-pill"><span class="ic">&#x1F4EC;</span>日報・週報自動化</span>
+              <span class="sa-pill"><span class="ic">&#x1F50D;</span>競合分析</span>
+              <span class="sa-pill"><span class="ic">&#x1F4B0;</span>見積・請求自動化</span>
+              <span class="sa-pill"><span class="ic">&#x1F4E7;</span>メール自動フォロー</span>
+            </div>
+            <div class="sa-cta-row">
+              <a href="#custom-system" class="sa-btn-primary">
+                <span>詳しく見る</span>
+                <span class="arrow">&#x2193;</span>
+              </a>
+              <a href="https://topseller-ai-os.vercel.app/today" target="_blank" rel="noopener noreferrer" class="sa-btn-demo">
+                <span>デモ画面を体験</span>
+                <span>&#x2192;</span>
+              </a>
+            </div>
+          </div>
+          <div class="sa-visual">
+            <div class="sa-glow"></div>
+            <!-- AI Assistant Chat -->
+            <div class="sa-ai-chat">
+              <svg class="sa-robot" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Antenna -->
+                <line x1="60" y1="8" x2="60" y2="24" stroke="#b8963e" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="60" cy="6" r="5" fill="#e8c76a">
+                  <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Head -->
+                <rect x="28" y="24" width="64" height="48" rx="16" fill="url(#robotHead)"/>
+                <!-- Eyes -->
+                <circle cx="44" cy="48" r="8" fill="#0c1526"/>
+                <circle cx="76" cy="48" r="8" fill="#0c1526"/>
+                <circle cx="46" cy="46" r="3.5" fill="#e8c76a">
+                  <animate attributeName="cx" values="46;44;46" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="78" cy="46" r="3.5" fill="#e8c76a">
+                  <animate attributeName="cx" values="78;76;78" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Mouth -->
+                <rect x="46" y="58" width="28" height="4" rx="2" fill="#e8c76a" opacity="0.7"/>
+                <!-- Body -->
+                <rect x="32" y="76" width="56" height="32" rx="10" fill="url(#robotBody)"/>
+                <!-- Chest Light -->
+                <circle cx="60" cy="90" r="6" fill="#0c1526"/>
+                <circle cx="60" cy="90" r="4" fill="#e8c76a">
+                  <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Arms -->
+                <rect x="14" y="80" width="16" height="8" rx="4" fill="#b8963e" opacity="0.8"/>
+                <rect x="90" y="80" width="16" height="8" rx="4" fill="#b8963e" opacity="0.8">
+                  <animateTransform attributeName="transform" type="rotate" values="0 98 84;-8 98 84;0 98 84" dur="2s" repeatCount="indefinite"/>
+                </rect>
+                <defs>
+                  <linearGradient id="robotHead" x1="28" y1="24" x2="92" y2="72">
+                    <stop offset="0%" stop-color="#1a2f5e"/>
+                    <stop offset="100%" stop-color="#2a4580"/>
+                  </linearGradient>
+                  <linearGradient id="robotBody" x1="32" y1="76" x2="88" y2="108">
+                    <stop offset="0%" stop-color="#1a2f5e"/>
+                    <stop offset="100%" stop-color="#24396e"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="sa-chat-bubble">
+                <div class="sa-chat-name">AI営業アシスタント</div>
+                御社の営業データを分析しました。<strong>成約率を上げるポイント</strong>は3つあります。今日のB社商談に向けた<strong>提案書も準備完了</strong>です。
+                <div class="sa-typing"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="sa-screen">
+              <div class="sa-screen-bar">
+                <div class="sa-screen-dot r"></div>
+                <div class="sa-screen-dot y"></div>
+                <div class="sa-screen-dot g"></div>
+                <span class="sa-screen-url">topseller-ai-os &#x2014; 御社名カスタム版</span>
+              </div>
+              <div class="sa-screen-body">
+                <div class="sa-screen-row">
+                  <div class="sa-screen-kpi">
+                    <div class="sa-screen-kpi-label">今月の売上進捗</div>
+                    <div class="sa-screen-kpi-val g1">78%</div>
+                  </div>
+                  <div class="sa-screen-kpi">
+                    <div class="sa-screen-kpi-label">商談数</div>
+                    <div class="sa-screen-kpi-val g2">24件</div>
+                  </div>
+                  <div class="sa-screen-kpi">
+                    <div class="sa-screen-kpi-label">成約率</div>
+                    <div class="sa-screen-kpi-val g3">32%</div>
+                  </div>
+                </div>
+                <div class="sa-screen-task"><span class="dot green"></span>A社向け提案書をAIが自動作成済</div>
+                <div class="sa-screen-task"><span class="dot gold"></span>B社 14:00 商談 &#x2500; AIが事前分析完了</div>
+                <div class="sa-screen-task"><span class="dot blue"></span>C社 失注リスク検知 &#x2500; 対策を提案中</div>
+                <div class="sa-screen-ai-bar">
+                  <strong>&#x1F916; AI営業コーチ:</strong> B社の商談では前回の「導入コスト」への回答を準備しましょう。競合事例が有効です。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Empathy -->
     <section id="empathy" class="empathy-bg">
@@ -1936,7 +3428,7 @@
           </p>
         </div>
         <div class="center-cta reveal-up">
-          <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="btn-cta">
+          <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-cta">
             <span>営業の"構造課題"を相談する</span>
             <span class="arrow">→</span>
           </a>
@@ -2020,6 +3512,7 @@
               <li>議事録・提案書の自動化テンプレート</li>
               <li>SFA／CRMのAI連携・データ整備</li>
               <li>DEKISUGIKUNによるタスク・ナレッジ管理</li>
+              <li><strong>御社専用AIシステムを最短2週間で構築</strong></li>
             </ul>
           </div>
           <div class="pillar-card reveal-up tilt">
@@ -2040,11 +3533,21 @@
         <div class="service-footer reveal-up">
           <p>
             "人" × "AI" × "組織"を、同じ文脈で同時に変える。<br />
-            それが <em>Top Seller Advance</em> の営業改革プログラムです。
+            さらに、<em>御社専用のAIシステムまで構築</em>する。それが <em>Top Seller Advance</em> です。
           </p>
         </div>
       </div>
     </section>
+
+    <!-- Mid CTA 1 -->
+    <div class="mid-cta">
+      <div class="mid-cta-inner">
+        <span class="mid-cta-text">「うちもこの状態かも…」と思ったら、<em>まず相談</em>してください。</span>
+        <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="mid-cta-btn">
+          無料で相談する <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
 
     <!-- Reasons -->
     <section id="reason" class="reasons-bg">
@@ -2053,11 +3556,11 @@
           <h2 data-index="04">選ばれる7つの理由</h2>
         </div>
         <div class="reason-list">
-          <div class="reason-card reveal-left"><div class="reason-num">01</div><h3>"戦略＋現場実行＋定着"を完全伴走</h3><p>戦略を渡して終わりではなく、現場に入り込んで、実行・改善・定着までやり切ります。提案書ではなく、数字の変化で結果を返します。</p></div>
+          <div class="reason-card reveal-left"><div class="reason-num">01</div><h3>"戦略＋現場実行＋定着＋システム構築"を完全伴走</h3><p>戦略を渡して終わりではなく、現場に入り込んで、実行・改善・定着、さらに御社専用AIシステムの構築までやり切ります。</p></div>
           <div class="reason-card reveal-right"><div class="reason-num">02</div><h3>人・AI・組織を"同時に"設計する</h3><p>人材育成、AI活用、組織マネジメント。どれか一つではなく、同じロードマップで同時に動かします。"ねじれ"が起きないから、成果が積み上がる。</p></div>
           <div class="reason-card reveal-left"><div class="reason-num">03</div><h3>トップ営業の勝ち筋を"型"にする</h3><p>センスや努力任せにしない。勝ちパターンを言語化し、誰でも再現できる資料・スクリプト・運用に落とし込みます。</p></div>
-          <div class="reason-card reveal-right"><div class="reason-num">04</div><h3>AIで事務を80%削減、提案時間を取り戻す</h3><p>生成AIで議事録・提案書・リサーチを自動化。"営業なのに事務に追われる"状態を終わらせ、商談と顧客理解に時間を戻します。</p></div>
-          <div class="reason-card reveal-left"><div class="reason-num">05</div><h3>10業種以上での改革実績</h3><p>IT/SaaS、人材、不動産、製造、保険金融、医療、士業、卸売など10業種以上。業界と規模に合わせた打ち手をカスタム設計します。</p></div>
+          <div class="reason-card reveal-right"><div class="reason-num">04</div><h3>AIで事務を80%削減＋御社専用システムも構築</h3><p>生成AIで議事録・提案書・リサーチを自動化。さらにコンサルの中で御社の業務にフィットするAIシステムを最短2週間で構築します。</p></div>
+          <div class="reason-card reveal-left"><div class="reason-num">05</div><h3>BtoB領域に圧倒的な強み</h3><p>IT/SaaS、人材、不動産、製造、保険金融、建設、士業、卸売など多数のBtoB企業を支援。業界と規模に合わせた打ち手をカスタム設計します。</p></div>
           <div class="reason-card reveal-right"><div class="reason-num">06</div><h3>経営 → 管理職 → 現場まで一気通貫</h3><p>経営のメッセージを管理職が翻訳し、現場が動ける状態まで。階層を貫通する改革だから、"上だけ"も"下だけ"も終わらせません。</p></div>
           <div class="reason-card reveal-left"><div class="reason-num">07</div><h3>顧客継続率95%の伴走品質</h3><p>プロジェクト終了後も関係が続くのは、数字で成果が出て、現場と信頼関係が築けている証。短期で終わらない長期の変化に責任を持ちます。</p></div>
         </div>
@@ -2108,6 +3611,7 @@
             <div class="support-item reveal-up"><h3>実践型ロープレ・OJT</h3><p>研修だけで終わらせない。現場同行・ロープレ・録画レビューで、"行動が変わったか"まで確認します。</p></div>
             <div class="support-item reveal-up"><h3>インサイドセールス設計</h3><p>マーケリードから商談創出まで、アポ獲得プロセスとトークを構築。SDR/BDRの分業とKPIも併せて設計します。</p></div>
             <div class="support-item reveal-up"><h3>DEKISUGIKUN導入支援</h3><p>営業タスク・ナレッジ・AI提案を一元化する弊社独自ツール「DEKISUGIKUN」の導入と運用設計を伴走します。</p></div>
+            <div class="support-item reveal-up"><h3>御社専用AIシステム開発</h3><p>顧客管理・日報自動化・KPIダッシュボード・AI提案書作成など、御社の業務フローに完全フィットするシステムを最短2週間で構築。別途外注は不要です。</p></div>
           </div>
         </div>
 
@@ -2130,11 +3634,217 @@
       </div>
     </section>
 
+    <!-- Mid CTA 2 -->
+    <div class="mid-cta dark">
+      <div class="mid-cta-inner">
+        <span class="mid-cta-text">戦略もAIシステムも、<em>全部セットで</em>手に入る。</span>
+        <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="mid-cta-btn">
+          話を聞いてみる <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Custom System Development -->
+    <section id="custom-system" class="custom-system-bg">
+      <div class="container">
+        <div class="section-title reveal-up">
+          <h2 class="white-text" data-index="06">御社だけの営業システムを開発</h2>
+        </div>
+
+        <div class="cs-badge-row reveal-up">
+          <span class="cs-japan-first">&#x1F1EF;&#x1F1F5; 営業コンサル×システム開発 国内初</span>
+          <span class="cs-speed-badge">&#x26A1; 最短2週間で納品</span>
+        </div>
+
+        <h3 class="cs-headline reveal-up">
+          コンサルで終わらない。<br />
+          <em>戦略もシステムも、まとめて手に入る。</em>
+        </h3>
+        <p class="cs-sub reveal-up">
+          課題のヒアリングから、戦略設計、そして御社専用のシステム構築まで。<br />
+          営業コンサルの中で、こんなシステムが実際に出来上がります。
+        </p>
+
+        <!-- Mock UI -->
+        <div class="cs-mock-wrap reveal-up">
+          <div class="cs-mock-bar">
+            <div class="cs-mock-dot r"></div>
+            <div class="cs-mock-dot y"></div>
+            <div class="cs-mock-dot g"></div>
+            <span class="cs-mock-bar-title">TopSeller AI OS &#x2014; 御社専用にカスタマイズ</span>
+          </div>
+          <div class="cs-mock-body">
+            <div class="cs-mock-sidebar">
+              <div class="cs-mock-nav-item active"><span class="nav-ic">&#x1F4CB;</span>今日やること</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F4C5;</span>スケジュール</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F465;</span>顧客・案件</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F4DD;</span>議事録</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x2709;&#xFE0F;</span>メール連携</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F916;</span>AI営業コーチ</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F3AC;</span>動画研修</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F4CA;</span>日報・週報</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F3AF;</span>目標KPI</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F4DA;</span>ナレッジ</div>
+              <div class="cs-mock-nav-item"><span class="nav-ic">&#x1F50D;</span>競合分析</div>
+            </div>
+            <div class="cs-mock-main">
+              <div class="cs-mock-main-head">
+                <div class="cs-mock-greeting">
+                  おはようございます、田中さん
+                  <span>2026年5月29日（木）&#x2500; 今日の商談 3件</span>
+                </div>
+                <span class="cs-mock-ai-badge">&#x1F916; AI提案 4件</span>
+              </div>
+              <div class="cs-mock-cards">
+                <div class="cs-mock-kpi">
+                  <div class="cs-mock-kpi-label">今月の売上進捗</div>
+                  <div class="cs-mock-kpi-val gold">78%</div>
+                </div>
+                <div class="cs-mock-kpi">
+                  <div class="cs-mock-kpi-label">失注リスク案件</div>
+                  <div class="cs-mock-kpi-val red">3件</div>
+                </div>
+                <div class="cs-mock-kpi">
+                  <div class="cs-mock-kpi-label">未完了タスク</div>
+                  <div class="cs-mock-kpi-val blue">6件</div>
+                </div>
+              </div>
+              <div class="cs-mock-tasks">
+                <div class="cs-mock-tasks-head">&#x2705; 今日のタスク</div>
+                <div class="cs-mock-task-row">
+                  <div class="cs-mock-task-check done"></div>
+                  <span class="cs-mock-task-text done-text">A社向け提案書をAIで作成</span>
+                  <span class="cs-mock-task-badge ai">AI作成済</span>
+                </div>
+                <div class="cs-mock-task-row">
+                  <div class="cs-mock-task-check"></div>
+                  <span class="cs-mock-task-text">B社 14:00 オンライン商談</span>
+                  <span class="cs-mock-task-badge urgent">重要</span>
+                </div>
+                <div class="cs-mock-task-row">
+                  <div class="cs-mock-task-check"></div>
+                  <span class="cs-mock-task-text">C社の決裁者向けサマリー作成</span>
+                  <span class="cs-mock-task-badge ai">AI提案</span>
+                </div>
+              </div>
+              <div class="cs-mock-coach">
+                <div class="cs-mock-coach-head">&#x1F9E0; AI営業コーチ &#x2500; 本日のアドバイス</div>
+                <div class="cs-mock-coach-text">B社の商談では前回の課題「導入コスト」への回答を準備しましょう。競合C社の事例資料が有効です。ナレッジに該当資料があります。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Points -->
+        <div class="cs-points">
+          <div class="cs-point reveal-up">
+            <span class="cs-point-icon">&#x1F3D7;&#xFE0F;</span>
+            <h3>御社の業務に完全フィット</h3>
+            <p>汎用ツールではなく、御社の商材・業界・営業フローに合わせたフルカスタム。導入初日から迷わず使えます。</p>
+          </div>
+          <div class="cs-point reveal-up">
+            <span class="cs-point-icon">&#x1F916;</span>
+            <h3>AIが営業を毎日サポート</h3>
+            <p>提案書の自動作成、失注リスクの早期検知、商談アドバイス。AIが「できる営業」の動きを全員に届けます。</p>
+          </div>
+          <div class="cs-point reveal-up">
+            <span class="cs-point-icon">&#x1F504;</span>
+            <h3>コンサルの中で一緒に作る</h3>
+            <p>別途システム会社に発注する必要なし。営業課題を把握したコンサルタントが、そのままシステムに落とし込みます。</p>
+          </div>
+        </div>
+
+        <!-- Before → After -->
+        <div class="cs-ba-section reveal-up">
+          <h3 class="cs-ba-title">システム導入で、<em>営業の現場</em>がこう変わる</h3>
+          <div class="cs-ba-grid">
+            <div class="cs-ba-card before">
+              <span class="cs-ba-label">BEFORE &#x2500; 導入前</span>
+              <ul class="cs-ba-list">
+                <li><span class="ic">&#x274C;</span>Excelで顧客管理、情報がバラバラ</li>
+                <li><span class="ic">&#x274C;</span>提案書を毎回ゼロから手作り</li>
+                <li><span class="ic">&#x274C;</span>日報・報告に毎日30分以上</li>
+                <li><span class="ic">&#x274C;</span>失注理由が分からず同じ失敗を繰り返す</li>
+                <li><span class="ic">&#x274C;</span>新人が独り立ちに半年〜1年</li>
+              </ul>
+            </div>
+            <div class="cs-ba-arrow">&#x2192;</div>
+            <div class="cs-ba-card after">
+              <span class="cs-ba-label">AFTER &#x2500; 導入後</span>
+              <ul class="cs-ba-list">
+                <li><span class="ic">&#x2705;</span>AIが顧客情報を自動整理・リスク検知</li>
+                <li><span class="ic">&#x2705;</span>AIが提案書を自動ドラフト、編集だけ</li>
+                <li><span class="ic">&#x2705;</span>日報・週報がワンクリックで自動生成</li>
+                <li><span class="ic">&#x2705;</span>AIが失注パターンを分析し改善提案</li>
+                <li><span class="ic">&#x2705;</span>AIコーチ+動画研修で新人が3ヶ月で戦力化</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cs-ba-metrics">
+            <div class="cs-ba-metric">
+              <div class="cs-ba-metric-val gold">80%</div>
+              <div class="cs-ba-metric-label">事務作業削減</div>
+            </div>
+            <div class="cs-ba-metric">
+              <div class="cs-ba-metric-val gold">1.8x</div>
+              <div class="cs-ba-metric-label">成約率向上</div>
+            </div>
+            <div class="cs-ba-metric">
+              <div class="cs-ba-metric-val gold">3ヶ月</div>
+              <div class="cs-ba-metric-label">新人戦力化</div>
+            </div>
+            <div class="cs-ba-metric">
+              <div class="cs-ba-metric-val gold">95%</div>
+              <div class="cs-ba-metric-label">顧客継続率</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROI -->
+        <div class="cs-roi reveal-up">
+          <h3 class="cs-roi-title">システム開発、別途外注したらいくらかかる？</h3>
+          <div class="cs-roi-compare">
+            <div class="cs-roi-box other">
+              <div class="cs-roi-box-label">一般的なシステム外注</div>
+              <div class="cs-roi-box-price">300〜500万円</div>
+            </div>
+            <div class="cs-roi-vs">vs</div>
+            <div class="cs-roi-box ours">
+              <div class="cs-roi-box-label">Top Seller Advance なら</div>
+              <div class="cs-roi-box-price">コンサル費用に込み</div>
+            </div>
+          </div>
+          <p class="cs-roi-note">
+            営業課題を理解したコンサルタントがそのままシステムを構築するため、<strong>別途の開発費用は不要</strong>。<br />
+            要件定義のやり直し・仕様のズレ・追加費用 ── 外注でありがちな問題も起きません。
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <div class="cs-cta-area reveal-up">
+          <p class="cs-cta-lead">
+            「こんなシステム、うちにも欲しい」<br />
+            <em>最短2週間</em>で、御社専用版をお届けします。
+          </p>
+          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+            <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-cta gold">
+              <span>システム開発を相談する</span>
+              <span class="arrow">&#x2192;</span>
+            </a>
+            <a href="https://topseller-ai-os.vercel.app/today" target="_blank" rel="noopener noreferrer" class="btn-demo">
+              <span>デモ画面を見る</span>
+              <span class="arrow">&#x2192;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Comparison -->
     <section id="comparison" class="comparison-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="06">一般的な営業コンサルとの違い</h2>
+          <h2 data-index="07">一般的な営業コンサルとの違い</h2>
         </div>
         <div class="section-lead reveal-up">
           <p>"戦略を渡して終わり"の時代は終わり。成果が残るまで責任を持つ、次世代型のコンサルティングです。</p>
@@ -2155,6 +3865,7 @@
               <tr><th scope="row">組織改革</th><td>個人スキル研修が中心</td><td>経営・管理職・現場まで一気通貫で改革</td></tr>
               <tr><th scope="row">コンテンツ</th><td>フレームワーク解説資料</td><td>現場で戦える資料・スクリプト・ロープレ</td></tr>
               <tr><th scope="row">期間・関与</th><td>数回のセッションで終了</td><td>平均3ヶ月で成果、長期継続で仕組み化</td></tr>
+              <tr><th scope="row">自社専用システム</th><td>対応なし（別途SIerに外注）</td><td>コンサル内で御社専用AIシステムを構築 &#x1F1EF;&#x1F1F5;国内初</td></tr>
             </tbody>
           </table>
         </div>
@@ -2165,7 +3876,7 @@
     <section id="cases" class="cases-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="07">導入事例</h2>
+          <h2 data-index="08">導入事例</h2>
         </div>
         <div class="section-lead reveal-up">
           <p>業界・規模が異なる3社の変化をご紹介します。</p>
@@ -2181,8 +3892,9 @@
                 <div class="case-kpi"><div class="case-kpi-num">1.8<span class="suffix">倍</span></div><div class="case-kpi-label">成約率</div></div>
                 <div class="case-kpi"><div class="case-kpi-num">-60<span class="suffix">%</span></div><div class="case-kpi-label">提案書作成時間</div></div>
               </div>
-              <p class="case-summary">トップ営業の勝ちパターンを分解し、商談フェーズ別のトーク・資料・切り返しを整備。生成AIで提案書の初稿を自動生成。</p>
-              <p class="case-detail">新人メンバーの独り立ちも半年→2ヶ月に短縮。個人依存から組織力へ転換し、売上成長の再現性が確立しました。</p>
+              <p class="case-summary"><strong>Before：</strong>提案が属人化し、エース以外は成約率が低迷。提案書作成に毎回3時間以上。</p>
+              <p class="case-summary"><strong>施策：</strong>勝ちパターンを分解→トーク・資料を整備。<em style="color:var(--accent-color);font-style:normal;">自社専用AIシステムで提案書の自動生成を実装。</em></p>
+              <p class="case-detail"><strong>After：</strong>新人の独り立ちが半年→2ヶ月に短縮。個人依存から組織力へ転換し、売上成長の再現性が確立。</p>
             </div>
           </div>
           <div class="case-card reveal-up">
@@ -2195,8 +3907,9 @@
                 <div class="case-kpi"><div class="case-kpi-num">1.5<span class="suffix">倍</span></div><div class="case-kpi-label">商談数</div></div>
                 <div class="case-kpi"><div class="case-kpi-num">+22<span class="suffix">%</span></div><div class="case-kpi-label">内定承諾率</div></div>
               </div>
-              <p class="case-summary">インサイドセールスのKPIとトークを再設計。AIによるリードスコアリングと議事録自動化でフォロー精度が向上。</p>
-              <p class="case-detail">マネージャーの週次レビュー運用を定着させ、数字の異常値が翌週にはアクションに変わる組織に変貌しました。</p>
+              <p class="case-summary"><strong>Before：</strong>アポ獲得が個人の行動量頼み。リードの優先順位が曖昧で、フォロー漏れが多発。</p>
+              <p class="case-summary"><strong>施策：</strong>IS体制を再設計、KPIとトークを標準化。<em style="color:var(--accent-color);font-style:normal;">AIリードスコアリング＋議事録自動化システムを構築。</em></p>
+              <p class="case-detail"><strong>After：</strong>週次レビュー運用が定着し、数字の異常値が翌週にはアクションに変わる組織に変貌。</p>
             </div>
           </div>
           <div class="case-card reveal-up">
@@ -2209,9 +3922,119 @@
                 <div class="case-kpi"><div class="case-kpi-num">+18<span class="suffix">%</span></div><div class="case-kpi-label">売上回復</div></div>
                 <div class="case-kpi"><div class="case-kpi-num">-50<span class="suffix">%</span></div><div class="case-kpi-label">育成期間</div></div>
               </div>
-              <p class="case-summary">技術営業の暗黙知を可視化し、提案ストーリーとFAQを整備。ベテランの知見を全員がアクセスできるナレッジ基盤に。</p>
-              <p class="case-detail">落ち込んでいた売上が回復軌道に。属人化していた現場が、仕組みとして動く組織に変わりました。</p>
+              <p class="case-summary"><strong>Before：</strong>技術営業の知見がベテランの頭の中だけ。新人が独り立ちできず離職率も高い。</p>
+              <p class="case-summary"><strong>施策：</strong>暗黙知を可視化し提案ストーリー・FAQを整備。<em style="color:var(--accent-color);font-style:normal;">ナレッジ管理＋AI営業コーチシステムを構築。</em></p>
+              <p class="case-detail"><strong>After：</strong>売上が回復軌道に。属人化していた現場が、仕組みとして動く組織に変わった。</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid CTA 3 -->
+    <div class="mid-cta">
+      <div class="mid-cta-inner">
+        <span class="mid-cta-text">この成果を、<em>御社でも再現</em>しませんか？</span>
+        <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="mid-cta-btn">
+          無料で相談する <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="voices" class="voice-bg">
+      <div class="container">
+        <div class="section-title reveal-up">
+          <h2 data-index="09">お客様の声</h2>
+        </div>
+        <div class="section-lead reveal-up">
+          <p>導入企業の経営者・営業責任者から届いた、リアルな声をご紹介します。</p>
+        </div>
+        <div class="voice-grid">
+          <div class="voice-card reveal-up">
+            <div class="voice-card-head">
+              <div class="voice-avatar">A</div>
+              <div class="voice-meta">
+                <div class="voice-role">代表取締役</div>
+                <div class="voice-industry">IT / SaaS（従業員30名）</div>
+              </div>
+            </div>
+            <div class="voice-text">
+              正直、<em>最初は半信半疑</em>でした。でもトップ営業の勝ちパターンを分解して型にしてもらったら、新人が2ヶ月で初受注。さらに<em>AIシステムまで作ってもらえた</em>のは想定外の嬉しさでした。提案書が自動で出来上がるって、すごい時代ですね。
+            </div>
+            <span class="voice-result">&#x1F4C8; 成約率1.8倍 / 新人戦力化2ヶ月</span>
+          </div>
+          <div class="voice-card reveal-up">
+            <div class="voice-card-head">
+              <div class="voice-avatar">B</div>
+              <div class="voice-meta">
+                <div class="voice-role">営業部長</div>
+                <div class="voice-industry">人材 / 採用（従業員80名）</div>
+              </div>
+            </div>
+            <div class="voice-text">
+              アポ獲得が<em>属人化しきっていて</em>、退職者が出るたびに数字がガクッと落ちていました。IS体制を作り直してもらい、<em>AIのリードスコアリングシステムも構築</em>してくれた。今は人が抜けても数字が落ちない組織になりました。
+            </div>
+            <span class="voice-result">&#x1F4C8; 商談数1.5倍 / 離職後も数字維持</span>
+          </div>
+          <div class="voice-card reveal-up">
+            <div class="voice-card-head">
+              <div class="voice-avatar">C</div>
+              <div class="voice-meta">
+                <div class="voice-role">代表取締役</div>
+                <div class="voice-industry">製造業（従業員120名）</div>
+              </div>
+            </div>
+            <div class="voice-text">
+              ベテランの暗黙知をどうやって共有するかがずっと課題でした。<em>ナレッジ管理システムとAI営業コーチを作ってもらってから</em>、若手の質問が激減。育成期間が半分になったのは数字で明確に出ています。<em>コンサル費用の中でシステムまで作れる</em>のは本当にお得です。
+            </div>
+            <span class="voice-result">&#x1F4C8; 育成期間50%短縮 / 売上+18%</span>
+          </div>
+          <div class="voice-card reveal-up">
+            <div class="voice-card-head">
+              <div class="voice-avatar">D</div>
+              <div class="voice-meta">
+                <div class="voice-role">取締役 営業本部長</div>
+                <div class="voice-industry">建設 / 設備（従業員200名）</div>
+              </div>
+            </div>
+            <div class="voice-text">
+              見積もりが属人化していて、<em>担当者によって金額がバラバラ</em>。見積自動化システムと案件管理ダッシュボードを構築してもらい、業務が一気に整理されました。<em>「コンサルしながらシステムも作る」なんて、他では聞いたことがない</em>。
+            </div>
+            <span class="voice-result">&#x1F4C8; 見積作成時間70%削減 / 案件可視化</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Representative Message -->
+    <section id="representative" class="rep-bg">
+      <div class="container">
+        <div class="rep-section-title reveal-up">
+          <span class="rep-section-label">Message from CEO</span>
+          <h2 class="rep-section-h2">代表挨拶</h2>
+        </div>
+        <div class="rep-layout reveal-up">
+          <div class="rep-avatar-wrap">
+            <div class="rep-avatar">
+              <img src="https://trustep-japan.co.jp/assets/images/representative.jpg" alt="飛田 昌邦" loading="lazy" />
+            </div>
+            <div class="rep-name">飛田 昌邦</div>
+            <div class="rep-title-text">Top Seller Advance株式会社<br>代表取締役</div>
+          </div>
+          <div class="rep-body">
+            <h3 class="rep-quote">
+              「売れない」を、<br><em>仕組みの力で終わらせる。</em>
+            </h3>
+            <p class="rep-message">
+              私がこのサービスを作った理由は単純です。<br>
+              多くの企業が「営業コンサル」に期待しては、裏切られてきたから。<br><br>
+              戦略を渡して終わり。研修をして終わり。<br>
+              それでは現場は変わりません。<br><br>
+              だから私たちは、<strong>戦略の立案から、現場実行、定着、そして御社専用のAIシステム構築まで</strong>、すべてを一気通貫でやり切ることにしました。<br><br>
+              「人がやらない、人ができない事を常に本気でチャレンジしていく」<br>
+              この信念で、御社の営業を本気で変えます。
+            </p>
           </div>
         </div>
       </div>
@@ -2256,7 +4079,7 @@
               <span>診断を申し込む（先着5社）</span>
               <span class="arrow">→</span>
             </a>
-            <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="btn-sub-outline">
+            <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-sub-outline">
               <span>まず無料相談する</span>
               <span class="arrow">→</span>
             </a>
@@ -2269,7 +4092,7 @@
     <section id="dekisugikun" class="deki-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="08">AI営業支援ツール「DEKISUGIKUN」</h2>
+          <h2 data-index="10">AI営業支援ツール「DEKISUGIKUN」</h2>
         </div>
         <div class="deki-head">
           <div class="deki-head-text reveal-left">
@@ -2304,18 +4127,19 @@
     <section id="flow" class="flow-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="09">導入の流れ</h2>
+          <h2 data-index="11">導入の流れ</h2>
         </div>
         <div class="section-lead reveal-up">
-          <p>初回相談から成果実感まで、最短3ヶ月。ご支援開始から30日で、現場に動きが出始めます。</p>
+          <p>初回相談から成果実感まで、最短3ヶ月。AIシステムは最短2週間で納品。ご支援開始から30日で、現場に動きが出始めます。</p>
         </div>
         <div class="flow-container">
           <div class="flow-step reveal-up"><span class="step-num">Step 01</span><div class="step-circle">①</div><div class="step-title">無料相談</div><p class="step-desc">課題と目的をヒアリング。取り組み範囲と温度感をすり合わせます。</p></div>
           <div class="flow-step reveal-up"><span class="step-num">Step 02</span><div class="step-circle">②</div><div class="step-title">構造診断</div><p class="step-desc">営業データ・商談・現場ヒアリングから、"詰まり"を可視化します。</p></div>
           <div class="flow-step reveal-up"><span class="step-num">Step 03</span><div class="step-circle">③</div><div class="step-title">戦略設計</div><p class="step-desc">戦略・KPI・コンテンツ・AI活用のロードマップを同時に設計。</p></div>
           <div class="flow-step reveal-up"><span class="step-num">Step 04</span><div class="step-circle">④</div><div class="step-title">現場実装</div><p class="step-desc">資料・スクリプト・AIフローを構築し、ロープレ・OJTで運用。</p></div>
-          <div class="flow-step reveal-up"><span class="step-num">Step 05</span><div class="step-circle">⑤</div><div class="step-title">定着・改善</div><p class="step-desc">週次レビュー・ダッシュボード運用で改善サイクルを内製化。</p></div>
-          <div class="flow-step reveal-up"><span class="step-num">Step 06</span><div class="step-circle">⑥</div><div class="step-title">継続伴走</div><p class="step-desc">仕組みが回り続けるよう、マネジメント層とともに運用を支援。</p></div>
+          <div class="flow-step reveal-up"><span class="step-num">Step 05</span><div class="step-circle">⑤</div><div class="step-title">AIシステム構築</div><p class="step-desc">課題に合わせた御社専用AIシステムを最短2週間で開発・納品。</p></div>
+          <div class="flow-step reveal-up"><span class="step-num">Step 06</span><div class="step-circle">⑥</div><div class="step-title">定着・改善</div><p class="step-desc">週次レビュー・ダッシュボード運用で改善サイクルを内製化。</p></div>
+          <div class="flow-step reveal-up"><span class="step-num">Step 07</span><div class="step-circle">⑦</div><div class="step-title">継続伴走</div><p class="step-desc">仕組みが回り続けるよう、マネジメント層とともに運用を支援。</p></div>
         </div>
       </div>
     </section>
@@ -2324,7 +4148,7 @@
     <section id="faq" class="faq-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="10">よくあるご質問</h2>
+          <h2 data-index="12">よくあるご質問</h2>
         </div>
         <div class="faq-list">
           <div class="faq-item reveal-up">
@@ -2373,7 +4197,7 @@
               <span class="q-text">対応業種に制限はありますか？</span>
               <span class="q-toggle" aria-hidden="true"></span>
             </button>
-            <div class="faq-a"><div class="faq-a-inner">IT/SaaS、人材、不動産、製造業、保険金融、医療、士業、卸売など10業種以上で実績があります。BtoB・BtoCどちらも対応可能です。</div></div>
+            <div class="faq-a"><div class="faq-a-inner">IT/SaaS、人材、不動産、製造業、保険金融、建設、士業、卸売など、特にBtoB領域で多数の実績があります。BtoCにも対応可能です。</div></div>
           </div>
           <div class="faq-item reveal-up">
             <button class="faq-q" aria-expanded="false">
@@ -2399,26 +4223,164 @@
     <section id="industry" class="industry-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="11">対応業種</h2>
+          <h2 data-index="13">対応業種</h2>
         </div>
         <div class="section-lead reveal-up">
-          <p>BtoB・BtoC、有形・無形を問わず、10業種以上で営業改革をご一緒しています。</p>
+          <p>BtoB・FC本部・無形商材から有形商材まで、業種を問わず営業改革をご一緒しています。<br />「営業プロセス」の構造から設計するため、どんな業界でも再現性のある成果が出せます。</p>
         </div>
-        <div class="industry-tags reveal-up">
-          <span class="industry-tag"><span class="dot"></span>IT / SaaS</span>
-          <span class="industry-tag"><span class="dot"></span>人材 / 採用</span>
-          <span class="industry-tag"><span class="dot"></span>不動産</span>
-          <span class="industry-tag"><span class="dot"></span>製造業</span>
-          <span class="industry-tag"><span class="dot"></span>保険 / 金融</span>
-          <span class="industry-tag"><span class="dot"></span>医療 / ヘルスケア</span>
-          <span class="industry-tag"><span class="dot"></span>士業 / コンサル</span>
-          <span class="industry-tag"><span class="dot"></span>広告 / マーケ</span>
-          <span class="industry-tag"><span class="dot"></span>卸売 / 商社</span>
-          <span class="industry-tag"><span class="dot"></span>教育 / スクール</span>
-          <span class="industry-tag"><span class="dot"></span>美容 / エステ</span>
-          <span class="industry-tag"><span class="dot"></span>物流 / 運送</span>
+        <div class="industry-cards">
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F4BB;</div>
+            <h4>IT / SaaS</h4>
+            <div class="industry-card-issue">よくある課題：属人化した提案、長い商談サイクル</div>
+            <p>トーク標準化＋AIによる提案書自動生成で成約率1.8倍。自社専用の商談管理システムも構築可能。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F465;</div>
+            <h4>人材 / 採用</h4>
+            <div class="industry-card-issue">よくある課題：アポ獲得の属人化、フォロー漏れ</div>
+            <p>IS体制の再設計＋AIリードスコアリングで商談数1.5倍。自動フォローシステムも構築。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F3ED;</div>
+            <h4>製造業</h4>
+            <div class="industry-card-issue">よくある課題：技術営業の暗黙知、新人育成の長期化</div>
+            <p>ベテランの知見をナレッジ化＋AIコーチで新人戦力化を加速。育成期間を半分に短縮。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F3E2;</div>
+            <h4>不動産</h4>
+            <div class="industry-card-issue">よくある課題：追客管理の手動化、反響対応の遅れ</div>
+            <p>AI自動追客＋顧客管理システムで反響からの成約率を向上。対応スピードで競合に差をつける。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F3D7;&#xFE0F;</div>
+            <h4>建設 / 設備</h4>
+            <div class="industry-card-issue">よくある課題：見積もりの属人化、案件管理の煩雑さ</div>
+            <p>見積自動化＋案件パイプライン管理システムで業務効率化。AI日報で現場の進捗も可視化。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F4B0;</div>
+            <h4>保険 / 金融</h4>
+            <div class="industry-card-issue">よくある課題：商品知識の差、提案パターンの固定化</div>
+            <p>AIが顧客ニーズに最適な提案をサジェスト。ロープレ＋ナレッジ基盤で組織全体の提案力を底上げ。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F517;</div>
+            <h4>FC本部 / 多店舗展開</h4>
+            <div class="industry-card-issue">よくある課題：加盟店の営業力格差、SVの属人化</div>
+            <p>本部の勝ちパターンを型にしてFC全体に展開。AI研修＋ナレッジシステムで加盟店の底上げを実現。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F4E6;</div>
+            <h4>卸売 / 商社</h4>
+            <div class="industry-card-issue">よくある課題：ルート営業のマンネリ化、新規開拓の停滞</div>
+            <p>既存顧客の深耕＋新規開拓の仕組みを同時構築。AI分析で提案タイミングを自動検知。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F4E3;</div>
+            <h4>広告 / マーケ / Web制作</h4>
+            <div class="industry-card-issue">よくある課題：案件単価の低迷、コンペ負けの多さ</div>
+            <p>提案の型化＋AI競合分析で勝率を向上。受注後のプロジェクト管理システムも構築可能。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x2696;&#xFE0F;</div>
+            <h4>士業 / コンサル</h4>
+            <div class="industry-card-issue">よくある課題：紹介頼みの集客、営業活動の未整備</div>
+            <p>「先生ビジネス」からの脱却。AI活用で見込み客管理＋コンテンツ営業の仕組みを構築。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F69A;</div>
+            <h4>物流 / 運送</h4>
+            <div class="industry-card-issue">よくある課題：価格競争、提案力不足、見積の手間</div>
+            <p>付加価値提案の型化＋見積自動化で営業効率を改善。AI配車提案との連携も可能。</p>
+          </div>
+          <div class="industry-card reveal-up">
+            <div class="industry-card-icon">&#x1F3EB;</div>
+            <h4>教育 / スクール</h4>
+            <div class="industry-card-issue">よくある課題：入会率の伸び悩み、退会防止</div>
+            <p>入会までの導線を最適化＋AIで退会リスクを事前検知。生徒管理システムも構築可能。</p>
+          </div>
         </div>
-        <p class="industry-note reveal-up">上記以外の業種でもお気軽にご相談ください。<br />"商品"ではなく"営業プロセス"の構造から設計するため、業種を問わず再現性のある改革が可能です。</p>
+        <p class="industry-note reveal-up" style="margin-top:32px;">上記以外の業種でもお気軽にご相談ください。<br />"商品"ではなく"営業プロセス"の構造から設計するため、<strong>業種を問わず再現性のある改革が可能</strong>です。</p>
+      </div>
+    </section>
+
+    <!-- Franchise -->
+    <section id="franchise" class="franchise-bg">
+      <div class="container">
+        <div class="fc-header reveal-up">
+          <a href="#franchise-cta" class="fc-label">
+            <span class="fc-sparkle" style="top:6px;right:20px;"></span>
+            <span class="fc-sparkle"></span>
+            <span class="fc-sparkle"></span>
+            <span class="fc-sparkle"></span>
+            &#x1F91D; フランチャイズパートナー募集中
+          </a>
+          <h2 class="fc-headline">
+            この営業改革の仕組みを、<br />
+            <em>あなたの地域・業界で展開</em>しませんか。
+          </h2>
+          <p class="fc-sub">
+            Top Seller Advanceの営業コンサル＋AIシステム開発のノウハウを、<br />
+            フランチャイズパートナーとして自社事業にできます。
+          </p>
+        </div>
+
+        <div class="fc-grid">
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F4DA;</div>
+            <h3>ノウハウを全て提供</h3>
+            <p>営業コンサルの型、AIシステム開発の手法、トーク集、研修プログラム。実績ある営業改革の仕組みをそのまま提供します。</p>
+          </div>
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F916;</div>
+            <h3>AIシステムもセットで</h3>
+            <p>パートナー先のクライアントにもAIシステム開発を提供可能。本部が開発をバックアップするので、技術力は不要です。</p>
+          </div>
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F393;</div>
+            <h3>充実の研修・サポート</h3>
+            <p>コンサルティングスキル、営業手法、AI活用、提案書テンプレート。開業前から開業後まで手厚くサポートします。</p>
+          </div>
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F4B0;</div>
+            <h3>高収益モデル</h3>
+            <p>コンサルティング×AIシステム開発の二軸で収益化。一般的なコンサルFCと比べ、システム開発分の付加価値が大きな差になります。</p>
+          </div>
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F310;</div>
+            <h3>エリア制で競合なし</h3>
+            <p>担当エリアを明確に分けるため、パートナー同士が競合しません。あなたのエリアで独占的に展開できます。</p>
+          </div>
+          <div class="fc-card reveal-up">
+            <div class="fc-card-icon">&#x1F680;</div>
+            <h3>国内唯一のポジション</h3>
+            <p>「営業コンサル×AIシステム開発」は国内唯一。まだ誰もやっていない市場を、先行者として獲得するチャンスです。</p>
+          </div>
+        </div>
+
+        <div class="fc-bottom reveal-up">
+          <h3 class="fc-bottom-title">
+            フランチャイズ加盟の流れ
+          </h3>
+          <p class="fc-bottom-desc">まずは説明会・個別相談から。無理な勧誘は一切ありません。</p>
+          <div class="fc-steps">
+            <span class="fc-step">資料請求・説明会</span>
+            <span class="fc-arrow">&rarr;</span>
+            <span class="fc-step">個別面談</span>
+            <span class="fc-arrow">&rarr;</span>
+            <span class="fc-step">契約・研修</span>
+            <span class="fc-arrow">&rarr;</span>
+            <span class="fc-step">開業・伴走サポート</span>
+          </div>
+          <div id="franchise-cta" style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+            <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-cta gold fc-cta-glow">
+              <span>FC加盟について相談する</span>
+              <span class="arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2433,11 +4395,12 @@
           <p>
             一時的に売れる組織なら、誰でも作れます。<br />
             難しいのは、売れ続ける営業を"仕組み"にすることです。<br />
-            人・AI・組織を同じ文脈で動かし、あなたの会社の"新しい当たり前"を一緒に設計しませんか。
+            戦略・育成・AI活用、そして<strong style="color:var(--accent-glow);">御社専用のAIシステム</strong>まで。<br />
+            すべてをワンストップで手に入れて、"新しい当たり前"を一緒に作りませんか。
           </p>
         </div>
         <div class="btn-group reveal-up">
-          <a href="https://trustep-japan.co.jp/contact/" target="_blank" rel="noopener noreferrer" class="btn-cta">
+          <a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener noreferrer" class="btn-cta">
             <span>まずは無料相談する</span>
             <span class="arrow">→</span>
           </a>
@@ -2449,9 +4412,131 @@
     </section>
 
     <!-- Footer -->
-    <footer>
+    <!-- 関連お役立ち記事（内部リンク）-->
+<section style="background:#f6f8fb;padding:64px 24px;border-top:1px solid #e5e9f0;"><div style="max-width:1080px;margin:0 auto;"><p style="font-size:12px;letter-spacing:.2em;color:#b8963e;font-weight:700;text-transform:uppercase;margin:0 0 8px;">Related Articles</p><h2 style="font-family:'Playfair Display','Noto Serif JP',serif;font-size:clamp(22px,3vw,30px);color:#16202e;margin:0 0 28px;font-weight:700;">関連お役立ち記事</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"><a href="blog/2026-05-19-sfa-katsuyou-5gensoku.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">営業</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">営業生産性を2倍にするSFA活用5原則</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-05-30-ai-jinzai-ikusei-roadmap.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">人材育成</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">中小企業のAI人材育成 完全ロードマップ</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-05-12-claude-prompt-5gensoku.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">生成AI</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">中小企業のためのClaudeプロンプト設計5原則</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a></div><div style="text-align:center;margin-top:28px;"><a href="blog.html" style="display:inline-block;padding:12px 26px;border:1px solid #b8963e;border-radius:10px;color:#b8963e;font-size:14px;font-weight:600;text-decoration:none;">経営お役立ち記事をもっと見る →</a></div></div></section>
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="contact">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_lp_top_seller_advance_lp" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="lp/top-seller-advance-lp">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_lp_top_seller_advance_lp-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_lp_top_seller_advance_lp-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_lp_top_seller_advance_lp-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_lp_top_seller_advance_lp-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_lp_top_seller_advance_lp-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_top_seller_advance_lp-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_lp_top_seller_advance_lp-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_lp_top_seller_advance_lp-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_lp_top_seller_advance_lp-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
       <div class="container">
-        <img class="footer-logo" src="https://suguruma-glass-lp-package.vercel.app/assets/images/250508_top_seller_advance.png" alt="Top Seller Advance｜TRUSTEP JAPAN株式会社" />
+        <img class="footer-logo" src="https://trustep-japan.co.jp/assets/images/250508_top_seller_advance.png" alt="Top Seller Advance｜TRUSTEP JAPAN株式会社" />
         <div class="footer-info">
           <h3>TRUSTEP JAPAN株式会社</h3>
           <p>Next-Gen Sales Consulting</p>
@@ -2594,6 +4679,37 @@
         }
         window.addEventListener('scroll', update, { passive: true });
         update();
+      })();
+
+      /* ================================
+         Urgency Bar
+      ================================== */
+      (function () {
+        const uBar = document.getElementById('urgencyBar');
+        const uClose = document.getElementById('urgencyBarClose');
+        if (!uBar || !uClose) return;
+        let dismissed = false;
+        function checkScroll() {
+          if (dismissed) return;
+          const scrollY = window.scrollY || window.pageYOffset;
+          if (scrollY > 600) {
+            uBar.classList.add('visible');
+          } else {
+            uBar.classList.remove('visible');
+          }
+          // sync with header scrolled state
+          const header = document.getElementById('header');
+          if (header && header.classList.contains('scrolled')) {
+            uBar.classList.add('scrolled-header');
+          } else {
+            uBar.classList.remove('scrolled-header');
+          }
+        }
+        window.addEventListener('scroll', checkScroll, { passive: true });
+        uClose.addEventListener('click', function () {
+          uBar.classList.remove('visible');
+          dismissed = true;
+        });
       })();
 
       /* ================================
@@ -2974,7 +5090,472 @@
       })();
     </script>
 
+    <!-- ===== AI Chat Bot ===== -->
+    <style>
+      .chatbot-trigger {
+        position: fixed; bottom: 24px; right: 24px; z-index: 960;
+        width: 64px; height: 64px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-color), #2a4580);
+        border: 2px solid rgba(184, 150, 62, 0.4);
+        box-shadow: 0 8px 30px rgba(10, 20, 45, 0.5), 0 0 0 0 rgba(184, 150, 62, 0.4);
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        transition: all 0.4s var(--ease-out-expo);
+        animation: chatTriggerPulse 3s ease-in-out infinite;
+      }
+      .chatbot-trigger:hover {
+        transform: scale(1.1);
+        box-shadow: 0 12px 40px rgba(10, 20, 45, 0.6), 0 0 0 8px rgba(184, 150, 62, 0.15);
+      }
+      @keyframes chatTriggerPulse {
+        0%,100% { box-shadow: 0 8px 30px rgba(10,20,45,0.5), 0 0 0 0 rgba(184,150,62,0.4); }
+        50% { box-shadow: 0 8px 30px rgba(10,20,45,0.5), 0 0 0 12px rgba(184,150,62,0); }
+      }
+      .chatbot-trigger svg { width: 36px; height: 36px; }
+      .chatbot-trigger .close-icon { display: none; }
+      .chatbot-trigger.open .bot-icon { display: none; }
+      .chatbot-trigger.open .close-icon { display: block; }
+      .chatbot-trigger.open { animation: none; border-color: rgba(255,255,255,0.3); }
+
+      .chatbot-badge {
+        position: absolute; top: -4px; right: -4px;
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--sales-red); color: #fff;
+        font-size: 11px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center;
+        border: 2px solid #050d1f;
+      }
+      .chatbot-trigger.open .chatbot-badge { display: none; }
+
+      /* Auto Teaser Bubble */
+      .chatbot-teaser {
+        position: fixed; bottom: 96px; right: 24px; z-index: 961;
+        max-width: 280px;
+        background: linear-gradient(135deg, #0f1a2e, #162040);
+        border: 1px solid rgba(184, 150, 62, 0.25);
+        border-radius: 16px 16px 4px 16px;
+        padding: 16px 20px;
+        box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+        color: #fff;
+        opacity: 0; transform: translateY(12px) scale(0.95);
+        transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+        pointer-events: none;
+        cursor: pointer;
+      }
+      .chatbot-teaser.visible {
+        opacity: 1; transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+      .chatbot-teaser::after {
+        content: ''; position: absolute; bottom: -8px; right: 28px;
+        width: 0; height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid #162040;
+      }
+      .chatbot-teaser-close {
+        position: absolute; top: 8px; right: 10px;
+        background: none; border: none; color: rgba(255,255,255,0.3);
+        font-size: 16px; cursor: pointer; line-height: 1;
+        padding: 2px 4px; transition: color 0.2s;
+      }
+      .chatbot-teaser-close:hover { color: rgba(255,255,255,0.7); }
+      .chatbot-teaser-head {
+        display: flex; align-items: center; gap: 8px;
+        margin-bottom: 8px;
+      }
+      .chatbot-teaser-head svg { width: 22px; height: 22px; flex-shrink: 0; }
+      .chatbot-teaser-name {
+        font-size: 11.5px; font-weight: 900;
+        color: var(--accent-glow); letter-spacing: 0.04em;
+      }
+      .chatbot-teaser-text {
+        font-size: 13.5px; line-height: 1.7;
+      }
+      .chatbot-teaser-text strong { color: var(--accent-glow); }
+      .chatbot-teaser-cta {
+        display: inline-flex; align-items: center; gap: 6px;
+        margin-top: 10px; padding: 7px 16px; border-radius: 20px;
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff; font-size: 12px; font-weight: 700;
+        border: none; cursor: pointer; font-family: inherit;
+        transition: all 0.3s;
+      }
+      .chatbot-teaser-cta:hover { transform: scale(1.04); }
+      @media (max-width: 500px) {
+        .chatbot-teaser { right: 10px; max-width: calc(100vw - 80px); bottom: 84px; }
+      }
+
+      .chatbot-window {
+        position: fixed; bottom: 100px; right: 24px; z-index: 959;
+        width: 380px; max-height: 540px;
+        background: linear-gradient(160deg, #0f1a2e, #111d35);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px; overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        display: none; flex-direction: column;
+        opacity: 0; transform: translateY(20px) scale(0.95);
+        transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+      }
+      .chatbot-window.visible { display: flex; opacity: 1; transform: translateY(0) scale(1); }
+
+      .chatbot-header {
+        display: flex; align-items: center; gap: 12px;
+        padding: 16px 20px;
+        background: linear-gradient(90deg, #0d1a30, #162040);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .chatbot-header-avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: linear-gradient(135deg, #1a2f5e, #2a4580);
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0; border: 1.5px solid rgba(184,150,62,0.3);
+      }
+      .chatbot-header-avatar svg { width: 24px; height: 24px; }
+      .chatbot-header-info { flex: 1; }
+      .chatbot-header-name { font-size: 14px; font-weight: 700; color: #fff; }
+      .chatbot-header-status {
+        font-size: 11px; color: #28c840;
+        display: flex; align-items: center; gap: 5px;
+      }
+      .chatbot-header-status::before {
+        content: ''; width: 6px; height: 6px; border-radius: 50%;
+        background: #28c840; display: inline-block;
+      }
+
+      .chatbot-body {
+        flex: 1; overflow-y: auto; padding: 20px 16px;
+        min-height: 300px; max-height: 360px;
+        scroll-behavior: smooth;
+      }
+      .chatbot-body::-webkit-scrollbar { width: 4px; }
+      .chatbot-body::-webkit-scrollbar-track { background: transparent; }
+      .chatbot-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+      .chat-msg {
+        display: flex; gap: 8px; margin-bottom: 16px;
+        animation: chatMsgIn 0.4s ease-out;
+      }
+      @keyframes chatMsgIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .chat-msg.bot { align-items: flex-start; }
+      .chat-msg.user { flex-direction: row-reverse; }
+      .chat-msg-avatar {
+        width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 14px;
+      }
+      .chat-msg.bot .chat-msg-avatar {
+        background: linear-gradient(135deg, #1a2f5e, #2a4580);
+        border: 1px solid rgba(184,150,62,0.25);
+      }
+      .chat-msg.user .chat-msg-avatar {
+        background: linear-gradient(135deg, var(--sales-red), var(--sales-orange));
+      }
+      .chat-msg-bubble {
+        max-width: 80%; padding: 12px 16px;
+        font-size: 13.5px; line-height: 1.75;
+        border-radius: 16px;
+      }
+      .chat-msg.bot .chat-msg-bubble {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: rgba(255,255,255,0.88);
+        border-top-left-radius: 4px;
+      }
+      .chat-msg.user .chat-msg-bubble {
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        color: #fff; font-weight: 500;
+        border-top-right-radius: 4px;
+      }
+      .chat-msg-bubble strong { color: var(--accent-glow); font-weight: 700; }
+      .chat-msg.user .chat-msg-bubble strong { color: #fff; }
+
+      .chat-quick-replies {
+        display: flex; flex-wrap: wrap; gap: 6px;
+        margin-top: 10px;
+      }
+      .chat-quick-btn {
+        padding: 7px 14px; border-radius: 20px;
+        background: rgba(184,150,62,0.1);
+        border: 1px solid rgba(184,150,62,0.25);
+        color: var(--accent-glow); font-size: 12px; font-weight: 700;
+        cursor: pointer; transition: all 0.3s;
+        font-family: inherit;
+      }
+      .chat-quick-btn:hover {
+        background: rgba(184,150,62,0.2);
+        border-color: rgba(184,150,62,0.5);
+        transform: translateY(-1px);
+      }
+
+      .chatbot-input-area {
+        display: flex; gap: 8px; padding: 12px 16px;
+        background: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+      .chatbot-input {
+        flex: 1; padding: 10px 16px; border-radius: 24px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: #fff; font-size: 13px; font-family: inherit;
+        outline: none; transition: border-color 0.3s;
+      }
+      .chatbot-input::placeholder { color: rgba(255,255,255,0.3); }
+      .chatbot-input:focus { border-color: rgba(184,150,62,0.4); }
+      .chatbot-send {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+        border: none; cursor: pointer; display: flex;
+        align-items: center; justify-content: center;
+        transition: all 0.3s; flex-shrink: 0;
+      }
+      .chatbot-send:hover { transform: scale(1.08); }
+      .chatbot-send svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.5; }
+
+      .chat-typing { display: flex; gap: 5px; padding: 8px 0; }
+      .chat-typing span {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        animation: typingDot 1.4s ease-in-out infinite;
+      }
+      .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+      .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+      @media (max-width: 500px) {
+        .chatbot-window { width: calc(100vw - 20px); right: 10px; bottom: 96px; }
+        .chatbot-trigger { width: 56px; height: 56px; bottom: 18px; right: 14px; }
+        .floating-cta.visible { bottom: 84px !important; }
+      }
+      @media (min-width: 501px) {
+        .floating-cta.visible { bottom: 100px !important; }
+      }
+    </style>
+
+    <!-- Chat Teaser Bubble (auto popup) -->
+    <div class="chatbot-teaser" id="chatbotTeaser">
+      <button class="chatbot-teaser-close" id="chatbotTeaserClose" aria-label="閉じる">&times;</button>
+      <div class="chatbot-teaser-head">
+        <svg viewBox="0 0 120 120" fill="none"><rect x="30" y="26" width="60" height="44" rx="14" fill="#1a2f5e"/><circle cx="45" cy="48" r="6" fill="#e8c76a"/><circle cx="75" cy="48" r="6" fill="#e8c76a"/><rect x="34" y="74" width="52" height="28" rx="9" fill="#1a2f5e"/><circle cx="60" cy="86" r="4" fill="#e8c76a"/></svg>
+        <span class="chatbot-teaser-name">AI営業アシスタント</span>
+      </div>
+      <div class="chatbot-teaser-text">
+        こんにちは！&#x1F44B; <strong>サービスや料金</strong>について気になることはありませんか？AIがすぐにお答えします！
+      </div>
+      <button class="chatbot-teaser-cta" id="chatbotTeaserCta">&#x1F916; チャットで質問する</button>
+    </div>
+
+    <!-- Chat Trigger Button -->
+    <button class="chatbot-trigger" id="chatbotTrigger" aria-label="AIアシスタントに質問する">
+      <span class="bot-icon">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="12" x2="60" y2="26" stroke="#b8963e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="60" cy="10" r="4" fill="#e8c76a"><animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/></circle>
+          <rect x="30" y="26" width="60" height="44" rx="14" fill="#1a2f5e"/>
+          <circle cx="45" cy="48" r="6" fill="#e8c76a"/><circle cx="75" cy="48" r="6" fill="#e8c76a"/>
+          <rect x="46" y="58" width="28" height="3" rx="1.5" fill="#e8c76a" opacity="0.7"/>
+          <rect x="34" y="74" width="52" height="28" rx="9" fill="#1a2f5e"/>
+          <circle cx="60" cy="86" r="4" fill="#e8c76a"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle>
+        </svg>
+      </span>
+      <span class="close-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </span>
+      <span class="chatbot-badge">1</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chatbot-header">
+        <div class="chatbot-header-avatar">
+          <svg viewBox="0 0 120 120" fill="none"><rect x="30" y="26" width="60" height="44" rx="14" fill="#2a4580"/><circle cx="45" cy="48" r="6" fill="#e8c76a"/><circle cx="75" cy="48" r="6" fill="#e8c76a"/><rect x="34" y="74" width="52" height="28" rx="9" fill="#2a4580"/><circle cx="60" cy="86" r="4" fill="#e8c76a"/></svg>
+        </div>
+        <div class="chatbot-header-info">
+          <div class="chatbot-header-name">Top Seller AI アシスタント</div>
+          <div class="chatbot-header-status">オンライン</div>
+        </div>
+      </div>
+      <div class="chatbot-body" id="chatbotBody"></div>
+      <div class="chatbot-input-area">
+        <input class="chatbot-input" id="chatbotInput" type="text" placeholder="質問を入力..." />
+        <button class="chatbot-send" id="chatbotSend" aria-label="送信">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <script>
+    (function() {
+      const trigger = document.getElementById('chatbotTrigger');
+      const win = document.getElementById('chatbotWindow');
+      const body = document.getElementById('chatbotBody');
+      const input = document.getElementById('chatbotInput');
+      const sendBtn = document.getElementById('chatbotSend');
+      let isOpen = false;
+      const teaser = document.getElementById('chatbotTeaser');
+      const teaserClose = document.getElementById('chatbotTeaserClose');
+      const teaserCta = document.getElementById('chatbotTeaserCta');
+      let teaserDismissed = false;
+
+      /* Auto-show teaser after 4 seconds, auto-hide after 10 more seconds */
+      setTimeout(function() {
+        if (!isOpen && !teaserDismissed) {
+          teaser.classList.add('visible');
+          setTimeout(function() { if (!isOpen) hideTeaser(); }, 10000);
+        }
+      }, 4000);
+
+      function hideTeaser() { teaser.classList.remove('visible'); teaserDismissed = true; }
+      teaserClose.addEventListener('click', function(e) { e.stopPropagation(); hideTeaser(); });
+      teaserCta.addEventListener('click', function() { hideTeaser(); trigger.click(); });
+      teaser.addEventListener('click', function() { hideTeaser(); trigger.click(); });
+
+      /* --- Knowledge Base --- */
+      const KB = [
+        { keys: ['料金','価格','費用','いくら','コスト','予算','金額'],
+          answer: '料金は支援範囲・期間によって変動するため、無料相談でヒアリング後に個別にご提示しています。<strong>営業構造可視化診断</strong>のみ定額で、通常¥300,000のところ<strong>先着5社限定で¥100,000</strong>でご提供中です。',
+          followUp: ['無料相談したい','診断について詳しく','システム開発の費用は？'] },
+        { keys: ['システム','開発','カスタム','カスタマイズ','作れる','構築'],
+          answer: '営業コンサルの中で<strong>御社専用のAIシステムを構築</strong>します。これは<strong>国内初</strong>のサービスです。顧客管理・日報自動化・AI提案書作成・KPIダッシュボードなど、御社の業務に完全フィットするシステムを<strong>最短2週間</strong>で納品します。別途システム会社への外注は不要です。',
+          followUp: ['デモを見たい','どんなシステムが作れる？','費用はコンサル込み？'] },
+        { keys: ['デモ','画面','見たい','体験','サンプル'],
+          answer: '実際のシステムデモをご覧いただけます！<br><a href="https://topseller-ai-os.vercel.app/today" target="_blank" rel="noopener" style="color:#e8c76a;text-decoration:underline;font-weight:700;">▶ デモ画面を体験する</a><br>タスク管理・AI営業コーチ・KPIダッシュボード・商談管理など、実際の操作感をご確認ください。',
+          followUp: ['うちにも導入したい','カスタマイズは可能？','料金を知りたい'] },
+        { keys: ['特徴','違い','強み','他社','差別化','なぜ','選ぶ'],
+          answer: 'Top Seller Advanceの最大の特徴は<strong>3つ</strong>あります。<br>① 戦略→現場実行→定着まで<strong>完全伴走</strong><br>② 人・AI・組織を<strong>同時に</strong>改革<br>③ コンサル内で<strong>自社専用AIシステムを構築</strong>（国内初）<br>一般的なコンサルの「戦略を渡して終わり」とは根本的に異なります。',
+          followUp: ['実績を教えて','導入の流れは？','料金は？'] },
+        { keys: ['実績','成果','数字','効果','結果','事例'],
+          answer: '導入企業様で以下の成果が出ています。<br>・事務作業<strong>80%削減</strong><br>・成約率<strong>1.8倍</strong>に向上<br>・平均<strong>3ヶ月</strong>で成果実感<br>・顧客継続率<strong>95%</strong><br>IT/SaaS・人材・不動産・製造・保険金融・建設・士業・卸売など、<strong>特にBtoB領域で多数の実績</strong>があります。',
+          followUp: ['うちの業種でも対応可能？','導入の流れは？','無料相談したい'] },
+        { keys: ['流れ','ステップ','手順','始め','期間','進め方','どうやって'],
+          answer: '導入は<strong>6ステップ</strong>で進みます。<br>① 無料相談（課題ヒアリング）<br>② 構造診断（データ分析・ボトルネック可視化）<br>③ 戦略設計（KPI・AI活用ロードマップ）<br>④ 現場実装（資料・AI・システム構築）<br>⑤ 定着・改善（週次レビュー）<br>⑥ 継続伴走<br>最短<strong>3ヶ月</strong>で成果が出始めます。',
+          followUp: ['まず無料相談したい','診断だけ受けたい','費用は？'] },
+        { keys: ['ai','AI','人工知能','ChatGPT','生成AI','チャット'],
+          answer: 'Top Seller AdvanceではAIを<strong>3つのレベル</strong>で活用します。<br>① <strong>業務自動化</strong>：議事録・提案書・メール・日報をAIが自動生成<br>② <strong>AI営業コーチ</strong>：商談アドバイス・失注リスク検知・トーク提案<br>③ <strong>御社専用AIシステム</strong>：業務フローに完全組込みのカスタムAI<br>ITに詳しくない方でも使えるよう設計します。',
+          followUp: ['システムのデモを見たい','具体的に何が自動化される？','料金は？'] },
+        { keys: ['診断','可視化','キャンペーン','先着','限定'],
+          answer: '<strong>営業構造可視化診断</strong>を先着5社限定でご提供中です。<br>・通常¥300,000 → <strong>¥100,000（税別）</strong><br>・経営層・現場ヒアリング<br>・KPI・商談データ構造分析<br>・勝ちパターン/負けパターン抽出<br>・改善ロードマップ作成<br>診断期間は約2〜3週間。診断後のコンサル契約は任意です。',
+          followUp: ['診断を申し込みたい','無料相談からでもOK？','料金体系は？'] },
+        { keys: ['業種','業界','対応','うちの会社','小さい','少人数','規模'],
+          answer: 'IT/SaaS・人材・不動産・製造業・保険金融・建設・士業・卸売など、<strong>特にBtoB領域で多数の実績</strong>があります。BtoCにも対応可能です。少人数・一人営業でもご相談いただけます。むしろ<strong>少人数だからこそ</strong>、戦略とAIで武装する効果は大きいです。',
+          followUp: ['実績を教えて','料金は？','まず相談したい'] },
+        { keys: ['DEKISUGIKUN','できすぎ','ツール','ナレッジ'],
+          answer: '<strong>DEKISUGIKUN</strong>はTRUSTEP JAPANが開発したAI営業支援ツールです。<br>・AIトークアシスト（商談アドバイス）<br>・ナレッジ自動整理<br>・商談パイプライン可視化<br>・提案書・メール自動生成<br>・KPIダッシュボード<br>導入・定着までコンサルタントが伴走します。',
+          followUp: ['デモを見たい','カスタムシステムとの違いは？','料金は？'] },
+        { keys: ['相談','問い合わせ','連絡','申し込','予約','無料'],
+          answer: '無料相談は以下からお申し込みいただけます！<br><a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener" style="color:#e8c76a;text-decoration:underline;font-weight:700;">▶ 無料相談を申し込む</a><br>課題と目的をヒアリングし、最適なプランをご提案します。もちろん相談だけでもOKです。',
+          followUp: ['診断キャンペーンについて','料金体系は？','フランチャイズについて'] },
+        { keys: ['フランチャイズ','FC','加盟','パートナー','代理店','独立','開業'],
+          answer: '<strong>フランチャイズパートナー</strong>を募集しています！<br>Top Seller Advanceの営業コンサル＋AIシステム開発のノウハウを、あなたの地域・業界で展開できます。<br><br>・ノウハウ・研修プログラムを全て提供<br>・AIシステム開発は本部がバックアップ<br>・エリア制で競合なし<br>・<strong>国内唯一のポジション</strong>で先行者優位<br><br><a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener" style="color:#e8c76a;text-decoration:underline;font-weight:700;">▶ FC加盟について相談する</a>',
+          followUp: ['料金を知りたい','サービスの特徴は？','無料相談したい'] },
+      ];
+
+      const defaultAnswer = {
+        answer: '申し訳ございません。その内容については詳しくお答えできませんが、<strong>無料相談</strong>で専門コンサルタントが詳しくご説明いたします。<br><a href="https://trustep-japan.co.jp/contact.html" target="_blank" rel="noopener" style="color:#e8c76a;text-decoration:underline;font-weight:700;">▶ 無料相談はこちら</a>',
+        followUp: ['サービスの特徴は？','料金を知りたい','システム開発について','デモを見たい']
+      };
+
+      function findAnswer(text) {
+        const t = text.toLowerCase();
+        let best = null, bestScore = 0;
+        for (const item of KB) {
+          let score = 0;
+          for (const k of item.keys) { if (t.includes(k.toLowerCase())) score++; }
+          if (score > bestScore) { bestScore = score; best = item; }
+        }
+        return best || defaultAnswer;
+      }
+
+      function addMessage(html, type, quickBtns) {
+        const msg = document.createElement('div');
+        msg.className = 'chat-msg ' + type;
+        const avatar = type === 'bot' ? '🤖' : '👤';
+        msg.innerHTML =
+          '<div class="chat-msg-avatar">' + avatar + '</div>' +
+          '<div class="chat-msg-bubble">' + html +
+          (quickBtns ? '<div class="chat-quick-replies">' +
+            quickBtns.map(b => '<button class="chat-quick-btn">' + b + '</button>').join('') +
+          '</div>' : '') +
+          '</div>';
+        body.appendChild(msg);
+        body.scrollTop = body.scrollHeight;
+        if (quickBtns) {
+          msg.querySelectorAll('.chat-quick-btn').forEach(btn => {
+            btn.addEventListener('click', function() { handleUserInput(this.textContent); });
+          });
+        }
+      }
+
+      function showTyping() {
+        const el = document.createElement('div');
+        el.className = 'chat-msg bot'; el.id = 'typingIndicator';
+        el.innerHTML = '<div class="chat-msg-avatar">🤖</div><div class="chat-msg-bubble"><div class="chat-typing"><span></span><span></span><span></span></div></div>';
+        body.appendChild(el);
+        body.scrollTop = body.scrollHeight;
+      }
+      function hideTyping() {
+        const el = document.getElementById('typingIndicator');
+        if (el) el.remove();
+      }
+
+      function handleUserInput(text) {
+        if (!text.trim()) return;
+        addMessage(text, 'user');
+        input.value = '';
+        showTyping();
+        const result = findAnswer(text);
+        setTimeout(function() {
+          hideTyping();
+          addMessage(result.answer, 'bot', result.followUp);
+        }, 600 + Math.random() * 600);
+      }
+
+      /* Events */
+      trigger.addEventListener('click', function() {
+        isOpen = !isOpen;
+        trigger.classList.toggle('open', isOpen);
+        if (isOpen) hideTeaser();
+        if (isOpen) {
+          win.style.display = 'flex';
+          requestAnimationFrame(function() { win.classList.add('visible'); });
+          if (!body.hasChildNodes()) {
+            setTimeout(function() {
+              addMessage(
+                'こんにちは！<strong>Top Seller Advance</strong> AIアシスタントです。🤖<br>営業コンサル×自社専用AIシステム開発について、何でもお気軽にご質問ください！',
+                'bot',
+                ['サービスの特徴は？','システム開発について','料金を知りたい','デモを見たい','無料相談したい']
+              );
+            }, 300);
+          }
+          input.focus();
+        } else {
+          win.classList.remove('visible');
+          setTimeout(function() { win.style.display = 'none'; }, 400);
+        }
+      });
+
+      sendBtn.addEventListener('click', function() { handleUserInput(input.value); });
+      input.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleUserInput(input.value); });
+    })();
+    </script>
+
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-  </body>
+  
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js" defer></script>
+</body>
 </html>

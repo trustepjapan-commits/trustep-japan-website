@@ -409,6 +409,9 @@
     .btn-submit { width: 100%; }
   }
 </style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
@@ -494,7 +497,7 @@
       <!-- Form -->
       <div class="fade-up delay-3">
         <div class="form-card">
-          <form id="contactForm" action="https://formsubmit.co/info@trustep-japan.co.jp" method="POST">
+          <form id="contactForm" action="send-mail.php" method="POST">
             <!-- FormSubmit設定 -->
             <input type="hidden" name="_subject" value="【早期経営改善計画】無料相談のお問い合わせ">
             <input type="hidden" name="_captcha" value="false">
@@ -650,7 +653,8 @@
     });
   });
 
-  form.addEventListener('submit', function(e) {
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
     let allValid = true;
     form.querySelectorAll('[required]').forEach(f => {
       if (!validateField(f)) allValid = false;
@@ -663,7 +667,6 @@
     }
 
     if (!allValid) {
-      e.preventDefault();
       const firstError = form.querySelector('.field-error');
       if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -671,6 +674,41 @@
 
     submitBtn.disabled = true;
     submitBtn.textContent = '送信中…';
+
+    // 値を取得（日本語name → send-mail.php の英語フィールドへマッピング）
+    const get = n => { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    const employees = get('従業員数');
+    const preferred = get('ご希望の連絡方法');
+    const situation = get('現在の状況・ご相談の詳細');
+    const topicVal  = get('ご相談内容');
+    let message = situation;
+    if (topicVal)   message += (message ? '\n' : '') + '【ご相談内容】' + topicVal;
+    if (employees)  message += '\n【従業員数】' + employees;
+    if (preferred)  message += '\n【ご希望の連絡方法】' + preferred;
+    if (!message)   message = '早期経営改善計画の無料相談を希望します。';
+
+    const fd = new FormData();
+    fd.append('company', get('会社名'));
+    fd.append('name',    get('お名前'));
+    fd.append('email',   get('メールアドレス'));
+    fd.append('phone',   get('電話番号'));
+    fd.append('topic',   'early-management');
+    fd.append('message', message);
+    fd.append('_honey',  get('_honey'));
+
+    try {
+      const res = await fetch('send-mail.php', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data && data.success){
+        form.style.display = 'none';
+        successEl.classList.add('is-shown');
+        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else { throw new Error('send failed'); }
+    } catch(err){
+      submitBtn.disabled = false;
+      submitBtn.textContent = '送信する';
+      alert('送信に失敗しました。恐れ入りますが、お電話（03-6869-5250）でもお問い合わせいただけます。');
+    }
   });
 })();
 </script>

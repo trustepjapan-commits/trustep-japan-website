@@ -1,0 +1,46 @@
+# TRUSTEP JAPAN株式会社
+
+> 中小企業向けの経営パートナー。経営・営業・人材育成のコンサルティングと、エンジニアによるシステム開発を掛け合わせた「次世代型FDE × コンサル」を提供。御社と案を出し合いながら一緒にシステムをつくり、社員が使いこなせるまで伴走する。東京都千代田区九段南。認定経営革新等支援機関。
+
+## 次世代型FDE（Forward Deployed Engineer）
+
+- FDE（フォワード・デプロイド・エンジニア）とは、お客様の現場に近いところで業務と課題を理解し、実際に使われるシステムをつくり、成果が出るまで伴走するエンジニアの働き方。
+- TRUSTEPの次世代型FDEは、経営・営業・人材育成のプロとエンジニアがチームとなり、お客様と案を出し合いながら一緒につくり、使いこなせるまで伴走する。
+- 目安：最短1〜2週間で開発（通常でも1ヶ月）、平均3ヶ月で社内に定着。
+- 費用：単月契約・月30万円のみ。一般的に1,000万円以上かかる規模のシステムも、100万円以下で開発〜社内定着までが目安（費用・期間はシステムの規模・内容により異なる）。
+- 契約前に御社専用のデモシステムを無料で確認できる。気に入らなければすぐに解約できる。
+- システム開発実績200件以上、経営支援実績400社以上。
+
+## 主要ページ
+
+- [次世代型FDEのご案内](https://trustep-japan.co.jp/fde-lp.html): サービス内容・進め方・料金・よくある質問
+- [FDE（フォワード・デプロイド・エンジニア）とは？](https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html): FDEの意味と、受託開発・コンサル・AI研修との違い
+- [AI研修・AIコンサルで社内が変わらない理由](https://trustep-japan.co.jp/blog/2026-10-26-ai-teichaku-shinai-riyu.html): AIが定着しない原因と「学ぶより、まずつくる」進め方
+- [中小企業のシステム開発 費用相場と期間](https://trustep-japan.co.jp/blog/2026-10-26-system-kaihatsu-hiyou-souba.html): 見積もりが高くなる仕組みと費用を抑える方法
+- [中小企業向けシステム開発 TRUST FORGE](https://trustep-japan.co.jp/trust-forge-lp.html): 最短2週間・10万円台〜のスモールスタート
+- [会社概要](https://trustep-japan.co.jp/about.html)
+- [お問い合わせ](https://trustep-japan.co.jp/contact.html)
+
+## 業種別の業務システム開発
+
+全国オンライン対応。業種ごとの業務・帳票・法令に合わせた自社専用システムを開発する。
+市販のパッケージに業務を合わせるのではなく、いまの業務の流れに合わせて作る。
+
+- [業種から探す（一覧）](https://trustep-japan.co.jp/industries/): 12業種の入口
+- [建設・工事業](https://trustep-japan.co.jp/industries/construction.html): 工事台帳・実行予算と実績原価・工事日報と出面・現場写真・安全書類
+- [製造・加工業](https://trustep-japan.co.jp/industries/manufacturing.html): 生産管理・在庫と部品表・原価と歩留まり・品質記録とロット追跡
+- [卸売・商社](https://trustep-japan.co.jp/industries/wholesale.html): 受発注・在庫引当・掛率と与信・月次締めと請求・入金消込
+- [小売・EC](https://trustep-japan.co.jp/industries/retail.html): 在庫と棚卸・販促と会員・受注と返品・売上集計
+- [運送・物流業](https://trustep-japan.co.jp/industries/logistics.html): 配車・運行日報・点呼記録・拘束時間の管理・運賃計算
+- [不動産・賃貸管理](https://trustep-japan.co.jp/industries/realestate.html): 物件と入居者・家賃請求と入金消込・滞納督促・更新・オーナー送金
+- [介護・福祉](https://trustep-japan.co.jp/industries/nursing-care.html): サービス提供記録・シフトと送迎・ヒヤリハット・加算の記録・請求ソフトへのCSV
+- [医療・クリニック](https://trustep-japan.co.jp/industries/medical.html): 予約と受付・Web問診票・スタッフのシフト・院内在庫（院内事務が対象。電子カルテ・レセコン・プログラム医療機器は扱わない）
+- [士業・会計事務所](https://trustep-japan.co.jp/industries/professional.html): 顧問先と案件の台帳・期限管理・資料回収・報酬の按分と請求
+- [人材・派遣・SES](https://trustep-japan.co.jp/industries/staffing.html): 要員と案件のマッチング・稼働と勤怠・抵触日・派遣元/派遣先管理台帳
+- [飲食・宿泊](https://trustep-japan.co.jp/industries/food-hospitality.html): メニュー原価・発注と棚卸・シフトと人件費率・予約と客室・衛生記録
+- [設備・保守点検業](https://trustep-japan.co.jp/industries/maintenance.html): 点検報告書・巡回計画・法定点検の記録・部品と在庫
+
+## お問い合わせ
+
+- TEL: 03-6869-5250
+- MAIL: info@trustep-japan.co.jp

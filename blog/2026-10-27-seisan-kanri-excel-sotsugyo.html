@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生産管理のエクセル限界を越える｜製造業の生産管理システム導入手順</title>
+<meta name="description" content="生産管理をExcelとホワイトボードで回している製造業向けに、限界が来る場面と、今日からできる改善、システム化の順番を実務目線で整理しました。製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方をまとめています。">
+<meta name="keywords" content="生産管理 エクセル 限界,製造業 生産管理 システム,生産管理 エクセル 脱却,製造指図 管理,工程進捗 管理,ロット トレーサビリティ,部品表 在庫引当,実際原価 集計,多品種少量生産 管理,町工場 生産管理,定期自主検査 記録,電子帳簿保存法 製造業">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="生産管理をExcelとホワイトボードから卒業する｜転記をなくす五つの段取り">
+<meta property="og:description" content="生産管理をExcelとホワイトボードで回している製造業向けに、限界が来る場面と、今日からできる改善、システム化の順番を実務目線で整理しました。製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方をまとめています。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"生産管理をExcelとホワイトボードから卒業する｜転記をなくす五つの段取り","description":"生産管理をExcelとホワイトボードで回している製造業向けに、限界が来る場面と、今日からできる改善、システム化の順番を実務目線で整理しました。製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方をまとめています。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"生産管理 エクセル 限界,製造業 生産管理 システム,生産管理 エクセル 脱却,製造指図 管理,工程進捗 管理,ロット トレーサビリティ,部品表 在庫引当,実際原価 集計,多品種少量生産 管理,町工場 生産管理,定期自主検査 記録,電子帳簿保存法 製造業"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excelでの生産管理は、どれくらいの規模まで持ちますか","acceptedAnswer":{"@type":"Answer","text":"規模の数字では決まりません。判断の目安は、同じ数字を何回書き写しているか、納期と在庫をすぐ答えられる人が何人いるか、の二つです。転記が三回以上あり、答えられる人が一人か二人なら、件数が増えた時点で止まります。品番数や社員数よりも、この二つを先に見てください。"}},{"@type":"Question","name":"システムを入れると、現場の入力が増えて反発されませんか","acceptedAnswer":{"@type":"Answer","text":"入力項目を絞れば増えません。最初は指図番号、品番、良品数、不良数、不良の理由、作業時間、作業者だけで始めます。紙の日報に書いていた内容とほぼ同じなので、書く場所が紙から端末に変わるだけです。項目を増やしたいという要望は、最初の運用が定着してから検討してください。"}},{"@type":"Question","name":"ロットの追跡は、過去の分までさかのぼれますか","acceptedAnswer":{"@type":"Answer","text":"さかのぼれません。追跡は、材料の受け入れと使用の記録を結びつけることで成り立つため、記録がない期間は再現できません。日報が残っていれば手作業で一部たどれることもありますが、求められた期間に間に合う方法ではありません。だからこそ、必要になる前に始める価値があります。"}},{"@type":"Question","name":"法令で求められる記録は、システムに入れないといけませんか","acceptedAnswer":{"@type":"Answer","text":"義務は記録と保存であり、紙でも成立します。ただし労働安全衛生法の定期自主検査のように、検査と記録が定められているものは、思い出したときに作る形だと抜けます。電子でやり取りした注文書や請求書は電子帳簿保存法の電子取引の保存の対象です。日常の記録と同じ場所に置くほうが確実です。"}},{"@type":"Question","name":"既製のパッケージと自社専用、どちらを選ぶべきですか","acceptedAnswer":{"@type":"Answer","text":"先に転記の棚卸しをしてから決めてください。棚卸しの結果が一般的な受注生産の流れに収まるなら、パッケージで足ります。多品種少量で工程の組み替えが多い、客先ごとに検査や帳票の様式が違うといった事情があると、合わせ込みの費用が積み上がります。比較できる材料を自分で持つことが先です。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"生産管理をExcelとホワイトボードから卒業する","item":"https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">生産管理をExcelとホワイトボードから卒業する<br><em>転記をなくす五つの段取り</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">その進捗、まだ板書と転記で<br><span class="em">転記ゼロへ</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・Excelが悪いのではなく、同じ数字を何度も書き写す手順が原因である。まず <strong>転記の回数</strong> を数える。<br>・台帳の正本を一つに決めるだけで精度は上がる。品番・工程・単位の <strong>呼び方を先に統一</strong> してから直す。<br>・限界は人ではなく件数で来る。多品種化、短納期、担当者の交代が重なった時点が切り替えの合図になる。<br>・法令で求められる記録は後回しにできない。定期自主検査や検査記録、電子取引の保存は仕組みの中に置く。<br>・システム化は全部同時ではなく <strong>製造指図と工程実績</strong> の入口から始める。原価と分析は後から乗る。</p>
+</div>
+
+<h2>1. よくある状態：板書と転記で回る一日</h2>
+<p>朝礼でホワイトボードに今日の段取りを書く。急ぎの差し込みが入ると、マグネットを動かす。現場は紙の作業日報に数量と時間を書き、事務所がそれをExcelに打ち直す。月末に原価の表を作るため、同じ数字をもう一度別の表へ写す。多くの製造現場で、これが毎日の標準の姿になっています。悪いのは人ではありません。情報の置き場所が別々なので、人が運ぶしかない構造になっているだけです。</p>
+<p>この状態で一番の負担になるのは、作業そのものではなく <strong>確認</strong> です。客先から納期を聞かれると、ホワイトボードを見て、現場に電話して、仕掛の山を数えに行く。在庫があるかを聞かれると、現品を見に行く。帳簿に引当の記録がないため、現場を歩かないと答えが出ません。結果として答えを出せる人が一人か二人に限られ、その人が休むと会社の判断が止まります。</p>
+<p>もう一つの負担は、記録が後から出てこないことです。あの客先の、あの型番を、いつどの材料で作ったか。問い合わせやクレームが来てから、日報の束と図面の控えを探し始める。探せば出てくることもありますが、出てこないこともあります。これは手間の問題ではなく、説明できるかどうかの問題です。<strong>製造物責任法</strong> のもとでは、引き渡した製品について説明を求められる場面があります。</p>
+<ul>
+  <li>納期回答に、ホワイトボードと電話と現場歩きの三つが必要になっている</li>
+  <li>同じ数量を、作業日報と生産管理表と原価表に三回書き写している</li>
+  <li>在庫はあるのに、どの指図に引き当て済みかが帳簿に残っていない</li>
+  <li>過去のロットをたどるとき、日報の束と図面の控えを探し回っている</li>
+  <li>納期と在庫をすぐ答えられる人が、社内で一人か二人に限られている</li>
+</ul>
+
+<h2>2. なぜそうなるのか：台帳が複数ある</h2>
+<p>原因は能力ではなく、<strong>台帳が複数ある</strong> ことです。受注はメールと注文書、指図は手書きの伝票、進捗はホワイトボード、在庫は現品、原価は締めた後のExcel。それぞれが別の場所にあり、どれが正しいかを決める人がいない。だから突き合わせが必要になり、突き合わせるために転記が発生します。転記が増えると、どの表が最新か分からなくなり、また突き合わせる。この輪が回り続けます。</p>
+<p>Excelが限界を迎える理由もここにあります。Excelは一人が一度に一つの表を見るための道具です。同時に複数人が触る、履歴を残す、前の版に戻すといった使い方は想定されていません。ファイルが「生産管理表_最新_B_修正」のように増えていくのは、道具の性質に無理をさせている証拠です。関数が複雑になるほど、作った本人以外は直せなくなり、その人が異動すると誰も触れなくなります。</p>
+<p>見落とされやすいのが、言葉の不統一です。同じ部品を、営業は図番で呼び、現場は略称で呼び、購買は仕入先の品名で呼ぶ。工程の名前も人によって違う。単位も、本とメートル、kgと枚が混ざる。<strong>計量法</strong> は取引や証明に使う計量について決まりを置いていますから、出荷数量の単位はとくに曖昧にできません。言葉が揃っていない台帳は、どんな道具に移しても揃いません。</p>
+<ul>
+  <li>受注・指図・進捗・在庫・原価が、それぞれ別の台帳に散っている</li>
+  <li>どの表が正しいかを決める人がいないので、毎回突き合わせている</li>
+  <li>同じ部品を、営業と現場と購買がそれぞれ別の呼び方で呼んでいる</li>
+  <li>本とメートル、kgと枚のように、同じ品目で単位が混ざっている</li>
+  <li>ファイル名に日付と担当者名を足して、版を見分けようとしている</li>
+</ul>
+
+<h2>3. 今のやり方でも今日からできること</h2>
+<p>最初にやることは、新しい道具を探すことではありません。<strong>転記の回数を数える</strong> ことです。一枚の注文から出荷までに、同じ数字が何回書き写されているかを紙に書き出します。三回以上写している数字があれば、そこが直すべき場所です。たいていは数量、納期、品番の三つが出てきます。この棚卸しは半日あればできますし、後でシステムを検討するときの要件そのものになります。</p>
+<p>次に、台帳の正本を一つ決めます。「数量と納期はこの表が正しい」と社内に宣言し、他の表はそこから写すだけにする。同時に、品番・工程名・単位の呼び方を一覧にして現場の壁に貼ります。この一覧が、後からどんな道具を入れても土台になります。ここで決めた呼び方を変えずに運用できるかどうかが、Excelのままでも精度が上がるかどうかの分かれ目になります。</p>
+<p>三つめは、現場が書く場所を一か所にすることです。作業日報と検査記録と不具合のメモが別の紙なら、一枚にまとめます。入力項目は、指図番号、品番、良品数、不良数、不良の理由、作業時間、作業者の七つから始めます。項目を増やしたくなりますが、増やすと書かれなくなります。書かれない項目は、ない項目と同じです。足すのは、七つが定着してからで十分です。</p>
+<p>四つめは、法令で求められる記録を日常の流れに入れることです。<strong>労働安全衛生法</strong> は、一定の機械や設備について定期自主検査と記録の保存を事業者に求めています。見積や注文書、請求書を電子でやり取りしているなら、<strong>電子帳簿保存法</strong> が電子取引の保存を求めます。どちらも、思い出したときにまとめて作る形では必ず抜けます。日々の記録と同じ場所に置くのが唯一の対策です。</p>
+<ul>
+  <li>一つの注文から出荷までに、同じ数字を何回書き写すかを数えてみる</li>
+  <li>数量と納期の正本をどの表にするかを決め、社内に宣言しておく</li>
+  <li>品番・工程名・単位の呼び方を一覧にして、現場の壁に貼り出す</li>
+  <li>現場が書く紙を一枚に統合し、入力項目は七つ程度に絞っておく</li>
+  <li>定期自主検査や電子取引の記録を、日常の記録と同じ場所に置く</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">製造・加工業の業務システム</div>
+  <div class="cta-card-title">製造・加工業向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/manufacturing.html" class="cta-card-btn">製造・加工業の業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. それでも限界が来る場面</h2>
+<p>今の手順を整えれば、しばらくは回ります。限界は、人の頑張りが足りないから来るのではなく、<strong>件数と品種</strong> が増えたときに来ます。扱う品番が増える、一回あたりの数量が小さくなる、納期が短くなる。この三つが重なると、組み合わせの数が人の頭で追える範囲を超えます。段取り替えの回数が増え、どの順番で流すかの判断が毎時間必要になり、判断が遅れた分だけ機械が止まります。</p>
+<p>もう一つの合図は、人の入れ替わりです。長く見ていた人が抜けた瞬間に、ホワイトボードの意味が分からなくなる。Excelの関数を誰も直せなくなる。引き継ぎ資料を作ろうとして、手順が文書になっていないことに気づく。このときに初めて、台帳が人の頭の中にあったと分かります。採用や退職が決まってから慌てるより、前に動いたほうが安く済みます。</p>
+<p>三つめは、客先から説明を求められる場面です。不具合が出たときに、同じ材料のロットで作った製品がどこまで出荷されているかを示す。使った設備と検査の記録を出す。取引先の監査で、記録の保存状況を見られる。<strong>ロットの追跡</strong> ができる状態かどうかが、そのまま交渉の持ち時間になります。紙の束を探す方法では、求められた期間に間に合いません。</p>
+<ul>
+  <li>品番が増え、数量が小さく、納期が短い注文が同時に増えてきた</li>
+  <li>段取り替えの順番を、毎日その場で判断し直すようになってきた</li>
+  <li>長く見ていた担当者が抜ける予定があり、引き継ぎ資料が作れない</li>
+  <li>材料のロットから出荷先までを、求められた期間内にたどれない</li>
+  <li>取引先の監査や品質要求で、記録の提出を求められるようになった</li>
+</ul>
+
+<h2>5. システム化するなら何から始めるか</h2>
+<p>最初に作るのは、原価計算でも分析画面でもありません。<strong>製造指図と工程実績の入口</strong> です。受注から指図を起こし、現場が端末で着手と完了と数量を押す。この二つが入れば、進捗が自動で見え、ホワイトボードを写す作業が消えます。原価や歩留まりは、この実績の上に後から乗ります。順番を逆にして原価から作ると、入れる実績がないまま画面だけができあがります。</p>
+<p>二番目は、材料の引当とロットの記録です。指図ごとに部品表を展開し、どの在庫をどの指図に引き当てたかを帳簿に残す。受け入れた材料のロット番号を、使った指図に結びつける。これができると、在庫があるのに足りないという状態が消え、材料から製品、製品から出荷先の両方向でたどれるようになります。追跡は過去分を後から作ることができません。始めた日から先の分だけが残ります。</p>
+<p>三番目が、検査記録と原価です。検査は、規格値と判定をその場で入れ、外れたら不適合として記録が残る形にします。原価は、材料費と作業時間の実績が入っていれば指図ごとに積み上がります。見積のときの原価と実際の原価の差がどこで出たかが見えるようになり、受注の判断が変わります。ここまで来ると、締めた後に表を作り直す作業がなくなります。</p>
+<p>道具の選び方は、機能の多さではなく、現場が一日に何回触るかで決めます。手袋をした手で押せるか、通信が切れても入力できるか、間違えた実績を直せるか。この三つを実機で試してから決めてください。既製のパッケージで足りるなら、それが一番安い選択です。手順が特殊で合わない場合は、自社の手順に合わせて作る選択もあります。当社でもその相談を受けていますが、まずは転記の棚卸しを自社で済ませてからのほうが、何を頼むかが明確になります。</p>
+<ul>
+  <li>第一段は、製造指図の発行と工程実績の入力の二つだけに絞る</li>
+  <li>第二段で、部品表の展開と在庫引当、ロットの記録を足していく</li>
+  <li>第三段で、検査の記録と指図別の原価集計をつなげていく</li>
+  <li>現場の端末は、手袋・通信断・入力訂正の三点を実機で試す</li>
+  <li>過去分の追跡は作れないため、記録は早く始めた分だけ残る</li>
+</ul>
+
+<h2>6. まとめ：順番を間違えないこと</h2>
+<p>生産管理の改善は、道具を買うことではなく、転記を減らすことです。手順としては、転記の棚卸し、台帳の正本決め、呼び方の統一、現場の入力を一か所にすること。ここまでが今日からできる範囲で、どれも費用はかかりません。そのうえで件数と品種が増え、人が入れ替わり、説明を求められる場面が出てきたら、製造指図と工程実績の入口からシステムへ移します。</p>
+<p>この順番を守ると、システムを入れたのに現場が使わないという失敗が起きにくくなります。逆に、呼び方が揃っていないまま道具だけ入れると、Excelのときと同じ混乱がそのまま移るだけです。<strong>先に整えるのは言葉と台帳、後から入れるのが道具</strong>。この一点を覚えておけば、検討の順番を間違えません。自社の手順に合わせた形を具体的に見たい場合は、製造・加工業の業務システムの設計の考え方をまとめたページもあわせてご覧ください。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>Excelでの生産管理は、どれくらいの規模まで持ちますか</summary><p>規模の数字では決まりません。判断の目安は、同じ数字を何回書き写しているか、納期と在庫をすぐ答えられる人が何人いるか、の二つです。転記が三回以上あり、答えられる人が一人か二人なら、件数が増えた時点で止まります。品番数や社員数よりも、この二つを先に見てください。</p></details>
+<details class="qa"><summary>システムを入れると、現場の入力が増えて反発されませんか</summary><p>入力項目を絞れば増えません。最初は指図番号、品番、良品数、不良数、不良の理由、作業時間、作業者だけで始めます。紙の日報に書いていた内容とほぼ同じなので、書く場所が紙から端末に変わるだけです。項目を増やしたいという要望は、最初の運用が定着してから検討してください。</p></details>
+<details class="qa"><summary>ロットの追跡は、過去の分までさかのぼれますか</summary><p>さかのぼれません。追跡は、材料の受け入れと使用の記録を結びつけることで成り立つため、記録がない期間は再現できません。日報が残っていれば手作業で一部たどれることもありますが、求められた期間に間に合う方法ではありません。だからこそ、必要になる前に始める価値があります。</p></details>
+<details class="qa"><summary>法令で求められる記録は、システムに入れないといけませんか</summary><p>義務は記録と保存であり、紙でも成立します。ただし労働安全衛生法の定期自主検査のように、検査と記録が定められているものは、思い出したときに作る形だと抜けます。電子でやり取りした注文書や請求書は電子帳簿保存法の電子取引の保存の対象です。日常の記録と同じ場所に置くほうが確実です。</p></details>
+<details class="qa"><summary>既製のパッケージと自社専用、どちらを選ぶべきですか</summary><p>先に転記の棚卸しをしてから決めてください。棚卸しの結果が一般的な受注生産の流れに収まるなら、パッケージで足ります。多品種少量で工程の組み替えが多い、客先ごとに検査や帳票の様式が違うといった事情があると、合わせ込みの費用が積み上がります。比較できる材料を自分で持つことが先です。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">製造・加工業の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/manufacturing.html#contact" class="cta-card-btn">製造・加工業の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-seisan-kanri-excel-sotsugyo.html&text=%E7%94%9F%E7%94%A3%E7%AE%A1%E7%90%86%E3%82%92Excel%E3%81%A8%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%E3%81%8B%E3%82%89%E5%8D%92%E6%A5%AD%E3%81%99%E3%82%8B" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-seisan-kanri-excel-sotsugyo.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-seisan-kanri-excel-sotsugyo.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

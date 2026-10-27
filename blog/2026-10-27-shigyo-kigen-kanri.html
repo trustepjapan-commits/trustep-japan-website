@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>士業の期限管理を仕組みにする手順｜税理士事務所の顧客管理システム導入前に</title>
+<meta name="description" content="申告・登記・申請の期限を担当者の記憶と手帳から事務所の仕組みへ移す手順を、士業・会計事務所の実務に沿ってまとめました。期限が抜ける原因の構造、今のやり方のままできる手当て、業務処理簿やインボイス、電子帳簿保存法との付き合い方、システムに移す順番まで解説します。">
+<meta name="keywords" content="士業 期限管理,税理士事務所 顧客管理 システム,会計事務所 業務管理,申告期限 管理,法定期限 自動生成,業務処理簿,士業 顧問先管理,インボイス 請求 士業,電子帳簿保存法 事務所,社労士事務所 期限管理,弁護士 預り金 区別管理">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="士業の期限管理を、記憶と手帳から事務所の仕組みへ｜担当者が替わっても止まらない進め方">
+<meta property="og:description" content="申告・登記・申請の期限を担当者の記憶と手帳から事務所の仕組みへ移す手順を、士業・会計事務所の実務に沿ってまとめました。期限が抜ける原因の構造、今のやり方のままできる手当て、業務処理簿やインボイス、電子帳簿保存法との付き合い方、システムに移す順番まで解説します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"士業の期限管理を、記憶と手帳から事務所の仕組みへ｜担当者が替わっても止まらない進め方","description":"申告・登記・申請の期限を担当者の記憶と手帳から事務所の仕組みへ移す手順を、士業・会計事務所の実務に沿ってまとめました。期限が抜ける原因の構造、今のやり方のままできる手当て、業務処理簿やインボイス、電子帳簿保存法との付き合い方、システムに移す順番まで解説します。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"士業 期限管理,税理士事務所 顧客管理 システム,会計事務所 業務管理,申告期限 管理,法定期限 自動生成,業務処理簿,士業 顧問先管理,インボイス 請求 士業,電子帳簿保存法 事務所,社労士事務所 期限管理,弁護士 預り金 区別管理"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"期限管理はExcelでどこまでやれますか","acceptedAnswer":{"@type":"Answer","text":"顧問先が数十件で担当者が数人までなら、一枚のExcelでも回ります。条件は、事務所で一枚しか持たないことと、法定期限と所内期限を両方の列で持つことです。行数が数百を超えて、並べ替えと確認が毎朝の作業になってきたら、期限が自動で起きる仕組みへ移す時期だと考えてよいと思います。"}},{"@type":"Question","name":"法定期限はシステムが自動で判断してくれますか","acceptedAnswer":{"@type":"Answer","text":"日付の計算は自動化できます。たとえば法人税の申告期限は事業年度終了の日の翌日から二か月以内と定められており、決算月から計算できます。国税の期限が土日祝に当たる場合に翌開庁日となる扱いも、規則として組み込めます。ただし課税区分や特例の適用そのものの判断は資格者が行う前提で、システムは計算と通知を受け持ちます。"}},{"@type":"Question","name":"業務処理簿は手で書くしかないのでしょうか","acceptedAnswer":{"@type":"Answer","text":"税理士法では、委嘱者別に受託の年月日、業務の内容、顛末、報酬額を記載した業務処理簿を作成し、閉鎖後五年間保存することが求められます。申告書の提出や相談の記録がシステムに入っていれば、その記録から下書きを自動で起こせます。補記は人が行い、自動で起こした行と手入力の行を区別して残すと、後から経緯を確認できます。"}},{"@type":"Question","name":"預り金の管理はどう持つのが安全ですか","acceptedAnswer":{"@type":"Answer","text":"弁護士職務基本規程では、依頼者から預かった金銭を事務所の金銭と区別して保管し、委任の終了に際して清算することが定められています。システム上は、事件別の預り金残高と口座の実残高を照合できる形にし、残高がマイナスになる動きと、事件が終わった後も残っている預り金を一覧で出せるようにしておくのが実務的です。"}},{"@type":"Question","name":"電子帳簿保存法への対応は請求の仕組みに含められますか","acceptedAnswer":{"@type":"Answer","text":"電子でやり取りした請求書や領収書は、電子データのまま保存する必要があります。保存の際には改ざんを防ぐ措置と、取引年月日・取引金額・取引先で検索できる状態が求められます。請求の発行と資料の受け渡しを同じ台帳で扱えば、保存と検索の要件を日々の業務の流れの中で満たせます。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"士業の期限管理を、記憶と手帳から事務所の仕組みへ","item":"https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">士業の期限管理を、記憶と手帳から事務所の仕組みへ<br><em>担当者が替わっても止まらない進め方</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">期限は人の記憶に置かない<br><span class="em">期限管理</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・期限を落とす原因は注意力ではなく、期限が生まれる場所と管理する場所が別になっていることにある。順番としては台帳を先に作る。<br>・決算月・課税区分・納期の特例・受託業務の範囲の四つが決まれば、一年分の期限は計算で並べられる。手帳へ写す作業はそこで終わる。<br>・法定期限とは別に所内期限を併設する。法定期限しか持たない台帳は、資料待ちで止まったときに打つ手が残らない。<br>・業務処理簿、預り金の区別管理、インボイス制度、電子帳簿保存法。記録の義務は請求と進捗の記録から自動で起こすのが確実である。<br>・システムは税務判断や法律判断を代わりに行うものではない。判断する人が全体を一目で見られるよう、記録と期限と請求をそろえるのが役割になる。</p>
+</div>
+
+<h2>1. よくある状態：期限が担当者の頭の中にある</h2>
+<p>繁忙期の事務所でよく見かける光景があります。申告期限は担当者が覚えている。登記の期限は手帳に書いてある。補助金や助成金の締切は顧問先からのメールに埋もれている。所長が全体を確認するには、担当者に一人ずつ声をかけるしかありません。この状態でも、人数が少ないうちは回ります。覚えている人が全部見ているからです。問題が出るのは、職員が増えたときと、担当者が替わったときです。引き継ぎのたびに期限の棚卸しが必要になり、その棚卸し自体が記憶に頼るため、抜けたものは抜けたまま次の担当者へ渡ります。</p>
+<p>期限を落としたときの重さは業務によって違います。申告期限の超過は無申告加算税や延滞税の話になります。登記や各種申請の期限には、やり直しが効かないものがあります。顧問先への説明と信頼の回復にかかる時間を合わせると、一件の抜けが数か月の負担になります。だから多くの事務所は注意力で防ごうとします。朝礼で確認し、ホワイトボードに書き、二重チェックの担当を置く。それでも抜けるのは、注意力が足りないからではなく、<strong>期限の置き場所が決まっていない</strong>からです。</p>
+<ul>
+  <li>期限の一覧が担当者ごとに別の手帳とExcelに分かれている</li>
+  <li>誰がどこまで進めたかが、本人以外から見えない</li>
+  <li>資料待ちで止まった案件が、止まったまま埋もれる</li>
+  <li>期限が土日祝に当たったときの扱いが人によって違う</li>
+  <li>引き継ぎのたびに期限を一から棚卸ししている</li>
+</ul>
+
+<h2>2. なぜ抜けるのか。期限の置き場所の問題</h2>
+<p>期限は事務所の中で自然に生まれるものではありません。顧問先と契約した業務の範囲、決算月、課税区分、納期の特例の承認。この四つが決まった時点で、一年分の期限はほぼ確定しています。たとえば法人税の申告期限は事業年度終了の日の翌日から二か月以内と法人税法に定められており、決算月から計算できます。個人の所得税の確定申告は翌年三月十五日、個人の消費税は翌年三月三十一日です。源泉所得税は原則として支払った月の翌月十日で、納期の特例の承認を受けていれば年二回になります。つまり<strong>期限は契約情報から計算できる</strong>情報です。</p>
+<p>ところが実務では、計算できる期限を人が手で写しています。契約書は紙のファイル、決算月は会計ソフト、期限は手帳。情報の置き場所が三つに分かれているため、写し間違いと写し忘れが構造的に起きます。さらに、国税に関する期限が土日祝に当たる場合は翌開庁日となる扱いが国税通則法に定められています。この補正を各人の判断に任せると、同じ事務所の中に違う日付が並びます。どちらが正しいかを確認する作業が、また一つ増えます。</p>
+<p>もう一つの原因は、法定期限しか管理していないことです。法定期限は動かせません。しかし事務所が実際に動かなければならない日は、その手前にあります。資料を集め終える日、内容を確認する日、所長が最終確認する日。この<strong>所内期限</strong>が台帳に無いと、法定期限の前日になって初めて遅れが見えます。前日に見えた遅れは、もう巻き返せません。</p>
+<ul>
+  <li>期限のもとになる契約情報が、紙と会計ソフトに分かれている</li>
+  <li>計算できる期限を人が手で手帳へ写している</li>
+  <li>土日祝に当たったときの補正を各人が判断している</li>
+  <li>法定期限しか持たず、資料回収の遅れが直前まで見えない</li>
+</ul>
+
+<h2>3. 今のやり方のままで今週できること</h2>
+<p>システムを入れる前に、今のやり方のままでできることがあります。まず、期限の一覧を一枚にまとめます。顧問先名、業務の種類、法定期限、所内期限、担当者、現在の状況。この六列だけで十分です。Excelでもかまいませんが、一人一枚にはしません。<strong>事務所で一枚だけ持つ</strong>のが条件です。ここで大事なのは表の完成度ではなく、全員が同じ一枚を見ることです。二枚目ができた時点で、この手当ては効かなくなります。</p>
+<p>次に、所内期限の決め方を事務所の規則にします。法定期限の何営業日前を所内期限にするかを、業務の種類ごとに決めて表に書きます。担当者の感覚で決めると、繁忙期に差が出ます。あわせて、期限が土日祝に当たったときの扱いも一行で書いておきます。判断の余地をなくすことが目的です。規則が一枚あれば、新しく入った職員にも同じ基準で引き継げます。</p>
+<p>三つめは、資料回収の記録です。依頼した日、依頼した書類、届いた日を顧問先ごとに残します。メールの本文を探すのではなく、一覧の行として残すのが要点です。これだけで「言ったつもり」が消えます。顧問先側で止まっているのか事務所側で止まっているのかが、所長の目で判断できるようになります。催促の重複もなくなり、顧問先への連絡の質が上がります。</p>
+<ul>
+  <li>期限一覧は事務所で一枚だけ持ち、個人の手帳へ写さない</li>
+  <li>所内期限は業務ごとに「法定期限の何営業日前」を規則で固定する</li>
+  <li>資料は依頼日・依頼した書類・到着日を行として記録する</li>
+  <li>期限の状況は未着手・進行中・確認待ち・完了の四区分にそろえる</li>
+  <li>土日祝に当たったときの扱いを規則として一行で書き残す</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">士業・会計事務所の業務システム</div>
+  <div class="cta-card-title">士業・会計事務所向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/professional.html" class="cta-card-btn">士業・会計事務所の業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. それでも限界が来る三つの場面</h2>
+<p>一枚の表と規則で、しばらくは回ります。限界は三つの場面で来ます。一つめは顧問先が増えたときです。期限の行数が数百を超えると、人の目で残り日数を見る作業そのものが仕事になります。表を開いて並べ替えて、担当者に確認して、更新する。この時間が毎朝積み上がります。確認のための作業が増えるほど、本来の業務に使える時間が減っていきます。</p>
+<p>二つめは、記録の義務が重なってくる場面です。税理士法では、委嘱者別に受託の年月日、業務の内容、顛末、報酬額を記載した<strong>業務処理簿</strong>を作成し、閉鎖後五年間保存することが求められます。弁護士では、日本弁護士連合会の弁護士職務基本規程により、依頼者から預かった金銭を事務所の金銭と区別して保管し、委任の終了に際して清算することが定められています。請求の面ではインボイス制度の記載事項があり、電子でやり取りした請求書や領収書は電子帳簿保存法にしたがって電子データのまま保存する必要があります。これらを別々のファイルで管理すると、同じ事実を何度も手で書くことになります。</p>
+<p>三つめは、担当の交代と採算の話が同時に来る場面です。誰がどの顧問先に何時間かけているかが分からないと、料金の見直しも増員の判断も勘になります。工数を記録していない事務所では、負荷の偏りも不採算の顧問先も所長の体感でしか把握できません。体感で決めた増員は、繁忙期が明けてから効果を検証できません。</p>
+<ul>
+  <li>期限の行数が増え、残り日数の確認そのものが毎日の作業になる</li>
+  <li>業務処理簿・預り金・請求・電子保存の記録を別ファイルで二重入力している</li>
+  <li>工数が残っていないため、料金改定と増員の判断が勘になる</li>
+  <li>資格が必要な業務を誰が担当したかが、記録として残っていない</li>
+</ul>
+
+<h2>5. 仕組みにするなら、どこから着手するか</h2>
+<p>最初に作るのは期限ではなく台帳です。顧問先ごとに、契約した業務の範囲、決算月、課税区分、納期の特例の有無、担当職員を一か所に持ちます。ここが決まると、期限は計算の結果として出せるようになります。逆に台帳が無いまま期限管理だけを導入すると、期限を人が手で登録し続けることになり、<strong>手帳が画面に変わっただけ</strong>で終わります。導入がうまくいかない事務所は、たいていこの順番が逆になっています。</p>
+<p>次に、期限の自動生成と督促です。台帳の情報から一年分の期限を起こし、法定期限と所内期限を対で持たせます。残り日数に応じて担当者へ通知し、期日が近づけば所長にも同時に届く。超過したものは所長の画面に自動で上がる。通知の段数は、三十日前、十四日前、七日前、前日、超過のように決めておくと、受け取る側が慣れます。同じ期限で同じ通知を重ねて送らない仕組みも、最初に入れておきます。</p>
+<p>その後に、資料回収、報酬請求、工数の記録をつなげます。請求は顧問料、決算報酬、スポットの報酬、立替実費を同じ画面で集計し、インボイス制度の記載事項を満たす形で出します。源泉徴収の対象になる報酬と、印紙や登録免許税のような立替実費は区分して持ちます。業務処理簿は、申告書を提出した記録や相談の記録から自動で起票する形にすると、書き忘れが構造的に起きなくなります。自動で起こした行と手で補記した行を区別して残しておけば、後から経緯を確認できます。</p>
+<p>当社はこの順番で、顧問先台帳から期限、請求、工数までを一つにする業務システムを作っています。税務判断や法律判断そのものを機械に置き換えることはしません。判断するのは資格を持つ人であり、システムの役割は、判断する人が全体を一目で見られるよう記録と期限と請求をそろえることだと考えています。</p>
+<ul>
+  <li>顧問先台帳（業務範囲・決算月・課税区分・納期の特例・担当者）を先に作る</li>
+  <li>法定期限と所内期限を対で持ち、通知を段階化する</li>
+  <li>資料回収の依頼と到着を、同じ台帳の行として残す</li>
+  <li>請求はインボイス制度の記載事項を満たす形で出し、立替実費を区分する</li>
+  <li>業務処理簿は日々の業務の記録から自動で起票する</li>
+  <li>工数は顧問先別と職員別の両方で集計できる形にする</li>
+</ul>
+
+<h2>6. まとめ：期限は人ではなく台帳が覚える</h2>
+<p>期限を落とさない事務所は、注意深い人がいる事務所ではありません。期限が契約情報から自動で起き、所内期限が併設され、進み具合が全員に見えている事務所です。順番は、台帳、期限、督促、記録。この順を飛ばして通知だけを入れても、入力の手間が増えて終わります。逆に台帳がそろっていれば、通知や請求はその上に後から足せます。</p>
+<p>今日からできることは、期限一覧を事務所で一枚にすることと、所内期限の決め方を規則にすることです。この二つで足りなくなったときが、仕組みへ移す時期です。士業・会計事務所の業務システムについては、業種ページで顧問先台帳と期限管理の作り方をまとめています。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>期限管理はExcelでどこまでやれますか</summary><p>顧問先が数十件で担当者が数人までなら、一枚のExcelでも回ります。条件は、事務所で一枚しか持たないことと、法定期限と所内期限を両方の列で持つことです。行数が数百を超えて、並べ替えと確認が毎朝の作業になってきたら、期限が自動で起きる仕組みへ移す時期だと考えてよいと思います。</p></details>
+<details class="qa"><summary>法定期限はシステムが自動で判断してくれますか</summary><p>日付の計算は自動化できます。たとえば法人税の申告期限は事業年度終了の日の翌日から二か月以内と定められており、決算月から計算できます。国税の期限が土日祝に当たる場合に翌開庁日となる扱いも、規則として組み込めます。ただし課税区分や特例の適用そのものの判断は資格者が行う前提で、システムは計算と通知を受け持ちます。</p></details>
+<details class="qa"><summary>業務処理簿は手で書くしかないのでしょうか</summary><p>税理士法では、委嘱者別に受託の年月日、業務の内容、顛末、報酬額を記載した業務処理簿を作成し、閉鎖後五年間保存することが求められます。申告書の提出や相談の記録がシステムに入っていれば、その記録から下書きを自動で起こせます。補記は人が行い、自動で起こした行と手入力の行を区別して残すと、後から経緯を確認できます。</p></details>
+<details class="qa"><summary>預り金の管理はどう持つのが安全ですか</summary><p>弁護士職務基本規程では、依頼者から預かった金銭を事務所の金銭と区別して保管し、委任の終了に際して清算することが定められています。システム上は、事件別の預り金残高と口座の実残高を照合できる形にし、残高がマイナスになる動きと、事件が終わった後も残っている預り金を一覧で出せるようにしておくのが実務的です。</p></details>
+<details class="qa"><summary>電子帳簿保存法への対応は請求の仕組みに含められますか</summary><p>電子でやり取りした請求書や領収書は、電子データのまま保存する必要があります。保存の際には改ざんを防ぐ措置と、取引年月日・取引金額・取引先で検索できる状態が求められます。請求の発行と資料の受け渡しを同じ台帳で扱えば、保存と検索の要件を日々の業務の流れの中で満たせます。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">士業・会計事務所の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/professional.html#contact" class="cta-card-btn">士業・会計事務所の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-shigyo-kigen-kanri.html&text=%E5%A3%AB%E6%A5%AD%E3%81%AE%E6%9C%9F%E9%99%90%E7%AE%A1%E7%90%86%E3%82%92%E3%80%81%E8%A8%98%E6%86%B6%E3%81%A8%E6%89%8B%E5%B8%B3%E3%81%8B%E3%82%89%E4%BA%8B%E5%8B%99%E6%89%80%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%B8" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-shigyo-kigen-kanri.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-shigyo-kigen-kanri.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

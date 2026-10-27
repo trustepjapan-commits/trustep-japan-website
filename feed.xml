@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TRUSTEP JAPAN ブログ — 補助金・AI・経営の実務知見</title>
+    <link>https://trustep-japan.co.jp/blog.html</link>
+    <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
+    <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
+    <language>ja</language>
+    <lastBuildDate>Tue, 27 Oct 2026 09:00:00 +0900</lastBuildDate>
+    <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>原価率と人件費率は、月末まで待たなくていい</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</guid>
+      <description>飲食店・宿泊施設の原価率と人件費率が月末の締めまで分からないのはなぜか。原価率の計算式と在庫の数え方から原因をほどき、主要食材だけの週次棚卸や勤怠の日次確定など、今のやり方のままで週単位に切り替える手順を解説します。限界が来る場面と、仕組みにするときの順番もまとめました。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>配車がホワイトボードと記憶で回っている</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</guid>
+      <description>配車をホワイトボードと担当者の記憶で回している運送会社に向けて、属人化が起きる原因と、今のやり方のままで今日からできる整理を解説します。拘束時間が月末までわからない状態を当日に変える手順、改善基準告示の拘束時間と休息期間の考え方、システム化の着手順までを実務目線でまとめました。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>派遣の抵触日と稼働を、ひとつの画面に集める</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</guid>
+      <description>事業所単位と個人単位の抵触日、派遣元・派遣先管理台帳の記載事項を一つの画面に集める進め方をまとめました。記載漏れが起きる構造、契約前のチェック、意見聴取の逆算、勤怠から請求までのつなぎ方まで、派遣元の実務に沿って解説します。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>受発注のミスと在庫のズレをなくす進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-juhatchu-miss-nakusu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-juhatchu-miss-nakusu.html</guid>
+      <description>FAX・電話・メールが混在する受注は、受発注のミスと在庫のズレを生みやすい。原因は人の注意力ではなく、注文の入口が分かれ、在庫の数が台帳に戻らない業務の形にある。卸売・商社の現場で今日から使える受注の一本化手順と、在庫管理システムを入れる前に決めておくべき項目を順に整理する。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>手書きの介護記録を打ち直さない</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html</guid>
+      <description>手書きの介護記録を事務所でパソコンに打ち直す二重入力は、記録の形がそろっていないことから起きます。様式の統一、書く場所の一本化、加算の要件に対応した記録項目の整理という順番で、今の紙とExcelのままでも始められる進め方と、システム化する場合の最初の一歩を、施設長・管理者向けに整理しました。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>工事台帳がExcelのままだと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</guid>
+      <description>建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>紙の問診票と電話予約を見直す</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</guid>
+      <description>紙の問診票と電話予約を見直し、受付の待ち時間と転記の手間を減らす手順を整理しました。項目の棚卸しなど紙のままできる改善、要配慮個人情報としての扱い、医療情報システムの安全管理に関するガイドラインを踏まえたWeb化の順番まで。院長と事務長が読む実務記事です。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>生産管理をExcelとホワイトボードから卒業する</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html</guid>
+      <description>生産管理をExcelとホワイトボードで回している製造業向けに、限界が来る場面と、今日からできる改善、システム化の順番を実務目線で整理しました。製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方をまとめています。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>士業の期限管理を、記憶と手帳から事務所の仕組みへ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html</guid>
+      <description>申告・登記・申請の期限を担当者の記憶と手帳から事務所の仕組みへ移す手順を、士業・会計事務所の実務に沿ってまとめました。期限が抜ける原因の構造、今のやり方のままできる手当て、業務処理簿やインボイス、電子帳簿保存法との付き合い方、システムに移す順番まで解説します。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>点検報告書を、現場を出る前に終わらせる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</guid>
+      <description>点検報告書の作成と法定点検の記録を、事務所に戻らず現場で終わらせる進め方をまとめました。消防法の点検と報告、建築基準法第12条の報告、フロン排出抑制法の記録簿、特定自主検査の記録を、点検表と同じ流れで残す考え方と、システム化する順番を整理しています。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>通帳とExcelの突き合わせで終わる家賃管理を</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html</guid>
+      <description>通帳とExcelの突き合わせで終わっていた家賃の入金消込と滞納督促を、仕組みに変える手順をまとめました。振込名義のゆらぎを吸収する照合の考え方、消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで、今日から手を付けられる形で整理します。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>在庫数がシステムと合わなくなる原因</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html</guid>
+      <description>在庫数がシステムと現物で合わなくなるのには決まった原因がある。数え間違いや盗難だけではなく、記録されない物の動きと、実店舗とネット販売で在庫を別々に持つ構造が効いている。小売・ECの現場で原因を切り分ける手順と、在庫管理システムで店舗とネットの在庫を揃える順序を整理する。</description>
+      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDE（フォワード・デプロイド・エンジニア）とは？</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html</guid>
+      <description>FDE（フォワード・デプロイド・エンジニア）とは何かを、中小企業の経営者向けにわかりやすく解説。受託開発・コンサル・AI研修との違い、なぜ今FDEが注目されるのか、中小企業が次世代型FDEでシステムを最短1〜2週間でつくり、使いこなせるまで定着させる進め方と費用の考え方をまとめます。</description>
+      <pubDate>Mon, 26 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI研修・AIコンサルで社内が変わらない理由</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-26-ai-teichaku-shinai-riyu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-26-ai-teichaku-shinai-riyu.html</guid>
+      <description>AI研修やAIコンサルを受けたのに社内で何も変わらない、AIツールを入れたが定着しない——中小企業によくある原因を5つに整理し、「学ぶより、まずつくる」という発想で業務に合ったシステムを先につくり、社員が使いこなせるまで定着させる方法を解説します。</description>
+      <pubDate>Mon, 26 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業のシステム開発 費用相場と期間</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-26-system-kaihatsu-hiyou-souba.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-26-system-kaihatsu-hiyou-souba.html</guid>
+      <description>中小企業がシステム開発を外注するときの費用相場と期間の考え方を解説。見積もりが高くなる理由（人月×工程）、1,000万円規模の見積もりが出る仕組み、費用を大きく抑える進め方、単月契約・無料デモで失敗しない発注のポイントまでまとめます。</description>
+      <pubDate>Mon, 26 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>補助金の事業計画書の書き方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-21-hojokin-jigyo-keikakusho-kakikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-21-hojokin-jigyo-keikakusho-kakikata.html</guid>
+      <description>補助金の事業計画書の書き方を中小企業向けに解説。審査で伝わる基本構成、現状分析から課題・取組み・効果までを一本の筋でつなぐ方法、根拠のある数値計画の作り方、よくある不採択パターン、来年の公募に向けて年内に進める準備まで、認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Wed, 21 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の決算前にやること</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-19-kessan-mae-yarukoto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-19-kessan-mae-yarukoto.html</guid>
+      <description>中小企業が決算前にやることを解説。決算2〜3か月前に作る着地見込み（決算予測）の出し方、納税資金と賞与資金の準備、売掛金・在庫・未払いの点検、キャッシュを減らさない節税の考え方、金融機関に見られる決算書のポイントまで、経営を伴走支援する認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Mon, 19 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業のAI導入は業務の洗い出しから</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-16-ai-gyomu-tanaoroshi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-16-ai-gyomu-tanaoroshi.html</guid>
+      <description>中小企業のAI導入を業務の洗い出しから進める方法を解説。業務棚卸しシートの作り方、AIに任せやすい業務・任せにくい業務の見分け方、効果と手間で決める優先順位のつけ方、小さく試して広げる進め方、来期予算や補助金検討に間に合わせるスケジュールまで、AI導入を伴走支援する認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Fri, 16 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の経営計画書の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-14-keiei-keikaku-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-14-keiei-keikaku-tsukurikata.html</guid>
+      <description>中小企業の経営計画書の作り方を解説。来期の数値目標を決める5ステップ、売上・粗利・固定費から逆算する利益計画、行動計画への落とし込み方、金融機関の融資や補助金申請でも評価されやすい書き方、作って終わりにしない月次の見直し方まで、経営計画策定を伴走支援する認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Wed, 14 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の人事評価制度の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html</guid>
+      <description>中小企業の人事評価制度の作り方を解説。評価項目を絞ったシンプルな設計手順、等級・評価・報酬のつなげ方、評価者によるばらつきを防ぐ面談の進め方、下期評価や冬の賞与査定に向けたスケジュール、形骸化を防ぐ運用のコツまで、組織づくりを伴走支援する認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Tue, 13 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の営業KPIの決め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-09-eigyo-kpi-kimekata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-09-eigyo-kpi-kimekata.html</guid>
+      <description>中小企業の営業KPIの決め方を解説。下期の受注目標から商談数・提案数・行動量を逆算する手順、追うべき指標と追わなくてよい指標、週次の営業会議での回し方、KPIが形骸化する原因と対策まで、営業改革を伴走支援する認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>認定経営革新等支援機関（認定支援機関）とは？</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-07-nintei-shienkikan-katsuyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-07-nintei-shienkikan-katsuyou.html</guid>
+      <description>認定経営革新等支援機関（認定支援機関）とは何か、中小企業が補助金申請・経営改善計画・資金繰りでどう活用できるのかを解説。認定支援機関が関わる主な場面、選び方の5つのチェックポイント、丸投げで失敗しないための付き合い方まで、認定支援機関の立場からまとめます。</description>
+      <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の年末調整の進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-10-05-nenmatsu-chousei-junbi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-05-nenmatsu-chousei-junbi.html</guid>
+      <description>中小企業の年末調整を慌てず終わらせるための進め方を解説。10月から始める準備スケジュール、従業員から回収する申告書と添付書類、よくあるミスの防ぎ方、税制改正への備え、電子化・AI活用による担当者の負担軽減まで、認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Mon, 05 Oct 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の生成AI社内ガイドラインの作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-30-seisei-ai-guideline-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-30-seisei-ai-guideline-tsukurikata.html</guid>
+      <description>生成AIを社内で安全に使うための「社内ガイドライン」の作り方を解説。中小企業が最低限決めるべき利用ルールの項目、入力してはいけない情報の線引き、ツール選定と権限管理、出力チェックの手順、1枚で始めるひな形と社内への定着のさせ方まで、認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の予実管理の始め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-28-yojitsu-kanri-hajimekata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-28-yojitsu-kanri-hajimekata.html</guid>
+      <description>予算と実績を比べる「予実管理」を中小企業が無理なく始める方法を解説。下期の予算の立て方、Excelでつくる予実管理表の項目、差異分析の見方、月次決算を早める工夫、数字を行動に変える月次会議の回し方、生成AIの活用まで、認定経営革新等支援機関がまとめます。</description>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の営業新人育成の進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-26-eigyo-shinjin-ikusei-90days.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-26-eigyo-shinjin-ikusei-90days.html</guid>
+      <description>「営業の新人がなかなか一人前にならない」中小企業へ。育成が属人化する3つの原因、入社・配属から90日で立ち上げる段階別プラン、商談の型・ロープレ・振り返りの仕組み化、生成AIと助成金の活用まで、営業の立ち上がり期間を短縮する進め方を解説します。</description>
+      <pubDate>Sat, 26 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>最低賃金の引き上げ、中小企業はどう対応する？</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-26-saitei-chingin-hikiage-taiou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-26-saitei-chingin-hikiage-taiou.html</guid>
+      <description>最低賃金の改定で人件費が上がる中小企業へ。自社が下回っていないかの確認手順（月給者の時間額換算・算入しない手当）、パート・アルバイトの賃金表の見直し、価格転嫁と生産性向上で吸収する方法、使える助成金・税制の考え方を認定経営革新等支援機関が解説します。</description>
+      <pubDate>Sat, 26 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>補助金は採択されてからが本番</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html</guid>
+      <description>採択通知が届いた中小企業へ。補助金は採択＝入金ではありません。交付決定前の発注がNGな理由、事業実施中に残すべき証憑、実績報告でつまずく典型パターン、入金までのつなぎ資金まで、認定経営革新等支援機関が実務の流れを解説します。</description>
+      <pubDate>Fri, 18 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>リピート率で売上は変わる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-09-customer-success-nyumon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-09-customer-success-nyumon.html</guid>
+      <description>「売って終わり」になりがちな中小企業へ。買った後のフォロー（カスタマーサクセス）を仕組みにすると、リピートと紹介が増え売上が安定します。維持・拡大が効率的な理由と、まず始める3つのことを解説します。</description>
+      <pubDate>Wed, 09 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>事業承継の準備、いつから？後継者問題と使える支援制度</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-08-jigyo-shokei-junbi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-08-jigyo-shokei-junbi.html</guid>
+      <description>「まだ先でいい」と後回しにしがちな事業承継。準備には5〜10年かかることも。親族・従業員・第三者（M&amp;A）の3パターン、早めに整理すべき後継者育成・株式・税金、事業承継税制の特例など使える支援制度を解説します。</description>
+      <pubDate>Tue, 08 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>値上げ・価格転嫁の進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-06-neage-kakaku-tenka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-06-neage-kakaku-tenka.html</guid>
+      <description>コスト高で値上げしたいが言い出せない中小企業へ。価格転嫁は「お願い」ではなく「根拠の提示」。コスト上昇の見える化、取引先の優先順位づけ、国の後押しまで、取引先に納得してもらう進め方を解説します。</description>
+      <pubDate>Sun, 06 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>人が採れない・辞めるを変える</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-05-saiyo-teichaku-joseikin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-05-saiyo-teichaku-joseikin.html</guid>
+      <description>人手不足に悩む中小企業へ。応募が増える求人票の書き方、早期離職を防ぐ入社後90日の受け入れ設計、そして育成に使える人材開発支援助成金の活用まで、採用・定着・育成を一体で改善する方法を解説します。</description>
+      <pubDate>Sat, 05 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業のDX、何から始める？失敗しない5ステップ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-03-chusho-dx-5step.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-03-chusho-dx-5step.html</guid>
+      <description>「DXが大事なのは分かるが何から始めれば」に答える、中小企業のための失敗しない5ステップ。課題を1つ絞る→現状を書き出す→小さく試す→定着→横展開の順で、ツール導入を目的化させない進め方を解説します。</description>
+      <pubDate>Thu, 03 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>資金繰りが不安なときにまず作る「資金繰り表」の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</guid>
+      <description>「黒字なのに月末が不安」を解消する資金繰り表の作り方。入金・出金・残高の3ブロックで向こう3〜6ヶ月を見通し、資金不足を先回りする方法と、見落としがちな出金、金融機関対応まで認定支援機関が解説。</description>
+      <pubDate>Tue, 01 Sep 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>電子帳簿保存法（電帳法）対応チェック</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-28-denshi-chobo-hozon-check.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-28-denshi-chobo-hozon-check.html</guid>
+      <description>メールやWebで受け取った請求書・領収書の電子保存が必要な電子帳簿保存法。改ざん防止と検索できる状態の2条件、中小企業が最低限やることのチェックリスト、仕組み化のコツをわかりやすく解説します。</description>
+      <pubDate>Fri, 28 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>決算書の読み方 超入門</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-25-kessansho-yomikata-nyumon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-25-kessansho-yomikata-nyumon.html</guid>
+      <description>「決算書が読めない」経営者へ。損益計算書（PL）・貸借対照表（BS）・キャッシュフロー（CF）の3つを、専門知識ゼロでもわかるように解説。黒字なのにお金がない理由や、金融機関との交渉が有利になる読み方まで。</description>
+      <pubDate>Tue, 25 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ChatGPTとClaude、結局どっち？中小企業のための生成AI使い分けガイド</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-21-chatgpt-claude-tsukaiwake.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-21-chatgpt-claude-tsukaiwake.html</guid>
+      <description>「ChatGPTとClaude、どっちを使えばいい？」に中小企業の現場目線で回答。長文要約・文章はClaude、画像生成・連携はChatGPTなど、目的別の使い分けと、成果を左右する業務への組み込み方を解説します。</description>
+      <pubDate>Fri, 21 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>インボイス制度 実務総まとめ2026</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-18-invoice-jitsumu-matome.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-18-invoice-jitsumu-matome.html</guid>
+      <description>インボイス制度で迷いやすい実務を総まとめ。適格請求書の記載事項、税率ごとの端数処理、免税事業者との取引と経過措置、発行・保存の仕組み化までを認定経営革新等支援機関がわかりやすく解説します。</description>
+      <pubDate>Tue, 18 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の生成AI活用 実例と始め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html</guid>
+      <description>「生成AIを使いたいが何から始めればいいか分からない」中小企業の経営者へ。実際に成果が出ている業務効率化の実例7選と、失敗しない導入ステップ、社内定着のコツを実務目線で解説。</description>
+      <pubDate>Thu, 13 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>【2026年秋・最新】今から間に合う補助金・助成金 締切カレンダー</title>
+      <link>https://trustep-japan.co.jp/blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html</guid>
+      <description>2026年後半（秋〜冬）に中小企業が狙うべき補助金・助成金の締切スケジュールと、採択率を上げる事前準備を認定経営革新等支援機関が解説。今から動けば間に合う制度を厳選。</description>
+      <pubDate>Thu, 06 Aug 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>経理・バックオフィスのAI自動化</title>
+      <link>https://trustep-japan.co.jp/blog/2026-07-23-keiri-backoffice-ai-jidouka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-07-23-keiri-backoffice-ai-jidouka.html</guid>
+      <description>請求書・経費精算・問い合わせ対応に追われる経理・総務へ。AI・自動化で定型作業を減らし、少人数でも回る仕組みの作り方を「何から始めるか」の視点で解説。インボイス・電帳法対応も。</description>
+      <pubDate>Thu, 23 Jul 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>事業継続力強化計画（BCP）とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-07-09-jigyo-keizoku-ryoku-bcp.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-07-09-jigyo-keizoku-ryoku-bcp.html</guid>
+      <description>災害・システム障害など、事業を止めかねないリスクへの備えが事業継続力強化計画（BCP）。国の認定で補助金の加点や税制・金融の優遇につながる仕組みと、無理なく作る手順を認定経営革新等支援機関が解説。</description>
+      <pubDate>Thu, 09 Jul 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業のムダをなくすAI活用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-06-25-eigyo-ai-katsuyou-muda.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-06-25-eigyo-ai-katsuyou-muda.html</guid>
+      <description>見積作成・商談準備・追客に追われる営業現場へ。生成AIで「作業」を効率化し、お客様と向き合う時間を増やす実践法を、商談準備・見積・追客の3場面で解説。属人化した勝ちパターンを型にする方法も。</description>
+      <pubDate>Thu, 25 Jun 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>【2026年度】賃上げ促進税制の活用ガイド</title>
+      <link>https://trustep-japan.co.jp/blog/2026-06-11-chingin-sokushin-zeisei-guide.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-06-11-chingin-sokushin-zeisei-guide.html</guid>
+      <description>賃上げをしたいが原資が心配な中小企業へ。給与を前年より増やすと増加額の一定割合を税額控除できる賃上げ促進税制の仕組み・要件・実務を認定経営革新等支援機関が解説。補助金の加点にもなります。</description>
+      <pubDate>Thu, 11 Jun 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業のAI人材育成 完全ロードマップ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-30-ai-jinzai-ikusei-roadmap.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-30-ai-jinzai-ikusei-roadmap.html</guid>
+      <description>AI人材を「採用するか、育成するか」で迷う中小企業の経営者・人事担当者へ。AI人材定義、社内育成のロードマップ、採用の代替手段、定着までの仕組みを実務観点で完全解説。</description>
+      <pubDate>Sat, 30 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>議事録自動化の決定版</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-26-gijiroku-jidouka-claude.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-26-gijiroku-jidouka-claude.html</guid>
+      <description>会議が多くて議事録作成に追われていませんか。Claudeを使った議事録自動化で月20時間を取り戻すための具体的ワークフロー、おすすめツール組み合わせ、社内展開の進め方を実例ベースで解説。</description>
+      <pubDate>Tue, 26 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社外取締役・顧問の活用ガイド</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-23-shagai-torishimariyaku-katsuyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-23-shagai-torishimariyaku-katsuyou.html</guid>
+      <description>社外取締役・顧問契約は、中小企業の経営者にとって</description>
+      <pubDate>Sat, 23 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>生成AIを活用した経営改善計画の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html</guid>
+      <description>早期経営改善計画の策定に生成AI（Claude等）を活用する方法を完全解説。資金繰り表・損益シミュレーション・金融機関向け資料作成を効率化し、策定プロセスを半分に短縮する実践手順を紹介。</description>
+      <pubDate>Wed, 20 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業生産性を2倍にするSFA活用5原則</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-19-sfa-katsuyou-5gensoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-19-sfa-katsuyou-5gensoku.html</guid>
+      <description>SFA（営業支援システム）を導入したのに使われない・成果が出ない——。中小企業がSFAで営業生産性を2倍にするための活用5原則と、Salesforce/HubSpot等の選定軸、定着のコツを次世代型営業コンサルが解説。</description>
+      <pubDate>Tue, 19 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>【2026年後半】中小企業が狙うべき補助金・助成金カレンダー</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-18-hojokin-calendar-2026-latter.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-18-hojokin-calendar-2026-latter.html</guid>
+      <description>2026年後半（7月〜12月）に申請可能な主要補助金・助成金のスケジュールを一覧で解説。事業再構築補助金、ものづくり補助金、IT導入補助金、小規模持続化補助金、人材開発支援助成金の申請時期・補助率・採択のコツを紹介。</description>
+      <pubDate>Mon, 18 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>小規模事業者持続化補助金 2026最新活用法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-15-jizokuka-hojokin-2026.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-15-jizokuka-hojokin-2026.html</guid>
+      <description>小規模事業者持続化補助金（一般型・創業型・成長型）の対象・補助率・上限250万円の使い方を完全解説。採択率を高める事業計画書のテンプレート構成と、商工会・商工会議所との連携ポイントを認定支援機関が指南。</description>
+      <pubDate>Fri, 15 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の新規事業開発</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-14-zero-to-one-framework.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-14-zero-to-one-framework.html</guid>
+      <description>中小企業の新規事業は70%が失敗する。失敗確率を下げる「0→1」フレームワーク（アイデア検証→MVP→収益化）と、伴走型支援の活用法を実務観点で解説。よくある失敗パターンと回避策も紹介。</description>
+      <pubDate>Thu, 14 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業のためのClaudeプロンプト設計5原則</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-12-claude-prompt-5gensoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-12-claude-prompt-5gensoku.html</guid>
+      <description>生成AI Claudeを中小企業の業務で活用するためのプロンプト設計5原則と、議事録要約・提案書ドラフト・調査リサーチ等で明日から使える実務テンプレートを、研修現場の知見からまとめました。</description>
+      <pubDate>Tue, 12 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>神奈川県「生産性向上促進事業費補助金」完全ガイド</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-08-kanagawa-seisansei-koujou-hojokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-08-kanagawa-seisansei-koujou-hojokin.html</guid>
+      <description>神奈川県の生産性向上促進事業費補助金について、対象事業者・補助率・公募スケジュール・対象経費・採択を引き寄せる事業計画書の作成ポイントを認定経営革新等支援機関が完全解説。</description>
+      <pubDate>Fri, 08 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>デジタル化・AI導入補助金 2026最新</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-05-degital-ai-dounyu-hojokin-2026.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-05-degital-ai-dounyu-hojokin-2026.html</guid>
+      <description>2026年度版IT導入補助金（デジタル化・AI導入支援）の通常枠・インボイス枠・セキュリティ対策推進枠の違い、対象ITツール、補助率、申請のコツ、導入後に成果を出すための運用設計まで一気通貫で解説。</description>
+      <pubDate>Tue, 05 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>マル経融資の全貌</title>
+      <link>https://trustep-japan.co.jp/blog/2026-05-02-maru-kei-yushi-guide.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-05-02-maru-kei-yushi-guide.html</guid>
+      <description>商工会議所のマル経融資（小規模事業者経営改善資金）について、最大2,000万円・無担保・無保証人・低金利の条件と、申請要件・経営指導の流れ・採択を引き寄せる経営計画書の作り方を実務目線で解説。</description>
+      <pubDate>Sat, 02 May 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>東京都「経営力強化に向けた創意工夫チャレンジ促進事業」3コース完全解説</title>
+      <link>https://trustep-japan.co.jp/blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html</guid>
+      <description>東京都『経営力強化に向けた創意工夫チャレンジ促進事業』の小規模・中規模・大規模3コースを徹底比較。対象経費・補助率・採択ポイントを中小企業の経営者向けに認定支援機関がわかりやすく解説します。</description>
+      <pubDate>Wed, 29 Apr 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>人材開発支援助成金 2026 完全ガイド</title>
+      <link>https://trustep-japan.co.jp/blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html</guid>
+      <description>2026年版・人材開発支援助成金（事業展開等リスキリング支援コース）の対象・助成率・申請手順を中小企業の経営者向けに完全解説。1名あたり経費助成311,000円カバーで実質負担89,000円・負担率22%まで圧縮するスキームを詳述。</description>
+      <pubDate>Tue, 28 Apr 2026 09:00:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

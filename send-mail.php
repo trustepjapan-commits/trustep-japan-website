@@ -1,5 +1,22 @@
 <?php
-// TRUSTEP JAPAN - Contact Form Mail Handler
+/**
+ * ============================================================================
+ *  TRUSTEP JAPAN - Contact Form Mail Handler  (send-mail.php)
+ * ----------------------------------------------------------------------------
+ *  本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+ *  Generated with SoloptiLinkAI (c) SoloptiLink
+ *  著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+ *  当社のテンプレート等に相当する部分の権利は当社に留保されます。
+ * ----------------------------------------------------------------------------
+ *  v2.0 (2026-10-27)
+ *   - スパム判定を「点数式」に変更。日本企業からの正規の問い合わせが
+ *     社名のアルファベット表記だけで落ちていた誤判定を解消。
+ *   - 業種 / 都道府県 / 流入ページ / 参照元 を受け取り、通知メールに記載。
+ *     件名に業種を入れ、どのページから来た問い合わせか一目で分かるようにした。
+ *   - 問い合わせの記録を contact-log.csv に残す（メール不達時の保険）。
+ * ============================================================================
+ */
+
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
@@ -15,97 +32,156 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Honeypot check
+// ---------------------------------------------------------------------------
+// ハニーポット（人には見えない欄。埋まっていれば機械）
+// ---------------------------------------------------------------------------
 if (!empty($_POST['_honey'])) {
     echo json_encode(['success' => true]);
     exit;
 }
 
-// === スパムフィルター v1.0 ===
-$spamCompany = isset($_POST['company']) ? trim($_POST['company']) : '';
-$spamName    = isset($_POST['name'])    ? trim($_POST['name'])    : '';
-$spamPhone   = isset($_POST['phone'])   ? trim($_POST['phone'])   : '';
-$spamMsg     = '';
-foreach ($_POST as $v) { if (is_string($v)) $spamMsg .= $v . ' '; }
-
-$isSpam = false;
-
-// 1. 会社名に日本語が含まれない → スパム
-if (!preg_match('/[\x{3000}-\x{9FFF}\x{30A0}-\x{30FF}\x{3040}-\x{309F}]/u', $spamCompany)) {
-    $isSpam = true;
+// ---------------------------------------------------------------------------
+// 入力の取り出し
+// ---------------------------------------------------------------------------
+function tj_post($key) {
+    return isset($_POST[$key]) ? trim((string)$_POST[$key]) : '';
 }
 
-// 2. 名前に日本語が含まれない → スパム
-if (!preg_match('/[\x{3000}-\x{9FFF}\x{30A0}-\x{30FF}\x{3040}-\x{309F}]/u', $spamName)) {
-    $isSpam = true;
+$company    = tj_post('company');
+$name       = tj_post('name');
+$email      = tj_post('email');
+$phone      = tj_post('phone');
+$topic      = tj_post('topic');
+$message    = tj_post('message');
+$budget     = tj_post('budget');
+$industry   = tj_post('industry');
+$prefecture = tj_post('prefecture');
+$timing     = tj_post('timing');
+$page       = tj_post('page');
+$referrer   = tj_post('referrer');
+$source     = tj_post('source');
+
+$clientIP = $_SERVER['REMOTE_ADDR'] ?? '';
+
+// ===========================================================================
+//  スパムフィルター v2.0（点数式）
+//  ---------------------------------------------------------------------------
+//  方針: 1つの条件で即スパムにしない。社名がアルファベットだけの日本企業
+//        （例: 社名が英字のみのメーカー・IT企業）を落とさないため、
+//        「日本語がどこにも無い」ことを主要な判断材料にする。
+//        合計 4 点以上をスパムとみなす。
+// ===========================================================================
+$allText = '';
+foreach ($_POST as $k => $v) {
+    if ($k === '_honey') continue;
+    if (is_string($v)) $allText .= $v . ' ';
 }
 
-// 3. 電話番号が日本形式でない → スパム
-if (!empty($spamPhone)) {
-    $telClean = preg_replace('/[\s\-\(\)]/', '', $spamPhone);
+/** 日本語（ひらがな・カタカナ・漢字）を含むか */
+function tj_has_ja($s) {
+    return (bool)preg_match('/[\x{3040}-\x{309F}\x{30A0}-\x{30FF}\x{4E00}-\x{9FFF}]/u', $s);
+}
+
+$score  = 0;
+$why    = [];
+
+// (1) 本文・社名・氏名のどこにも日本語が無い → 海外からの機械送信の可能性が高い
+if (!tj_has_ja($company . $name . $message)) {
+    $score += 4; $why[] = 'no-japanese-anywhere';
+}
+
+// (2) 氏名に日本語が無い（社名や本文に日本語があれば単独では落とさない）
+if (!tj_has_ja($name)) {
+    $score += 1; $why[] = 'name-not-ja';
+}
+
+// (3) キリル文字・アラビア文字・ベトナム語等の特殊字を含む
+if (preg_match('/[\x{0400}-\x{04FF}\x{0600}-\x{06FF}\x{1E00}-\x{1EFF}]/u', $allText)) {
+    $score += 4; $why[] = 'foreign-script';
+}
+
+// (4) 電話番号が日本の形式でない（入力があるときだけ見る）
+if ($phone !== '') {
+    $telClean = preg_replace('/[\s\-\(\)]/', '', $phone);
     if (!preg_match('/^(0\d{9,10}|\+?81\d{9,10})$/', $telClean)) {
-        $isSpam = true;
+        $score += 2; $why[] = 'phone-not-jp';
     }
 }
 
-// 4. キリル文字・アラビア文字・特殊外国語を含む → スパム
-if (preg_match('/[\x{0400}-\x{04FF}\x{0600}-\x{06FF}\x{1E00}-\x{1EFF}]/u', $spamMsg)) {
-    $isSpam = true;
+// (5) 本文にURLが3つ以上 → 宣伝目的の投稿
+if (preg_match_all('#https?://#i', $message) >= 3) {
+    $score += 4; $why[] = 'too-many-urls';
 }
 
-// 5. ダミー会社名ブラックリスト
-$dummyNames = ['google','test','facebook','amazon','apple','microsoft','yahoo','asdf','sample','example','twitter'];
-if (in_array(strtolower(trim($spamCompany)), $dummyNames)) {
-    $isSpam = true;
+// (6) ダミー社名
+$dummyNames = ['google','test','facebook','amazon','apple','microsoft','yahoo','asdf','sample','example','twitter','seo','marketing'];
+if (in_array(mb_strtolower($company), $dummyNames, true)) {
+    $score += 4; $why[] = 'dummy-company';
 }
 
-// 6. IPブラックリスト
+// (7) 既知の迷惑IP
 $blockedIPs = ['80.94.95.202'];
-$clientIP = $_SERVER['REMOTE_ADDR'] ?? '';
-if (in_array($clientIP, $blockedIPs)) {
-    $isSpam = true;
+if (in_array($clientIP, $blockedIPs, true)) {
+    $score += 4; $why[] = 'blocked-ip';
 }
 
-// 7. 同一IPから1分以内の連続送信
+// (8) 同一IPから10秒以内の連続送信
+//     ※ 単独では弾かない（+3）。会社の共有回線やモバイル回線は複数のお客様が
+//        同じIPになるため、これだけで正規の問い合わせを落とさないようにする。
+//        日本語が無い等の別の兆候と重なったときだけスパムになる。
 $rlFile = sys_get_temp_dir() . '/tj_rl_' . md5($clientIP) . '.txt';
-if (file_exists($rlFile) && (time() - (int)file_get_contents($rlFile)) < 60) {
-    $isSpam = true;
+if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
+    $score += 3; $why[] = 'rate-limit';
 }
-file_put_contents($rlFile, time());
+@file_put_contents($rlFile, time());
 
-// スパムならログだけ残して終了（ボットにはバレないように成功を返す）
-if ($isSpam) {
-    error_log("[SPAM] ip={$clientIP} company={$spamCompany} name={$spamName} phone={$spamPhone}");
-    echo json_encode(['success' => true]);
-    exit;
+// 養成講座の申込は、法人のご担当者ではなく個人の方が使う。
+// お名前も会社名もローマ字で書く方が実際にいるため、「日本語が無い」だけを理由に
+// 捨てると、本物の受講希望者を黙って失う。捨てる代わりに件名へ【要確認】を付けて必ず届ける。
+// ただし、明らかな機械送信（キリル文字等・URL大量・ダミー社名・既知の迷惑IP）は従来どおり捨てる。
+$softTopics  = ['fde-academy'];
+$strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
+$flagForReview = false;
+
+if ($score >= 4) {
+    if (in_array($topic, $softTopics, true) && !$strongSpam) {
+        // 捨てずに通す。担当者が目で見て判断できるよう印だけ付ける。
+        $flagForReview = true;
+        error_log('[SPAM-REVIEW score=' . $score . ' ' . implode(',', $why) . "] topic={$topic} ip={$clientIP} company={$company} name={$name}");
+    } else {
+        error_log('[SPAM score=' . $score . ' ' . implode(',', $why) . "] ip={$clientIP} company={$company} name={$name} phone={$phone}");
+        // 機械に気づかせないため成功を返す
+        echo json_encode(['success' => true]);
+        exit;
+    }
 }
-// === スパムフィルター ここまで ===
+// =========================== スパムフィルター ここまで =====================
 
-// Required fields
-$company = isset($_POST['company']) ? trim($_POST['company']) : '';
-$name    = isset($_POST['name'])    ? trim($_POST['name'])    : '';
-$email   = isset($_POST['email'])   ? trim($_POST['email'])   : '';
-$phone   = isset($_POST['phone'])   ? trim($_POST['phone'])   : '';
-$topic   = isset($_POST['topic'])   ? trim($_POST['topic'])   : '';
-$message = isset($_POST['message']) ? trim($_POST['message']) : '';
-$budget  = isset($_POST['budget'])  ? trim($_POST['budget'])  : '';
-
-if ($company === '' || $name === '' || $email === '' || $message === '') {
+// ---------------------------------------------------------------------------
+// 必須項目（会社名・氏名・本文は必須。連絡先はメールまたは電話のいずれか）
+// ---------------------------------------------------------------------------
+if ($company === '' || $name === '' || $message === '' || ($email === '' && $phone === '')) {
     echo json_encode(['success' => false, 'message' => 'Required fields missing']);
     exit;
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode(['success' => false, 'message' => 'Invalid email']);
     exit;
 }
 
-// Topic mapping
+// ---------------------------------------------------------------------------
+// ラベル変換
+// ---------------------------------------------------------------------------
 $topics = [
     'advisory'         => '顧問・社外取締役コンサルティング',
     'ai-talent'        => '人材育成 × AI',
     'ai-training'      => '法人向け AI 研修',
     'trust-forge'      => 'TRUST FORGE（AIシステム開発）',
+    'fde'              => '次世代型FDE（常駐型エンジニアチーム）',
+    'fde-academy'      => '次世代型FDE養成講座（受講・無料説明会のお申し込み）',
+    'system-dev'       => '業務システム開発のご相談',
+    'industry'         => '業種別ページからのご相談',
     'top-seller'       => 'Top Seller Advance（営業改革）',
     'mitasu'           => 'ミタス・コンサル（補助金活用）',
     'claude'           => 'Claude Training Program',
@@ -113,70 +189,140 @@ $topics = [
     'early-management' => '早期経営改善計画策定支援',
     'other'            => 'その他・複合的なご相談',
 ];
-$topicLabel = isset($topics[$topic]) ? $topics[$topic] : $topic;
+$topicLabel = isset($topics[$topic]) ? $topics[$topic] : ($topic !== '' ? $topic : 'ご相談');
 
-// Budget mapping
 $budgets = [
     'under-100' => '100万円未満',
     '100-300'   => '100〜300万円',
     '300-500'   => '300〜500万円',
     '500-1000'  => '500〜1,000万円',
     'over-1000' => '1,000万円以上',
+    'undecided' => '未定・相談したい',
 ];
-$budgetLabel = isset($budgets[$budget]) ? $budgets[$budget] : '未定／不明';
+$budgetLabel = isset($budgets[$budget]) ? $budgets[$budget] : ($budget !== '' ? $budget : '未定／不明');
 
-// Build email
+$timings = [
+    'asap'      => 'できるだけ早く',
+    '1-3m'      => '1〜3ヶ月以内',
+    '3-6m'      => '3〜6ヶ月以内',
+    'research'  => 'まずは情報収集',
+];
+$timingLabel = isset($timings[$timing]) ? $timings[$timing] : ($timing !== '' ? $timing : '未入力');
+
+// ---------------------------------------------------------------------------
+// 通知メールの組み立て
+// ---------------------------------------------------------------------------
 $to = 'info@trustep-japan.co.jp';
-$subject = '【TRUSTEP JAPAN】お問い合わせがありました - ' . $company;
+
+// 件名に業種と都道府県を入れる（受信箱で優先順位を判断できるように）
+$subjectParts = ['【TRUSTEP JAPAN】お問い合わせ'];
+if ($industry !== '')   { $subjectParts[] = $industry; }
+if ($prefecture !== '') { $subjectParts[] = $prefecture; }
+$subjectParts[] = $company;
+$subject = implode(' / ', $subjectParts);
+if ($flagForReview) {
+    // 従来なら捨てていた申込。捨てずに届けたうえで、件名で見分けられるようにする。
+    $subject = '【要確認】' . $subject;
+}
 
 $body  = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
 $body .= "  TRUSTEP JAPAN お問い合わせフォーム\n";
 $body .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-$body .= "【会社名】 " . $company . "\n";
-$body .= "【お名前】 " . $name . "\n";
-$body .= "【メール】 " . $email . "\n";
-$body .= "【電話番号】 " . ($phone ?: '未入力') . "\n";
-$body .= "【ご相談内容】 " . $topicLabel . "\n";
-$body .= "【想定予算】 " . $budgetLabel . "\n\n";
-$body .= "【具体的なご相談内容】\n";
-$body .= $message . "\n\n";
+if ($flagForReview) {
+    $body .= "※このお申し込みは、お名前・会社名・本文のいずれにも日本語が含まれていません。\n";
+    $body .= "　以前はこの条件で自動的に破棄していましたが、受講希望者を取りこぼさないため届けています。\n";
+    $body .= "　内容をご覧のうえ、迷惑メールであれば破棄してください。\n\n";
+}
+$body .= "【会社名】　　　" . $company . "\n";
+$body .= "【お名前】　　　" . $name . "\n";
+$body .= "【メール】　　　" . ($email ?: '未入力') . "\n";
+$body .= "【電話番号】　　" . ($phone ?: '未入力') . "\n";
+$body .= "【都道府県】　　" . ($prefecture ?: '未入力') . "\n";
+$body .= "【業種】　　　　" . ($industry ?: '未入力') . "\n";
+$body .= "【ご相談区分】　" . $topicLabel . "\n";
+$body .= "【想定予算】　　" . $budgetLabel . "\n";
+$body .= "【ご希望時期】　" . $timingLabel . "\n\n";
+$body .= "────────────────────────────\n";
+$body .= "【ご相談内容】\n";
+$body .= $message . "\n";
+$body .= "────────────────────────────\n\n";
+$body .= "■ 流入情報（どこから来た問い合わせか）\n";
+$body .= "  送信ページ : " . ($page ?: '未取得') . "\n";
+$body .= "  参照元　　 : " . ($referrer ?: '未取得') . "\n";
+$body .= "  フォーム　 : " . ($source ?: '未指定') . "\n\n";
 $body .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
 $body .= "送信日時: " . date('Y-m-d H:i:s') . "\n";
-$body .= "送信元IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'unknown') . "\n";
+$body .= "送信元IP: " . ($clientIP ?: 'unknown') . "\n";
 
 $headers  = "From: TRUSTEP JAPAN <noreply@trustep-japan.co.jp>\r\n";
-$headers .= "Reply-To: " . $name . " <" . $email . ">\r\n";
+if ($email !== '') {
+    $headers .= "Reply-To: " . mb_encode_mimeheader($name) . " <" . $email . ">\r\n";
+}
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-$headers .= "X-Mailer: TRUSTEP-JAPAN-ContactForm\r\n";
+$headers .= "X-Mailer: TRUSTEP-JAPAN-ContactForm/2.0\r\n";
 
+// ---------------------------------------------------------------------------
+// 記録を残す（メールが届かなかった場合でも問い合わせを失わないための保険）
+// ---------------------------------------------------------------------------
+$logFile = __DIR__ . '/contact-log.csv';
+$isNew   = !file_exists($logFile);
+if ($fh = @fopen($logFile, 'a')) {
+    if ($isNew) {
+        @fwrite($fh, "\xEF\xBB\xBF"); // Excelで開いたときに文字化けしないように
+        @fputcsv($fh, ['送信日時','会社名','お名前','メール','電話','都道府県','業種','相談区分','予算','希望時期','送信ページ','参照元','本文']);
+    }
+    @fputcsv($fh, [
+        date('Y-m-d H:i:s'), $company, $name, $email, $phone, $prefecture,
+        $industry, $topicLabel, $budgetLabel, $timingLabel, $page, $referrer,
+        preg_replace('/\s+/u', ' ', $message)
+    ]);
+    @fclose($fh);
+    @chmod($logFile, 0600);
+}
+
+// ---------------------------------------------------------------------------
+// 送信
+// ---------------------------------------------------------------------------
 $result = mb_send_mail($to, $subject, $body, $headers);
 
 if ($result) {
-    // Auto-reply to customer
-    $replySubject = '【TRUSTEP JAPAN】お問い合わせありがとうございます';
-    $replyBody  = $name . " 様\n\n";
-    $replyBody .= "この度はTRUSTEP JAPANにお問い合わせいただき、\n";
-    $replyBody .= "誠にありがとうございます。\n\n";
-    $replyBody .= "以下の内容でお問い合わせを受け付けました。\n";
-    $replyBody .= "原則1営業日以内にご返信いたします。\n\n";
-    $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $replyBody .= "【ご相談内容】 " . $topicLabel . "\n";
-    $replyBody .= "【具体的なご相談内容】\n" . $message . "\n";
-    $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-    $replyBody .= "お急ぎの場合は下記までお電話ください。\n";
-    $replyBody .= "TEL: 03-6869-5250（平日 9:00-18:00）\n\n";
-    $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $replyBody .= "TRUSTEP JAPAN株式会社\n";
-    $replyBody .= "〒102-0074 東京都千代田区九段南 1-5-6 りそな九段ビル 5F\n";
-    $replyBody .= "TEL: 03-6869-5250 / FAX: 03-4216-7051\n";
-    $replyBody .= "https://trustep-japan.co.jp/\n";
+    // お客様への受付確認メール（メールアドレスの入力があるときだけ）
+    if ($email !== '') {
+        $replySubject = '【TRUSTEP JAPAN】お問い合わせありがとうございます';
+        $replyBody  = $name . " 様\n\n";
+        $replyBody .= "この度はTRUSTEP JAPANにお問い合わせいただき、\n";
+        $replyBody .= "誠にありがとうございます。\n\n";
+        $replyBody .= "以下の内容でお問い合わせを受け付けました。\n";
+        $replyBody .= "担当者より原則1営業日以内にご返信いたします。\n\n";
+        $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+        if ($industry !== '')   { $replyBody .= "【業種】　　　" . $industry . "\n"; }
+        if ($prefecture !== '') { $replyBody .= "【都道府県】　" . $prefecture . "\n"; }
+        $replyBody .= "【ご相談区分】" . $topicLabel . "\n";
+        $replyBody .= "【ご相談内容】\n" . $message . "\n";
+        $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
+        $replyBody .= "■ このあとの流れ\n";
+        $replyBody .= "  1. 30分のオンライン相談で、御社の業務を伺います\n";
+        $replyBody .= "  2. 次回のお打ち合わせで、御社専用のデモ画面をお見せします\n";
+        $replyBody .= "  3. 費用と効果をご確認のうえ、ご発注をご判断ください\n\n";
+        $replyBody .= "※ ご相談・お見積り・デモのご提示まで費用はかかりません。\n";
+        $replyBody .= "※ 全国オンラインで対応しております。\n\n";
+        $replyBody .= "お急ぎの場合は下記までお電話ください。\n";
+        $replyBody .= "TEL: 03-6869-5250（平日 9:00-18:00）\n\n";
+        $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
+        $replyBody .= "TRUSTEP JAPAN株式会社\n";
+        $replyBody .= "〒102-0074 東京都千代田区九段南 1-5-6 りそな九段ビル 5F\n";
+        $replyBody .= "TEL: 03-6869-5250 / FAX: 03-4216-7051\n";
+        $replyBody .= "https://trustep-japan.co.jp/\n";
 
-    $replyHeaders  = "From: TRUSTEP JAPAN <noreply@trustep-japan.co.jp>\r\n";
-    $replyHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        $replyHeaders  = "From: TRUSTEP JAPAN <noreply@trustep-japan.co.jp>\r\n";
+        $replyHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        $replyHeaders .= "X-Mailer: TRUSTEP-JAPAN-ContactForm/2.0\r\n";
 
-    mb_send_mail($email, $replySubject, $replyBody, $replyHeaders);
+        mb_send_mail($email, $replySubject, $replyBody, $replyHeaders);
+    }
 
     echo json_encode(['success' => true]);
 } else {
+    error_log("[MAIL-FAIL] company={$company} email={$email} ip={$clientIP}");
     echo json_encode(['success' => false, 'message' => 'Mail send failed']);
 }

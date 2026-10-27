@@ -146,6 +146,9 @@ body{padding-top:2.5rem}
   .faq-question{font-size:.9rem}
 }
 </style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 
@@ -274,7 +277,11 @@ body{padding-top:2.5rem}
   <span class="badge">月5社限定｜無料相談受付中</span>
   <h2 class="section-title">お問い合わせ</h2>
   <p class="form-remaining">今月の残り枠: あと3社</p>
-  <form class="form-wrap" action="https://trustep-japan.co.jp/contact.html" method="POST" id="contactForm">
+  <div id="formSuccess" style="display:none;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.4);border-radius:12px;padding:28px;text-align:center;">
+    <p style="font-size:20px;font-weight:bold;margin:0 0 8px;">✓ お問い合わせを受け付けました</p>
+    <p style="margin:0;">1営業日以内に担当者よりご連絡いたします。<br>お急ぎの場合は <a href="tel:0368695250" style="font-weight:bold;">📞 03-6869-5250</a> までどうぞ。</p>
+  </div>
+  <form class="form-wrap" action="send-mail.php" method="POST" id="contactForm">
     <input type="hidden" name="utm_source" id="utm_source" value="">
     <input type="hidden" name="utm_medium" id="utm_medium" value="">
     <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
@@ -311,22 +318,20 @@ body{padding-top:2.5rem}
     // 1. フォーム表示時間を記録（3秒以内の送信はボット）
     document.getElementById('_formtime').value = Date.now();
 
-    document.getElementById('contactForm').addEventListener('submit', function(e){
+    document.getElementById('contactForm').addEventListener('submit', async function(e){
+      e.preventDefault();
       var errs = [];
+      var form = this;
 
       // 2. ハニーポットチェック（人間は見えないフィールドに入力しない）
-      if(document.getElementById('website_url').value){
-        e.preventDefault(); return;
-      }
+      if(document.getElementById('website_url').value){ return; }
 
       // 3. 送信速度チェック（3秒以内はボット）
       var elapsed = Date.now() - parseInt(document.getElementById('_formtime').value);
-      if(elapsed < 3000){
-        e.preventDefault(); return;
-      }
+      if(elapsed < 3000){ return; }
 
       // 4. 日本語チェック（会社名に日本語が含まれるか）
-      var company = this.company.value;
+      var company = form.company.value;
       var hasJapanese = /[぀-ゟ゠-ヿ一-鿿]/.test(company);
       var looksLikeCompany = /株式会社|有限会社|合同会社|合資会社|合名会社/.test(company);
       if(!hasJapanese && !looksLikeCompany){
@@ -334,28 +339,50 @@ body{padding-top:2.5rem}
       }
 
       // 5. 名前に日本語チェック
-      var nameVal = this.name.value;
+      var nameVal = form.name.value;
       var nameJp = /[぀-ゟ゠-ヿ一-鿿]/.test(nameVal);
-      if(!nameJp){
-        errs.push('お名前は日本語でご入力ください');
-      }
+      if(!nameJp){ errs.push('お名前は日本語でご入力ください'); }
 
       // 6. 電話番号フォーマット（日本の番号: 0始まり or +81）
-      var tel = this.tel.value.replace(/[\s\-\(\)]/g,'');
+      var tel = form.tel.value.replace(/[\s\-\(\)]/g,'');
       if(!/^(0\d{9,10}|\+?81\d{9,10})$/.test(tel)){
-        errs.push('日本国内の電話番号をご入力ください（例: 03-0000-0000）');
+        errs.push('日本国内の電話番号をご入力ください（例: 03-1234-5678）');
       }
 
       // 7. メッセージにキリル文字・アラビア文字チェック
-      var msg = (this.message.value || '') + company + nameVal;
-      if(/[Ѐ-ӿ؀-ۿ]/.test(msg)){
-        errs.push('日本語でご入力ください');
-      }
+      var msg = (form.message.value || '') + company + nameVal;
+      if(/[Ѐ-ӿ؀-ۿ]/.test(msg)){ errs.push('日本語でご入力ください'); }
 
       if(errs.length > 0){
-        e.preventDefault();
         document.getElementById('spamError').style.display = 'block';
         document.getElementById('spamError').textContent = errs[0];
+        return;
+      }
+      document.getElementById('spamError').style.display = 'none';
+
+      // サーバー送信（send-mail.php）
+      var btn = form.querySelector('button[type="submit"]');
+      var orig = btn ? btn.textContent : '';
+      if(btn){ btn.disabled = true; btn.textContent = '送信中…'; }
+      try {
+        var fd = new FormData();
+        fd.append('company', company);
+        fd.append('name', nameVal);
+        fd.append('phone', form.tel.value);
+        fd.append('email', form.email.value);
+        fd.append('topic', 'early-management');
+        fd.append('message', (form.message.value || '') || 'DM経由・早期経営改善計画の無料相談を希望します。');
+        var res = await fetch('send-mail.php', { method:'POST', body: fd });
+        var data = await res.json();
+        if(data && data.success){
+          form.style.display = 'none';
+          var s = document.getElementById('formSuccess');
+          s.style.display = 'block';
+          s.scrollIntoView({behavior:'smooth', block:'center'});
+        } else { throw new Error('send failed'); }
+      } catch(err){
+        if(btn){ btn.disabled = false; btn.textContent = orig; }
+        alert('送信に失敗しました。恐れ入りますが、お電話（03-6869-5250）でもご相談を承ります。');
       }
     });
   })();

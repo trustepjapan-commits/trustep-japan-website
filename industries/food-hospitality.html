@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>飲食・宿泊業の業務システム開発｜原価・予約・衛生記録｜TRUSTEP JAPAN</title>
+    <meta name="description" content="飲食店・ホテル・旅館の原価管理、食材在庫、シフト、予約と客室稼働、HACCP衛生記録、アレルゲン表示までを一つにする自社専用システムを開発します。POSや予約サイトとの連携、月額制・最短2週間の第一弾に対応。TRUSTEP JAPAN" />
+    <meta name="keywords" content="飲食店 原価管理 システム 開発,ホテル 予約管理 自社システム,旅館 PMS 開発,飲食店 シフト管理 システム,食材 在庫管理 システム 飲食,HACCP 記録 システム,アレルゲン管理 システム,多店舗 売上集計 システム,OTA 在庫連携 システム,飲食店 業務システム 受託開発,宿泊施設 業務システム 開発,客室稼働率 管理 システム" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://trustep-japan.co.jp/industries/food-hospitality.html" />
+    <meta name="theme-color" content="#1a2f5e" />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M20 14 L44 14 L44 22 L36 22 L36 50 L28 50 L28 22 L20 22 Z' fill='%23e8c76a'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
+    <meta property="og:title" content="飲食・宿泊業の業務システム開発｜原価・予約・衛生記録｜TRUSTEP JAPAN" />
+    <meta property="og:description" content="飲食店・ホテル・旅館の原価管理、食材在庫、シフト、予約と客室稼働、HACCP衛生記録、アレルゲン表示までを一つにする自社専用システムを開発します。POSや予約サイトとの連携、月額制・最短2週間の第一弾に対応。TRUSTEP JAPAN" />
+    <meta property="og:url" content="https://trustep-japan.co.jp/industries/food-hospitality.html" />
+    <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/industry.css" />
+
+    <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
+         動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
+    <script>document.documentElement.className += ' js-rv';</script>
+
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"飲食・宿泊向け 業務システム開発","serviceType":"業務システム開発・受託開発","description":"飲食店・ホテル・旅館の原価管理、食材在庫、シフト、予約と客室稼働、HACCP衛生記録、アレルゲン表示までを一つにする自社専用システムを開発します。POSや予約サイトとの連携、月額制・最短2週間の第一弾に対応。TRUSTEP JAPAN","provider":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}},"areaServed":{"@type":"Country","name":"日本"},"audience":{"@type":"BusinessAudience","name":"飲食・宿泊"},"url":"https://trustep-japan.co.jp/industries/food-hospitality.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"費用はどれくらいかかりますか。","acceptedAnswer":{"@type":"Answer","text":"月額制は月30万円からで、保守と改修を含みます。一括の受託開発にも対応します。まずは原価管理だけ、廃棄記録だけ、といった範囲を区切った第一弾なら最短2週間で納品できます。使いながら範囲を広げる進め方が、店舗業務では行き違いが少ないと考えています。"}},{"@type":"Question","name":"繁忙期でも進められますか。営業は止めたくありません。","acceptedAnswer":{"@type":"Answer","text":"打ち合わせはアイドルタイムや閉店後に合わせます。現場での確認はピークを外し、入力の練習は手の空く曜日に行います。第一弾を小さく出して一店舗だけで試し、問題がなければ他店へ広げる形にすれば、営業を止めずに進められます。"}},{"@type":"Question","name":"いま使っているPOSや予約サイトと連携できますか。","acceptedAnswer":{"@type":"Answer","text":"POSの売上データはCSVの取り込み、またはAPIが公開されていればAPI連携で取り込みます。予約サイトやサイトコントローラーについても、どの項目が取り出せるかを事前に確認してから設計します。連携できない項目は手入力の画面を用意し、二重入力が増えない置き方にします。"}},{"@type":"Question","name":"パートやアルバイトでも使えますか。","acceptedAnswer":{"@type":"Answer","text":"入力画面は一画面一目的にし、選択と数字入力だけで終わる形にします。スマホで写真を撮って送るだけの記録も作れます。権限を分けるので、原価や人件費はスタッフ側に表示しません。導入前に実際のスタッフに触っていただき、迷った場所を直してから本番にします。"}},{"@type":"Question","name":"複数店舗や、旅館の料飲部門もまとめられますか。","acceptedAnswer":{"@type":"Answer","text":"店舗ごとにメニューや仕入先が違っても、同じ台帳の上で分けて持てます。本部では店舗横断の日次売上と原価率を並べて見られます。旅館の館内レストランや宴会も、客室の予約と同じ画面から食事の人数とアレルギー申告をつなげられます。民泊として届け出た施設の提供日数の管理も設計に含められます。"}},{"@type":"Question","name":"衛生記録やアレルゲンの管理は、本当に法令に沿いますか。","acceptedAnswer":{"@type":"Answer","text":"食品衛生法で求められる衛生管理計画と実施記録について、記録する項目と保存の仕組みをシステムで受け止めます。ただし計画の内容そのものは施設ごとの判断が必要です。当社は保健所の指導や業界団体の手引きに沿った形へ落とす作業をご一緒し、判断が分かれる部分は専門家の確認を前提に進めます。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"業種から探す","item":"https://trustep-japan.co.jp/industries/"},{"@type":"ListItem","position":3,"name":"飲食・宿泊","item":"https://trustep-japan.co.jp/industries/food-hospitality.html"}]}]</script>
+  </head>
+  <body class="tj-ind">
+    <!-- ヘッダー -->
+    <header class="tj-head">
+      <div class="tj-head-in">
+        <a class="tj-logo" href="/">
+          <span class="mk">T</span>
+          <span>TRUSTEP JAPAN<br /><small style="font-weight:500;font-size:10.5px;color:#61707f;">業務システム開発</small></span>
+        </a>
+        <nav class="tj-head-nav">
+          <a href="/industries/">業種から探す</a>
+          <a href="/fde-lp.html">エンジニアチーム</a>
+          <a href="/trust-forge-lp.html">小さく始める</a>
+          <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
+          <a class="tj-head-cta" href="#contact" data-tj-jump>無料で相談する</a>
+        </nav>
+      </div>
+    </header>
+    <!-- パンくず -->
+    <nav class="tj-crumb" aria-label="現在の位置">
+      <ol><li><a href="/">ホーム</a></li><li><a href="/industries/">業種から探す</a></li><li aria-current="page">飲食・宿泊</li></ol>
+    </nav>
+    <!-- ヒーロー -->
+    <section class="tj-hero">
+      <div class="tj-wrap tj-hero-in">
+        <div>
+          <p class="tj-hero-badge"><i>🍽️</i> 飲食・宿泊向け 業務システム開発</p>
+          <h1>原価率も人件費率も、締めてから気づく</h1>
+          <p class="tj-hero-sub">仕込みの量は長年の勘、シフトはLINEのやり取り、原価はExcelに月末まとめ入力。日報は店舗ごとに紙で集めて本部で打ち直す。飲食店と宿泊施設の裏側は、いまも人の記憶と手書きで回っています。</p>
+          <ul class="tj-hero-points">
+            <li>社内にシステム開発のプロのエンジニアがいます。外部への丸投げはしません</li>
+            <li>飲食・宿泊の業務を伺い、何を作るべきかを一緒に整理します</li>
+            <li>発注前に、御社専用のデモ画面でご確認いただけます</li>
+            <li>全国どこからでもオンラインでご相談いただけます</li>
+          </ul>
+          <div class="tj-hero-cta">
+            <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>30分の無料相談を申し込む →</a>
+            <a class="tj-btn tj-btn--ghost" href="#systems">作れるものを見る</a>
+          </div>
+          <p class="tj-hero-note">ご相談・お見積り・デモ画面のご提示まで費用はかかりません。その場でのご契約はお願いしません。</p>
+        </div>
+        <div>
+        <div class="tj-trust">
+          <div><b>200件以上</b><span>システム開発実績</span></div>
+          <div><b>400社以上</b><span>経営支援実績</span></div>
+          <div><b>全国対応</b><span>オンラインで完結</span></div>
+          <div><b>最短2週間</b><span>第一弾の納品まで</span></div>
+        </div>
+
+          <div style="margin-top:16px;padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);">
+            <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#e8c76a;">こんな状態からのご相談で構いません</p>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;color:rgba(234,240,248,.82);line-height:2;">
+              <li>何をシステムにすべきか分からない</li>
+              <li>見積を取ったが高すぎて踏み切れない</li>
+              <li>市販のソフトを試したが業務に合わなかった</li>
+              <li>担当者しか分からない作業が残っている</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 困りごと -->
+    <section class="tj-sec" id="pains">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Pain</p>
+        <h2 class="tj-h2">飲食・宿泊で、よく伺う困りごと</h2>
+        <p class="tj-lead">どれか1つでも当てはまれば、お話を伺う価値があります。すべてを一度に解決する必要はありません。</p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card tj-pain tj-rv">
+            <h3>原価率が月末までわからない</h3>
+            <p>レシピの分量と仕入単価を突き合わせないと、一品ごとの粗利が出ません。仕入値が上がっても気づくのは試算表を見たとき。値付けの判断が、いつも一か月遅れになります。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>棚卸が深夜の作業になる</h3>
+            <p>冷蔵庫と倉庫を手書きの用紙で数え、翌日Excelに打ち直す。発注は担当者の記憶頼りで、同じ食材が二重に届くこともあれば、切らして買いに走ることもあります。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>廃棄の記録が残らない</h3>
+            <p>期限切れ、仕込み過多、提供ミス。捨てた理由ごとに数えている店は少なく、「今日は多かった」で終わります。どのメニューで、どの曜日に余るのかが見えません。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>シフト作成に毎週半日かかる</h3>
+            <p>希望はLINEとノートで集まり、店長が紙に書き写して組みます。忙しい日に人が足りず、暇な日に人が余る。人件費率は給与計算が終わってから判明します。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>客室と予約サイトの在庫がずれる</h3>
+            <p>複数の予約サイトと電話予約を別々に管理していると、売り止めの反映が遅れて同じ部屋が二重に埋まります。確認の電話とお詫びの連絡に、支配人の時間が取られます。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>衛生記録とアレルゲン確認が紙</h3>
+            <p>冷蔵庫の温度や加熱の記録はバインダー、アレルゲンは手書きの一覧。問い合わせや保健所の確認のたびに探し回り、担当者が替わると書式まで変わってしまいます。</p>
+          </div>
+        </div>
+        <div class="tj-midcta">
+          <p>当てはまるものがありましたか？<small>どこから手を付けるべきかの整理だけでも、30分で形になります。</small></p>
+          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>無料で相談する →</a>
+        </div>
+      </div>
+    </section>
+    <!-- 作れるもの -->
+    <section class="tj-sec tj-sec--soft" id="systems">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">What We Build</p>
+        <h2 class="tj-h2">飲食・宿泊向けに、こういうものを作っています</h2>
+        <p class="tj-lead">
+          市販のソフトに業務を合わせるのではなく、いまの業務の流れに合わせて作ります。
+          下記はご相談の多いものです。この中から1つだけ選んで小さく始めることもできます。
+        </p>
+        <div class="tj-grid tj-grid--2">
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">原価</span>
+            <h3>メニュー原価・粗利の管理</h3>
+            <p>レシピに食材と分量を登録し、仕入単価を入れると一品ごとの原価と粗利が出ます。仕入値が変わった食材を使っているメニューを一覧で示すので、値付けの見直し対象を絞れます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">在庫</span>
+            <h3>発注・在庫・棚卸</h3>
+            <p>食材ごとに在庫数と発注点を持ち、割れたものを発注候補に並べます。棚卸はスマホで数を入れるだけ。期限が近いものを先に表示し、その日の使い切り指示に回せます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">廃棄</span>
+            <h3>廃棄（food loss）の記録</h3>
+            <p>捨てた食材を品目・数量・理由（期限切れ、仕込み過多、提供ミスなど）で記録します。スマホから写真付きで数秒。どのメニューと曜日に余りが出るのかを、後から追えます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">仕込み</span>
+            <h3>来客数の予測と仕込み指示</h3>
+            <p>過去の同じ曜日、天候、近隣の催事から時間帯別の来客数の目安を出し、仕込み量の下書きを作ります。店長が手で直せる下書きなので、長年の勘と並べて使えます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">シフト</span>
+            <h3>シフト作成と人件費率</h3>
+            <p>希望シフトはスタッフがスマホから提出。ポジション別の必要人数と突き合わせ、過不足を色で示します。労働基準法で求められる労働日数と労働時間の記録も同じ台帳に残ります。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">日報</span>
+            <h3>複数店舗の日次売上集計</h3>
+            <p>各店の売上、客数、客単価、原価率を当日分として一画面に並べます。POSのCSV取り込みやAPI連携で入力はほぼ自動になり、本部での打ち直しをなくせます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">予約</span>
+            <h3>予約・席・客室の一元管理</h3>
+            <p>電話、自社サイト、予約サイトからの予約を一つの台帳に集め、席と客室の空きを同じ画面で押さえます。売り止めは各サイトへ反映。客室稼働率と平均単価も日次で出ます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">衛生</span>
+            <h3>衛生記録とアレルゲン表示</h3>
+            <p>温度や加熱の確認をスマホの入力フォームで記録し、日付順に保存します。食材ごとのアレルゲン情報からメニューの含有一覧を自動で組み、お客様へのご案内にそのまま使えます。</p>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#61707f;margin:22px 0 0;">
+          ここに挙げていない業務でもご相談いただけます。「作りたいもの」ではなく「困っていること」から伺います。
+        </p>
+      </div>
+    </section>
+    <!-- 変化 -->
+    <section class="tj-sec" id="change">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">Before / After</p>
+        <h2 class="tj-h2">業務の手順が、こう変わります</h2>
+        <p class="tj-lead">
+          削減できる時間は会社ごとに違うため、数字での保証はいたしません。
+          代わりに、手順そのものがどう変わるかをお示しします。
+        </p>
+        <div class="tj-change">
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>月末に伝票を集めて原価をExcelに入力</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>仕入を登録した時点で原価率が画面に出る</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>棚卸は紙に書いて翌日Excelに打ち直す</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>冷蔵庫の前でスマホに数を入れて終わる</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>シフト希望はLINEとノートで集める</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>スタッフが提出し、過不足が色で出る</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>予約サイトごとに在庫を手で直す</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>一つの台帳を直せば各サイトへ反映する</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 進め方 -->
+    <section class="tj-sec tj-sec--soft" id="flow">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Process</p>
+        <h2 class="tj-h2">飲食・宿泊だからこそ、ここを確かめます</h2>
+        <p class="tj-lead">どの業種でも同じ質問をするのではなく、飲食・宿泊で後から問題になりやすい点を先に確かめます。</p>
+        <div class="tj-step">
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">01</div>
+            <div>
+              <h3>営業時間の外で話す</h3>
+              <p>打ち合わせはアイドルタイムか閉店後に合わせます。現場に入って仕込みと締め作業の手順を見せていただき、どの紙とExcelが実際に使われているかを一つずつ確認します。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">02</div>
+            <div>
+              <h3>原価の数え方を現状に合わせる</h3>
+              <p>歩留まりの見方、まかないの扱い、仕入単価の採り方は店ごとに違います。いまの数え方を聞き取り、同じ答えが出るところから作ります。先に計算式を決めつけません。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">03</div>
+            <div>
+              <h3>POSと予約サイトの出口を確認</h3>
+              <p>お使いのPOSや予約サイトから、CSVやAPIで何が取り出せるかを先に確かめます。取り出せない項目は手入力の画面を用意し、二重入力が増えない置き方に寄せます。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">04</div>
+            <div>
+              <h3>パートが触る画面から決める</h3>
+              <p>入力する人の多くは専任ではありません。廃棄記録や温度記録は一画面一目的にし、選ぶだけで終わる形にします。研修なしで使えるかを現場で試してから広げます。</p>
+            </div>
+          </div>
+        </div>
+        <div class="tj-midcta">
+          <p>この確認は、無料相談の30分の中で行います<small>お手元に資料をご用意いただく必要はありません。</small></p>
+          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>日程を相談する →</a>
+        </div>
+      </div>
+    </section>
+    <!-- 法令・制度 -->
+    <section class="tj-sec tj-sec--dark" id="law">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Compliance</p>
+        <h2 class="tj-h2">飲食・宿泊の制度を、はじめから設計に入れます</h2>
+        <p class="tj-lead">
+          あとから「その記録は残せない」と分かると作り直しになります。
+          飲食・宿泊に関わる制度は、設計のはじめに確認します。
+        </p>
+        <div class="tj-grid tj-grid--2">
+          <div class="tj-law tj-rv">
+            <h3>食品衛生法（HACCPに沿った衛生管理）</h3>
+            <p>原則すべての食品等事業者に、危害要因を踏まえた衛生管理計画の作成と、実施した記録の作成・保存が求められます。温度確認や加熱の記録を、入力フォームと日付順の保存で受け止めます。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>食品表示法（アレルゲン表示）</h3>
+            <p>容器包装された加工食品には特定原材料の表示が義務づけられており、弁当やテイクアウト商品を扱う場合に関わります。食材マスタにアレルゲンを持たせ、レシピから含有一覧を自動で組みます。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>旅館業法（宿泊者名簿）</h3>
+            <p>旅館業の営業者は宿泊者名簿を備え、氏名・住所・連絡先を記載して3年間保存する義務があります。国内に住所のない外国人は国籍と旅券番号の記載が必要です。チェックイン画面の項目をこれに合わせます。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>インボイス制度と軽減税率</h3>
+            <p>適格請求書発行事業者は、登録番号と税率ごとに区分した消費税額などを記した書類を交付します。飲食店等は適格簡易請求書でも足ります。店内飲食と持ち帰りの税率区分は、注文の時点で判定します。</p>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(232,238,247,.5);margin:22px 0 0;line-height:1.9;">
+          ※ 記載内容は本ページ作成時点の制度をもとにしています。制度の詳細や個別の適用の判断については、所管の官公庁または専門家にご確認ください。
+          当社は制度に適合した記録・集計のしくみをお作りしますが、申請や届出の代理、法令上の判断そのものは行いません。
+        </p>
+      </div>
+    </section>
+    <!-- 開発体制 -->
+    <section class="tj-sec" id="team">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Our Team</p>
+        <h2 class="tj-h2">社内に、システム開発のプロのエンジニアがいます。</h2>
+        <p class="tj-lead">
+          外部の会社に丸投げして中継ぎをするのではなく、要件の整理から設計・開発・納品後の改修まで、
+          当社のエンジニアが直接担当します。経営コンサルティングと営業コンサルティングを本業としてきた会社なので、
+          「何をつくるか」を業務の側から一緒に考えられます。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">01</span>
+            <h3>受託開発の経験を積んだエンジニアが担当します</h3>
+            <p>業務システムの受託開発を本職としてきたエンジニアが、設計から実装まで責任を持ちます。見積のための形だけの打ち合わせで終わりません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">02</span>
+            <h3>業務のわかる人間が、要件を言葉にします</h3>
+            <p>「何をシステムにすべきか分からない」状態からのご相談で構いません。現場の業務を伺い、こちらで要件の形に整えます。要件定義書をご用意いただく必要はありません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">03</span>
+            <h3>発注前に、動く画面でご確認いただけます</h3>
+            <p>ご相談のあと、御社専用のデモ画面をお見せします。図や文章ではなく実際に触れる形でご確認いただいてから、ご発注をご判断ください。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">04</span>
+            <h3>安全の備えは、はじめから入っています</h3>
+            <p>通信と保存の暗号化、役割ごとの権限分離、操作の記録（監査ログ）は追加費用なしの標準装備です。社外に出せないデータを扱う前提で設計します。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">05</span>
+            <h3>納品して終わりにしません</h3>
+            <p>使い始めてから出てくる「ここを直したい」に、月額のサポートで対応し続けます。作ったものを御社だけで回せる状態まで引き上げます。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">06</span>
+            <h3>認定経営革新等支援機関です</h3>
+            <p>補助金を使った進め方のご相談にも対応できます。システムの話と資金の話を別々の会社に相談する必要がありません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 全国対応 -->
+    <section class="tj-sec tj-sec--tint">
+      <div class="tj-wrap">
+        <div class="tj-nation">
+          <div>
+            <p class="tj-eyebrow">Nationwide</p>
+            <h2 class="tj-h2">飲食・宿泊なら、全国どこの会社でもご相談いただけます。</h2>
+            <p class="tj-lead" style="margin-bottom:22px;">
+              ヒアリングから画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。
+              東京の会社だから、という理由でお断りすることはありません。
+              現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。
+            </p>
+            <ul class="tj-hero-points" style="color:#16202e;">
+              <li style="color:#16202e;">オンライン会議とメールだけで、ご相談から納品まで進みます</li>
+              <li style="color:#16202e;">初回の30分相談は無料。まだ考えが固まっていない段階でも構いません</li>
+              <li style="color:#16202e;">ご返信は原則1営業日以内。遠方のお客様をお待たせしません</li>
+            </ul>
+            <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>この業種の相談をする →</a>
+          </div>
+          <div>
+            <p style="font-size:12.5px;font-weight:700;color:#61707f;margin:0 0 12px;">対応エリア（全47都道府県）</p>
+            <div class="tj-pref-cloud">
+              <span>北海道</span>
+              <span>青森</span>
+              <span>岩手</span>
+              <span>宮城</span>
+              <span>秋田</span>
+              <span>山形</span>
+              <span>福島</span>
+              <span>茨城</span>
+              <span>栃木</span>
+              <span>群馬</span>
+              <span>埼玉</span>
+              <span>千葉</span>
+              <span>東京</span>
+              <span>神奈川</span>
+              <span>新潟</span>
+              <span>富山</span>
+              <span>石川</span>
+              <span>福井</span>
+              <span>山梨</span>
+              <span>長野</span>
+              <span>岐阜</span>
+              <span>静岡</span>
+              <span>愛知</span>
+              <span>三重</span>
+              <span>滋賀</span>
+              <span>京都</span>
+              <span>大阪</span>
+              <span>兵庫</span>
+              <span>奈良</span>
+              <span>和歌山</span>
+              <span>鳥取</span>
+              <span>島根</span>
+              <span>岡山</span>
+              <span>広島</span>
+              <span>山口</span>
+              <span>徳島</span>
+              <span>香川</span>
+              <span>愛媛</span>
+              <span>高知</span>
+              <span>福岡</span>
+              <span>佐賀</span>
+              <span>長崎</span>
+              <span>熊本</span>
+              <span>大分</span>
+              <span>宮崎</span>
+              <span>鹿児島</span>
+              <span>沖縄</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 料金 -->
+    <section class="tj-sec tj-sec--soft" id="price">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Price</p>
+        <h2 class="tj-h2">まず小さく試す。合うと分かってから、広げる。</h2>
+        <p class="tj-lead">
+          いきなり全社分を作る必要はありません。いま一番重い業務を1つ選んで作り、効果を確かめてから広げる進め方をおすすめしています。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">PLAN 01</span>
+            <h3>小さく始める<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">10万円台〜</span></h3>
+            <p>現場で本当に必要な機能だけに絞って、第一弾を最短2週間でお納めします。「効果が出るか分からないものに数百万円は出せない」という段階に向いています。</p>
+            <p style="margin-top:12px;"><a href="/trust-forge-lp.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">TRUST FORGE の詳細 →</a></p>
+          </div>
+          <div class="tj-card" style="border-color:#b8963e;box-shadow:0 10px 34px rgba(184,150,62,.16);">
+            <span class="tj-card-no">PLAN 02</span>
+            <h3>月額で専属チームがつく<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">月30万円</span></h3>
+            <p>単月契約です。初期費用はかかりません。合わないと感じた月で解約いただけます。作りたいものが複数あり、順に相談しながら進めたい会社に向いています。</p>
+            <p style="margin-top:12px;"><a href="/fde-lp.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">次世代型FDE の詳細 →</a></p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">PLAN 03</span>
+            <h3>一括でお引き受け<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">個別見積</span></h3>
+            <p>基幹システムの入れ替えなど、規模の大きいご依頼は一括の受託開発でお引き受けします。補助金を使った進め方もあわせてご提案できます。</p>
+            <p style="margin-top:12px;"><a href="/mitasu-consul.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">補助金の活用について →</a></p>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#9aa7b4;margin:22px 0 0;line-height:1.9;">
+          ※ 金額はいずれも税別です。ご依頼の規模・内容により変動します。ご相談・お見積り・デモ画面のご提示まで費用はかかりません。
+        </p>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section class="tj-sec" id="faq">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">FAQ</p>
+        <h2 class="tj-h2">よくあるご質問</h2>
+        <div class="tj-faq">
+          <details>
+            <summary>費用はどれくらいかかりますか。</summary>
+            <div class="tj-faq-a">月額制は月30万円からで、保守と改修を含みます。一括の受託開発にも対応します。まずは原価管理だけ、廃棄記録だけ、といった範囲を区切った第一弾なら最短2週間で納品できます。使いながら範囲を広げる進め方が、店舗業務では行き違いが少ないと考えています。</div>
+          </details>
+          <details>
+            <summary>繁忙期でも進められますか。営業は止めたくありません。</summary>
+            <div class="tj-faq-a">打ち合わせはアイドルタイムや閉店後に合わせます。現場での確認はピークを外し、入力の練習は手の空く曜日に行います。第一弾を小さく出して一店舗だけで試し、問題がなければ他店へ広げる形にすれば、営業を止めずに進められます。</div>
+          </details>
+          <details>
+            <summary>いま使っているPOSや予約サイトと連携できますか。</summary>
+            <div class="tj-faq-a">POSの売上データはCSVの取り込み、またはAPIが公開されていればAPI連携で取り込みます。予約サイトやサイトコントローラーについても、どの項目が取り出せるかを事前に確認してから設計します。連携できない項目は手入力の画面を用意し、二重入力が増えない置き方にします。</div>
+          </details>
+          <details>
+            <summary>パートやアルバイトでも使えますか。</summary>
+            <div class="tj-faq-a">入力画面は一画面一目的にし、選択と数字入力だけで終わる形にします。スマホで写真を撮って送るだけの記録も作れます。権限を分けるので、原価や人件費はスタッフ側に表示しません。導入前に実際のスタッフに触っていただき、迷った場所を直してから本番にします。</div>
+          </details>
+          <details>
+            <summary>複数店舗や、旅館の料飲部門もまとめられますか。</summary>
+            <div class="tj-faq-a">店舗ごとにメニューや仕入先が違っても、同じ台帳の上で分けて持てます。本部では店舗横断の日次売上と原価率を並べて見られます。旅館の館内レストランや宴会も、客室の予約と同じ画面から食事の人数とアレルギー申告をつなげられます。民泊として届け出た施設の提供日数の管理も設計に含められます。</div>
+          </details>
+          <details>
+            <summary>衛生記録やアレルゲンの管理は、本当に法令に沿いますか。</summary>
+            <div class="tj-faq-a">食品衛生法で求められる衛生管理計画と実施記録について、記録する項目と保存の仕組みをシステムで受け止めます。ただし計画の内容そのものは施設ごとの判断が必要です。当社は保健所の指導や業界団体の手引きに沿った形へ落とす作業をご一緒し、判断が分かれる部分は専門家の確認を前提に進めます。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- 締め -->
+    <section class="tj-sec tj-sec--tint">
+      <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
+        <h2 class="tj-h2">原価も廃棄もシフトも、紙とExcelのままでは締めた後にしかわかりません。いまの手順をそのまま聞き取って、わかる順番を変えるところから始めます。一店舗分の小さな第一弾から、ご相談ください。</h2>
+        <p class="tj-lead" style="margin:0 auto 28px;">
+          まずは30分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
+        </p>
+        <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>飲食・宿泊の無料相談を申し込む →</a>
+      </div>
+    </section>
+    <!-- 相談フォーム -->
+    <section class="tjf-sec" id="contact">
+      <div class="tjf-in">
+        <div class="tjf-pitch">
+          <p class="tj-eyebrow">Contact</p>
+          <h2>飲食・宿泊の業務について、まずは30分お話を伺います。</h2>
+          <p>
+            まだ「何を作るべきか」が決まっていない段階でも構いません。
+            いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+          </p>
+          <ul>
+            <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+            <li>全国オンライン対応。訪問は必要なときだけです</li>
+            <li>ご返信は原則1営業日以内です</li>
+            <li>その場でのご契約をお願いすることはありません</li>
+          </ul>
+          <div class="tjf-contact-alt">
+            <p style="margin:0 0 4px;">お電話でのご相談も承っています</p>
+            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+          </div>
+        </div>
+
+        <div data-tj-formbox>
+          <div class="tjf-box">
+            <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+            <p class="tjf-box-sub">入力は<b>約30秒</b>です。業種は「飲食・宿泊」で承ります。</p>
+
+            <form id="tjLeadForm" data-tj-form data-industry="飲食・宿泊" action="/send-mail.php" method="POST" novalidate>
+              <input type="hidden" name="topic" value="industry" />
+              <input type="hidden" name="source" value="industry/food-hospitality" />
+              <input type="hidden" name="page" value="" />
+              <input type="hidden" name="referrer" value="" />
+              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+              <div class="tjf-chips">
+                <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+                <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+                <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+                <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+                <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+                <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                  <input type="text" id="f-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-name">ご担当者名<span class="tjf-req">必須</span></label>
+                  <input type="text" id="f-name" name="name" autocomplete="name" placeholder="山田 太郎" />
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-email">メールアドレス<span class="tjf-req">必須</span></label>
+                  <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.co.jp" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-phone">電話番号<span class="tjf-opt">任意</span></label>
+                  <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-pref">都道府県<span class="tjf-opt">任意</span></label>
+                  <select id="f-pref" name="prefecture"><option value="">選択してください</option></select>
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-industry">業種<span class="tjf-opt">任意</span></label>
+                  <select id="f-industry" name="industry"><option value="">選択してください</option></select>
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-budget">想定予算<span class="tjf-opt">任意</span></label>
+                  <select id="f-budget" name="budget">
+                    <option value="">選択してください</option>
+                    <option value="undecided">未定・相談したい</option>
+                    <option value="under-100">100万円未満</option>
+                    <option value="100-300">100〜300万円</option>
+                    <option value="300-500">300〜500万円</option>
+                    <option value="500-1000">500〜1,000万円</option>
+                    <option value="over-1000">1,000万円以上</option>
+                  </select>
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-timing">ご希望の時期<span class="tjf-opt">任意</span></label>
+                  <select id="f-timing" name="timing">
+                    <option value="">選択してください</option>
+                    <option value="asap">できるだけ早く</option>
+                    <option value="1-3m">1〜3ヶ月以内</option>
+                    <option value="3-6m">3〜6ヶ月以内</option>
+                    <option value="research">まずは情報収集</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="tjf-field" data-tj-field>
+                <label for="f-message">ご相談内容<span class="tjf-req">必須</span></label>
+                <textarea id="f-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+                <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+              </div>
+
+              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+              <p class="tjf-result" data-tj-result></p>
+              <p class="tjf-submit-note">
+                送信いただいた内容は、ご相談への対応のみに使用します。<br />
+                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 他の業種 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Other Industries</p>
+        <h2 class="tj-h2">ほかの業種の業務システム</h2>
+        <p class="tj-lead">業種が複数にまたがる場合も、まとめてご相談いただけます。一覧に無い業種でも対応しています。</p>
+        <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>🤝</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏢</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🩺</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🛠️</i><span>設備・保守点検業</span><em>→</em></a>
+        </div>
+        <p style="margin:20px 0 0;"><a href="/industries/" style="font-size:14px;font-weight:700;color:#1a2f5e;">業種の一覧をすべて見る →</a></p>
+      </div>
+    </section>
+    <!-- フッター -->
+    <footer class="tj-foot">
+      <div class="tj-foot-in">
+        <div class="tj-foot-top">
+          <div class="tj-foot-brand">
+            <b>TRUSTEP JAPAN株式会社</b>
+            <span>〒102-0074 東京都千代田区九段南 1-5-6 りそな九段ビル 5F</span>
+            <span>TEL 03-6869-5250（平日 9:00〜18:00）／ info@trustep-japan.co.jp</span>
+            <span>認定経営革新等支援機関</span>
+          </div>
+          <nav class="tj-foot-nav">
+            <a href="/">トップ</a>
+            <a href="/industries/">業種から探す</a>
+            <a href="/fde-lp.html">次世代型FDE</a>
+            <a href="/fde-academy-lp.html">FDE養成講座</a>
+            <a href="/trust-forge-lp.html">TRUST FORGE</a>
+            <a href="/services.html">サービス</a>
+            <a href="/case-studies.html">実績</a>
+            <a href="/blog.html">お役立ち記事</a>
+            <a href="/about.html">会社概要</a>
+            <a href="/contact.html">お問い合わせ</a>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>
+          </nav>
+        </div>
+        <div class="tj-foot-bottom">
+          <p>
+            本ページに記載の業務例・システム例は、当社がお引き受けできる内容の説明です。特定の企業の導入事例ではありません。
+            費用・期間はご依頼の規模と内容により異なります。記載の法令・制度は本ページ作成時点の内容をもとにしています。
+            制度の詳細や個別の適用については、所管の官公庁または専門家にご確認ください。
+          </p>
+          <p>© 2026 TRUSTEP JAPAN Co., Ltd. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- 追従CTA -->
+    <div class="tj-sticky" data-tj-sticky>
+      <div class="tj-sticky-in">
+        <div class="tj-sticky-txt">
+          <b>飲食・宿泊の業務システム、まずは30分の無料相談から</b>
+          <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+        </div>
+        <div class="tj-sticky-btns">
+          <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+          <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/js/lead-form.js" defer></script>
+    <script>
+      // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.tj-rv').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

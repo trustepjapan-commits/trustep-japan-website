@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>導入事例 | TRUSTEP JAPAN</title>
 <meta name="description" content="TRUSTEP JAPAN株式会社の支援実績・導入事例。製造業・サービス業・小売業など、業種を超えた経営改善・AI活用・補助金活用の事例を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="導入事例 | TRUSTEP JAPAN">
+<meta property="og:description" content="TRUSTEP JAPANの支援による経営改善・DX推進・補助金活用の成功事例。">
+<meta property="og:url" content="https://trustep-japan.co.jp/case-studies.html">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="導入事例 | TRUSTEP JAPAN">
+<meta name="twitter:description" content="BtoB企業の経営改善・DX推進の成功事例を紹介。">
+<meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
 <meta name="theme-color" content="#0a1428">
 <link rel="canonical" href="https://trustep-japan.co.jp/case-studies.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 
@@ -33,14 +46,23 @@
   padding:0;overflow:hidden;
 }
 .case-cover{
-  height:200px;position:relative;overflow:hidden;
+  height:220px;position:relative;overflow:hidden;
   background:linear-gradient(135deg,#0d1f3c,#1a2f5e,#2c4a8a);
+  background-size:cover;background-position:center;
 }
 .case-cover::after{
   content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 30% 30%,rgba(75,156,251,.4),transparent 60%),
-             radial-gradient(circle at 80% 70%,rgba(232,199,106,.25),transparent 60%);
+  background:linear-gradient(180deg,rgba(10,20,40,.3) 0%,rgba(10,20,40,.7) 100%);
 }
+.case-01 .case-cover{background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=300&fit=crop');}
+.case-02 .case-cover{background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=300&fit=crop');}
+.case-03 .case-cover{background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=300&fit=crop');}
+.case-04 .case-cover{background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=300&fit=crop');}
+.case-05 .case-cover{background-image:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=300&fit=crop');}
+.case-06 .case-cover{background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&h=300&fit=crop');}
+.case-07 .case-cover{background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=300&fit=crop');}
+.case-08 .case-cover{background-image:url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=300&fit=crop');}
+.case-09 .case-cover{background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=300&fit=crop');}
 .case-cover .industry{
   position:absolute;top:18px;left:18px;z-index:2;
   padding:6px 14px;border-radius:50px;
@@ -102,6 +124,20 @@
 @media (max-width:700px){.testimonial-grid{grid-template-columns:1fr;}}
 </style>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "導入事例", "item": "https://trustep-japan.co.jp/case-studies.html" }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css">
 </head>
 <body class="noise">
 
@@ -117,6 +153,7 @@
     <nav class="site-nav">
       <a class="nav-item" href="about.html">About</a>
       <a class="nav-item" href="services.html">Services</a>
+      <a class="nav-item" href="fde-academy-lp.html">Academy</a>
       <a class="nav-item" href="case-studies.html">Cases</a>
       <a class="nav-item" href="news.html">News</a>
       <a class="nav-item" href="blog.html">Blog</a>
@@ -130,6 +167,7 @@
 <nav class="mobile-menu" aria-label="モバイルメニュー">
   <a href="about.html">About <span class="arr">→</span></a>
   <a href="services.html">Services <span class="arr">→</span></a>
+  <a href="fde-academy-lp.html">Academy <span class="arr">→</span></a>
   <a href="case-studies.html">Cases <span class="arr">→</span></a>
   <a href="news.html">News <span class="arr">→</span></a>
   <a href="blog.html">Blog <span class="arr">→</span></a>
@@ -173,129 +211,129 @@
     <div class="filter-bar reveal" id="filterBar">
       <button class="filter-btn is-active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="manufacturing">製造業</button>
-      <button class="filter-btn" data-filter="service">サービス業</button>
-      <button class="filter-btn" data-filter="retail">小売・EC</button>
-      <button class="filter-btn" data-filter="it">IT・テクノロジー</button>
       <button class="filter-btn" data-filter="construction">建設・不動産</button>
-      <button class="filter-btn" data-filter="healthcare">医療・福祉</button>
+      <button class="filter-btn" data-filter="logistics">物流・卸売</button>
+      <button class="filter-btn" data-filter="it">IT・SaaS</button>
+      <button class="filter-btn" data-filter="professional">士業・コンサル</button>
+      <button class="filter-btn" data-filter="healthcare">医療法人</button>
     </div>
 
     <div class="case-grid reveal-stagger" id="caseGrid">
 
-      <article class="card case-card card-glow" data-industry="manufacturing">
+      <article class="card case-card card-glow case-01" data-industry="manufacturing">
         <div class="case-cover"><span class="industry">Manufacturing</span><span class="num">01</span></div>
         <div class="case-body">
-          <h3>製造業 A社｜営業属人化の解消で売上 130%</h3>
-          <p>長年の属人営業を Top Seller Advance で仕組み化。AI ナレッジ共有 + 営業会議刷新により、新人の早期戦力化と既存トップ営業の負担分散を同時実現。</p>
+          <h3>精密部品メーカー A社｜営業属人化の解消で法人売上 130%</h3>
+          <p>BtoB営業が特定のベテラン2名に依存していた課題を Top Seller Advance で仕組み化。商談記録のAIナレッジ化＋営業会議の刷新により、新人の早期戦力化と既存顧客の深耕を同時実現。</p>
           <div class="case-result">
             <span class="arrow">↑</span>
-            <span class="text">売上 <strong>130%</strong> ／ 商談化率 <strong>+45%</strong> ／ 新人立ち上がり期間 <strong>50% 短縮</strong></span>
+            <span class="text">法人売上 <strong>130%</strong> ／ 商談化率 <strong>+45%</strong> ／ 新人立ち上がり <strong>50% 短縮</strong></span>
           </div>
-          <div class="case-meta"><span class="tag tag-pink">Top Seller</span><span class="tag">12ヶ月伴走</span></div>
+          <div class="case-meta"><span class="tag tag-pink">Top Seller Advance</span><span class="tag">12ヶ月伴走</span></div>
         </div>
       </article>
 
-      <article class="card case-card card-glow" data-industry="service">
-        <div class="case-cover"><span class="industry">Service</span><span class="num">02</span></div>
+      <article class="card case-card card-glow case-02" data-industry="construction">
+        <div class="case-cover"><span class="industry">Construction</span><span class="num">02</span></div>
         <div class="case-body">
-          <h3>士業事務所 B社｜業務 DX で残業 60% 削減</h3>
-          <p>TRUST FORGE で書類作成・スケジュール管理を AI 自動化。月次定例で改善サイクルを定着させ、属人業務をシステム化。</p>
+          <h3>建設会社 B社｜AI研修で見積作成時間 70% 削減</h3>
+          <p>Claude Training Programを現場監督・積算担当に全社展開。図面読込・見積書作成・施主向け報告書の作成にAIを導入し、事務作業を大幅に削減。</p>
           <div class="case-result">
             <span class="arrow">↓</span>
-            <span class="text">残業 <strong>60% 減</strong> ／ 月次定例工数 <strong>40% 減</strong> ／ 顧客対応速度 <strong>2.4 倍</strong></span>
-          </div>
-          <div class="case-meta"><span class="tag">TRUST FORGE</span><span class="tag tag-gold">10万円〜</span></div>
-        </div>
-      </article>
-
-      <article class="card case-card card-glow" data-industry="retail">
-        <div class="case-cover"><span class="industry">Retail / EC</span><span class="num">03</span></div>
-        <div class="case-body">
-          <h3>EC企業 C社｜補助金 4 件採択で AI 投資加速</h3>
-          <p>ミタス・コンサルで年間制度活用を計画。事業再構築・IT 導入・ものづくり・小規模事業者持続化の 4 件すべてを採択。</p>
-          <div class="case-result">
-            <span class="arrow">★</span>
-            <span class="text">補助金累計 <strong>2,800万円</strong> ／ 採択率 <strong>100%</strong> ／ 投資回収期間 <strong>2.1 年</strong></span>
-          </div>
-          <div class="case-meta"><span class="tag tag-gold">ミタス・コンサル</span><span class="tag">年間伴走</span></div>
-        </div>
-      </article>
-
-      <article class="card case-card card-glow" data-industry="it">
-        <div class="case-cover"><span class="industry">IT</span><span class="num">04</span></div>
-        <div class="case-body">
-          <h3>SaaS企業 D社｜社外取締役で組織再構築</h3>
-          <p>急成長期に伴うマネジメント崩壊。社外取締役として参画し、会議体・OKR・評価制度を再設計。離職率を半減。</p>
-          <div class="case-result">
-            <span class="arrow">↑</span>
-            <span class="text">離職率 <strong>50% 減</strong> ／ ARR <strong>+72%</strong> ／ シリーズB調達 <strong>5億円</strong></span>
-          </div>
-          <div class="case-meta"><span class="tag">顧問・社外取締役</span><span class="tag">24ヶ月</span></div>
-        </div>
-      </article>
-
-      <article class="card case-card card-glow" data-industry="construction">
-        <div class="case-cover"><span class="industry">Construction</span><span class="num">05</span></div>
-        <div class="case-body">
-          <h3>建設業 E社｜AI 研修で全社員のリテラシー底上げ</h3>
-          <p>Claude Training Program を全社展開。図面確認・見積もり・施主対応の現場業務に AI を組み込み、全社で習慣化。</p>
-          <div class="case-result">
-            <span class="arrow">↓</span>
-            <span class="text">見積作成時間 <strong>70% 減</strong> ／ 施主対応速度 <strong>3 倍</strong> ／ 受注率 <strong>+18%</strong></span>
+            <span class="text">見積作成 <strong>70% 減</strong> ／ 施主対応速度 <strong>3倍</strong> ／ 受注率 <strong>+18%</strong></span>
           </div>
           <div class="case-meta"><span class="tag tag-gold">Claude Training</span><span class="tag">全社展開</span></div>
         </div>
       </article>
 
-      <article class="card case-card card-glow" data-industry="healthcare">
-        <div class="case-cover"><span class="industry">Healthcare</span><span class="num">06</span></div>
+      <article class="card case-card card-glow case-03" data-industry="logistics">
+        <div class="case-cover"><span class="industry">Logistics</span><span class="num">03</span></div>
         <div class="case-body">
-          <h3>医療法人 F社｜経営改善で利益率 2 倍</h3>
-          <p>顧問コンサルで収益構造を可視化。診療報酬最大化と業務効率化を同時推進し、過去最高利益を更新。</p>
+          <h3>物流会社 C社｜補助金 4件採択で倉庫DX加速</h3>
+          <p>ミタス・コンサルで年間の補助金活用計画を策定。事業再構築・IT導入・ものづくり・小規模持続化の4件すべてを採択し、倉庫管理システム＋配車AIを導入。</p>
           <div class="case-result">
-            <span class="arrow">↑</span>
-            <span class="text">営業利益率 <strong>2 倍</strong> ／ 患者単価 <strong>+22%</strong> ／ スタッフ満足度 <strong>+30 pt</strong></span>
+            <span class="arrow">★</span>
+            <span class="text">補助金累計 <strong>2,800万円</strong> ／ 採択率 <strong>100%</strong> ／ 配送効率 <strong>+35%</strong></span>
           </div>
-          <div class="case-meta"><span class="tag">顧問コンサル</span><span class="tag">18ヶ月</span></div>
+          <div class="case-meta"><span class="tag tag-gold">ミタス・コンサル</span><span class="tag">年間伴走</span></div>
         </div>
       </article>
 
-      <article class="card case-card card-glow" data-industry="manufacturing">
+      <article class="card case-card card-glow case-04" data-industry="it">
+        <div class="case-cover"><span class="industry">IT / SaaS</span><span class="num">04</span></div>
+        <div class="case-body">
+          <h3>SaaS企業 D社｜社外取締役として組織再構築</h3>
+          <p>急成長期に伴うマネジメント崩壊。社外取締役として参画し、会議体・OKR・評価制度を再設計。組織基盤を整備し、シリーズB調達を実現。</p>
+          <div class="case-result">
+            <span class="arrow">↑</span>
+            <span class="text">離職率 <strong>50% 減</strong> ／ ARR <strong>+72%</strong> ／ シリーズB <strong>5億円</strong>調達</span>
+          </div>
+          <div class="case-meta"><span class="tag">顧問・社外取締役</span><span class="tag">24ヶ月</span></div>
+        </div>
+      </article>
+
+      <article class="card case-card card-glow case-05" data-industry="professional">
+        <div class="case-cover"><span class="industry">Professional</span><span class="num">05</span></div>
+        <div class="case-body">
+          <h3>税理士法人 E社｜業務DXで残業 60% 削減</h3>
+          <p>TRUST FORGEで月次決算・書類作成・スケジュール管理をAI自動化。月次定例で改善サイクルを定着させ、属人業務をシステム化。顧問先対応のスピードも向上。</p>
+          <div class="case-result">
+            <span class="arrow">↓</span>
+            <span class="text">残業 <strong>60% 減</strong> ／ 月次工数 <strong>40% 減</strong> ／ 顧問先対応 <strong>2.4倍</strong></span>
+          </div>
+          <div class="case-meta"><span class="tag">TRUST FORGE</span><span class="tag tag-gold">10万円〜</span></div>
+        </div>
+      </article>
+
+      <article class="card case-card card-glow case-06" data-industry="healthcare">
+        <div class="case-cover"><span class="industry">Healthcare</span><span class="num">06</span></div>
+        <div class="case-body">
+          <h3>医療法人 F社｜経営改善計画で利益率 2倍</h3>
+          <p>早期経営改善計画策定支援で収益構造を可視化。診療報酬の最適化と業務効率化を同時推進し、金融機関との関係改善と過去最高利益を達成。</p>
+          <div class="case-result">
+            <span class="arrow">↑</span>
+            <span class="text">営業利益率 <strong>2倍</strong> ／ 人件費率 <strong>-8pt</strong> ／ 借入条件 <strong>改善</strong></span>
+          </div>
+          <div class="case-meta"><span class="tag">早期経営改善計画</span><span class="tag">18ヶ月</span></div>
+        </div>
+      </article>
+
+      <article class="card case-card card-glow case-07" data-industry="manufacturing">
         <div class="case-cover"><span class="industry">Manufacturing</span><span class="num">07</span></div>
         <div class="case-body">
           <h3>町工場 G社｜事業承継+DXで第二創業</h3>
-          <p>事業承継期に経営伴走。デジタル化と新規開拓を同時推進し、若手承継者の経営基盤を構築。</p>
+          <p>2代目への事業承継期に経営顧問として参画。受発注のデジタル化と新規BtoB開拓を同時推進し、若手承継者の経営基盤を構築。補助金も活用。</p>
           <div class="case-result">
             <span class="arrow">↑</span>
-            <span class="text">新規顧客 <strong>+18 社</strong> ／ 業務工数 <strong>40% 減</strong> ／ 承継完了</span>
+            <span class="text">法人新規顧客 <strong>+18社</strong> ／ 業務工数 <strong>40% 減</strong> ／ 承継完了</span>
           </div>
           <div class="case-meta"><span class="tag">顧問</span><span class="tag tag-gold">補助金併用</span></div>
         </div>
       </article>
 
-      <article class="card case-card card-glow" data-industry="service">
-        <div class="case-cover"><span class="industry">Service</span><span class="num">08</span></div>
+      <article class="card case-card card-glow case-08" data-industry="logistics">
+        <div class="case-cover"><span class="industry">Wholesale</span><span class="num">08</span></div>
         <div class="case-body">
-          <h3>美容院チェーン H社｜AI予約で来店率向上</h3>
-          <p>来店予測 AI と LINE 自動応答を実装。失客率を改善し、リピーター育成プロセスを仕組み化。</p>
+          <h3>食品卸売業 H社｜AI導入で受発注業務を自動化</h3>
+          <p>TRUST FORGEでFAX受注のOCR読取＋在庫連携システムを構築。人材育成×AIコンサルで社員のデジタルリテラシーも同時に底上げ。</p>
           <div class="case-result">
-            <span class="arrow">↑</span>
-            <span class="text">予約率 <strong>+38%</strong> ／ 失客率 <strong>52% 減</strong> ／ LTV <strong>1.6 倍</strong></span>
+            <span class="arrow">↓</span>
+            <span class="text">受注処理時間 <strong>75% 減</strong> ／ 誤発注 <strong>90% 減</strong> ／ 人件費 <strong>年間480万円</strong>削減</span>
           </div>
-          <div class="case-meta"><span class="tag">TRUST FORGE</span><span class="tag">3ヶ月</span></div>
+          <div class="case-meta"><span class="tag">TRUST FORGE</span><span class="tag">人材育成×AI</span></div>
         </div>
       </article>
 
-      <article class="card case-card card-glow" data-industry="it">
+      <article class="card case-card card-glow case-09" data-industry="it">
         <div class="case-cover"><span class="industry">IT</span><span class="num">09</span></div>
         <div class="case-body">
-          <h3>受託開発企業 I社｜Claude 研修で粗利改善</h3>
-          <p>エンジニア全員が Claude Training を受講。設計レビュー・テスト・ドキュメント作成を AI 並走化。</p>
+          <h3>受託開発企業 I社｜新規事業で自社SaaSを立ち上げ</h3>
+          <p>0to1 Serviceで受託依存からの脱却を支援。市場調査・MVP構築・初期顧客獲得まで伴走し、自社SaaSプロダクトのリリースと初期売上を実現。</p>
           <div class="case-result">
             <span class="arrow">↑</span>
-            <span class="text">プロジェクト粗利 <strong>+28%</strong> ／ レビュー時間 <strong>60% 減</strong> ／ ドキュメント網羅率 <strong>2 倍</strong></span>
+            <span class="text">自社SaaS <strong>リリース</strong> ／ 初期導入 <strong>12社</strong> ／ MRR <strong>180万円</strong>達成</span>
           </div>
-          <div class="case-meta"><span class="tag tag-gold">Claude Training</span><span class="tag">全エンジニア</span></div>
+          <div class="case-meta"><span class="tag tag-gold">0to1 Service</span><span class="tag">6ヶ月伴走</span></div>
         </div>
       </article>
 
@@ -357,6 +395,126 @@
   </div>
 </section>
 
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="contact">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_lp_case_studies" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="lp/case-studies">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_lp_case_studies-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_lp_case_studies-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_lp_case_studies-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_lp_case_studies-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_lp_case_studies-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_lp_case_studies-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_lp_case_studies-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_lp_case_studies-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_lp_case_studies-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="inner">
     <div class="footer-grid">
@@ -384,5 +542,20 @@
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/chatbot.js" defer></script>
 <script defer src="assets/js/ai-assistant.js"></script>
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js" defer></script>
 </body>
 </html>

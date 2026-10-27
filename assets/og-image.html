@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1200px; height: 630px;
+  background: linear-gradient(135deg, #080e1c 0%, #0d1a35 30%, #142952 60%, #0a1428 100%);
+  font-family: 'Noto Sans JP', 'Helvetica Neue', sans-serif;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  position: relative; overflow: hidden;
+}
+/* Grid pattern */
+body::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* Gold accent line top */
+body::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #b8963e, #e8c76a, #d4a843, #b8963e);
+}
+.content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 80px;
+}
+.logo-text {
+  font-size: 28px; font-weight: 700; letter-spacing: .2em;
+  color: #fff; margin-bottom: 30px;
+}
+.logo-text span { color: #e8c76a; }
+.tagline {
+  font-size: 52px; font-weight: 700; color: #fff;
+  line-height: 1.4; margin-bottom: 24px;
+}
+.tagline em {
+  font-style: normal;
+  background: linear-gradient(135deg, #e8c76a, #b8963e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 18px; color: rgba(255,255,255,.55);
+  letter-spacing: .08em; line-height: 1.8;
+}
+.badges {
+  display: flex; gap: 12px; justify-content: center; margin-top: 32px;
+}
+.badge {
+  padding: 8px 20px; border-radius: 50px;
+  background: rgba(232,199,106,.1); border: 1px solid rgba(232,199,106,.3);
+  color: #e8c76a; font-size: 13px; letter-spacing: .08em;
+}
+.url {
+  position: absolute; bottom: 30px; right: 40px;
+  font-size: 14px; color: rgba(255,255,255,.35); letter-spacing: .1em;
+}
+/* Decorative circles */
+.circle1 {
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  border: 1px solid rgba(232,199,106,.12);
+}
+.circle2 {
+  position: absolute; bottom: -80px; left: -80px;
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 1px solid rgba(75,156,251,.08);
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="circle1"></div>
+  <div class="circle2"></div>
+  <div class="content">
+    <div class="logo-text"><span>T</span>RUSTEP JAPAN</div>
+    <div class="tagline">中小企業の経営課題を、<br><em>本気で解決する。</em></div>
+    <div class="sub">顧問・人材育成・AI開発・営業支援・補助金活用<br>一気通貫で提供する経営パートナー</div>
+    <div class="badges">
+      <span class="badge">認定経営革新等支援機関</span>
+      <span class="badge">AI × 経営</span>
+      <span class="badge">補助金支援1,000件+</span>
+    </div>
+  </div>
+  <div class="url">trustep-japan.co.jp</div>
+</body>
+</html>

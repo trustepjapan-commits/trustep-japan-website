@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ニュース・お知らせ | TRUSTEP JAPAN</title>
 <meta name="description" content="TRUSTEP JAPAN株式会社のニュース・お知らせ・プレスリリース・メディア掲載情報。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ニュース・お知らせ | TRUSTEP JAPAN">
+<meta property="og:description" content="TRUSTEP JAPAN株式会社のニュース・お知らせ・プレスリリース・メディア掲載情報。">
+<meta property="og:url" content="https://trustep-japan.co.jp/news.html">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ニュース・お知らせ | TRUSTEP JAPAN">
+<meta name="twitter:description" content="TRUSTEP JAPANからの最新ニュース・お知らせ。">
+<meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
 <meta name="theme-color" content="#0a1428">
 <link rel="canonical" href="https://trustep-japan.co.jp/news.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
@@ -58,7 +69,23 @@
 .cat-filter button:hover{color:#fff;border-color:rgba(75,156,251,.4);}
 .cat-filter button.is-active{background:linear-gradient(135deg,var(--blue-a),var(--cyan-a));color:#fff;border-color:transparent;}
 .news-row.is-hidden{display:none;}
+.news-row.is-static{cursor:default;}
+.news-row.is-static:hover{background:transparent;padding-left:0;}
+@media (max-width:640px){.news-row.is-static:hover{padding-left:20px;}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "ニュース・お知らせ", "item": "https://trustep-japan.co.jp/news.html" }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 
 <body class="noise">
@@ -70,6 +97,7 @@
     <nav class="site-nav">
       <a class="nav-item" href="about.html">About</a>
       <a class="nav-item" href="services.html">Services</a>
+      <a class="nav-item" href="fde-academy-lp.html">Academy</a>
       <a class="nav-item" href="case-studies.html">Cases</a>
       <a class="nav-item" href="news.html">News</a>
       <a class="nav-item" href="blog.html">Blog</a>
@@ -83,6 +111,7 @@
 <nav class="mobile-menu">
   <a href="about.html">About <span class="arr">→</span></a>
   <a href="services.html">Services <span class="arr">→</span></a>
+  <a href="fde-academy-lp.html">Academy <span class="arr">→</span></a>
   <a href="case-studies.html">Cases <span class="arr">→</span></a>
   <a href="news.html">News <span class="arr">→</span></a>
   <a href="blog.html">Blog <span class="arr">→</span></a>
@@ -124,72 +153,65 @@
         <span class="news-title">Claude Training Program ｜ 経費助成対応の本格生成AI研修プログラムを開始</span>
         <span class="news-arrow">→</span>
       </a>
-      <a class="news-row" data-cat="press" href="#">
+      <div class="news-row is-static" data-cat="press">
         <span class="news-date">2026.03.22</span>
         <span class="news-cat cat-press">Press</span>
         <span class="news-title">補助金支援 1,000 件突破のお知らせ ｜ 認定経営革新等支援機関として全国展開を加速</span>
-        <span class="news-arrow">→</span>
-      </a>
-      <a class="news-row" data-cat="event" href="#">
+      </div>
+      <div class="news-row is-static" data-cat="event">
         <span class="news-date">2026.03.05</span>
         <span class="news-cat cat-event">Event</span>
         <span class="news-title">3月度オンラインセミナー「中小企業のための生成AI活用ロードマップ」開催</span>
-        <span class="news-arrow">→</span>
-      </a>
+      </div>
       <a class="news-row" data-cat="news" href="mitasu-consul.html">
         <span class="news-date">2026.02.14</span>
         <span class="news-cat">News</span>
         <span class="news-title">「ミタス・コンサル」公式サイトを公開しました</span>
         <span class="news-arrow">→</span>
       </a>
-      <a class="news-row" data-cat="media" href="#">
+      <div class="news-row is-static" data-cat="media">
         <span class="news-date">2026.01.28</span>
         <span class="news-cat cat-media">Media</span>
         <span class="news-title">中小企業庁発行『未来応援企業100』に弊社が掲載されました</span>
-        <span class="news-arrow">→</span>
-      </a>
-      <a class="news-row" data-cat="press" href="#">
+      </div>
+      <a class="news-row" data-cat="press" href="trust-forge-lp.html">
         <span class="news-date">2026.01.10</span>
         <span class="news-cat cat-press">Press</span>
         <span class="news-title">「TRUST FORGE」最短2週間・10万円台〜の AI システム開発スモールスタートプラン提供開始</span>
         <span class="news-arrow">→</span>
       </a>
-      <a class="news-row" data-cat="event" href="#">
+      <div class="news-row is-static" data-cat="event">
         <span class="news-date">2025.12.18</span>
         <span class="news-cat cat-event">Event</span>
         <span class="news-title">12月度 経営者向け勉強会「2026年版 補助金活用ロードマップ」を開催</span>
-        <span class="news-arrow">→</span>
-      </a>
+      </div>
       <a class="news-row" data-cat="news" href="top-seller-advance-lp.html">
         <span class="news-date">2025.11.21</span>
         <span class="news-cat">News</span>
         <span class="news-title">「Top Seller Advance」次世代型営業コンサルプログラムを正式リリース</span>
         <span class="news-arrow">→</span>
       </a>
-      <a class="news-row" data-cat="media" href="#">
+      <div class="news-row is-static" data-cat="media">
         <span class="news-date">2025.10.15</span>
         <span class="news-cat cat-media">Media</span>
         <span class="news-title">月刊『経営者通信』にて代表 飛田の対談記事が掲載されました</span>
-        <span class="news-arrow">→</span>
-      </a>
-      <a class="news-row" data-cat="news" href="#">
+      </div>
+      <a class="news-row" data-cat="news" href="ai-talent-development-consulting.html">
         <span class="news-date">2025.09.05</span>
         <span class="news-cat">News</span>
         <span class="news-title">人材育成×AIコンサルティングサービスを開始しました</span>
         <span class="news-arrow">→</span>
       </a>
-      <a class="news-row" data-cat="press" href="#">
+      <div class="news-row is-static" data-cat="press">
         <span class="news-date">2025.08.10</span>
         <span class="news-cat cat-press">Press</span>
         <span class="news-title">支援実績 400 社突破のお知らせ</span>
-        <span class="news-arrow">→</span>
-      </a>
-      <a class="news-row" data-cat="news" href="#">
+      </div>
+      <div class="news-row is-static" data-cat="news">
         <span class="news-date">2025.06.20</span>
         <span class="news-cat">News</span>
         <span class="news-title">本社移転のお知らせ ｜ 千代田区九段南へ移転しました</span>
-        <span class="news-arrow">→</span>
-      </a>
+      </div>
 
     </div>
   </div>

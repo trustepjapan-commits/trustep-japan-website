@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家賃の入金消込を効率化する手順｜賃貸管理システム化の進め方</title>
+<meta name="description" content="通帳とExcelの突き合わせで終わっていた家賃の入金消込と滞納督促を、仕組みに変える手順をまとめました。振込名義のゆらぎを吸収する照合の考え方、消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで、今日から手を付けられる形で整理します。">
+<meta name="keywords" content="家賃 入金消込,入金消込 効率化,賃貸管理 システム,家賃管理 システム,滞納督促 管理,賃貸管理会社 業務効率化,家賃請求 自動化,賃貸住宅管理業法 分別管理,オーナー 収支報告,物件管理 台帳,口座振替 消込,不動産 システム開発">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="通帳とExcelの突き合わせで終わる家賃管理を｜仕組みに変える手順">
+<meta property="og:description" content="通帳とExcelの突き合わせで終わっていた家賃の入金消込と滞納督促を、仕組みに変える手順をまとめました。振込名義のゆらぎを吸収する照合の考え方、消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで、今日から手を付けられる形で整理します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"通帳とExcelの突き合わせで終わる家賃管理を｜仕組みに変える手順","description":"通帳とExcelの突き合わせで終わっていた家賃の入金消込と滞納督促を、仕組みに変える手順をまとめました。振込名義のゆらぎを吸収する照合の考え方、消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで、今日から手を付けられる形で整理します。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"家賃 入金消込,入金消込 効率化,賃貸管理 システム,家賃管理 システム,滞納督促 管理,賃貸管理会社 業務効率化,家賃請求 自動化,賃貸住宅管理業法 分別管理,オーナー 収支報告,物件管理 台帳,口座振替 消込,不動産 システム開発"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"入金消込の改善は何から手を付ければよいですか。","acceptedAnswer":{"@type":"Answer","text":"請求の一覧を毎月同じ形の表にすることからです。契約番号、物件と部屋、請求月、家賃と共益費と駐車場の内訳、合計、支払方法、支払期日までを列として固定します。入金と並べる相手がこの表になります。相手が確定していないと、どんな道具を入れても照合は手作業のまま残ります。"}},{"@type":"Question","name":"振込名義が契約者と違う入金はどう扱えばよいですか。","acceptedAnswer":{"@type":"Answer","text":"名義と契約者の対応表を別に持ち、気づいた日に一行足していくのが基本です。表記のゆれ、つまりカナの全角と半角、濁点、法人格の書き方は機械でそろえてから突き合わせます。それでも当たらない入金は名義不明として消込待ちに積み、担当者が確認した結果を対応表へ戻します。"}},{"@type":"Question","name":"滞納督促はシステムでどこまでやれますか。","acceptedAnswer":{"@type":"Answer","text":"できるのは記録と進捗の管理です。何日目にどの段階へ進むかを設定として持ち、その日が来たら担当者の画面に出し、実施した内容と次回の予定を残します。契約の解除や明渡しといった法的な判断は弁護士などの専門家の領域です。システム側は経過と催告の記録を整え、引き継げる形で出力するところまでを担います。"}},{"@type":"Question","name":"インボイス制度は家賃の請求にどう関わりますか。","acceptedAnswer":{"@type":"Answer","text":"居住用の住宅の家賃は消費税が非課税なので、適格請求書の交付という話にはなりません。事業用のテナント家賃や、施設として貸す駐車場の料金は課税取引になり、登録番号や税率ごとに区分した対価の額と消費税額などの記載事項が必要です。一社で両方を扱うなら、請求の行ごとに課税か非課税かを判定できる作りにします。"}},{"@type":"Question","name":"管理戸数が少なくてもシステム化する意味はありますか。","acceptedAnswer":{"@type":"Answer","text":"戸数が少なく担当者が一人なら、表計算での運用でも十分に回ります。意味が出てくるのは、担当者が二人になったとき、物件が増えて行数が千を超えたとき、そしてオーナーへの定期報告を遅れずに出す必要が強まったときです。この三つのうち一つでも近づいているなら、台帳の形を先に整えておくと移行が軽くなります。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"通帳とExcelの突き合わせで終わる家賃管理を","item":"https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">通帳とExcelの突き合わせで終わる家賃管理を<br><em>仕組みに変える手順</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">家賃の入金消込と滞納督促を<br><span class="em">仕組みに変える</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・入金消込が終わらない原因は担当者の腕ではなく、請求のデータと入金のデータが別の場所にあることにある。まず両者を同じ形の表に並べる。<br>・振込名義は必ずゆれる。カナの全角半角、濁点、法人格の表記を機械で揃えてから照合すると、人が見る行は突合できない入金だけに絞られる。<br>・全額一致だけを自動で消し、過入金・不足・名義不明・複数月分は「消込待ち」として別の箱に積む。この切り分けが遅れを止める最短の一手である。<br>・滞納督促は段階と次回アクション日を記録として持つ。何日目に誰が何をしたかが残れば、担当者が替わっても督促の流れが止まらない。<br>・賃貸住宅管理業法は家賃等を自社の固有財産と分別して管理することを求める。消込の設計は口座と報告の設計と一体で考える必要がある。</p>
+</div>
+
+<h2>1. 通帳を開いてExcelに写す月初</h2>
+<p>月初の数日、担当者が通帳の記録を開き、Excelの請求一覧と見比べている。入金があった行に色を塗り、入っていない行を黄色で残す。これが多くの賃貸管理会社の入金消込である。悪い方法ではない。管理戸数が数十なら十分に回る。問題は、この作業が<strong>担当者一人の頭の中</strong>で完結していることだ。どの入金がどの請求に当たるのか、なぜこの行を保留にしたのか、記録はExcelのセルの色にしか残らない。</p>
+<p>困るのは例外のときである。振込名義が入居者本人ではなく親の名前になっている。二か月分がまとめて振り込まれている。家賃から振込手数料が引かれて数百円足りない。共益費だけ入って駐車場代が入っていない。こうした行は<strong>判断が要る入金</strong>であり、担当者はその都度考えて処理する。考えた結果はどこにも残らないので、翌月また同じ名義の入金で同じ時間を使うことになる。</p>
+<p>滞納督促はさらに属人的になる。誰にいつ電話したか、いつ払うと言われたか、督促状を出したかどうか。手帳とメールの送信済みフォルダを探せば出てくるが、探さないと出てこない。担当者が休んだ日に入居者やオーナーから問い合わせが来ると、会社として<strong>何も答えられない</strong>。経営者がこの状態を不安に感じるのは、感覚として正しい。</p>
+<ul>
+  <li>請求一覧はExcel、入金記録は通帳と、置き場所が分かれている</li>
+  <li>保留にした理由がセルの色にしか残らず、翌月の担当者に引き継げない</li>
+  <li>振込名義が契約者と違う入金を、毎回その場の判断で処理している</li>
+  <li>督促の履歴が手帳とメールに散り、担当者不在の日に答えられない</li>
+  <li>過入金と不足の扱いが人によって違い、翌月の未収額が合わなくなる</li>
+</ul>
+
+<h2>2. 消込が終わらないのは腕の問題ではない</h2>
+<p>原因は三つに分けられる。一つめは、<strong>請求の側のデータが確定していない</strong>ことだ。家賃・共益費・駐車場・水道の合計をいくら請求したのか、口座振替なのか振込なのか、支払期日は何日なのか。これが一覧として毎月同じ形で出てこないと、入金と並べる相手がいない。多くの会社では請求書そのものは出しているが、請求の一覧が月ごとの表として残っていない。</p>
+<p>二つめは、<strong>振込名義のゆらぎ</strong>である。銀行から届く入金データの名義は、カナの全角と半角、濁点の有無、法人格の書き方がまちまちだ。人間なら同じ相手だと分かるが、機械は別人として扱う。だから「人が見ればすぐ分かる」という前提のまま作業が残り続ける。ここを一つの形に直す手順を決めない限り、照合はいつまでも手作業のままになる。</p>
+<p>三つめは、<strong>例外の置き場所がない</strong>ことだ。全額ぴったり入った入金は、誰がやっても同じ結論になる。迷うのは過入金、不足、名義不明、複数月分のまとめ払いである。この四種類を入れる箱を用意していないと、迷った行がそのまま請求一覧の中に混ざり続ける。月末になって「この入金は何だったか」を思い出す作業が生まれる。順番が逆である。迷った時点で箱に入れるのが正しい。</p>
+<ul>
+  <li>家賃・共益費・駐車場の内訳を含む請求一覧が、月ごとに確定していない</li>
+  <li>銀行から届く入金データの名義は、カナの表記がそろわないまま来る</li>
+  <li>過入金・不足・名義不明・まとめ払いを入れる箱が決まっていない</li>
+  <li>口座振替の結果ファイルと、振込入金の照合が別の作業になっている</li>
+  <li>消込の結果が、オーナーへ送る収支報告の根拠とつながっていない</li>
+</ul>
+
+<h2>3. Excelのままでも効く四つの手当て</h2>
+<p>システムを入れる前にできることがある。まず<strong>請求一覧を毎月同じ形で固定する</strong>ことだ。列は、契約番号・物件と部屋・契約者名・請求月・家賃・共益費・駐車場・水道・その他・合計・支払方法・支払期日の順に決める。毎月この表を作ってから月を始める。手で作っても構わない。大事なのは列の順番と名前を変えないことだ。列が固定されていれば、将来システムへ移すときもそのまま持っていける。</p>
+<p>次に、<strong>振込名義の対応表を作る</strong>。入金データに出てくる名義と、契約者名の対応を一行ずつ書き溜めた表である。「この名義は101号室の契約者の親」といった注記も同じ行に書く。この表は一度作れば資産になる。毎月増えるのは数行だけで、半年もすると大半の名義がすでに載っている状態になる。担当者の頭の中にあった知識が、会社の表に移る。これが属人化を解く実際の手順である。</p>
+<p>三つめは、<strong>消込待ちのシートを分ける</strong>ことだ。全額一致した入金は請求一覧側で消す。それ以外は理由を書いて別シートへ移す。理由は四つに限定する。過入金、不足、名義不明、複数月分である。理由を自由記述にすると集計できなくなるので、四つだけにする。月末にこのシートを見れば、未処理が何件でどの種類かが一目で分かる。督促の対象もここから出てくる。</p>
+<p>四つめは督促である。<strong>段階と次回アクション日</strong>の二列を請求一覧に足すだけで変わる。段階は「電話・案内」「督促状」「保証会社へ連絡」「専門家へ相談」のように自社の運用で決めた呼び名を使う。次回アクション日は必ず埋める。この二列があれば、朝に日付で並べ替えるだけで今日やることが出てくる。法的な判断が必要な段階まで来たら、記録をそのまま弁護士などの専門家へ渡せる形にしておく。</p>
+<ul>
+  <li>家賃・共益費・駐車場まで分けた請求一覧の列を固定し、毎月使う</li>
+  <li>振込名義と契約者名の対応表を作り、気づいた行は必ずその日に足す</li>
+  <li>消込待ちの理由は過入金・不足・名義不明・複数月分の四つに限る</li>
+  <li>請求一覧に督促の段階と次回アクション日を足し、日付で並べ替える</li>
+  <li>預かった家賃等の口座は、自社の固有財産の口座と明確に分けておく</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">不動産・賃貸管理の業務システム</div>
+  <div class="cta-card-title">不動産・賃貸管理向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/realestate.html" class="cta-card-btn">不動産・賃貸管理の業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 表計算で持ちこたえられなくなる場面</h2>
+<p>表計算での運用は、ある規模を越えると必ず崩れる。崩れ方には順番がある。最初に来るのは<strong>担当者が二人になったとき</strong>だ。同じファイルを同時に開けないので、片方が待つか、コピーを作る。コピーが生まれた時点で、どちらが正しいかが分からなくなる。次に来るのは物件数の増加である。管理する行が千を超えると、並べ替えと絞り込みの操作そのものが重くなり始める。</p>
+<p>さらに効いてくるのが<strong>制度への対応</strong>である。事業用のテナント家賃や、施設として貸す駐車場の料金のように消費税の課税取引になるものには、インボイス制度の下で適格請求書の記載事項が求められる。登録番号や、税率ごとに区分した対価の額と消費税額などである。居住用の住宅の家賃は非課税なので扱いが変わるが、一つの会社が両方を抱えていると、計算式で課税と非課税を切り分け続けることになる。</p>
+<p>電子帳簿保存法も関わってくる。メールやネット経由で受け取った請求書や領収書は、紙に印刷して綴じるだけでは足りず、電子データのまま保存することが求められる。保存にあたっては、取引年月日・取引金額・取引先で探せる状態にしておくことなどが条件になる。ファイル名を手で付けて並べる運用では、件数が増えたときに探せる状態を維持できなくなる。</p>
+<p>そして<strong>オーナーへの報告</strong>である。賃貸住宅管理業法は、受託した管理業務について委託者であるオーナーへ定期的に報告することを求めている。報告の数字は入金消込の結果から作られる。消込が月初に終わらなければ報告が遅れ、報告が遅れればオーナーの信頼が落ちる。入金消込は経理の内部作業ではなく、<strong>受託者としての報告義務の入口</strong>である。</p>
+<ul>
+  <li>担当者が二人になった時点で、同じファイルを同時に扱えなくなる</li>
+  <li>管理する行が千を超えると、並べ替えと絞り込みの操作が重くなる</li>
+  <li>課税と非課税が混ざる請求を、計算式で切り分け続けることになる</li>
+  <li>電子で受け取った請求書や領収書を、探せる状態で保ち続けられない</li>
+  <li>消込が月初に終わらないと、オーナーへの定期報告がそのまま遅れる</li>
+</ul>
+
+<h2>5. システム化は請求と入金の台帳から</h2>
+<p>システム化を考えるとき、最初に作るべきは画面ではなく<strong>台帳</strong>である。物件と部屋、契約、請求、入金の四つを別々のデータとして持ち、互いに線でつなぐ。入金の行から請求へ、請求から契約へ、契約から部屋へたどれる状態にする。これができていれば、画面は後から足せる。逆に、画面から作り始めたシステムは、入金の行がどの契約のものか分からないまま動き出してしまう。</p>
+<p>次に入れる価値が高いのは<strong>自動照合の線引き</strong>である。全額が一致した入金だけを自動で消し、それ以外は人の判断に回す。この線を明確にしておくと、自動化への信頼が崩れない。一致の判定の前には、振込名義のカナを機械でそろえる処理を置く。全角と半角、濁点、法人格の表記を一つの形に直してから突き合わせる。これだけで、人が目で見る行はかなり絞られる。</p>
+<p>督促は<strong>段階と記録</strong>として作る。何日目にどの段階へ進むかを一か所の設定として持ち、その日が来たら担当者の画面に出す。システムがやるのは案内と記録であり、判断は人が行う。契約の解除や明渡しのような法的な判断は弁護士などの専門家の領域なので、システム側は経過と催告の記録を整えて渡せる形にしておく。鍵の交換や荷物の持ち出しのような自力での対応に進ませないよう、画面で注意を出す設計にする。</p>
+<p>当社は経営コンサルティングを本業としながら、社内のエンジニアがこうした台帳の設計から開発まで手がけている。既製のパッケージで足りるなら、それが一番早い。パッケージでは表せない自社の運用が残るとき、たとえば保証会社との連絡の順番や、オーナーごとの送金と控除の決まりが会社ごとに違うときに、自社専用で作る意味が出てくる。どちらが向くかという入口の判断からご相談を受けている。</p>
+<ul>
+  <li>物件・部屋・契約・請求・入金を別の台帳として持ち、線でつなぐ</li>
+  <li>自動で消すのは全額一致の入金だけに限り、残りは人の判断に回す</li>
+  <li>突合の前に振込名義のカナを機械でそろえ、表記のゆれを吸収する</li>
+  <li>督促の段階と日数の設定は一か所に置き、その日の分を画面に出す</li>
+  <li>家賃等の分別管理から、オーナーへの定期報告までを一本でつなぐ</li>
+</ul>
+
+<h2>6. まとめ：消込を記憶から外す</h2>
+<p>入金消込と滞納督促の改善は、新しい道具を買うことから始まらない。<strong>請求一覧の列を固定する</strong>、<strong>振込名義の対応表を作る</strong>、<strong>消込待ちの理由を四つに限る</strong>、<strong>督促の段階と次回アクション日を書く</strong>。この四つは今月から手で始められる。そして、この四つをやっておくと、いざシステムへ移すときの要件がそのまま出来上がっている。先に手を動かした分は無駄にならない。</p>
+<p>逆の順番で進めると苦しくなる。先にシステムを選び、後から運用を合わせようとすると、現場の例外が入らない箱に業務を押し込むことになる。入金消込は、例外の扱いがそのまま仕事の品質になる業務である。自社に起きている例外を書き出すことが、どのシステムを選ぶかより先に来る。書き出す手間は一度で済み、以後は会社の資産として残っていく。</p>
+<p>最後に一点。家賃等を預かるという行為には、賃貸住宅管理業法が求める財産の分別管理という前提がある。宅地建物取引業法は、業務に関する帳簿を備え、取引のあったつど定められた事項を記載することを求めている。インボイス制度と電子帳簿保存法も、請求と入金の記録の作り方に関わる。これらは<strong>後から足せない設計の土台</strong>である。消込の仕組みを考えるなら、この土台から組むのが結局いちばん早い。</p>
+<ul>
+  <li>今月から、家賃と共益費を分けた請求一覧の列を固定して使い始める</li>
+  <li>振込名義と契約者名の対応表を作り、会社の資産として育てていく</li>
+  <li>消込待ちの理由と督促の段階を、人の記憶ではなく表の列として持つ</li>
+  <li>分別管理と帳簿、インボイスと電子保存の扱いは土台として先に組む</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>入金消込の改善は何から手を付ければよいですか。</summary><p>請求の一覧を毎月同じ形の表にすることからです。契約番号、物件と部屋、請求月、家賃と共益費と駐車場の内訳、合計、支払方法、支払期日までを列として固定します。入金と並べる相手がこの表になります。相手が確定していないと、どんな道具を入れても照合は手作業のまま残ります。</p></details>
+<details class="qa"><summary>振込名義が契約者と違う入金はどう扱えばよいですか。</summary><p>名義と契約者の対応表を別に持ち、気づいた日に一行足していくのが基本です。表記のゆれ、つまりカナの全角と半角、濁点、法人格の書き方は機械でそろえてから突き合わせます。それでも当たらない入金は名義不明として消込待ちに積み、担当者が確認した結果を対応表へ戻します。</p></details>
+<details class="qa"><summary>滞納督促はシステムでどこまでやれますか。</summary><p>できるのは記録と進捗の管理です。何日目にどの段階へ進むかを設定として持ち、その日が来たら担当者の画面に出し、実施した内容と次回の予定を残します。契約の解除や明渡しといった法的な判断は弁護士などの専門家の領域です。システム側は経過と催告の記録を整え、引き継げる形で出力するところまでを担います。</p></details>
+<details class="qa"><summary>インボイス制度は家賃の請求にどう関わりますか。</summary><p>居住用の住宅の家賃は消費税が非課税なので、適格請求書の交付という話にはなりません。事業用のテナント家賃や、施設として貸す駐車場の料金は課税取引になり、登録番号や税率ごとに区分した対価の額と消費税額などの記載事項が必要です。一社で両方を扱うなら、請求の行ごとに課税か非課税かを判定できる作りにします。</p></details>
+<details class="qa"><summary>管理戸数が少なくてもシステム化する意味はありますか。</summary><p>戸数が少なく担当者が一人なら、表計算での運用でも十分に回ります。意味が出てくるのは、担当者が二人になったとき、物件が増えて行数が千を超えたとき、そしてオーナーへの定期報告を遅れずに出す必要が強まったときです。この三つのうち一つでも近づいているなら、台帳の形を先に整えておくと移行が軽くなります。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">不動産・賃貸管理の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/realestate.html#contact" class="cta-card-btn">不動産・賃貸管理の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-yachin-nyukin-shoukomi.html&text=%E9%80%9A%E5%B8%B3%E3%81%A8Excel%E3%81%AE%E7%AA%81%E3%81%8D%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A7%E7%B5%82%E3%82%8F%E3%82%8B%E5%AE%B6%E8%B3%83%E7%AE%A1%E7%90%86%E3%82%92" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-yachin-nyukin-shoukomi.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-yachin-nyukin-shoukomi.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

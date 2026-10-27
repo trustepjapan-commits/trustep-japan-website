@@ -14,6 +14,12 @@
 <meta property="og:description" content="補助金・助成金、生成AI／DX、経営の実務知見を発信。中小企業の経営者向けブログ。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog.html">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ブログ | TRUSTEP JAPAN">
+<meta name="twitter:description" content="経営・AI・補助金・人材育成に関する実務ノウハウを発信。">
+<meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,14 +63,20 @@
   background-size:40px 40px;
   mask-image:radial-gradient(ellipse 70% 70% at center,#000 0%,transparent 70%);
 }
+.post-card-thumb{container-type:inline-size;}
 .post-card-thumb-text{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);
+  position:absolute;inset:0;
+  /* 縦に積む: 横並び(flex row)だと1行目・改行・強調が細い列に分かれて文字が切れる */
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;
+  font-family:var(--serif);font-size:clamp(15px,6.8cqi,28px);line-height:1.45;
   font-weight:700;color:rgba(255,255,255,.95);
-  text-align:center;padding:16px;z-index:2;
+  text-align:center;padding:6% 8%;z-index:2;
   text-shadow:0 4px 18px rgba(0,0,0,.4);letter-spacing:.04em;
+  text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;
 }
+.post-card-thumb-text br{display:none;}
 .post-card-thumb-text .em{
+  display:block;max-width:100%;
   background:linear-gradient(135deg,var(--gold-a),#ffd97a);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
@@ -153,6 +165,19 @@
 }
 .empty-state.is-visible{display:block;}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://trustep-japan.co.jp/blog.html" }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 
 <body class="noise">
@@ -164,6 +189,7 @@
     <nav class="site-nav">
       <a class="nav-item" href="about.html">About</a>
       <a class="nav-item" href="services.html">Services</a>
+      <a class="nav-item" href="fde-academy-lp.html">Academy</a>
       <a class="nav-item" href="case-studies.html">Cases</a>
       <a class="nav-item" href="news.html">News</a>
       <a class="nav-item nav-active" href="blog.html">Blog</a>
@@ -177,6 +203,7 @@
 <nav class="mobile-menu">
   <a href="about.html">About <span class="arr">→</span></a>
   <a href="services.html">Services <span class="arr">→</span></a>
+  <a href="fde-academy-lp.html">Academy <span class="arr">→</span></a>
   <a href="case-studies.html">Cases <span class="arr">→</span></a>
   <a href="news.html">News <span class="arr">→</span></a>
   <a href="blog.html">Blog <span class="arr">→</span></a>
@@ -215,7 +242,645 @@
 
     <div class="blog-grid reveal" id="blogGrid">
 
-      <a class="post-card" data-cat="ai" href="#">
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-genkaritsu-shimete-kara.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">月末に知るか、今週知るか<br><span class="em">今週知るか</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</h2>
+          <p class="post-card-excerpt">原価率が締めてからしか出ないのは、在庫を月に1回しか数えていないからです。主要食材だけの週次棚卸と勤怠の日次確定で、週単位に切り替える手順をまとめました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-haisha-kousokujikan-kanri.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">配車と拘束時間の管理を<br><span class="em">見える形に</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</h2>
+          <p class="post-card-excerpt">配車担当が休むと業務が止まる。拘束時間は月末までわからない。この二つが起きる原因と、今のやり方のままで今日から打てる手、システム化の着手順を整理しました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-haken-teishokubi-kanri.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">抵触日は契約の外に置かない<br><span class="em">抵触日</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</h2>
+          <p class="post-card-excerpt">抵触日が営業と労務の別ファイルにあり、管理台帳は締めの後にまとめて作る。この順番をやめるだけで記載漏れは構造的に減ります。台帳から直す手順をまとめました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-juhatchu-miss-nakusu.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">注文の入口を、一本にする<br><span class="em">一本にする</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">受発注のミスと在庫のズレをなくす進め方｜FAX・電話・メールが混在する受注を整える</h2>
+          <p class="post-card-excerpt">FAX・電話・メールが混在する受注は、ミスと在庫のズレを生む。注意力を上げても止まらない。注文の入口を一本化し、在庫が台帳に戻る形をつくる手順を、今日できる改善から順に整理した。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">同じことを二度書かない現場へ<br><span class="em">二度書かない</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">手書きの介護記録を打ち直さない｜二重入力をなくす記録の整え方</h2>
+          <p class="post-card-excerpt">訪問先や居室で紙に書き、事務所でパソコンに打ち直す。この二重入力は様式の不統一から起きます。記録の形をそろえ、加算の要件を満たす項目を落とさない進め方をまとめました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-koji-daicho-excel-genkai.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">工事台帳をExcelで回す<br><span class="em">限界と直し方</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">工事台帳がExcelのままだと｜原価は締めた後にしか分からない</h2>
+          <p class="post-card-excerpt">月締めが終わるまで現場の損益が見えない。原因はExcelではなく、原価情報が集まる順番にあります。転記を減らす手当てから、システム化の順番までを実務目線で整理しました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-monshinhyo-web-ka.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">問診票は、集めて渡すまでが受付の仕事<br><span class="em">集めて渡すまで</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">紙の問診票と電話予約を見直す｜受付の待ち時間と転記を減らす進め方</h2>
+          <p class="post-card-excerpt">紙の問診票と電話予約を見直すと、受付の作業はどう変わるのか。今日からできる紙の整理から、要配慮個人情報としての扱い、Web化の進め方までを、院内の事務の手順に沿って整理しました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-seisan-kanri-excel-sotsugyo.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">その進捗、まだ板書と転記で<br><span class="em">転記ゼロへ</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">生産管理をExcelとホワイトボードから卒業する｜転記をなくす五つの段取り</h2>
+          <p class="post-card-excerpt">Excelとホワイトボードの生産管理は、どこで限界が来るのか。現場のやり方を変えずに今日からできる改善と、システム化するときの順番を、製造業の実務に沿って整理します。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-shigyo-kigen-kanri.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">期限は人の記憶に置かない<br><span class="em">期限管理</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">士業の期限管理を、記憶と手帳から事務所の仕組みへ｜担当者が替わっても止まらない進め方</h2>
+          <p class="post-card-excerpt">申告・登記・申請の期限が抜けるのは注意力の問題ではありません。期限が生まれる場所と管理する場所が別になっている構造を、台帳から順に直す手順をまとめました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">報告書の清書、まだ事務所で<br><span class="em">現場で完結</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">点検報告書を、現場を出る前に終わらせる｜記録づくりを夜の仕事にしない</h2>
+          <p class="post-card-excerpt">点検報告書の作成が夜の仕事になる原因と、紙のままでも今日からできる改善、法定点検の記録を取りこぼさない仕組み、システム化する順番を、保守点検の実務に沿ってまとめます。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-yachin-nyukin-shoukomi.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">家賃の入金消込と滞納督促を<br><span class="em">仕組みに変える</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">通帳とExcelの突き合わせで終わる家賃管理を｜仕組みに変える手順</h2>
+          <p class="post-card-excerpt">家賃の入金消込が重労働になる理由は、担当者の腕ではなく仕組みの不在にあります。振込名義のゆらぎの吸収、消込待ちの扱い、督促の段階管理まで、今日から着手できる順に整理しました。</p>
+        </div>
+      </a>
+      <a class="post-card" data-cat="ai" href="blog/2026-10-27-zaiko-zure-genin.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">ずれるのは、理由がある<br><span class="em">理由がある</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.27</span>
+          </div>
+          <h2 class="post-card-title">在庫数がシステムと合わなくなる原因｜実店舗とネット販売の在庫を揃える</h2>
+          <p class="post-card-excerpt">在庫がずれるのは数え間違いのせいだけではない。記録されない物の動きと、店舗とネットで在庫を別に持つ構造が原因である。原因を切り分ける手順と、合わせ続ける仕組みの順序を整理した。</p>
+        </div>
+      </a>
+
+
+      <a class="post-card" data-cat="ai" href="blog/2026-10-26-fde-towa.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">外注でも研修でもない<br><span class="em">一緒につくる</span>という選択</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.26</span>
+          </div>
+          <h2 class="post-card-title">FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法</h2>
+          <p class="post-card-excerpt">FDEの意味、受託開発・コンサル・AI研修との違い、中小企業が次世代型FDEでシステムを一緒につくり、使いこなせるまで定着させる進め方。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-10-26-ai-teichaku-shinai-riyu.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">学んで終わりにしない<br><span class="em">動くもの</span>を先に社内へ</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.26</span>
+          </div>
+          <h2 class="post-card-title">AI研修・AIコンサルで社内が変わらない理由｜「学ぶより、まずつくる」でAIを定着させる方法</h2>
+          <p class="post-card-excerpt">AI研修・AIコンサルで社内が変わらない5つの原因と、「学ぶより、まずつくる」でAIを業務に定着させる4ステップ。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-10-26-system-kaihatsu-hiyou-souba.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">見積もりの大半は<br><span class="em">つくる前の工程</span>にある</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.26</span>
+          </div>
+          <h2 class="post-card-title">中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方</h2>
+          <p class="post-card-excerpt">見積もりが高くなる「人月×工程」の仕組みと、1,000万円規模のシステムを100万円以下で開発〜社内定着まで進める方法。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="subsidy" href="blog/2026-10-21-hojokin-jigyo-keikakusho-kakikata.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">書類を埋めるのではなく<br><span class="em">投資の筋道</span>を伝える</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">SUBSIDY</span>
+            <span class="post-card-date">2026.10.21</span>
+          </div>
+          <h2 class="post-card-title">補助金の事業計画書の書き方｜中小企業が採択に近づく構成・数値計画・審査で見られるポイント</h2>
+          <p class="post-card-excerpt">審査で伝わる5つの構成、過去の実績から積み上げる数値計画、よくある不採択パターン、来年の公募に向けて年内に進める準備まで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-10-19-kessan-mae-yarukoto.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">決算の打ち手は<br><span class="em">締める前の2〜3か月</span>で決まる</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">税務・会計</span>
+            <span class="post-card-date">2026.10.19</span>
+          </div>
+          <h2 class="post-card-title">中小企業の決算前にやること｜決算2〜3か月前から始める着地見込み・納税資金・節税の考え方</h2>
+          <p class="post-card-excerpt">決算前は2〜3か月前が勝負。着地見込みの出し方、納税・賞与資金の準備、売掛金や在庫など帳簿の点検、キャッシュを減らさない節税の考え方まで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-10-16-ai-gyomu-tanaoroshi.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">何にAIを使うかは<br><span class="em">業務の棚卸し</span>で決まる</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.10.16</span>
+          </div>
+          <h2 class="post-card-title">中小企業のAI導入は業務の洗い出しから｜AIに任せる業務の選び方と優先順位のつけ方</h2>
+          <p class="post-card-excerpt">AI導入は業務の洗い出しから。業務棚卸しシートの作り方、AIに任せやすい業務の見分け方、効果と始めやすさで決める優先順位、小さく試して広げる進め方まで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="insight" href="blog/2026-10-14-keiei-keikaku-tsukurikata.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">頭の中の「来期」を<br><span class="em">動ける計画</span>に</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-insight">INSIGHT</span>
+            <span class="post-card-date">2026.10.14</span>
+          </div>
+          <h2 class="post-card-title">中小企業の経営計画書の作り方｜来期に向けて秋から始める5ステップと、融資・補助金にも使える書き方</h2>
+          <p class="post-card-excerpt">来期に向けた経営計画書の作り方を5ステップで解説。必要な利益から逆算する利益計画、行動計画への落とし込み、融資・補助金にも使える書き方、月次で見直す運用のコツまで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="hr" href="blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">「なんとなく」の査定を<br><span class="em">納得の基準</span>に</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-hr">HR</span>
+            <span class="post-card-date">2026.10.13</span>
+          </div>
+          <h2 class="post-card-title">中小企業の人事評価制度の作り方｜下期評価・冬の賞与に間に合うシンプルな設計手順と運用のコツ</h2>
+          <p class="post-card-excerpt">少人数の会社でも回せるシンプルな人事評価制度の作り方を解説。成果と行動の2軸で絞る評価項目、等級・評価・報酬のつなげ方、評価面談と評価者会議の進め方、形骸化を防ぐコツまで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="sales" href="blog/2026-10-09-eigyo-kpi-kimekata.html">
+        <div class="post-card-thumb theme-sales">
+          <div class="post-card-thumb-text">気合いの目標を<br><span class="em">逆算できる数字</span>に</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-sales">SALES</span>
+            <span class="post-card-date">2026.10.09</span>
+          </div>
+          <h2 class="post-card-title">中小企業の営業KPIの決め方｜下期の受注目標から逆算する指標設計と営業会議の回し方</h2>
+          <p class="post-card-excerpt">下期の受注目標から商談数・提案数を逆算する営業KPIの設計手順を解説。追うべき指標の選び方、週次営業会議での回し方、KPIが形骸化する原因と対策まで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="subsidy" href="blog/2026-10-07-nintei-shienkikan-katsuyou.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">申請代行ではなく<br><span class="em">計画の伴走者</span>を選ぶ</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">SUBSIDY</span>
+            <span class="post-card-date">2026.10.07</span>
+          </div>
+          <h2 class="post-card-title">認定経営革新等支援機関（認定支援機関）とは？中小企業が補助金・資金繰りで活用する方法と選び方</h2>
+          <p class="post-card-excerpt">認定支援機関とは何か、補助金申請・経営改善計画・資金繰りでの活用場面を解説。失敗しない選び方5つのチェックポイントと、丸投げしない付き合い方まで、認定支援機関の立場からまとめます。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-10-05-nenmatsu-chousei-junbi.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">12月に慌てない<br><span class="em">10月から</span>の年末調整</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">税務・会計</span>
+            <span class="post-card-date">2026.10.05</span>
+          </div>
+          <h2 class="post-card-title">中小企業の年末調整の進め方｜10月から始める準備スケジュールと担当者の負担を減らすコツ</h2>
+          <p class="post-card-excerpt">年末調整を12月に慌てず終わらせるための段取りを解説。10月からの逆算スケジュール、回収書類とよくあるミス、税制改正への備え、電子化とAIで担当者の負担を減らすコツまで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-09-30-seisei-ai-guideline-tsukurikata.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">禁止より<br><span class="em">安全に使える</span>ルールを</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.09.30</span>
+          </div>
+          <h2 class="post-card-title">中小企業の生成AI社内ガイドラインの作り方｜情報漏えいを防ぐ利用ルールの項目と定着のコツ</h2>
+          <p class="post-card-excerpt">生成AIを社内で安全に使うためのガイドラインを、専任の情シスがなくても作れる形で。決めるべき4項目、入力禁止情報の線引き、A4・1枚のひな形、研修とセットの定着の進め方を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-09-28-yojitsu-kanri-hajimekata.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">数字を見る会社から<br><span class="em">数字で動く</span>会社へ</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">FINANCE</span>
+            <span class="post-card-date">2026.09.28</span>
+          </div>
+          <h2 class="post-card-title">中小企業の予実管理の始め方｜下期スタートに整える月次の数字と会議の回し方</h2>
+          <p class="post-card-excerpt">予算と実績を毎月比べる予実管理を、専任の経理がなくても回せる形で。下期予算の立て方、Excelの予実管理表、差異分析、月次決算の早期化、月次会議の回し方を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="hr" href="blog/2026-09-26-saitei-chingin-hikiage-taiou.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">上がる人件費を<br><span class="em">利益</span>で越える</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-hr">HR</span>
+            <span class="post-card-date">2026.09.26</span>
+          </div>
+          <h2 class="post-card-title">最低賃金の引き上げ、中小企業はどう対応する？｜確認手順と人件費上昇を吸収する打ち手</h2>
+          <p class="post-card-excerpt">最低賃金の改定で人件費が上がる中小企業へ。月給者の時間額換算や算入しない手当など確認の手順、賃金の逆転を防ぐ見直し、価格転嫁・生産性向上・助成金や税制で吸収する打ち手を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="hr" href="blog/2026-09-26-eigyo-shinjin-ikusei-90days.html">
+        <div class="post-card-thumb theme-sales">
+          <div class="post-card-thumb-text">営業は<br><span class="em">型</span>で育つ</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-hr">HR</span>
+            <span class="post-card-date">2026.09.26</span>
+          </div>
+          <h2 class="post-card-title">中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化</h2>
+          <p class="post-card-excerpt">営業の新人が育たない原因は本人ではなく仕組み。知る→真似る→任せるの90日プラン、商談の型・ロープレ・振り返りの仕組み化、生成AIと助成金の活用まで解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="subsidy" href="blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">採択は<br><span class="em">ゴール</span>ではない</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">SUBSIDY</span>
+            <span class="post-card-date">2026.09.18</span>
+          </div>
+          <h2 class="post-card-title">補助金は採択されてからが本番｜交付決定後の実務と実績報告の進め方</h2>
+          <p class="post-card-excerpt">採択＝入金ではありません。交付決定前の発注がNGな理由、実施中にそろえるべき証憑、実績報告でつまずく典型パターン、立替えに備えるつなぎ資金まで、認定経営革新等支援機関が実務の流れを解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="sales" href="blog/2026-09-09-customer-success-nyumon.html">
+        <div class="post-card-thumb theme-sales">
+          <div class="post-card-thumb-text">売って終わり、を<br><span class="em">卒業</span>する</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-sales">SALES</span>
+            <span class="post-card-date">2026.09.09</span>
+          </div>
+          <h2 class="post-card-title">リピート率で売上は変わる｜中小企業のカスタマーサクセス入門</h2>
+          <p class="post-card-excerpt">「売って終わり」を卒業。買った後のフォロー（カスタマーサクセス）を仕組みにすると、リピートと紹介が増え売上が安定します。維持・拡大が効率的な理由と、まず始める3つのことを解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="insight" href="blog/2026-09-08-jigyo-shokei-junbi.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">「そろそろ」では<br><span class="em">遅い</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-insight">INSIGHT</span>
+            <span class="post-card-date">2026.09.08</span>
+          </div>
+          <h2 class="post-card-title">事業承継の準備、いつから？後継者問題と使える支援制度</h2>
+          <p class="post-card-excerpt">準備に5〜10年かかることもある事業承継。親族・従業員・第三者（M&A）の3パターン、早めに整理すべき後継者育成・株式・税金、事業承継税制の特例など使える支援制度を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="insight" href="blog/2026-09-06-neage-kakaku-tenka.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">値上げは<br><span class="em">根拠</span>で通す</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-insight">INSIGHT</span>
+            <span class="post-card-date">2026.09.06</span>
+          </div>
+          <h2 class="post-card-title">値上げ・価格転嫁の進め方｜取引先に納得してもらう根拠の作り方</h2>
+          <p class="post-card-excerpt">コスト高で値上げしたいが言い出せない中小企業へ。価格転嫁は「お願い」ではなく「根拠の提示」。コスト上昇の見える化、取引先の優先順位づけ、国の後押しまで解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="hr" href="blog/2026-09-05-saiyo-teichaku-joseikin.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">人の悩みは<br><span class="em">仕組み</span>で変わる</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-hr">HR</span>
+            <span class="post-card-date">2026.09.05</span>
+          </div>
+          <h2 class="post-card-title">人が採れない・辞めるを変える｜求人と定着の見直し＋使える助成金</h2>
+          <p class="post-card-excerpt">人手不足に悩む中小企業へ。応募が増える求人票の書き方、早期離職を防ぐ入社後90日の受け入れ設計、育成に使える人材開発支援助成金まで、採用・定着・育成を一体で改善。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-09-03-chusho-dx-5step.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">DXは身近な<br><span class="em">一歩</span>から</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.09.03</span>
+          </div>
+          <h2 class="post-card-title">中小企業のDX、何から始める？失敗しない5ステップ</h2>
+          <p class="post-card-excerpt">「DXは大事だが何から」に答える失敗しない5ステップ。課題を1つ絞る→現状を書き出す→小さく試す→定着→横展開の順で、ツール導入を目的化させない進め方を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-09-01-shikinguri-hyo-tsukurikata.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">お金の不安は<br><span class="em">先回り</span>で消す</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">FINANCE</span>
+            <span class="post-card-date">2026.09.01</span>
+          </div>
+          <h2 class="post-card-title">資金繰りが不安なときにまず作る「資金繰り表」の作り方</h2>
+          <p class="post-card-excerpt">「黒字なのに月末が不安」を解消する資金繰り表の作り方。入金・出金・残高の3ブロックで向こう3〜6ヶ月を見通し、資金不足を先回りする方法と金融機関対応まで。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-08-28-denshi-chobo-hozon-check.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">「印刷して保管」<br><span class="em">で大丈夫？</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">FINANCE</span>
+            <span class="post-card-date">2026.08.28</span>
+          </div>
+          <h2 class="post-card-title">電子帳簿保存法（電帳法）対応チェック｜中小企業が最低限やること</h2>
+          <p class="post-card-excerpt">メールやWebで受け取った請求書・領収書の電子保存が必要な電子帳簿保存法。改ざん防止と検索できる状態の2条件、最低限やることのチェックリスト、仕組み化のコツを解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="insight" href="blog/2026-08-25-kessansho-yomikata-nyumon.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">会社の<br><span class="em">健康診断書</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-insight">INSIGHT</span>
+            <span class="post-card-date">2026.08.25</span>
+          </div>
+          <h2 class="post-card-title">決算書の読み方 超入門｜経営者が最低限おさえる3つの数字</h2>
+          <p class="post-card-excerpt">「決算書が読めない」経営者へ。損益計算書（PL）・貸借対照表（BS）・キャッシュフロー（CF）の3つを専門知識ゼロでも分かるように解説。黒字なのにお金がない理由も。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-08-21-chatgpt-claude-tsukaiwake.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">どっちか、ではなく<br><span class="em">使い分け</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.08.21</span>
+          </div>
+          <h2 class="post-card-title">ChatGPTとClaude、結局どっち？中小企業のための生成AI使い分けガイド</h2>
+          <p class="post-card-excerpt">「ChatGPTとClaude、どっち？」に中小企業の現場目線で回答。長文要約・文章はClaude、画像生成・連携はChatGPTなど目的別の使い分けと、成果を左右する業務への組み込み方を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-08-18-invoice-jitsumu-matome.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">請求書の迷いを<br><span class="em">まとめて</span>解消</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">FINANCE</span>
+            <span class="post-card-date">2026.08.18</span>
+          </div>
+          <h2 class="post-card-title">インボイス制度 実務総まとめ2026｜登録番号・端数処理・免税事業者との取引</h2>
+          <p class="post-card-excerpt">インボイス制度で迷いやすい実務を総まとめ。適格請求書の記載事項、税率ごとの端数処理、免税事業者との取引と経過措置、発行・保存の仕組み化までを分かりやすく解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">「使ってみたい」を<br><span class="em">成果</span>に変える</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.08.13</span>
+          </div>
+          <h2 class="post-card-title">中小企業の生成AI活用 実例と始め方｜今日からできる業務効率化7選</h2>
+          <p class="post-card-excerpt">「生成AIを使いたいが何から始めればいいか分からない」経営者へ。実際に成果が出ている業務効率化の実例7選と、失敗しない導入ステップ、社内定着のコツを実務目線で解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="subsidy" href="blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">秋の公募を<br><span class="em">逃さない準備</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">SUBSIDY</span>
+            <span class="post-card-date">2026.08.06</span>
+          </div>
+          <h2 class="post-card-title">【2026年秋・最新】今から間に合う補助金・助成金 締切カレンダー｜秋の公募を逃さない準備</h2>
+          <p class="post-card-excerpt">2026年後半に中小企業が狙うべき補助金・助成金の締切スケジュールと、採択率を上げる事前準備を認定経営革新等支援機関が解説。今から動けば間に合う制度を厳選。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-07-23-keiri-backoffice-ai-jidouka.html">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">定型作業から<br><span class="em">解放</span>する</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">2026.07.23</span>
+          </div>
+          <h2 class="post-card-title">経理・バックオフィスのAI自動化｜請求書・経費処理の手間を減らす始め方</h2>
+          <p class="post-card-excerpt">請求書・経費精算・問い合わせ対応に追われる経理・総務へ。AI・自動化で定型作業を減らし、少人数でも回る仕組みの作り方を「何から始めるか」の視点で解説。インボイス・電帳法対応も。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="insight" href="blog/2026-07-09-jigyo-keizoku-ryoku-bcp.html">
+        <div class="post-card-thumb theme-insight">
+          <div class="post-card-thumb-text">その"備え"が<br><span class="em">経営の武器</span>になる</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-insight">INSIGHT</span>
+            <span class="post-card-date">2026.07.09</span>
+          </div>
+          <h2 class="post-card-title">事業継続力強化計画（BCP）とは｜補助金の加点にもなる「備え」の作り方</h2>
+          <p class="post-card-excerpt">災害・システム障害など、事業を止めかねないリスクへの備えが事業継続力強化計画（BCP）。国の認定で補助金の加点や税制・金融の優遇につながる仕組みと、無理なく作る手順を解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="sales" href="blog/2026-06-25-eigyo-ai-katsuyou-muda.html">
+        <div class="post-card-thumb theme-sales">
+          <div class="post-card-thumb-text">"作業"を減らし<br><span class="em">商談</span>に集中</div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-sales">SALES</span>
+            <span class="post-card-date">2026.06.25</span>
+          </div>
+          <h2 class="post-card-title">営業のムダをなくすAI活用｜商談準備・見積もり・追客を効率化する実践法</h2>
+          <p class="post-card-excerpt">見積作成・商談準備・追客に追われる営業現場へ。生成AIで「作業」を効率化し、お客様と向き合う時間を増やす実践法を、商談準備・見積・追客の3場面で解説。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="finance" href="blog/2026-06-11-chingin-sokushin-zeisei-guide.html">
+        <div class="post-card-thumb theme-finance">
+          <div class="post-card-thumb-text">賃上げの負担を<br><span class="em">国が後押し</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-finance">FINANCE</span>
+            <span class="post-card-date">2026.06.11</span>
+          </div>
+          <h2 class="post-card-title">【2026年度】賃上げ促進税制の活用ガイド｜中小企業が使える税額控除の要件と実務</h2>
+          <p class="post-card-excerpt">賃上げをしたいが原資が心配な中小企業へ。給与を前年より増やすと増加額の一定割合を税額控除できる賃上げ促進税制の仕組み・要件・実務を解説。補助金の加点にもなります。</p>
+          <span class="post-card-readmore">続きを読む <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="post-card" data-cat="ai" href="blog/2026-05-20-ai-keiei-kaizen-keikaku.html">
         <div class="post-card-thumb theme-ai">
           <div class="post-card-thumb-text">生成AIで変わる<br><span class="em">経営改善計画</span>の作り方</div>
         </div>
@@ -230,7 +895,7 @@
         </div>
       </a>
 
-      <a class="post-card" data-cat="subsidy" href="#">
+      <a class="post-card" data-cat="subsidy" href="blog/2026-05-18-hojokin-calendar-2026-latter.html">
         <div class="post-card-thumb theme-finance">
           <div class="post-card-thumb-text">2026年後半の<br><span class="em">補助金スケジュール</span>総まとめ</div>
         </div>
@@ -245,7 +910,7 @@
         </div>
       </a>
 
-      <a class="post-card" data-cat="insight" href="#">
+      <a class="post-card" data-cat="insight" href="blog/2026-05-14-zero-to-one-framework.html">
         <div class="post-card-thumb theme-insight">
           <div class="post-card-thumb-text">新規事業の<br><span class="em">成功率を3倍</span>にする方法</div>
         </div>

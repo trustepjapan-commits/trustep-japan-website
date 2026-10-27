@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在庫がずれる原因と合わせ続ける仕組み｜小売の在庫管理システムの入れ方</title>
+<meta name="description" content="在庫数がシステムと現物で合わなくなるのには決まった原因がある。数え間違いや盗難だけではなく、記録されない物の動きと、実店舗とネット販売で在庫を別々に持つ構造が効いている。小売・ECの現場で原因を切り分ける手順と、在庫管理システムで店舗とネットの在庫を揃える順序を整理する。">
+<meta name="keywords" content="在庫 ずれる 原因,小売 在庫管理 システム,在庫差異,棚卸 差異,在庫一元化,EC 在庫連携,循環棚卸,実店舗 ネット 在庫,発注点 安全在庫,景品表示法 表示,特定商取引法 広告表示,小売 業務改善">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="在庫数がシステムと合わなくなる原因｜実店舗とネット販売の在庫を揃える">
+<meta property="og:description" content="在庫数がシステムと現物で合わなくなるのには決まった原因がある。数え間違いや盗難だけではなく、記録されない物の動きと、実店舗とネット販売で在庫を別々に持つ構造が効いている。小売・ECの現場で原因を切り分ける手順と、在庫管理システムで店舗とネットの在庫を揃える順序を整理する。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-10-27T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"在庫数がシステムと合わなくなる原因｜実店舗とネット販売の在庫を揃える","description":"在庫数がシステムと現物で合わなくなるのには決まった原因がある。数え間違いや盗難だけではなく、記録されない物の動きと、実店舗とネット販売で在庫を別々に持つ構造が効いている。小売・ECの現場で原因を切り分ける手順と、在庫管理システムで店舗とネットの在庫を揃える順序を整理する。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-10-27","dateModified":"2026-10-27","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html"},"author":{"@type":"Person","name":"飛田 昌邦"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"在庫 ずれる 原因,小売 在庫管理 システム,在庫差異,棚卸 差異,在庫一元化,EC 在庫連携,循環棚卸,実店舗 ネット 在庫,発注点 安全在庫,景品表示法 表示,特定商取引法 広告表示,小売 業務改善"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"棚卸で毎回差が出る。何件までなら許容してよいのか。","acceptedAnswer":{"@type":"Answer","text":"許容できる件数を先に決めるより、差の理由が説明できる割合を見たほうがよい。理由が分かる差は対策が打てるが、理由不明の差は次も同じだけ出る。まず理由不明の割合を下げることを目標にする。そのためには、差異の理由を選択式で記録し、月ごとに内訳を並べる。内訳が見えれば、どこに手を打つかは自然に決まる。"}},{"@type":"Question","name":"店舗とネットの在庫を一つにすると、店頭で売る分がなくなりそうで不安である。","acceptedAnswer":{"@type":"Answer","text":"在庫を一つにすることと、全部をネットに出すことは別の話である。在庫数はひとつに持ちながら、そこからネットに出す数を商品ごとに決めればよい。店頭の見栄えに必要な分を確保したうえで、残りをネットに回す。分けて持つより、一つに持って配分を決めるほうが、欠品と機会損失のどちらの事故も減る。"}},{"@type":"Question","name":"循環棚卸は、どの商品から数えればよいのか。","acceptedAnswer":{"@type":"Answer","text":"直近の一定期間の出荷金額で商品を並べ、金額の大きいほうから区分するのが一般的である。上位の商品は数える頻度を上げ、下位は下げる。並べ替えの結果は季節で変わるので、定期的にやり直す。はじめは上位の商品群だけを決めて週に一度数え、慣れてから中位に広げるとよい。最初から全区分を作り込む必要はない。"}},{"@type":"Question","name":"在庫が合わない原因に、盗難はどのくらい含まれるのか。","acceptedAnswer":{"@type":"Answer","text":"含まれるが、最初に疑う対象としては適切でない。記録されない動きのうち、試用、店内使用、破損、返品の戻し、店舗間移動の五つを記録の網に入れてから、それでも残る差を見るほうが順序としてよい。先に盗難を前提にすると、現場が疑われていると感じ、記録の協力が得られなくなる。残った差を見てから打つ手を決める。"}},{"@type":"Question","name":"在庫の表示や価格の見せ方で、気をつけることはあるか。","acceptedAnswer":{"@type":"Answer","text":"景品表示法では、実際より著しく優れていると誤認させる表示や、取引条件を著しく有利に見せる表示が禁じられている。在庫が十分あるのに残りわずかと書く、実際に販売していない価格を比較対照にする、といった見せ方は避ける。通信販売では特定商取引法により、販売価格、送料などの負担、引渡しの時期、返品の可否と条件などを広告に表示する義務がある。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"在庫数がシステムと合わなくなる原因","item":"https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">在庫数がシステムと合わなくなる原因<br><em>実店舗とネット販売の在庫を揃える</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.10.27</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">ずれるのは、理由がある<br><span class="em">理由がある</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・在庫のズレは、物が動いたのに記録が残らない場面に集中して発生する。原因は数え間違いよりそこにある。<br>・店舗とネットで在庫を別に持つと、片方が売れた瞬間にもう片方が嘘になる。在庫は一つの数に寄せる。<br>・棚卸でまとめて実数に書き換える運用は、ズレの原因まで消してしまう。差異は理由ごとに記録する。<br>・全商品を毎回数える必要はない。動きが多い商品だけを高い頻度で数えるほうが早く合うようになる。<br>・システム化は在庫の一元化から始める。在庫が合うようになる前に販促や需要予測を入れても効かない。</p>
+</div>
+
+<h2>1. 数字が合わない日が、月末に来る</h2>
+<p>小売の現場で在庫が合わないと分かるのは、たいてい月末の棚卸である。レジのデータでは二十個売れて、入荷は三十個だったのに、棚には七個しかない。三個足りない。原因を探す余裕はないので、実際の数に書き換えて締める。翌月も同じことが起きる。数え直すたびに差が出るので、やがて「在庫表はだいたいの目安」という扱いになる。この状態になると、在庫表を見て発注を決めることができなくなり、<strong>発注は担当者の勘に戻る。</strong></p>
+<p>ネット販売を始めると、ズレの現れ方が変わる。店舗の棚から売れた商品が、ネットの在庫数に反映されるのは翌朝である。その夜のあいだに注文が入れば、売る物がない注文を受けてしまう。謝って取り消す連絡を入れる。これが続くと、ネット側の在庫を実際より少なく登録して安全を取るようになる。すると、本当は売れた商品が「在庫なし」で表示され、売上の機会だけが静かに消えていく。</p>
+<p>どちらの場面でも、現場が責められるのは数え間違いである。しかし実際に数え間違いで消える数は、ズレ全体の一部にすぎない。残りの大半は、物は動いたが記録が残らなかった分である。<strong>在庫のズレは、数える技術の問題ではなく、記録の網に穴がある問題である。</strong>穴の場所は店によって違うが、種類はそれほど多くない。だからこそ、順に潰していけば合うようになる。</p>
+<ul>
+  <li>棚卸の差異を実数に書き換えて締め、原因を残さずに翌月を迎える</li>
+  <li>在庫表が信用されなくなり、発注の判断が担当者の勘に戻っている</li>
+  <li>店舗で売れた分がネットに反映されず、売る物がない注文を受ける</li>
+  <li>事故を避けるためネットの在庫を少なめに登録し、売る機会を逃している</li>
+  <li>売り場で見つからない商品を、在庫なしとしてお客に案内している</li>
+</ul>
+
+<h2>2. ズレが生まれる六つの場所</h2>
+<p>在庫のズレは、物が動いたのに記録が残らない場面で生まれる。小売で多いのは次の場所である。試食や試用で開けた分。店内で使った分。破損や汚損で捨てた分。返品で戻ってきたが棚に戻す記録がない分。店舗間で移した分。そしてレジを通さずに持ち出された分。この六つは、どれも売上のデータに出てこない。レジのデータと入荷のデータだけで在庫を計算していると、この六つはまるごと差異になる。</p>
+<p>店舗とネットの在庫がずれる理由は、構造の側にある。店舗のレジと、ネットのカートが別々の在庫数を持っている場合、どちらかが売れた瞬間に、もう片方が持っている数は事実と違う数になる。反映の間隔が一時間なら、一時間ぶんの嘘を抱えることになる。一日一回なら一日ぶんである。この嘘が実際の事故になる確率は、商品の売れる速さに比例する。だから、よく売れる商品でこそ事故が起きる。</p>
+<p>もうひとつ見落とされがちなのが、棚卸のやり方である。差異が出たときに実数へ書き換えるだけだと、ズレは消えるが原因は消えない。来月も同じ原因で同じだけずれる。そして書き換えの記録が残らないため、どの商品がどれだけ、どの理由でずれたのかを後から見ることができない。棚卸は数を合わせる作業だと思われているが、本来は原因を見つける作業である。ここを取り違えると、毎月同じ作業を永久に続けることになる。</p>
+<ul>
+  <li>試食や試用で開けた分が、売上にも廃棄にも記録として残っていない</li>
+  <li>破損や汚損で捨てた商品を、口頭連絡で済ませて伝票を起こさない</li>
+  <li>返品で戻った商品を棚へ戻すとき、在庫に加える記録を残していない</li>
+  <li>店舗間で商品を移したが、出した側だけ記録し受けた側の記録が漏れる</li>
+  <li>店舗のレジとネットのカートが別々の在庫数を持ち、反映が遅れる</li>
+  <li>棚卸で実数に書き換えるだけで、差異の理由を区分して記録していない</li>
+</ul>
+
+<h2>3. 今の道具のままできる手当て</h2>
+<p>最初にやるのは、記録されない動きに記録の欄をつくることである。前の章で挙げた六つに、それぞれ紙の伝票かメモの様式を用意する。立派なものでなくてよい。日付、商品、数、理由の四つが書ければ足りる。重要なのは、理由を選択式にすることである。自由記入にすると「不明」が増えて集計できない。試食、店内使用、破損、返品戻し、店舗間移動、紛失。この六つから選ぶ形にすれば、月末に理由別で足し上げられる。</p>
+<p>次に、棚卸のやり方を変える。全品を年に数回まとめて数えるのをやめ、動きの多い商品だけを高い頻度で数える形に移す。出荷の金額が大きい商品から順に並べ、上位の商品群は毎週か隔週、中位は月次、下位は年に一度か二度。数える総量は減るのに、金額のズレは早く見つかる。<strong>数えるべきは全部ではなく、ずれると痛い商品である。</strong></p>
+<p>店舗とネットの在庫については、道具を替えなくても効く手がある。両方で売る商品について、ネット側に出す数の上限を商品ごとに決めることである。売れ行きの速い商品の在庫を一律に減らすのではなく、商品ごとに決めるのが要点である。あわせて、店舗で売れた分をネットに反映する間隔を、今の一日一回から一日数回に増やす。反映の間隔を半分にすれば、抱える嘘の量も半分になる。手作業でも、朝昼夕の三回に分けるだけで事故は減る。</p>
+<p>表示の面では制度上の注意もある。在庫数や「残りわずか」といった表示、割引前の価格の見せ方は、景品表示法が禁じる優良誤認表示や有利誤認表示に当たらないようにする必要がある。実際には在庫が十分あるのに残りわずかと書く、過去に販売していない価格を比較対照として示す、といった表示は避ける。また、通信販売では特定商取引法により、販売価格、送料などの負担、代金の支払時期と方法、商品の引渡しの時期、返品の可否と条件などを広告に表示する義務がある。在庫が合っていないと、引渡し時期の表示が実態と合わなくなる。</p>
+<ul>
+  <li>試食・店内使用・破損・返品・移動・紛失の六区分で伝票を起こす</li>
+  <li>差異の理由は選択式にそろえる。自由記入にすると後で集計できない</li>
+  <li>動きが多い商品は毎週数え、動きが少ない商品は年に一度へまとめる</li>
+  <li>店舗からネットへの在庫反映を、一日一回から朝昼夕の三回に増やす</li>
+  <li>よく売れる商品は、ネットに出す在庫数の上限を商品ごとに決める</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">小売・ECの業務システム</div>
+  <div class="cta-card-title">小売・EC向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../industries/retail.html" class="cta-card-btn">小売・ECの業務システム開発を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 手作業では追えなくなる場面</h2>
+<p>手当てを入れても、追いつかなくなる場面がある。ひとつは販売の経路が増えたときである。実店舗とネットの自社サイトだけなら、二か所の反映で済む。そこにモールへの出店が二つ、三つ加わると、反映すべき先が増え、しかもそれぞれの締まる時間が違う。人が順に更新していく形では、更新している最中に売れてしまう。経路が三つを越えたあたりから、手作業での在庫反映は現実的でなくなる。</p>
+<p>もうひとつは、同じ商品を複数の場所に置いているときである。店舗の売り場、店舗のバックヤード、倉庫、取り置き分。物理的にどこにあるかで、客に渡すまでの時間が変わる。ネットの注文に倉庫から出すのか、店舗から出すのかで、在庫の意味も変わる。置き場所ごとの数を持たずに合計だけを管理していると、「数はあるのに出せない」という状態が頻発する。</p>
+<p>期限のある商品を扱っている場合も、境目が早く来る。食品や化粧品のように賞味期限や使用期限があるものは、期限が近い順に出すのが原則である。これを手で管理すると、棚の前列だけを見て新しいほうから出してしまう。結果として期限切れの廃棄が増え、その廃棄が記録されないまま在庫のズレになる。期限と在庫は同じ台帳で持たないと、両方が崩れる。</p>
+<ul>
+  <li>販売の経路が三つを越えると、手作業での在庫反映が追いつかない</li>
+  <li>在庫の更新作業の最中に売れてしまい、重複した注文を受けてしまう</li>
+  <li>売り場、バックヤード、倉庫の数を分けておらず、出せない在庫を売る</li>
+  <li>期限が近い順に出す管理を手作業で行い、期限切れの廃棄が増える</li>
+  <li>棚卸の差異の金額が、調べる手間を払う価値を明らかに越えて大きくなる</li>
+</ul>
+
+<h2>5. 一元化から始める理由</h2>
+<p>小売・ECで在庫管理システムを入れるなら、最初の一手は在庫の一元化である。店舗、自社サイト、モールが、それぞれ在庫数を持つのをやめ、在庫数はひとつの場所にだけ存在する形にする。各経路はそこを参照する。売れたら、どの経路から売れてもその一か所の数が減る。これだけで、二重に売る事故と、安全のために在庫を少なく出して機会を逃す損失の、両方が消える。</p>
+<p>次に、入出庫の記録をすべて一本の道に通す。入荷、販売、返品、廃棄、店舗間移動、棚卸の調整。種類は違っても、在庫の数を動かすのは必ずこの道を通った記録だけ、という形にする。理由の区分は記録に残す。こうすると、月末に理由別でズレの内訳が出る。どの理由が大きいかが見えれば、次に手を打つ場所が自分で分かるようになる。</p>
+<p>三番目に、動きの多い商品を高い頻度で数える循環棚卸の仕組み、四番目に、発注点と安全在庫にもとづく発注の推奨。この順である。需要予測や自動発注を先に入れたくなるが、在庫の数が合っていない状態で予測を回すと、間違った数から間違った発注が出る。<strong>予測は、合っている在庫の上でしか働かない。</strong>導入の相談で最も多い取り違えが、この順番である。</p>
+<p>当社は経営コンサルティングを本業とし、社内のエンジニアがこうした在庫と販売の仕組みの設計と開発を行っている。相談を受けていて感じるのは、必要な機能が足りないのではなく、入れる順番が逆になっている例が多いということである。在庫が合っていない状態で販促や予測の機能を増やしても、効き目は出ない。どこから手を付けるかの整理だけでも相談に乗れる。</p>
+<ul>
+  <li>第一段階は在庫の一元化である。在庫数を持つ場所を一か所に絞る</li>
+  <li>第二段階は入出庫の記録の一本化である。差異の理由の区分を必ず残す</li>
+  <li>第三段階は循環棚卸である。動きが多い商品を高い頻度で数え続ける</li>
+  <li>第四段階は発注点と安全在庫にもとづく発注推奨を組み込むことである</li>
+  <li>需要予測を先に入れない。在庫が合うようになるまで予測は働かない</li>
+</ul>
+
+<h2>6. 来週の棚卸でやってみること</h2>
+<p>在庫がずれる原因は、店ごとに少しずつ違う。だから、他社の対策をそのまま持ってきてもあまり効かない。効くのは、自分の店のズレの内訳を知ることである。来週の棚卸で、差異を実数に書き換える前に、商品ごとの差の数量と、思い当たる理由を書き残してほしい。それを三回繰り返せば、自分の店で何が起きているかが見える。見えたところから直せば、全部を直さなくても在庫表は使える水準に戻る。</p>
+<p>もうひとつ付け加えると、在庫を合わせることの価値は、数字が合う気持ちよさではない。在庫表が信用できるようになると、発注を勘でやらなくてよくなり、欠品と過剰の両方が減り、売り場に出す商品の判断が速くなる。<strong>在庫を合わせるのは、発注と販売の判断を取り戻すためである。</strong>そこまで行かないと、棚卸は毎月の面倒な行事のままになる。</p>
+<p>店舗とネットの在庫を一続きで見直すときの考え方は、小売・EC向けに業務の論点を整理したページにも載せている。記録されない物の動き、販売経路ごとの在庫の持ち方、循環棚卸、発注点という順に並べてあるので、自社がどの段で止まっているのかを照らしやすい。手元のメモに、自社の販売経路の数と在庫の置き場所の数を書き出してから読むと、どこが手作業の境目かを判断しやすくなる。</p>
+<ul>
+  <li>棚卸で実数に書き換える前に、差異の数量と思い当たる理由を残す</li>
+  <li>同じ記録を三回とって、自分の店のズレの内訳を把握してから動く</li>
+  <li>販売経路の数と在庫の置き場所の数を数え、一元化が要るか判断する</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>棚卸で毎回差が出る。何件までなら許容してよいのか。</summary><p>許容できる件数を先に決めるより、差の理由が説明できる割合を見たほうがよい。理由が分かる差は対策が打てるが、理由不明の差は次も同じだけ出る。まず理由不明の割合を下げることを目標にする。そのためには、差異の理由を選択式で記録し、月ごとに内訳を並べる。内訳が見えれば、どこに手を打つかは自然に決まる。</p></details>
+<details class="qa"><summary>店舗とネットの在庫を一つにすると、店頭で売る分がなくなりそうで不安である。</summary><p>在庫を一つにすることと、全部をネットに出すことは別の話である。在庫数はひとつに持ちながら、そこからネットに出す数を商品ごとに決めればよい。店頭の見栄えに必要な分を確保したうえで、残りをネットに回す。分けて持つより、一つに持って配分を決めるほうが、欠品と機会損失のどちらの事故も減る。</p></details>
+<details class="qa"><summary>循環棚卸は、どの商品から数えればよいのか。</summary><p>直近の一定期間の出荷金額で商品を並べ、金額の大きいほうから区分するのが一般的である。上位の商品は数える頻度を上げ、下位は下げる。並べ替えの結果は季節で変わるので、定期的にやり直す。はじめは上位の商品群だけを決めて週に一度数え、慣れてから中位に広げるとよい。最初から全区分を作り込む必要はない。</p></details>
+<details class="qa"><summary>在庫が合わない原因に、盗難はどのくらい含まれるのか。</summary><p>含まれるが、最初に疑う対象としては適切でない。記録されない動きのうち、試用、店内使用、破損、返品の戻し、店舗間移動の五つを記録の網に入れてから、それでも残る差を見るほうが順序としてよい。先に盗難を前提にすると、現場が疑われていると感じ、記録の協力が得られなくなる。残った差を見てから打つ手を決める。</p></details>
+<details class="qa"><summary>在庫の表示や価格の見せ方で、気をつけることはあるか。</summary><p>景品表示法では、実際より著しく優れていると誤認させる表示や、取引条件を著しく有利に見せる表示が禁じられている。在庫が十分あるのに残りわずかと書く、実際に販売していない価格を比較対照にする、といった見せ方は避ける。通信販売では特定商取引法により、販売価格、送料などの負担、引渡しの時期、返品の可否と条件などを広告に表示する義務がある。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">小売・ECの業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../industries/retail.html#contact" class="cta-card-btn">小売・ECの無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-zaiko-zure-genin.html&text=%E5%9C%A8%E5%BA%AB%E6%95%B0%E3%81%8C%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%A8%E5%90%88%E3%82%8F%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B%E5%8E%9F%E5%9B%A0" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-zaiko-zure-genin.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-10-27-zaiko-zure-genin.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+    </a>
+    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+    </a>
+    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>

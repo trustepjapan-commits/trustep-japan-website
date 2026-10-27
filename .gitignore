@@ -26,3 +26,20 @@ admin.html
 .env
 .env.*
 !.deploy-credentials.example
+
+# IndexNowの鍵ファイル（ファイル名そのものが鍵。公開はするが記録はしない）
+[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].txt
+
+# 開発ツール（サイトの中身ではない）
+.soloptilink/
+.soloptilink-omega/
+
+# 編集前の控え（*.bak-cta, *.bak-apply, *.bak-20261027 など）
+*.bak-*
+
+# 作業中の画面キャプチャ（公開対象ではない）
+_preview-*/
+
+# お問い合わせの記録（お客様の個人情報。端末の外へ出さない）
+contact-log.csv
+*-log.csv

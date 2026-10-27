@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小売・ECの業務システム開発｜受注管理・在庫同期・POS連携 | TRUSTEP JAPAN</title>
+    <meta name="description" content="店舗とネットの在庫をひとつにし、受注から出荷、売上の集計までを自社専用システムで回します。小売・ECの受注管理をExcelと手作業から切り替え。インボイス制度と特定商取引法に対応。TRUSTEP JAPANが開発します。" />
+    <meta name="keywords" content="小売 受注管理 開発,EC 在庫管理 システム,店舗 EC 在庫連携,POS 連携 システム開発,オムニチャネル 在庫同期,受注管理システム 自社開発,適格簡易請求書 レシート,軽減税率 対応 システム,返品 管理 システム,ポイント 会員管理 システム,ネットショップ 受注 自動化,小売 業務システム 開発" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://trustep-japan.co.jp/industries/retail.html" />
+    <meta name="theme-color" content="#1a2f5e" />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M20 14 L44 14 L44 22 L36 22 L36 50 L28 50 L28 22 L20 22 Z' fill='%23e8c76a'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
+    <meta property="og:title" content="小売・ECの業務システム開発｜受注管理・在庫同期・POS連携 | TRUSTEP JAPAN" />
+    <meta property="og:description" content="店舗とネットの在庫をひとつにし、受注から出荷、売上の集計までを自社専用システムで回します。小売・ECの受注管理をExcelと手作業から切り替え。インボイス制度と特定商取引法に対応。TRUSTEP JAPANが開発します。" />
+    <meta property="og:url" content="https://trustep-japan.co.jp/industries/retail.html" />
+    <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/industry.css" />
+
+    <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
+         動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
+    <script>document.documentElement.className += ' js-rv';</script>
+
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"小売・EC向け 業務システム開発","serviceType":"業務システム開発・受託開発","description":"店舗とネットの在庫をひとつにし、受注から出荷、売上の集計までを自社専用システムで回します。小売・ECの受注管理をExcelと手作業から切り替え。インボイス制度と特定商取引法に対応。TRUSTEP JAPANが開発します。","provider":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}},"areaServed":{"@type":"Country","name":"日本"},"audience":{"@type":"BusinessAudience","name":"小売・EC"},"url":"https://trustep-japan.co.jp/industries/retail.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"費用はどれくらいかかりますか。","acceptedAnswer":{"@type":"Answer","text":"月額制（月30万円から）と一括の受託の両方でお受けします。月額制は使いながら直していく形で、はじめの負担を抑えられます。店舗の数、販売している経路の数、モールや決済とのつなぎ込みの有無で変わります。まず業務を伺い、作る範囲を決めてから見積をお出しします。"}},{"@type":"Question","name":"どれくらいで使えるようになりますか。","acceptedAnswer":{"@type":"Answer","text":"毎日使う画面から小さく出す進め方なら、最短2週間で第一弾をお渡しできます。受注の取り込みと在庫の照会のように、手間の重い部分を先に作ります。在庫の同期は数が合うことの確認が要るため、しばらく現在の運用と並べて動かしてから切り替えます。"}},{"@type":"Question","name":"使っているカートやモールと連携できますか。","acceptedAnswer":{"@type":"Answer","text":"注文データを受け渡せる経路があれば連携します。APIが用意されている場合はそこから、ない場合はCSVの取り込みで対応します。どの項目がどちらの形式に入っているかを先に突き合わせ、取りこぼしが出ないかを確かめてから本番に乗せます。"}},{"@type":"Question","name":"店舗が1つ、ECも小規模ですが頼めますか。","acceptedAnswer":{"@type":"Answer","text":"お受けできます。規模が小さいうちは作る範囲を絞り、受注と在庫だけから始めることもできます。あとから店舗やモールが増えても、同じ仕組みに足していけるよう設計します。最初から大きく作らないほうが、費用も運用の負担も抑えられます。"}},{"@type":"Question","name":"今のPOSや会計ソフトは使い続けられますか。","acceptedAnswer":{"@type":"Answer","text":"使い続けられます。売上の集計を会計ソフトへ渡す形や、POSの販売データを取り込む形で組み合わせます。入れ替えずに、足りない部分だけを足す設計もできます。どちらが御社にとって軽いかは、現在のデータの出し方を見てからご提案します。"}},{"@type":"Question","name":"セールの日に注文が集中しても大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"想定される同時の注文数を先に伺い、それに耐える構成で作ります。在庫の引き当ては順に一件ずつ処理する仕組みにして、同じ在庫を二重に売らないようにします。公開の前に注文が重なった状態を試し、動きを確かめたうえでお渡しします。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"業種から探す","item":"https://trustep-japan.co.jp/industries/"},{"@type":"ListItem","position":3,"name":"小売・EC","item":"https://trustep-japan.co.jp/industries/retail.html"}]}]</script>
+  </head>
+  <body class="tj-ind">
+    <!-- ヘッダー -->
+    <header class="tj-head">
+      <div class="tj-head-in">
+        <a class="tj-logo" href="/">
+          <span class="mk">T</span>
+          <span>TRUSTEP JAPAN<br /><small style="font-weight:500;font-size:10.5px;color:#61707f;">業務システム開発</small></span>
+        </a>
+        <nav class="tj-head-nav">
+          <a href="/industries/">業種から探す</a>
+          <a href="/fde-lp.html">エンジニアチーム</a>
+          <a href="/trust-forge-lp.html">小さく始める</a>
+          <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
+          <a class="tj-head-cta" href="#contact" data-tj-jump>無料で相談する</a>
+        </nav>
+      </div>
+    </header>
+    <!-- パンくず -->
+    <nav class="tj-crumb" aria-label="現在の位置">
+      <ol><li><a href="/">ホーム</a></li><li><a href="/industries/">業種から探す</a></li><li aria-current="page">小売・EC</li></ol>
+    </nav>
+    <!-- ヒーロー -->
+    <section class="tj-hero">
+      <div class="tj-wrap tj-hero-in">
+        <div>
+          <p class="tj-hero-badge"><i>🛒</i> 小売・EC向け 業務システム開発</p>
+          <h1>売り越しと棚の在庫ズレを、仕組みで止める</h1>
+          <p class="tj-hero-sub">モールごとに管理画面を開き、店舗の在庫は閉店後に数える。受注はCSVで落として並べ替え、出荷の段取りは担当者の頭の中。店舗とネットが別々に動くほど、在庫のズレと二重販売が増えていきます。</p>
+          <ul class="tj-hero-points">
+            <li>社内にシステム開発のプロのエンジニアがいます。外部への丸投げはしません</li>
+            <li>小売業の業務を伺い、何を作るべきかを一緒に整理します</li>
+            <li>発注前に、御社専用のデモ画面でご確認いただけます</li>
+            <li>全国どこからでもオンラインでご相談いただけます</li>
+          </ul>
+          <div class="tj-hero-cta">
+            <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>30分の無料相談を申し込む →</a>
+            <a class="tj-btn tj-btn--ghost" href="#systems">作れるものを見る</a>
+          </div>
+          <p class="tj-hero-note">ご相談・お見積り・デモ画面のご提示まで費用はかかりません。その場でのご契約はお願いしません。</p>
+        </div>
+        <div>
+        <div class="tj-trust">
+          <div><b>200件以上</b><span>システム開発実績</span></div>
+          <div><b>400社以上</b><span>経営支援実績</span></div>
+          <div><b>全国対応</b><span>オンラインで完結</span></div>
+          <div><b>最短2週間</b><span>第一弾の納品まで</span></div>
+        </div>
+
+          <div style="margin-top:16px;padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);">
+            <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#e8c76a;">こんな状態からのご相談で構いません</p>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;color:rgba(234,240,248,.82);line-height:2;">
+              <li>何をシステムにすべきか分からない</li>
+              <li>見積を取ったが高すぎて踏み切れない</li>
+              <li>市販のソフトを試したが業務に合わなかった</li>
+              <li>担当者しか分からない作業が残っている</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 困りごと -->
+    <section class="tj-sec" id="pains">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Pain</p>
+        <h2 class="tj-h2">小売業で、よく伺う困りごと</h2>
+        <p class="tj-lead">どれか1つでも当てはまれば、お話を伺う価値があります。すべてを一度に解決する必要はありません。</p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card tj-pain tj-rv">
+            <h3>販売先ごとに画面が違う</h3>
+            <p>出店先ごとに管理画面を開き、受注をCSVで落として並べ替えています。同じ商品の在庫数をそれぞれに入れ直すため、更新が追いつかず売り越しが起きます。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>店舗とECで在庫が別物</h3>
+            <p>店頭で売れた分がネットに反映されるのは翌日以降です。ネットで注文が入ったのに棚に品物がなく、お客様へお詫びの連絡をする流れになっています。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>受注処理が人に貼り付く</h3>
+            <p>入金待ち、ギフト包装、日時の指定、同梱物の指示が注文ごとに違います。担当者の記憶とメモで仕分けており、その人が休むと出荷が止まります。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>返品と返金の記録が散る</h3>
+            <p>返品の受付はメール、返金は決済の画面、在庫の戻しは別の台帳です。どこまで終わったのかが一目でわからず、二重に返金する事故が起きかけます。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>値引とポイントの集計が重い</h3>
+            <p>クーポン、ポイント、セール価格が重なった売上の内訳を、月末に手で分けています。粗利がいくら残ったのかが、締めるまで見えません。</p>
+          </div>
+          <div class="tj-card tj-pain tj-rv">
+            <h3>軽減税率の区分が手作業</h3>
+            <p>飲食料品と、それ以外を伝票ごとに見分けて集計しています。レシートや請求書の税率ごとの金額を人が確かめるため、確認の手間が毎月かかります。</p>
+          </div>
+        </div>
+        <div class="tj-midcta">
+          <p>当てはまるものがありましたか？<small>どこから手を付けるべきかの整理だけでも、30分で形になります。</small></p>
+          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>無料で相談する →</a>
+        </div>
+      </div>
+    </section>
+    <!-- 作れるもの -->
+    <section class="tj-sec tj-sec--soft" id="systems">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">What We Build</p>
+        <h2 class="tj-h2">小売業向けに、こういうものを作っています</h2>
+        <p class="tj-lead">
+          市販のソフトに業務を合わせるのではなく、いまの業務の流れに合わせて作ります。
+          下記はご相談の多いものです。この中から1つだけ選んで小さく始めることもできます。
+        </p>
+        <div class="tj-grid tj-grid--2">
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">受注</span>
+            <h3>受注の取り込みと仕分け</h3>
+            <p>自社サイトやモールの注文をひとつの一覧に集め、入金待ちや要確認を自動で仕分けます。ギフトや日時指定の条件は注文に紐づけて持ち、出荷の指示まで引き継ぎます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">在庫</span>
+            <h3>店舗とECの在庫同期</h3>
+            <p>実在庫、引き当て済み、有効在庫の三つを分けて持ち、販売の経路ごとに公開する数を決めます。しきい値を下回った商品は自動で販売を止め、売り越しを防ぎます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">商品</span>
+            <h3>商品マスタとSKUの管理</h3>
+            <p>色やサイズの違いをSKUとして持ち、JANコードや品番と結び付けます。価格、税率の区分、画像、説明文をまとめて持ち、販売先ごとの出し方を分けて管理します。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">店舗</span>
+            <h3>店頭販売の登録とレジ締め</h3>
+            <p>店頭の販売を登録し、レジ締めの金種ごとの残高と現金過不足を記録します。店舗別、時間帯別の売上を本部からまとめて見られるようにします。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">請求</span>
+            <h3>適格簡易請求書レシートの発行</h3>
+            <p>登録番号と税率ごとの金額を印字したレシートと領収書を出します。軽減税率の対象かどうかは商品マスタの区分から判定し、人の見分けに頼らない形にします。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">販促</span>
+            <h3>クーポン・ポイントの管理</h3>
+            <p>利用できる期間、対象、併用の可否、会員あたりの回数を条件として持ち、適用する順番を決めて計算します。付与と利用、失効の記録を残し、月末の内訳をそのまま出せます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">返品</span>
+            <h3>返品・交換と返金の管理</h3>
+            <p>受付から検品、返金、在庫の戻しまでを一つの案件として追います。返品特約の期限をもとに受付の可否を示し、どこまで進んだのかを担当者全員が見られます。</p>
+          </div>
+          <div class="tj-card tj-sys tj-rv">
+            <span class="tj-card-tag">発注</span>
+            <h3>発注点にもとづく補充の提案</h3>
+            <p>売れた数とリードタイムから発注点を持ち、下回った商品を毎日拾って仕入先ごとにまとめます。売れ筋と動きの悪い商品を分けて示し、発注の判断材料にします。</p>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#61707f;margin:22px 0 0;">
+          ここに挙げていない業務でもご相談いただけます。「作りたいもの」ではなく「困っていること」から伺います。
+        </p>
+      </div>
+    </section>
+    <!-- 変化 -->
+    <section class="tj-sec" id="change">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">Before / After</p>
+        <h2 class="tj-h2">業務の手順が、こう変わります</h2>
+        <p class="tj-lead">
+          削減できる時間は会社ごとに違うため、数字での保証はいたしません。
+          代わりに、手順そのものがどう変わるかをお示しします。
+        </p>
+        <div class="tj-change">
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>モールごとに在庫数を入れ直す</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>在庫は一か所で持ち、各販売先へ流す</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>店頭の販売は翌日ネットに反映される</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>売れた時点で公開する在庫が下がる</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>受注の例外は担当者のメモ頼み</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>条件が注文に付き、誰でも仕分けできる</div>
+          </div>
+          <div class="tj-change-row tj-rv">
+            <div class="tj-change-b"><small>いま</small>値引とポイントは月末に手で分ける</div>
+            <div class="tj-change-arrow">→</div>
+            <div class="tj-change-a"><small>導入後</small>適用の内訳が売上と一緒に記録される</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 進め方 -->
+    <section class="tj-sec tj-sec--soft" id="flow">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Process</p>
+        <h2 class="tj-h2">小売業だからこそ、ここを確かめます</h2>
+        <p class="tj-lead">どの業種でも同じ質問をするのではなく、小売業で後から問題になりやすい点を先に確かめます。</p>
+        <div class="tj-step">
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">01</div>
+            <div>
+              <h3>在庫を一つにする場所を決める</h3>
+              <p>店舗、倉庫、モールのどこを在庫の基準にするかを先に決めます。販売先ごとに公開する数の出し方と、販売を止める基準を、運用の言葉で書き出します。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">02</div>
+            <div>
+              <h3>注文の例外を洗い出す</h3>
+              <p>ギフト、日時の指定、分割配送、後払い、取り寄せ。例外こそ担当者の頭の中にあります。どの条件でどう扱うかを一覧にして、仕分けの規則に変えます。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">03</div>
+            <div>
+              <h3>税率の区分と帳票を固める</h3>
+              <p>軽減税率の対象商品を商品マスタ側で区分し、レシート、納品書、請求書の記載事項を確認します。モールの注文に乗ってくる税の情報の扱いも決めます。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">04</div>
+            <div>
+              <h3>売り場で触って直す</h3>
+              <p>レジや出荷の画面から先にお渡しし、忙しい時間帯に使ってもらいます。手が止まる場所、押し間違える場所を見て、項目の並びと言葉を直していきます。</p>
+            </div>
+          </div>
+        </div>
+        <div class="tj-midcta">
+          <p>この確認は、無料相談の30分の中で行います<small>お手元に資料をご用意いただく必要はありません。</small></p>
+          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>日程を相談する →</a>
+        </div>
+      </div>
+    </section>
+    <!-- 法令・制度 -->
+    <section class="tj-sec tj-sec--dark" id="law">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Compliance</p>
+        <h2 class="tj-h2">小売業の制度を、はじめから設計に入れます</h2>
+        <p class="tj-lead">
+          あとから「その記録は残せない」と分かると作り直しになります。
+          小売業に関わる制度は、設計のはじめに確認します。
+        </p>
+        <div class="tj-grid tj-grid--2">
+          <div class="tj-law tj-rv">
+            <h3>インボイス制度（消費税法第57条の4）</h3>
+            <p>小売業は交付先の名称を省いた適格簡易請求書を交付できます。登録番号と税率ごとの対価の合計額、税率ごとの消費税額を記載し、交付した写しを保存する形で受け止めます。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>特定商取引法（第11条・第12条の6）</h3>
+            <p>通信販売では販売価格、送料、支払の時期、引渡しの時期、返品特約、事業者の情報を表示する義務があります。申込みの最終確認画面にも必要事項を表示する形を画面に組み込みます。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>景品表示法（第5条）</h3>
+            <p>実際より著しく優良または有利と誤認させる表示は禁止されています。二重価格表示は比較する価格に販売の実績が必要です。価格の変更履歴を残し、表示の根拠を追える形にします。</p>
+          </div>
+          <div class="tj-law tj-rv">
+            <h3>電子帳簿保存法（第7条）</h3>
+            <p>メールやモールの画面で受け取った取引データは電子のまま保存する義務があります。取引年月日・金額・取引先で探せるようにし、訂正と削除の履歴を残す設計にします。</p>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(232,238,247,.5);margin:22px 0 0;line-height:1.9;">
+          ※ 記載内容は本ページ作成時点の制度をもとにしています。制度の詳細や個別の適用の判断については、所管の官公庁または専門家にご確認ください。
+          当社は制度に適合した記録・集計のしくみをお作りしますが、申請や届出の代理、法令上の判断そのものは行いません。
+        </p>
+      </div>
+    </section>
+    <!-- 開発体制 -->
+    <section class="tj-sec" id="team">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Our Team</p>
+        <h2 class="tj-h2">社内に、システム開発のプロのエンジニアがいます。</h2>
+        <p class="tj-lead">
+          外部の会社に丸投げして中継ぎをするのではなく、要件の整理から設計・開発・納品後の改修まで、
+          当社のエンジニアが直接担当します。経営コンサルティングと営業コンサルティングを本業としてきた会社なので、
+          「何をつくるか」を業務の側から一緒に考えられます。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">01</span>
+            <h3>受託開発の経験を積んだエンジニアが担当します</h3>
+            <p>業務システムの受託開発を本職としてきたエンジニアが、設計から実装まで責任を持ちます。見積のための形だけの打ち合わせで終わりません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">02</span>
+            <h3>業務のわかる人間が、要件を言葉にします</h3>
+            <p>「何をシステムにすべきか分からない」状態からのご相談で構いません。現場の業務を伺い、こちらで要件の形に整えます。要件定義書をご用意いただく必要はありません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">03</span>
+            <h3>発注前に、動く画面でご確認いただけます</h3>
+            <p>ご相談のあと、御社専用のデモ画面をお見せします。図や文章ではなく実際に触れる形でご確認いただいてから、ご発注をご判断ください。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">04</span>
+            <h3>安全の備えは、はじめから入っています</h3>
+            <p>通信と保存の暗号化、役割ごとの権限分離、操作の記録（監査ログ）は追加費用なしの標準装備です。社外に出せないデータを扱う前提で設計します。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">05</span>
+            <h3>納品して終わりにしません</h3>
+            <p>使い始めてから出てくる「ここを直したい」に、月額のサポートで対応し続けます。作ったものを御社だけで回せる状態まで引き上げます。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">06</span>
+            <h3>認定経営革新等支援機関です</h3>
+            <p>補助金を使った進め方のご相談にも対応できます。システムの話と資金の話を別々の会社に相談する必要がありません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 全国対応 -->
+    <section class="tj-sec tj-sec--tint">
+      <div class="tj-wrap">
+        <div class="tj-nation">
+          <div>
+            <p class="tj-eyebrow">Nationwide</p>
+            <h2 class="tj-h2">小売業なら、全国どこの会社でもご相談いただけます。</h2>
+            <p class="tj-lead" style="margin-bottom:22px;">
+              ヒアリングから画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。
+              東京の会社だから、という理由でお断りすることはありません。
+              現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。
+            </p>
+            <ul class="tj-hero-points" style="color:#16202e;">
+              <li style="color:#16202e;">オンライン会議とメールだけで、ご相談から納品まで進みます</li>
+              <li style="color:#16202e;">初回の30分相談は無料。まだ考えが固まっていない段階でも構いません</li>
+              <li style="color:#16202e;">ご返信は原則1営業日以内。遠方のお客様をお待たせしません</li>
+            </ul>
+            <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>この業種の相談をする →</a>
+          </div>
+          <div>
+            <p style="font-size:12.5px;font-weight:700;color:#61707f;margin:0 0 12px;">対応エリア（全47都道府県）</p>
+            <div class="tj-pref-cloud">
+              <span>北海道</span>
+              <span>青森</span>
+              <span>岩手</span>
+              <span>宮城</span>
+              <span>秋田</span>
+              <span>山形</span>
+              <span>福島</span>
+              <span>茨城</span>
+              <span>栃木</span>
+              <span>群馬</span>
+              <span>埼玉</span>
+              <span>千葉</span>
+              <span>東京</span>
+              <span>神奈川</span>
+              <span>新潟</span>
+              <span>富山</span>
+              <span>石川</span>
+              <span>福井</span>
+              <span>山梨</span>
+              <span>長野</span>
+              <span>岐阜</span>
+              <span>静岡</span>
+              <span>愛知</span>
+              <span>三重</span>
+              <span>滋賀</span>
+              <span>京都</span>
+              <span>大阪</span>
+              <span>兵庫</span>
+              <span>奈良</span>
+              <span>和歌山</span>
+              <span>鳥取</span>
+              <span>島根</span>
+              <span>岡山</span>
+              <span>広島</span>
+              <span>山口</span>
+              <span>徳島</span>
+              <span>香川</span>
+              <span>愛媛</span>
+              <span>高知</span>
+              <span>福岡</span>
+              <span>佐賀</span>
+              <span>長崎</span>
+              <span>熊本</span>
+              <span>大分</span>
+              <span>宮崎</span>
+              <span>鹿児島</span>
+              <span>沖縄</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 料金 -->
+    <section class="tj-sec tj-sec--soft" id="price">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Price</p>
+        <h2 class="tj-h2">まず小さく試す。合うと分かってから、広げる。</h2>
+        <p class="tj-lead">
+          いきなり全社分を作る必要はありません。いま一番重い業務を1つ選んで作り、効果を確かめてから広げる進め方をおすすめしています。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">PLAN 01</span>
+            <h3>小さく始める<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">10万円台〜</span></h3>
+            <p>現場で本当に必要な機能だけに絞って、第一弾を最短2週間でお納めします。「効果が出るか分からないものに数百万円は出せない」という段階に向いています。</p>
+            <p style="margin-top:12px;"><a href="/trust-forge-lp.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">TRUST FORGE の詳細 →</a></p>
+          </div>
+          <div class="tj-card" style="border-color:#b8963e;box-shadow:0 10px 34px rgba(184,150,62,.16);">
+            <span class="tj-card-no">PLAN 02</span>
+            <h3>月額で専属チームがつく<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">月30万円</span></h3>
+            <p>単月契約です。初期費用はかかりません。合わないと感じた月で解約いただけます。作りたいものが複数あり、順に相談しながら進めたい会社に向いています。</p>
+            <p style="margin-top:12px;"><a href="/fde-lp.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">次世代型FDE の詳細 →</a></p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">PLAN 03</span>
+            <h3>一括でお引き受け<br /><span style="font-size:23px;font-weight:900;color:#1a2f5e;">個別見積</span></h3>
+            <p>基幹システムの入れ替えなど、規模の大きいご依頼は一括の受託開発でお引き受けします。補助金を使った進め方もあわせてご提案できます。</p>
+            <p style="margin-top:12px;"><a href="/mitasu-consul.html" style="font-size:13px;font-weight:700;color:#b8963e;text-decoration:none;">補助金の活用について →</a></p>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#9aa7b4;margin:22px 0 0;line-height:1.9;">
+          ※ 金額はいずれも税別です。ご依頼の規模・内容により変動します。ご相談・お見積り・デモ画面のご提示まで費用はかかりません。
+        </p>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section class="tj-sec" id="faq">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">FAQ</p>
+        <h2 class="tj-h2">よくあるご質問</h2>
+        <div class="tj-faq">
+          <details>
+            <summary>費用はどれくらいかかりますか。</summary>
+            <div class="tj-faq-a">月額制（月30万円から）と一括の受託の両方でお受けします。月額制は使いながら直していく形で、はじめの負担を抑えられます。店舗の数、販売している経路の数、モールや決済とのつなぎ込みの有無で変わります。まず業務を伺い、作る範囲を決めてから見積をお出しします。</div>
+          </details>
+          <details>
+            <summary>どれくらいで使えるようになりますか。</summary>
+            <div class="tj-faq-a">毎日使う画面から小さく出す進め方なら、最短2週間で第一弾をお渡しできます。受注の取り込みと在庫の照会のように、手間の重い部分を先に作ります。在庫の同期は数が合うことの確認が要るため、しばらく現在の運用と並べて動かしてから切り替えます。</div>
+          </details>
+          <details>
+            <summary>使っているカートやモールと連携できますか。</summary>
+            <div class="tj-faq-a">注文データを受け渡せる経路があれば連携します。APIが用意されている場合はそこから、ない場合はCSVの取り込みで対応します。どの項目がどちらの形式に入っているかを先に突き合わせ、取りこぼしが出ないかを確かめてから本番に乗せます。</div>
+          </details>
+          <details>
+            <summary>店舗が1つ、ECも小規模ですが頼めますか。</summary>
+            <div class="tj-faq-a">お受けできます。規模が小さいうちは作る範囲を絞り、受注と在庫だけから始めることもできます。あとから店舗やモールが増えても、同じ仕組みに足していけるよう設計します。最初から大きく作らないほうが、費用も運用の負担も抑えられます。</div>
+          </details>
+          <details>
+            <summary>今のPOSや会計ソフトは使い続けられますか。</summary>
+            <div class="tj-faq-a">使い続けられます。売上の集計を会計ソフトへ渡す形や、POSの販売データを取り込む形で組み合わせます。入れ替えずに、足りない部分だけを足す設計もできます。どちらが御社にとって軽いかは、現在のデータの出し方を見てからご提案します。</div>
+          </details>
+          <details>
+            <summary>セールの日に注文が集中しても大丈夫ですか。</summary>
+            <div class="tj-faq-a">想定される同時の注文数を先に伺い、それに耐える構成で作ります。在庫の引き当ては順に一件ずつ処理する仕組みにして、同じ在庫を二重に売らないようにします。公開の前に注文が重なった状態を試し、動きを確かめたうえでお渡しします。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- 締め -->
+    <section class="tj-sec tj-sec--tint">
+      <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
+        <h2 class="tj-h2">店舗もネットも、売っているのは同じ在庫です。別々に数えている限り、ズレはなくなりません。まずは今どこで数が合わなくなるのかを聞かせてください。直す順番から一緒に決めます。</h2>
+        <p class="tj-lead" style="margin:0 auto 28px;">
+          まずは30分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
+        </p>
+        <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>小売業の無料相談を申し込む →</a>
+      </div>
+    </section>
+    <!-- 相談フォーム -->
+    <section class="tjf-sec" id="contact">
+      <div class="tjf-in">
+        <div class="tjf-pitch">
+          <p class="tj-eyebrow">Contact</p>
+          <h2>小売・ECの業務について、まずは30分お話を伺います。</h2>
+          <p>
+            まだ「何を作るべきか」が決まっていない段階でも構いません。
+            いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+          </p>
+          <ul>
+            <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+            <li>全国オンライン対応。訪問は必要なときだけです</li>
+            <li>ご返信は原則1営業日以内です</li>
+            <li>その場でのご契約をお願いすることはありません</li>
+          </ul>
+          <div class="tjf-contact-alt">
+            <p style="margin:0 0 4px;">お電話でのご相談も承っています</p>
+            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+          </div>
+        </div>
+
+        <div data-tj-formbox>
+          <div class="tjf-box">
+            <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+            <p class="tjf-box-sub">入力は<b>約30秒</b>です。業種は「小売・EC」で承ります。</p>
+
+            <form id="tjLeadForm" data-tj-form data-industry="小売・EC" action="/send-mail.php" method="POST" novalidate>
+              <input type="hidden" name="topic" value="industry" />
+              <input type="hidden" name="source" value="industry/retail" />
+              <input type="hidden" name="page" value="" />
+              <input type="hidden" name="referrer" value="" />
+              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+              <div class="tjf-chips">
+                <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+                <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+                <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+                <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+                <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+                <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                  <input type="text" id="f-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-name">ご担当者名<span class="tjf-req">必須</span></label>
+                  <input type="text" id="f-name" name="name" autocomplete="name" placeholder="山田 太郎" />
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-email">メールアドレス<span class="tjf-req">必須</span></label>
+                  <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.co.jp" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-phone">電話番号<span class="tjf-opt">任意</span></label>
+                  <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-pref">都道府県<span class="tjf-opt">任意</span></label>
+                  <select id="f-pref" name="prefecture"><option value="">選択してください</option></select>
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-industry">業種<span class="tjf-opt">任意</span></label>
+                  <select id="f-industry" name="industry"><option value="">選択してください</option></select>
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-budget">想定予算<span class="tjf-opt">任意</span></label>
+                  <select id="f-budget" name="budget">
+                    <option value="">選択してください</option>
+                    <option value="undecided">未定・相談したい</option>
+                    <option value="under-100">100万円未満</option>
+                    <option value="100-300">100〜300万円</option>
+                    <option value="300-500">300〜500万円</option>
+                    <option value="500-1000">500〜1,000万円</option>
+                    <option value="over-1000">1,000万円以上</option>
+                  </select>
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="f-timing">ご希望の時期<span class="tjf-opt">任意</span></label>
+                  <select id="f-timing" name="timing">
+                    <option value="">選択してください</option>
+                    <option value="asap">できるだけ早く</option>
+                    <option value="1-3m">1〜3ヶ月以内</option>
+                    <option value="3-6m">3〜6ヶ月以内</option>
+                    <option value="research">まずは情報収集</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="tjf-field" data-tj-field>
+                <label for="f-message">ご相談内容<span class="tjf-req">必須</span></label>
+                <textarea id="f-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+                <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+              </div>
+
+              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+              <p class="tjf-result" data-tj-result></p>
+              <p class="tjf-submit-note">
+                送信いただいた内容は、ご相談への対応のみに使用します。<br />
+                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 他の業種 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Other Industries</p>
+        <h2 class="tj-h2">ほかの業種の業務システム</h2>
+        <p class="tj-lead">業種が複数にまたがる場合も、まとめてご相談いただけます。一覧に無い業種でも対応しています。</p>
+        <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽️</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏢</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🩺</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>🤝</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🛠️</i><span>設備・保守点検業</span><em>→</em></a>
+        </div>
+        <p style="margin:20px 0 0;"><a href="/industries/" style="font-size:14px;font-weight:700;color:#1a2f5e;">業種の一覧をすべて見る →</a></p>
+      </div>
+    </section>
+    <!-- フッター -->
+    <footer class="tj-foot">
+      <div class="tj-foot-in">
+        <div class="tj-foot-top">
+          <div class="tj-foot-brand">
+            <b>TRUSTEP JAPAN株式会社</b>
+            <span>〒102-0074 東京都千代田区九段南 1-5-6 りそな九段ビル 5F</span>
+            <span>TEL 03-6869-5250（平日 9:00〜18:00）／ info@trustep-japan.co.jp</span>
+            <span>認定経営革新等支援機関</span>
+          </div>
+          <nav class="tj-foot-nav">
+            <a href="/">トップ</a>
+            <a href="/industries/">業種から探す</a>
+            <a href="/fde-lp.html">次世代型FDE</a>
+            <a href="/fde-academy-lp.html">FDE養成講座</a>
+            <a href="/trust-forge-lp.html">TRUST FORGE</a>
+            <a href="/services.html">サービス</a>
+            <a href="/case-studies.html">実績</a>
+            <a href="/blog.html">お役立ち記事</a>
+            <a href="/about.html">会社概要</a>
+            <a href="/contact.html">お問い合わせ</a>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>
+          </nav>
+        </div>
+        <div class="tj-foot-bottom">
+          <p>
+            本ページに記載の業務例・システム例は、当社がお引き受けできる内容の説明です。特定の企業の導入事例ではありません。
+            費用・期間はご依頼の規模と内容により異なります。記載の法令・制度は本ページ作成時点の内容をもとにしています。
+            制度の詳細や個別の適用については、所管の官公庁または専門家にご確認ください。
+          </p>
+          <p>© 2026 TRUSTEP JAPAN Co., Ltd. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- 追従CTA -->
+    <div class="tj-sticky" data-tj-sticky>
+      <div class="tj-sticky-in">
+        <div class="tj-sticky-txt">
+          <b>小売業の業務システム、まずは30分の無料相談から</b>
+          <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+        </div>
+        <div class="tj-sticky-btns">
+          <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+          <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/js/lead-form.js" defer></script>
+    <script>
+      // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.tj-rv').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>

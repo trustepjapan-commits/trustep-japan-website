@@ -1,0 +1,380 @@
+/**
+ * ============================================================================
+ *  TRUSTEP JAPAN - 業種別お役立ち記事の生成スクリプト
+ *  (tools/build-articles.mjs)
+ * ----------------------------------------------------------------------------
+ *  本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+ *  Generated with SoloptiLinkAI (c) SoloptiLink
+ *  著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+ *  当社のテンプレート等に相当する部分の権利は当社に留保されます。
+ * ----------------------------------------------------------------------------
+ *  使い方:
+ *    cd ~/Desktop/ホームページ && node tools/build-articles.mjs
+ *
+ *  何をするか:
+ *    tools/article-data/*.json を読み、blog/<日付>-<slug>.html を書き出す。
+ *    各記事の末尾から、対応する業種ページ（/industries/<業種>.html）へ誘導する。
+ *    あわせて blog.html の一覧用カードと feed.xml の項目、sitemap 用の行を
+ *    tools/articles-snippets/ に出力する（貼り付けて使える形）。
+ *
+ *  記事を増やしたいとき:
+ *    tools/article-data/ に同じ形の JSON を足して、もう一度実行する。
+ * ============================================================================
+ */
+
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..');
+const DATA_DIR = join(__dirname, 'article-data');
+const OUT_DIR = join(ROOT, 'blog');
+const SNIP_DIR = join(__dirname, 'articles-snippets');
+const SITE = 'https://trustep-japan.co.jp';
+
+/** 公開日。全記事で同じ日付を使う（実際に公開する日を入れる） */
+const PUB_DATE = '2026-10-27';
+const PUB_DATE_DOT = PUB_DATE.replace(/-/g, '.');
+const PUB_RFC822 = 'Tue, 27 Oct 2026 09:00:00 +0900';
+
+/** 業種ページの表示名（記事末尾の誘導に使う） */
+const INDUSTRY_LABEL = {
+  construction: '建設・工事業',
+  manufacturing: '製造・加工業',
+  wholesale: '卸売・商社',
+  retail: '小売・EC',
+  logistics: '運送・物流業',
+  realestate: '不動産・賃貸管理',
+  medical: '医療・クリニック',
+  'nursing-care': '介護・福祉',
+  professional: '士業・会計事務所',
+  staffing: '人材・派遣・SES',
+  'food-hospitality': '飲食・宿泊',
+  maintenance: '設備・保守点検業'
+};
+
+/* ------------------------------------------------------------------------- *
+ *  小道具
+ * ------------------------------------------------------------------------- */
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
+/** 本文用：エスケープしたうえで **強調** だけ <strong> に変える */
+const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const jsonld = (obj) => JSON.stringify(obj, null, 0).replace(/</g, '\\u003c');
+
+/* ------------------------------------------------------------------------- *
+ *  読み込み
+ * ------------------------------------------------------------------------- */
+if (!existsSync(DATA_DIR)) {
+  console.error('  記事データのフォルダがありません: tools/article-data/');
+  process.exit(1);
+}
+const files = readdirSync(DATA_DIR).filter((f) => f.endsWith('.json')).sort();
+if (!files.length) {
+  console.error('  記事データが1件もありません。');
+  process.exit(1);
+}
+const all = files.map((f) => JSON.parse(readFileSync(join(DATA_DIR, f), 'utf8')));
+
+/* ------------------------------------------------------------------------- *
+ *  記事1本のHTML
+ * ------------------------------------------------------------------------- */
+function buildArticle(d, others) {
+  const fname = `${PUB_DATE}-${d.slug}.html`;
+  const url = `${SITE}/blog/${fname}`;
+  const indLabel = INDUSTRY_LABEL[d.industry_slug] || d.industry_name;
+  const indUrl = `../industries/${d.industry_slug}.html`;
+
+  /* 同じ業種以外から3本を関連記事にする（無ければ先頭から埋める） */
+  const rel = [
+    ...others.filter((o) => o.industry_slug !== d.industry_slug),
+    ...others
+  ].filter((o, i, a) => a.findIndex((x) => x.slug === o.slug) === i).slice(0, 3);
+
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: d.title + (d.title_sub ? `｜${d.title_sub}` : ''),
+      description: d.seo_description,
+      image: `${SITE}/assets/images/og-image.png`,
+      datePublished: PUB_DATE,
+      dateModified: PUB_DATE,
+      inLanguage: 'ja',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      author: { '@type': 'Person', name: '飛田 昌邦' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'TRUSTEP JAPAN株式会社',
+        logo: { '@type': 'ImageObject', url: `${SITE}/assets/trustep-logo-white.png` }
+      },
+      keywords: (d.keywords || []).join(',')
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: (d.faqs || []).map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'ブログ', item: `${SITE}/blog.html` },
+        { '@type': 'ListItem', position: 3, name: d.title, item: url }
+      ]
+    }
+  ];
+
+  /* 本文の節。真ん中あたりに1回だけ途中CTAを挟む */
+  const secs = d.sections || [];
+  const midAt = Math.min(2, Math.max(1, secs.length - 2));
+
+  const sectionsHtml = secs.map((s, i) => {
+    const body = [
+      `<h2>${i + 1}. ${esc(s.h2)}</h2>`,
+      ...(s.paragraphs || []).map((p) => `<p>${rich(p)}</p>`),
+      (s.list && s.list.length)
+        ? `<ul>\n${s.list.map((li) => `  <li>${rich(li)}</li>`).join('\n')}\n</ul>`
+        : ''
+    ].filter(Boolean).join('\n');
+
+    const midCta = (i === midAt) ? `
+
+<div class="cta-card">
+  <div class="cta-card-kicker">${esc(indLabel)}の業務システム</div>
+  <div class="cta-card-title">${esc(indLabel)}向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="${indUrl}" class="cta-card-btn">${esc(indLabel)}の業務システム開発を見る <span>&rarr;</span></a>
+</div>` : '';
+
+    return body + midCta;
+  }).join('\n\n');
+
+  const faqHtml = (d.faqs || []).map((f) =>
+    `<details class="qa"><summary>${esc(f.q)}</summary><p>${rich(f.a)}</p></details>`
+  ).join('\n');
+
+  const relHtml = rel.map((o) =>
+    `    <a href="${PUB_DATE}-${esc(o.slug)}.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">${esc(o.title)}${o.title_sub ? '｜' + esc(o.title_sub) : ''}</div>
+    </a>`
+  ).join('\n');
+
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.seo_title)}</title>
+<meta name="description" content="${esc(d.seo_description)}">
+<meta name="keywords" content="${esc((d.keywords || []).join(','))}">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="${url}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(d.title)}${d.title_sub ? '｜' + esc(d.title_sub) : ''}">
+<meta property="og:description" content="${esc(d.seo_description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="${SITE}/assets/images/og-image.png">
+<meta property="article:published_time" content="${PUB_DATE}T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">${jsonld(ld)}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="${SITE}/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">${esc(d.title)}${d.title_sub ? `<br><em>${esc(d.title_sub)}</em>` : ''}</h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> ${PUB_DATE_DOT}</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約${esc(d.read_min || 8)}分</span>
+    <span>筆者：飛田 昌邦</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">${esc(d.eyecatch)}<br><span class="em">${esc(d.eyecatch_em)}</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>${(d.conclusion || []).map((c) => '・' + rich(c)).join('<br>')}</p>
+</div>
+
+${sectionsHtml}
+
+<h2>よくある質問</h2>
+${faqHtml}
+
+<div class="cta-card">
+  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-title">${esc(indLabel)}の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="${indUrl}#contact" class="cta-card-btn">${esc(indLabel)}の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.title)}" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+<div class="author-card">
+  <div class="author-avatar">飛</div>
+  <div>
+    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
+    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
+  </div>
+</div>
+
+</article>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+${relHtml}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------------- *
+ *  書き出し
+ * ------------------------------------------------------------------------- */
+if (!existsSync(SNIP_DIR)) mkdirSync(SNIP_DIR, { recursive: true });
+
+const cards = [];
+const items = [];
+const smLines = [];
+
+for (const d of all) {
+  const others = all.filter((o) => o.slug !== d.slug);
+  const fname = `${PUB_DATE}-${d.slug}.html`;
+  writeFileSync(join(OUT_DIR, fname), buildArticle(d, others), 'utf8');
+  console.log(`  ✓ blog/${fname}  (${d.industry_name})`);
+
+  cards.push(`      <a class="post-card" data-cat="ai" href="blog/${fname}">
+        <div class="post-card-thumb theme-ai">
+          <div class="post-card-thumb-text">${esc(d.eyecatch)}<br><span class="em">${esc(d.eyecatch_em)}</span></div>
+        </div>
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <span class="post-card-cat cat-ai">AI / DX</span>
+            <span class="post-card-date">${PUB_DATE_DOT}</span>
+          </div>
+          <h2 class="post-card-title">${esc(d.title)}${d.title_sub ? '｜' + esc(d.title_sub) : ''}</h2>
+          <p class="post-card-excerpt">${esc(d.excerpt)}</p>
+        </div>
+      </a>`);
+
+  items.push(`    <item>
+      <title>${esc(d.title)}</title>
+      <link>${SITE}/blog/${fname}</link>
+      <guid isPermaLink="true">${SITE}/blog/${fname}</guid>
+      <description>${esc(d.seo_description)}</description>
+      <pubDate>${PUB_RFC822}</pubDate>
+    </item>`);
+
+  smLines.push(`  <url><loc>${SITE}/blog/${fname}</loc><lastmod>${PUB_DATE}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`);
+}
+
+writeFileSync(join(SNIP_DIR, 'blog-cards.html'), cards.join('\n') + '\n', 'utf8');
+writeFileSync(join(SNIP_DIR, 'feed-items.xml'), items.join('\n') + '\n', 'utf8');
+writeFileSync(join(SNIP_DIR, 'sitemap-lines.txt'), smLines.join('\n') + '\n', 'utf8');
+
+console.log(`\n  完了: 記事 ${all.length} 本`);
+console.log(`  一覧用カード : tools/articles-snippets/blog-cards.html`);
+console.log(`  RSS用の項目  : tools/articles-snippets/feed-items.xml`);
+console.log(`  サイトマップ : tools/articles-snippets/sitemap-lines.txt`);
