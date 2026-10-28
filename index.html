@@ -2490,6 +2490,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css">
 </head>
 
 <body class="noise">
@@ -2517,6 +2518,7 @@
     <nav class="hidden lg:flex items-center gap-8 text-[13px] text-muted">
       <a class="nav-link" href="about.html">About</a>
       <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="fde-lp.html">FDE</a>
       <a class="nav-link" href="fde-academy-lp.html">Academy</a>
       <a class="nav-link" href="case-studies.html">Cases</a>
       <a class="nav-link" href="news.html">News</a>
@@ -2566,15 +2568,6 @@
   </div>
 </header>
 
-<!-- TRUST FORGE 訴求バナー -->
-<section aria-label="TRUST FORGE｜中小企業特化のAIシステム開発" style="padding-top:70px;background:#0a1020;">
-  <a href="trust-forge-lp.html" style="display:block;line-height:0;" aria-label="TRUST FORGE（中小企業特化のAIシステム開発）の詳細を見る">
-    <img src="assets/images/trust-forge-hero-banner.jpg"
-      alt="TRUST FORGE｜中小企業特化のAIシステム開発 —「あったらいいな」を実現します。最短2週間・10万円台〜、現場に必要な仕組みだけをスモールスタートでつくる。"
-      style="width:100%;height:auto;display:block;" loading="eager" decoding="async" width="2200" height="633">
-  </a>
-</section>
-
 <!-- HERO -->
 <section id="top" class="relative" style="overflow:hidden;padding:70px 0 40px;">
   <!-- Hero background — clean modern AI -->
@@ -2599,9 +2592,16 @@
       <span class="word-reveal"><span>変えていく。</span></span>
     </h1>
 
-    <p class="mt-10 max-w-2xl text-muted text-[15px] md:text-base leading-[1.9] reveal reveal-delay-2">
-      TRUSTEP JAPAN は、顧問・社外取締役コンサルティングから、AIシステム開発、人材育成、営業支援、補助金活用までを一気通貫で提供する経営パートナーです。<br>
-      「人がやらない、人ができない事を常に本気でチャレンジしていく」——その姿勢で、中小企業の利益と成長に伴走します。
+    <!-- 何の会社かを、最初の一行で言い切る
+         （以前はここに説明文・金色の丸4つ・長い段落が並び、
+           1画面目が詰まっていたため、1文と1行に絞った） -->
+    <p class="mt-7 reveal reveal-delay-1" style="font-size:clamp(17px,2.3vw,23px);font-weight:700;color:#fff;line-height:1.75;letter-spacing:.01em;max-width:30em;">
+      業務システムの開発と、経営コンサルティング。<br>
+      <span style="color:#e8c76a;">社内にエンジニアがいる</span>、中小企業の経営パートナーです。
+    </p>
+
+    <p class="mt-7 reveal reveal-delay-2" style="font-size:13.5px;letter-spacing:.06em;color:rgba(255,255,255,.62);font-weight:500;">
+      システム開発 200件以上　<span style="color:rgba(255,255,255,.28);">/</span>　経営支援 400社以上　<span style="color:rgba(255,255,255,.28);">/</span>　補助金支援 1,000社以上　<span style="color:rgba(255,255,255,.28);">/</span>　全国オンライン対応
     </p>
 
     <!-- 公的認定バッジ -->
@@ -2766,6 +2766,20 @@
 </section>
 
 <!-- MESSAGE -->
+<!-- TRUST FORGE 訴求バナー
+     （もとは会社の見出しより上にあった。初めての方に「何の会社か」が
+       伝わる前に商品の宣伝が出ていたため、ヒーローの外へ出した） -->
+<section aria-label="TRUST FORGE｜中小企業特化のAIシステム開発" class="relative" style="padding:0 0 10px;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8 reveal">
+    <a href="trust-forge-lp.html" style="display:block;line-height:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.4);"
+       aria-label="TRUST FORGE（中小企業特化のAIシステム開発）の詳細を見る">
+      <img src="assets/images/trust-forge-hero-banner.jpg"
+        alt="TRUST FORGE｜中小企業特化のAIシステム開発 —「あったらいいな」を実現します。最短2週間・10万円台〜、現場に必要な仕組みだけをスモールスタートでつくる。"
+        style="width:100%;height:auto;display:block;" loading="lazy" decoding="async" width="2200" height="633">
+    </a>
+  </div>
+</section>
+
 <section id="message" class="relative py-28 md:py-36">
   <div class="max-w-[1280px] mx-auto px-6 md:px-8 grid md:grid-cols-12 gap-10">
     <div class="md:col-span-4 reveal">
@@ -3433,6 +3447,25 @@
     </div>
 
     <div class="grid md:grid-cols-3 gap-5">
+      <article class="card reveal md:col-span-3 !p-10 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full" style="background:radial-gradient(circle,rgba(232,199,106,.28),transparent 70%);"></div>
+        <p class="text-xs tracking-[.3em] uppercase text-gold-a">★ 一気通貫の主役 — Forward Deployed Engineer</p>
+        <h3 class="font-serif text-3xl md:text-4xl mt-4 leading-[1.2]">現場伴走型 AI実装パートナー（FDE）</h3>
+        <p class="mt-2 text-muted">外注でも、助言だけのコンサルでもない。"社内に右腕が増える" 伴走支援。</p>
+        <p class="mt-6 text-sm text-muted leading-[1.9] max-w-3xl">
+          実績あるプロが御社の現場に入り込み、<strong class="text-white">経営・営業の相談 × AIシステム開発 × 導入・定着支援</strong>までを一気通貫でやり切ります。AI導入の "デモ止まり" を、現場で回る仕組みに変える——下のTRUST FORGE・営業改革・顧問・補助金・研修は、すべてこのFDEの伴走の中で噛み合います。
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3 text-xs">
+          <span class="px-3 py-1.5 rounded-full border border-white/15 text-muted">現場伴走 × 実装</span>
+          <span class="px-3 py-1.5 rounded-full border border-white/15 text-muted">相談〜開発〜定着</span>
+          <span class="px-3 py-1.5 rounded-full border border-white/15 text-muted">単月契約・月30万円〜</span>
+          <span class="px-3 py-1.5 rounded-full border border-white/15 text-muted">導入費は補助金活用も</span>
+        </div>
+        <a href="fde-lp.html" class="mt-8 inline-flex btn-primary !py-2.5 !px-6 text-[13px]">
+          FDEの詳細を見る <span class="arrow-icon">→</span>
+        </a>
+      </article>
+
       <article class="card reveal md:col-span-2 !p-10 relative overflow-hidden">
         <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full" style="background:radial-gradient(circle,rgba(75,156,251,.35),transparent 70%);"></div>
         <p class="text-xs tracking-[.3em] uppercase text-blue-a">Featured</p>
@@ -5202,5 +5235,20 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   requestAnimationFrame(draw);
 })();
 </script>
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="/contact.html">無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=20261028" defer></script>
 </body>
 </html>

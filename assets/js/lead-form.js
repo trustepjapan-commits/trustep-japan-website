@@ -263,6 +263,8 @@
                 page: location.pathname
               });
             } catch (e) { /* 計測できなくても送信は成立している */ }
+            // 自社サーバー内の記録にも「問い合わせ1件」として残す
+            try { window.dispatchEvent(new Event('tj:lead')); } catch (e) { /* noop */ }
           } else {
             form.dataset.sending = '';
             if (btn) { btn.disabled = false; btn.innerHTML = original; }
@@ -289,20 +291,44 @@
   function showThanks(form) {
     var box = form.closest('[data-tj-formbox]') || form.parentNode;
     var ind = (form.elements['industry'] || {}).value || '';
+    var topic = (form.elements['topic'] || {}).value || '';
+
+    // 養成講座は個人の受講申込。「デモ画面」「ご発注」の案内は当てはまらないため、
+    // この区分だけ完了画面の文面を差し替える（他のフォームは従来のまま）。
+    var isAcademy = (topic === 'fde-academy');
+
+    var lead = isAcademy
+      ? 'ご入力いただいたメールアドレスに、受付確認のメールをお送りしました。'
+      : 'ご入力いただいたメールアドレスに、受付確認のメールをお送りしました。'
+        + (ind ? '<br />' + ind + 'のご相談として承っております。' : '');
+
+    var sub = isAcademy
+      ? '担当者より<strong>原則1営業日以内</strong>に、説明会の日程をご案内いたします。'
+      : '担当者より<strong>原則1営業日以内</strong>にご返信いたします。';
+
+    var steps = isAcademy
+      ? '    <li><span>1</span>担当者より、ご都合を伺うご連絡をいたします</li>'
+        + '    <li><span>2</span>45分のオンライン個別説明会で、カリキュラム・受講料・開講日・定員をお伝えします</li>'
+        + '    <li><span>3</span>どのコースが合うかを一緒に決めたうえで、ご自身でご判断ください</li>'
+      : '    <li><span>1</span>30分のオンライン相談で、御社の業務を伺います</li>'
+        + '    <li><span>2</span>次のお打ち合わせで、御社専用のデモ画面をお見せします</li>'
+        + '    <li><span>3</span>費用と効果を確かめてから、ご発注をご判断ください</li>';
+
+    var note = isAcademy
+      ? '<p class="tjf-thanks-sub">個別説明会は無料です。その場でご契約をお願いすることはありません。</p>'
+      : '';
+
     var html = ''
       + '<div class="tjf-thanks" role="status" aria-live="polite">'
       + '  <div class="tjf-thanks-mark">✓</div>'
-      + '  <h3>送信いたしました。ありがとうございます。</h3>'
-      + '  <p>ご入力いただいたメールアドレスに、受付確認のメールをお送りしました。'
-      + (ind ? '<br />' + ind + 'のご相談として承っております。' : '')
-      + '</p>'
-      + '  <p class="tjf-thanks-sub">担当者より<strong>原則1営業日以内</strong>にご返信いたします。'
+      + '  <h3>' + (isAcademy ? 'お申し込みを承りました。ありがとうございます。' : '送信いたしました。ありがとうございます。') + '</h3>'
+      + '  <p>' + lead + '</p>'
+      + '  <p class="tjf-thanks-sub">' + sub
       + 'お急ぎの場合は <a href="tel:0368695250">03-6869-5250</a>（平日 9:00〜18:00）までお電話ください。</p>'
       + '  <ul class="tjf-next">'
-      + '    <li><span>1</span>30分のオンライン相談で、御社の業務を伺います</li>'
-      + '    <li><span>2</span>次のお打ち合わせで、御社専用のデモ画面をお見せします</li>'
-      + '    <li><span>3</span>費用と効果を確かめてから、ご発注をご判断ください</li>'
+      + steps
       + '  </ul>'
+      + note
       + '</div>';
     box.innerHTML = html;
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -343,7 +369,15 @@
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest('[data-tj-jump]');
       if (!a) return;
-      var t = $('#contact') || $('[data-tj-formbox]');
+      // 行き先は、そのリンク自身の href を優先する。
+      // ★ここを '#contact' に固定していたため、ページによっては
+      //   フォームではなく別の場所（同じ id を持つ締めの見出し等）へ飛んでいた。
+      var href = a.getAttribute('href') || '';
+      var t = null;
+      if (href.charAt(0) === '#' && href.length > 1) {
+        try { t = document.getElementById(href.slice(1)); } catch (e) { t = null; }
+      }
+      if (!t) { t = $('[data-tj-formbox]') || $('#contact'); }
       if (!t) return;
       ev.preventDefault();
       t.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -356,13 +390,38 @@
   }
 
   /* ================================================================== *
+   *  8. アクセスの記録（自社サーバー内だけに残す）
+   *     外部サービスには送らない。Cookieも使わない。
+   *     「どのページが何回見られて、何件の問い合わせになったか」を数えるため。
+   * ================================================================== */
+  function track(type) {
+    try {
+      var fd = new FormData();
+      fd.append('type', type);
+      fd.append('path', location.pathname);
+      fd.append('from', document.referrer ? (document.referrer.split('/')[2] || '') : '');
+      fd.append('w', String(window.innerWidth || 0));
+      // 送信できなくてもページの動作には一切影響させない
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/track.php', fd);
+      } else {
+        fetch('/track.php', { method: 'POST', body: fd, keepalive: true }).catch(function () {});
+      }
+    } catch (e) { /* 記録できなくても何も起きない */ }
+  }
+
+  /* ================================================================== *
    *  起動
    * ================================================================== */
   function boot() {
     $$('form[data-tj-form]').forEach(initForm);
     initStickyCta();
     initJumpLinks();
+    track('view');
   }
+
+  // 問い合わせが送信できたときにも記録する
+  window.addEventListener('tj:lead', function () { track('lead'); });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

@@ -2866,7 +2866,7 @@
           <h3>電気工事の<em>現場管理・積算</em>に特化した<br />専用プログラムをご用意しています</h3>
           <p>
             本ページの汎用カリキュラムとは別に、電気工事業の書類をそのまま題材にした研修があります。<br />
-            活用編・応用編・実践編の全3段階・計30時間、オンラインの同時双方向型です。
+            基礎編・実践編・応用編の全3段階・計30時間、オンラインの同時双方向型です。
           </p>
           <div class="spinoff-docs">
             <span>単線結線図・配線図の読み取り</span>
@@ -2939,7 +2939,12 @@
 </section>
 
 <!-- 相談フォーム -->
-<section class="tjf-sec" id="contact">
+<!--
+  このフォームの目印は apply にしている。
+  ページ上部の締めくくり部分にも同じ contact という目印があり、名前が2つ重なると
+  画面下の固定ボタンが手前の締めくくり（フォームの1,940px手前）に飛んでしまうため。
+-->
+<section class="tjf-sec" id="apply">
   <div class="tjf-in">
     <div class="tjf-pitch">
       <p class="tj-eyebrow">Contact</p>
@@ -3034,6 +3039,14 @@
   </div>
 </section>
 
+<section style="background:linear-gradient(135deg,#0a1428,#1a2f5e);padding:64px 24px;border-top:1px solid rgba(232,199,106,.25);">
+  <div style="max-width:880px;margin:0 auto;text-align:center;">
+    <p style="color:#e8c76a;font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px;">Forward Deployed Engineer</p>
+    <h2 style="color:#fff;font-size:26px;line-height:1.5;margin:0 0 16px;font-weight:700;">研修の「次」は、現場で実装する。</h2>
+    <p style="color:rgba(255,255,255,.72);font-size:15px;line-height:1.9;margin:0 auto 28px;max-width:640px;">学んで終わりにしない。研修で身につけた力を、実際に動くAIシステムと業務の仕組みに落とし込むのがFDEです。プロが現場に入り込み、定着までを伴走します。</p>
+    <a href="fde-lp.html" style="display:inline-block;background:#e8c76a;color:#0a1428;font-weight:700;font-size:14px;padding:14px 32px;border-radius:999px;text-decoration:none;">現場伴走型 AI実装パートナー（FDE）を見る →</a>
+  </div>
+</section>
 <footer>
       <div class="container">
         <div class="footer-info">
@@ -3577,10 +3590,10 @@
     </div>
     <div class="tj-sticky-btns">
       <a class="s-tel" href="tel:0368695250">☎ 電話</a>
-      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js" defer></script>
+<script src="/assets/js/lead-form.js?v=20261028" defer></script>
 </body>
 </html>

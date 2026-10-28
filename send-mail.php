@@ -60,6 +60,11 @@ $timing     = tj_post('timing');
 $page       = tj_post('page');
 $referrer   = tj_post('referrer');
 $source     = tj_post('source');
+// オンライン相談のご希望日時（入力があれば、こちらから日程を提案せずに済む）
+$date1      = tj_post('date1');
+$time1      = tj_post('time1');
+$date2      = tj_post('date2');
+$time2      = tj_post('time2');
 
 $clientIP = $_SERVER['REMOTE_ADDR'] ?? '';
 
@@ -139,7 +144,9 @@ if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
 // お名前も会社名もローマ字で書く方が実際にいるため、「日本語が無い」だけを理由に
 // 捨てると、本物の受講希望者を黙って失う。捨てる代わりに件名へ【要確認】を付けて必ず届ける。
 // ただし、明らかな機械送信（キリル文字等・URL大量・ダミー社名・既知の迷惑IP）は従来どおり捨てる。
-$softTopics  = ['fde-academy'];
+// 研修の受講申し込みも同じ扱いにする。個人名義・短い文面で送られることが多く、
+// 迷惑メール判定に引っかかりやすいが、捨てると本物の受講希望者を黙って失うため。
+$softTopics  = ['fde-academy', 'training-construction'];
 $strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
 $flagForReview = false;
 
@@ -180,6 +187,7 @@ $topics = [
     'trust-forge'      => 'TRUST FORGE（AIシステム開発）',
     'fde'              => '次世代型FDE（常駐型エンジニアチーム）',
     'fde-academy'      => '次世代型FDE養成講座（受講・無料説明会のお申し込み）',
+    'training-construction' => '建設業（電気工事業）向け 生成AI研修（受講のお申し込み・ご相談）',
     'system-dev'       => '業務システム開発のご相談',
     'industry'         => '業種別ページからのご相談',
     'top-seller'       => 'Top Seller Advance（営業改革）',
@@ -220,6 +228,11 @@ if ($industry !== '')   { $subjectParts[] = $industry; }
 if ($prefecture !== '') { $subjectParts[] = $prefecture; }
 $subjectParts[] = $company;
 $subject = implode(' / ', $subjectParts);
+// 日程のご希望があれば件名の先頭に出す（返信の優先順位がすぐ分かるように）
+$hasSchedule = ($date1 !== '' || $time1 !== '' || $date2 !== '' || $time2 !== '');
+if ($hasSchedule) {
+    $subject = '【日程希望あり】' . $subject;
+}
 if ($flagForReview) {
     // 従来なら捨てていた申込。捨てずに届けたうえで、件名で見分けられるようにする。
     $subject = '【要確認】' . $subject;
@@ -246,6 +259,11 @@ $body .= "───────────────────────�
 $body .= "【ご相談内容】\n";
 $body .= $message . "\n";
 $body .= "────────────────────────────\n\n";
+if ($hasSchedule) {
+    $body .= "■ オンライン相談のご希望日時（★この日程で確定のご連絡を）\n";
+    $body .= "  第1希望 : " . ($date1 ?: '未指定') . "　" . ($time1 ?: '時間帯の指定なし') . "\n";
+    $body .= "  第2希望 : " . ($date2 ?: '未指定') . "　" . ($time2 ?: '時間帯の指定なし') . "\n\n";
+}
 $body .= "■ 流入情報（どこから来た問い合わせか）\n";
 $body .= "  送信ページ : " . ($page ?: '未取得') . "\n";
 $body .= "  参照元　　 : " . ($referrer ?: '未取得') . "\n";
@@ -269,11 +287,12 @@ $isNew   = !file_exists($logFile);
 if ($fh = @fopen($logFile, 'a')) {
     if ($isNew) {
         @fwrite($fh, "\xEF\xBB\xBF"); // Excelで開いたときに文字化けしないように
-        @fputcsv($fh, ['送信日時','会社名','お名前','メール','電話','都道府県','業種','相談区分','予算','希望時期','送信ページ','参照元','本文']);
+        @fputcsv($fh, ['送信日時','会社名','お名前','メール','電話','都道府県','業種','相談区分','予算','希望時期','第1希望日時','第2希望日時','送信ページ','参照元','本文']);
     }
     @fputcsv($fh, [
         date('Y-m-d H:i:s'), $company, $name, $email, $phone, $prefecture,
-        $industry, $topicLabel, $budgetLabel, $timingLabel, $page, $referrer,
+        $industry, $topicLabel, $budgetLabel, $timingLabel,
+        trim($date1 . ' ' . $time1), trim($date2 . ' ' . $time2), $page, $referrer,
         preg_replace('/\s+/u', ' ', $message)
     ]);
     @fclose($fh);
@@ -288,24 +307,56 @@ $result = mb_send_mail($to, $subject, $body, $headers);
 if ($result) {
     // お客様への受付確認メール（メールアドレスの入力があるときだけ）
     if ($email !== '') {
-        $replySubject = '【TRUSTEP JAPAN】お問い合わせありがとうございます';
+        // 養成講座の申込は、システム開発のご依頼ではなく個人の受講申込。
+        // 「デモ画面」「ご発注」といった受託の言葉が届くと、何に申し込んだのか分からなくなるため、
+        // この区分だけ件名・本文を講座向けに差し替える。他の区分は従来のまま。
+        $isAcademyReply = ($topic === 'fde-academy');
+
+        $replySubject = $isAcademyReply
+            ? '【TRUSTEP JAPAN】次世代型FDE養成講座 無料説明会のお申し込みありがとうございます'
+            : '【TRUSTEP JAPAN】お問い合わせありがとうございます';
         $replyBody  = $name . " 様\n\n";
-        $replyBody .= "この度はTRUSTEP JAPANにお問い合わせいただき、\n";
-        $replyBody .= "誠にありがとうございます。\n\n";
-        $replyBody .= "以下の内容でお問い合わせを受け付けました。\n";
-        $replyBody .= "担当者より原則1営業日以内にご返信いたします。\n\n";
+        if ($isAcademyReply) {
+            $replyBody .= "この度は次世代型FDE養成講座の無料説明会にお申し込みいただき、\n";
+            $replyBody .= "誠にありがとうございます。\n\n";
+            $replyBody .= "以下の内容でお申し込みを受け付けました。\n";
+            $replyBody .= "担当者より原則1営業日以内に、説明会の日程をご案内いたします。\n\n";
+        } else {
+            $replyBody .= "この度はTRUSTEP JAPANにお問い合わせいただき、\n";
+            $replyBody .= "誠にありがとうございます。\n\n";
+            $replyBody .= "以下の内容でお問い合わせを受け付けました。\n";
+            $replyBody .= "担当者より原則1営業日以内にご返信いたします。\n\n";
+        }
         $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
         if ($industry !== '')   { $replyBody .= "【業種】　　　" . $industry . "\n"; }
         if ($prefecture !== '') { $replyBody .= "【都道府県】　" . $prefecture . "\n"; }
-        $replyBody .= "【ご相談区分】" . $topicLabel . "\n";
-        $replyBody .= "【ご相談内容】\n" . $message . "\n";
+        $replyBody .= $isAcademyReply ? "【お申し込み】" . $topicLabel . "\n" : "【ご相談区分】" . $topicLabel . "\n";
+        $replyBody .= $isAcademyReply ? "【ご記入内容】\n" . $message . "\n" : "【ご相談内容】\n" . $message . "\n";
         $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-        $replyBody .= "■ このあとの流れ\n";
-        $replyBody .= "  1. 30分のオンライン相談で、御社の業務を伺います\n";
-        $replyBody .= "  2. 次回のお打ち合わせで、御社専用のデモ画面をお見せします\n";
-        $replyBody .= "  3. 費用と効果をご確認のうえ、ご発注をご判断ください\n\n";
-        $replyBody .= "※ ご相談・お見積り・デモのご提示まで費用はかかりません。\n";
-        $replyBody .= "※ 全国オンラインで対応しております。\n\n";
+        if ($isAcademyReply) {
+            $replyBody .= "■ このあとの流れ\n";
+            $replyBody .= "  1. 担当者より、ご都合を伺うご連絡をいたします\n";
+            $replyBody .= "  2. 45分のオンライン個別説明会で、カリキュラム・受講料・\n";
+            $replyBody .= "     開講日・定員をお伝えし、ご経験とご希望を伺います\n";
+            $replyBody .= "  3. どのコースが合うかを一緒に決めたうえで、\n";
+            $replyBody .= "     ご自身でご判断ください\n\n";
+            $replyBody .= "※ 個別説明会は無料です。その場でご契約をお願いすることはありません。\n";
+            $replyBody .= "※ 向いていないと判断した場合は、理由をお伝えします。\n";
+            $replyBody .= "※ 全国オンラインで対応しております。\n\n";
+        } else {
+            if ($hasSchedule) {
+                $replyBody .= "■ ご希望いただいた日時\n";
+                $replyBody .= "  第1希望 : " . ($date1 ?: '未指定') . "　" . ($time1 ?: '時間帯の指定なし') . "\n";
+                $replyBody .= "  第2希望 : " . ($date2 ?: '未指定') . "　" . ($time2 ?: '時間帯の指定なし') . "\n";
+                $replyBody .= "  この日程で調整し、確定のご連絡をお送りいたします。\n\n";
+            }
+            $replyBody .= "■ このあとの流れ\n";
+            $replyBody .= "  1. 30分のオンライン相談で、御社の業務を伺います\n";
+            $replyBody .= "  2. 次回のお打ち合わせで、御社専用のデモ画面をお見せします\n";
+            $replyBody .= "  3. 費用と効果をご確認のうえ、ご発注をご判断ください\n\n";
+            $replyBody .= "※ ご相談・お見積り・デモのご提示まで費用はかかりません。\n";
+            $replyBody .= "※ 全国オンラインで対応しております。\n\n";
+        }
         $replyBody .= "お急ぎの場合は下記までお電話ください。\n";
         $replyBody .= "TEL: 03-6869-5250（平日 9:00-18:00）\n\n";
         $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";

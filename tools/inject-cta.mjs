@@ -24,6 +24,8 @@
  *    ・すでに入っているページは触らない（何度実行しても同じ結果になる）
  *    ・書き換える前に必ず控え（.bak-cta）を残す
  *    ・挿入位置が見つからないページは、触らずに飛ばして報告する
+ *    ・フォームの目印は、そのページで使われていない名前を選ぶ
+ *      （下の pickFormId。同じ名前が重なると相談ボタンが別の場所へ飛ぶ）
  * ============================================================================
  */
 
@@ -57,7 +59,30 @@ const INDUSTRIES = [
  * ------------------------------------------------------------------ */
 const cssLink = `<link rel="stylesheet" href="/assets/css/industry.css">`;
 
-const stickyBar = `
+/* ------------------------------------------------------------------ *
+ *  フォームの目印（id）の決め方
+ * ----------------------------------------------------------------------
+ *  ★ここを contact にしてはいけない。
+ *    既存のページの多くは、締めくくりの部分にもともと id="contact" を
+ *    持っている。同じ名前が2つあると、画面下の固定ボタンは先に見つかる方
+ *    （＝締めくくり）に飛び、フォームまで届かなくなる。
+ *    実際に8ページで起きていた（Claude研修ページではフォームの1,940px手前で
+ *    止まっていた。2026-10-28に本番で実測し、全ページ修正済み）。
+ *
+ *  念のため、差し込む先のページが apply をすでに使っていた場合は、
+ *  apply-form → apply-2 … と、空いている名前を選ぶ。
+ * ------------------------------------------------------------------ */
+function pickFormId(pageHtml) {
+  const candidates = ['apply', 'apply-form', 'apply-2', 'apply-3'];
+  for (const id of candidates) {
+    if (!pageHtml.includes(`id="${id}"`)) return id;
+  }
+  /* ここまで全部埋まっているのは異常だが、重複だけは避ける */
+  return 'apply-' + Date.now();
+}
+
+function stickyBar(formId) {
+  return `
 <!-- 追従CTA（画面下に常に出る相談ボタン） -->
 <div class="tj-sticky" data-tj-sticky>
   <div class="tj-sticky-in">
@@ -67,12 +92,13 @@ const stickyBar = `
     </div>
     <div class="tj-sticky-btns">
       <a class="s-tel" href="tel:0368695250">☎ 電話</a>
-      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+      <a class="s-form" href="#${formId}" data-tj-jump>無料で相談する</a>
     </div>
   </div>
 </div>
 <script src="/assets/js/lead-form.js" defer></script>
 `;
+}
 
 function industryLinks() {
   return INDUSTRIES.map(([slug, icon, name]) =>
@@ -80,7 +106,7 @@ function industryLinks() {
   ).join('\n');
 }
 
-function formBlock(source) {
+function formBlock(source, formId) {
   const id = 'tjf_' + source.replace(/[^a-zA-Z0-9]/g, '_');
   return `
 <!-- 業種別ページへの導線 -->
@@ -96,7 +122,7 @@ ${industryLinks()}
 </section>
 
 <!-- 相談フォーム -->
-<section class="tjf-sec" id="contact">
+<section class="tjf-sec" id="${formId}">
   <div class="tjf-in">
     <div class="tjf-pitch">
       <p class="tj-eyebrow">Contact</p>
@@ -207,6 +233,10 @@ function injectInto(path, kind) {
   const before = s;
   const source = (kind === 'blog' ? 'blog/' : 'lp/') + name.replace(/\.html$/, '');
 
+  /* このページで使う目印を、先に1つだけ決める。
+     フォームと固定ボタンで必ず同じ名前を使うため、ここで確定させる。 */
+  const formId = pickFormId(s);
+
   /* (1) スタイルの読み込み */
   if (!s.includes('assets/css/industry.css')) {
     if (!s.includes('</head>')) return { name, status: 'skipped', reason: '差し込み位置が見つかりません(head)' };
@@ -215,7 +245,7 @@ function injectInto(path, kind) {
 
   /* (2) フォーム本体 */
   if (!s.includes('data-tj-form')) {
-    const block = formBlock(source);
+    const block = formBlock(source, formId);
     if (kind === 'blog' && s.includes('<section class="related-posts">')) {
       s = s.replace('<section class="related-posts">', block + '\n<section class="related-posts">');
     } else if (s.includes('<footer')) {
@@ -228,7 +258,7 @@ function injectInto(path, kind) {
   /* (3) 追従CTA + 動作ファイル */
   if (!s.includes('data-tj-sticky')) {
     if (!s.includes('</body>')) return { name, status: 'skipped', reason: '差し込み位置が見つかりません(body)' };
-    s = s.replace('</body>', `${stickyBar}</body>`);
+    s = s.replace('</body>', `${stickyBar(formId)}</body>`);
   }
 
   if (s === before) return { name, status: 'skip', reason: '変更なし' };

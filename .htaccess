@@ -8,6 +8,11 @@ ErrorDocument 404 /404.html
 #   contact-log.csv : 問い合わせの記録（メールが届かなかった場合の保険）
 #   *.bak / *.backup-* : 編集前の控え
 # ------------------------------------------------------------------
+# アクセス記録のフォルダは、外から一切読めないようにする
+#   ※ .htaccess の中では <Directory> は使えない（サーバー全体の設定でのみ有効）。
+#      書くとサイト全体が Internal Server Error になるため、URLで止める形にする。
+RedirectMatch 404 ^/access-log(/.*)?$
+
 <FilesMatch "(^contact-log\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
   <IfModule mod_authz_core.c>
     Require all denied

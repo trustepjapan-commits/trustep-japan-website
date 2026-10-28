@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DATA_DIR = join(__dirname, 'industry-data');
+const CASE_DIR = join(__dirname, 'case-data');
 const OUT_DIR = join(ROOT, 'industries');
 const SITE = 'https://trustep-japan.co.jp';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -136,7 +137,7 @@ const header = (activeName) => `    <!-- ヘッダー -->
           <a href="/fde-lp.html">エンジニアチーム</a>
           <a href="/trust-forge-lp.html">小さく始める</a>
           <a class="tj-head-tel" href="tel:${CO.telRaw}">☎ ${CO.tel}</a>
-          <a class="tj-head-cta" href="#contact" data-tj-jump>無料で相談する</a>
+          <a class="tj-head-cta" href="#apply" data-tj-jump>無料で相談する</a>
         </nav>
       </div>
     </header>
@@ -180,7 +181,7 @@ const nationSection = (d) => `    <!-- 全国対応 -->
               <li style="color:#16202e;">初回の30分相談は無料。まだ考えが固まっていない段階でも構いません</li>
               <li style="color:#16202e;">ご返信は原則1営業日以内。遠方のお客様をお待たせしません</li>
             </ul>
-            <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>この業種の相談をする →</a>
+            <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>この業種の相談をする →</a>
           </div>
           <div>
             <p style="font-size:12.5px;font-weight:700;color:#61707f;margin:0 0 12px;">対応エリア（全47都道府県）</p>
@@ -192,6 +193,76 @@ const nationSection = (d) => `    <!-- 全国対応 -->
       </div>
     </section>
 `;
+
+/* ------------------------------------------------------------------------- *
+ *  実績・構成例
+ *  ---------------------------------------------------------------------------
+ *  tools/case-data/<slug>.json に実在の案件があれば「実績」として出す。
+ *  足りない分は、その業種で作っているシステムの「構成例」として出す。
+ *  ★実在しない案件を実績として書かないため、見出しもラベルも分けている。
+ *  実際の案件データをもらったら case-data に足して再生成すれば差し替わる。
+ * ------------------------------------------------------------------------- */
+function loadCases(slug) {
+  const p = join(CASE_DIR, `${slug}.json`);
+  if (!existsSync(p)) return [];
+  try {
+    const d = JSON.parse(readFileSync(p, 'utf8'));
+    return Array.isArray(d.real) ? d.real : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function casesSection(d) {
+  const real = loadCases(d.slug);
+  const need = Math.max(0, 3 - real.length);
+  /* 構成例は、その業種で作っているシステムの先頭から埋める */
+  const examples = (d.systems || []).slice(0, need);
+
+  const realCards = real.map((c) => `<div class="tj-case tj-case--real tj-rv">
+            <span class="tj-case-badge tj-case-badge--real">開発実績</span>
+            <p class="tj-case-client">${esc(c.client)}</p>
+            <h3>${esc(c.name)}</h3>
+            <p>${esc(c.body)}</p>
+            <div class="tj-case-meta">
+              <div><small>規模</small><b>${esc(c.screens)}</b></div>
+              <div><small>一般的な受託開発</small><b>${esc(c.typical)}</b></div>
+              <div class="ours"><small>当社なら</small><b>${esc(c.ours)}</b></div>
+            </div>
+          </div>`).join('\n          ');
+
+  const exampleCards = examples.map((s) => `<div class="tj-case tj-rv">
+            <span class="tj-case-badge">よくあるご依頼の構成</span>
+            <p class="tj-case-client">${esc(d.name)}のお客様から</p>
+            <h3>${esc(s.name)}</h3>
+            <p>${esc(s.body)}</p>
+            <div class="tj-case-meta">
+              <div><small>分類</small><b>${esc(s.tag)}</b></div>
+              <div class="ours"><small>第一弾の納品まで</small><b>最短2週間〜</b></div>
+            </div>
+          </div>`).join('\n          ');
+
+  return `    <!-- 実績・構成例 -->
+    <section class="tj-sec" id="cases">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Results</p>
+        <h2 class="tj-h2">${esc(d.name_short)}で、こういうシステムを作っています。</h2>
+        <p class="tj-lead">
+          当社の業務システムの開発実績は200件以上です。${real.length > 0
+      ? `下記のうち「開発実績」とあるものは、実際にお引き受けした案件です（お客様名は伏せております）。`
+      : `下記は、${esc(d.name_short)}でご依頼の多い構成です。`}
+        </p>
+        <div class="tj-grid tj-grid--3">
+          ${[realCards, exampleCards].filter(Boolean).join('\n          ')}
+        </div>
+        <p style="font-size:12px;color:#9aa7b4;margin:22px 0 0;line-height:1.9;">
+          ※「よくあるご依頼の構成」は、当社がお引き受けできるシステムの構成です。特定企業の導入事例ではありません。<br />
+          ※ 規模・工数・期間は概算です。実際の要件により変動します。開発実績の一覧（関係者限定）は、無料相談の際にご案内します。
+        </p>
+      </div>
+    </section>
+`;
+}
 
 /** 社内にエンジニアがいる、という訴求 */
 const teamSection = () => `    <!-- 開発体制 -->
@@ -292,7 +363,13 @@ const formSection = (opts = {}) => {
   const pitch = opts.pitch || `${industry || 'この業種'}の業務について、まずは30分お話を伺います。`;
 
   return `    <!-- 相談フォーム -->
-    <section class="tjf-sec" id="contact">
+    <!--
+      フォームの目印は apply にそろえている（contact にしない）。
+      ページに足す側の道具（inject-cta.mjs）と名前を一致させるため。
+      既存のLPは締めくくりの会社情報欄に contact を持っており、
+      同じ名前が重なると相談ボタンがフォームまで届かなくなる。
+    -->
+    <section class="tjf-sec" id="apply">
       <div class="tjf-in">
         <div class="tjf-pitch">
           <p class="tj-eyebrow">Contact</p>
@@ -472,7 +549,7 @@ const stickyBar = (d) => `    <!-- 追従CTA -->
         </div>
         <div class="tj-sticky-btns">
           <a class="s-tel" href="tel:${CO.telRaw}">☎ 電話</a>
-          <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+          <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
         </div>
       </div>
     </div>
@@ -574,7 +651,7 @@ function buildIndustryPage(d) {
             <li>全国どこからでもオンラインでご相談いただけます</li>
           </ul>
           <div class="tj-hero-cta">
-            <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>30分の無料相談を申し込む →</a>
+            <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>30分の無料相談を申し込む →</a>
             <a class="tj-btn tj-btn--ghost" href="#systems">作れるものを見る</a>
           </div>
           <p class="tj-hero-note">ご相談・お見積り・デモ画面のご提示まで費用はかかりません。その場でのご契約はお願いしません。</p>
@@ -610,7 +687,7 @@ ${trustBlock}
         </div>
         <div class="tj-midcta">
           <p>当てはまるものがありましたか？<small>どこから手を付けるべきかの整理だけでも、30分で形になります。</small></p>
-          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>無料で相談する →</a>
+          <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>無料で相談する →</a>
         </div>
       </div>
     </section>
@@ -679,7 +756,7 @@ ${trustBlock}
         </div>
         <div class="tj-midcta">
           <p>この確認は、無料相談の30分の中で行います<small>お手元に資料をご用意いただく必要はありません。</small></p>
-          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>日程を相談する →</a>
+          <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>日程を相談する →</a>
         </div>
       </div>
     </section>
@@ -709,6 +786,7 @@ ${trustBlock}
     </section>
 `
 
+    + casesSection(d)
     + teamSection()
     + nationSection(d)
     + priceSection()
@@ -737,7 +815,7 @@ ${trustBlock}
         <p class="tj-lead" style="margin:0 auto 28px;">
           まずは30分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
         </p>
-        <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>${esc(d.name_short)}の無料相談を申し込む →</a>
+        <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>${esc(d.name_short)}の無料相談を申し込む →</a>
       </div>
     </section>
 `
@@ -805,7 +883,7 @@ function buildIndexPage() {
           </p>
           <div class="tj-hero-cta">
             <a class="tj-btn tj-btn--gold" href="#list">業種を選ぶ →</a>
-            <a class="tj-btn tj-btn--ghost" href="#contact" data-tj-jump>先に相談する</a>
+            <a class="tj-btn tj-btn--ghost" href="#apply" data-tj-jump>先に相談する</a>
           </div>
           <p class="tj-hero-note">ご相談・お見積り・デモ画面のご提示まで費用はかかりません。</p>
         </div>
@@ -834,7 +912,7 @@ ${trustBlock}
         </div>
         <div class="tj-midcta">
           <p>一覧に御社の業種がありませんでしたか？<small>業種を問わずお引き受けしています。業務の内容を伺って判断します。</small></p>
-          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>業種を伝えて相談する →</a>
+          <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>業種を伝えて相談する →</a>
         </div>
       </div>
     </section>

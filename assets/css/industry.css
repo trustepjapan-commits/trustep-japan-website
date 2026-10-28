@@ -194,8 +194,28 @@ body.tj-ind a { color: var(--tj-navy); }
   flex: 1 1 128px; padding: 14px 16px; border-radius: 12px;
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.tj-trust b { display: block; font-size: clamp(19px, 2.4vw, 25px); font-weight: 900; color: var(--tj-gold-glow); line-height: 1.2; }
-.tj-trust span { font-size: 11.5px; color: rgba(234, 240, 248, 0.68); }
+.tj-trust b {
+  display: block; font-size: clamp(19px, 2.4vw, 25px); font-weight: 900;
+  color: var(--tj-gold-glow); line-height: 1.25;
+  /* 「全47都道府県」のような長い語が途中で折れないようにする */
+  white-space: nowrap;
+}
+.tj-trust span { font-size: 11.5px; color: rgba(234, 240, 248, 0.68); line-height: 1.6; display: block; }
+
+/* 明るい背景に置くとき（説明文が白のままだと読めなくなるため） */
+.tj-trust--onlight div {
+  background: var(--tj-white);
+  border: 1px solid #e5e9f0;
+  box-shadow: var(--tj-shadow);
+}
+.tj-trust--onlight b { color: var(--tj-navy); }
+.tj-trust--onlight span { color: var(--tj-muted); }
+
+/* 画面が狭いときは2列に並べ、文字を小さくしすぎない */
+@media (max-width: 560px) {
+  .tj-trust div { flex: 1 1 calc(50% - 5px); }
+  .tj-trust b { font-size: 19px; }
+}
 
 /* ========================================================================= *
  *  ボタン
@@ -272,6 +292,57 @@ body.tj-ind a { color: var(--tj-navy); }
 .tj-change-a small { color: var(--tj-gold); }
 .tj-change-arrow { display: grid; place-items: center; color: var(--tj-gold); font-size: 20px; font-weight: 700; }
 @media (max-width: 720px) { .tj-change-arrow { transform: rotate(90deg); padding: 4px 0; } }
+
+/* 折りたたむ読み物（押すと開く） */
+.tj-more {
+  background: #fff; border: 1px solid #e5e9f0; border-radius: 16px;
+  box-shadow: var(--tj-shadow); overflow: hidden;
+}
+.tj-more > summary {
+  cursor: pointer; list-style: none; padding: 24px 56px 24px 26px; position: relative;
+}
+.tj-more > summary::-webkit-details-marker { display: none; }
+.tj-more > summary::after {
+  content: '+'; position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+  font-size: 28px; font-weight: 300; color: var(--tj-gold); transition: transform 0.25s;
+}
+.tj-more[open] > summary::after { transform: translateY(-50%) rotate(45deg); }
+.tj-more[open] > summary { border-bottom: 1px solid #e5e9f0; }
+.tj-more-main { display: block; font-size: 17px; font-weight: 700; color: var(--tj-navy); line-height: 1.6; }
+.tj-more-sub { display: block; margin-top: 5px; font-size: 13px; color: var(--tj-muted); line-height: 1.7; }
+.tj-more-body > section { margin: 0; }
+/* 折りたたみの中は、開いた時点で必ず見える状態にする
+   （閉じている間は画面に入らないため、持ち上げの演出が効かないことがある） */
+.tj-more[open] .reveal,
+.tj-more[open] .tj-rv { opacity: 1 !important; transform: none !important; }
+
+/* 実績・構成例 */
+.tj-case {
+  background: #fff; border: 1px solid #e5e9f0; border-radius: 16px;
+  padding: 24px; box-shadow: var(--tj-shadow); display: flex; flex-direction: column;
+  transition: transform 0.26s var(--tj-ease), box-shadow 0.26s var(--tj-ease);
+}
+.tj-case:hover { transform: translateY(-3px); box-shadow: var(--tj-shadow-lg); }
+.tj-case--real { border-color: rgba(184, 150, 62, 0.5); }
+.tj-case-badge {
+  align-self: flex-start; display: inline-block; margin: 0 0 12px;
+  padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  background: rgba(26, 47, 94, 0.07); color: var(--tj-muted);
+}
+.tj-case-badge--real {
+  background: linear-gradient(135deg, var(--tj-gold), var(--tj-gold-hover)); color: #fff;
+}
+.tj-case-client { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--tj-gold); }
+.tj-case h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--tj-text); }
+.tj-case > p { margin: 0; font-size: 14px; color: var(--tj-muted); line-height: 1.85; }
+.tj-case-meta {
+  margin-top: auto; padding-top: 16px; display: grid; gap: 8px;
+  border-top: 1px dashed #e5e9f0;
+}
+.tj-case-meta > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tj-case-meta small { font-size: 11.5px; color: #9aa7b4; }
+.tj-case-meta b { font-size: 14px; font-weight: 700; color: var(--tj-text); }
+.tj-case-meta .ours b { color: var(--tj-gold); font-size: 15px; }
 
 /* 法令・制度 */
 .tj-law { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 22px 24px; }
@@ -415,6 +486,18 @@ body.tj-ind a { color: var(--tj-navy); }
 }
 .tjf-chips button:hover { border-color: var(--tj-gold); color: var(--tj-navy); }
 .tjf-chips button.is-on { background: var(--tj-navy); border-color: var(--tj-navy); color: #fff; }
+
+/* 希望日時（ここで日程まで決めてしまうための欄） */
+.tjf-sched {
+  margin: 4px 0 16px; padding: 16px 18px 4px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(26, 47, 94, 0.045), rgba(184, 150, 62, 0.07));
+  border: 1px dashed rgba(184, 150, 62, 0.5);
+}
+.tjf-sched-head { margin: 0 0 4px; font-size: 13.2px; font-weight: 700; color: var(--tj-navy); }
+.tjf-sched-note { margin: 0 0 12px; font-size: 12px; color: var(--tj-muted); line-height: 1.75; }
+.tjf-sched-note b { color: var(--tj-gold); }
+.tjf-sched .tjf-field { margin-bottom: 11px; }
+.tjf-sched input[type="date"] { min-height: 46px; }
 
 /* ハニーポット（人の目に触れない） */
 .tjf-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }

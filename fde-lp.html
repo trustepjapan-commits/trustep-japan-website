@@ -284,7 +284,44 @@
         min-height: 100vh; display: flex; align-items: center;
         background: radial-gradient(135% 115% at 10% 6%, #21396b 0%, #142a52 30%, #0e2246 44%, #091a35 70%, #050f22 100%);
         overflow: hidden; padding: 130px 0 90px;
+        position: relative;
       }
+      /* 背景の奥行き（画像を使わないので読みやすさも表示速度も落ちない）
+         ① 細かい方眼 ② 右上の金色の光 ③ 左下の青い光 */
+      .hero::before {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(80% 70% at 62% 34%, #000 0%, transparent 78%);
+        -webkit-mask-image: radial-gradient(80% 70% at 62% 34%, #000 0%, transparent 78%);
+      }
+      .hero::after {
+        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(42% 46% at 78% 24%, rgba(232, 199, 106, 0.14), transparent 70%),
+          radial-gradient(48% 42% at 6% 88%, rgba(58, 110, 200, 0.18), transparent 72%);
+      }
+
+      /* 背景の図（写真ではなく図形。拡大しても粗くならず、容量も小さい）
+         文字の乗る左側は暗く落とし、読みやすさを保つ */
+      .hero-bg-art {
+        position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background: url('/assets/images/fde-hero-bg.svg') center / cover no-repeat;
+        opacity: 0.5;
+        mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .35) 30%, #000 58%, #000 100%);
+        -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .35) 30%, #000 58%, #000 100%);
+      }
+      @media (max-width: 860px) {
+        /* スマホは文字が画面幅いっぱいに来るため、さらに薄くする */
+        .hero-bg-art { opacity: 0.26; }
+      }
+      /* 文字は背景の上に置く。
+         ★キャンバスと図は、もともと position: absolute で配置されている。
+           ここで position: relative を上書きすると横並びに戻り、
+           本文が画面の外へ押し出されるので触らないこと。 */
+      .hero > .container { z-index: 1; }
       #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; z-index: 1; }
       /* ヒーロー・ビジュアル（オリジナルSVG：専門家が各現場に統合されるネットワーク） */
       .hero-visual {
@@ -320,7 +357,61 @@
       /* 格の違いを打ち出すクレーム文 */
       .hero-claim {
         font-size: clamp(16px, 2.1vw, 21px); font-weight: 700; color: #fff; line-height: 1.7;
-        margin-bottom: 22px; letter-spacing: 0.01em;
+        margin-bottom: 18px; letter-spacing: 0.01em;
+      }
+
+      /* ================================
+         3本の柱（速い・安い・御社専用）
+         一番の売りを文章ではなく数字で見せる
+      ================================== */
+      .hero-trio {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 10px; margin: 0 0 18px; max-width: 660px;
+      }
+      .ht-col {
+        position: relative; padding: 14px 16px 13px;
+        display: flex; flex-direction: column; gap: 4px;
+        border-radius: 12px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(232, 199, 106, 0.26);
+        backdrop-filter: blur(6px);
+        transition: transform 0.3s var(--ease-out-expo), border-color 0.3s, box-shadow 0.3s;
+      }
+      .ht-col::after {
+        /* カードの上辺に細い金の線を通し、3枚が同じ格であることを示す */
+        content: ''; position: absolute; left: 14px; right: 14px; top: -1px; height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+        opacity: 0.55;
+      }
+      .ht-col:hover {
+        transform: translateY(-3px);
+        border-color: rgba(232, 199, 106, 0.55);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+      }
+      .ht-label {
+        font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+        color: var(--accent-glow);
+      }
+      .ht-value {
+        font-size: clamp(17px, 2.3vw, 22px); font-weight: 900; color: #fff;
+        line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap;
+      }
+      .ht-value em {
+        font-style: normal; font-family: var(--font-mono);
+        font-size: 1.32em; color: var(--accent-glow); letter-spacing: -0.02em;
+      }
+      .ht-note { font-size: 11.5px; color: rgba(255, 255, 255, 0.56); line-height: 1.6; }
+
+      @media (max-width: 720px) {
+        .hero-trio { grid-template-columns: 1fr; gap: 8px; }
+        .ht-col { padding: 12px 15px; flex-direction: row; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+        .ht-col::after { left: 15px; right: 15px; }
+        .ht-label { flex: 0 0 64px; }
+        .ht-note { flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ht-col:hover { transform: none; }
       }
       .hero-claim .hl { color: var(--accent-glow); }
       .hero-claim .strike { position: relative; color: rgba(255,255,255,0.55); font-weight: 500; }
@@ -741,6 +832,60 @@
     <!-- 問い合わせフォーム / 追従CTA 共通スタイル -->
     <link rel="stylesheet" href="/assets/css/industry.css" />
 
+    <!-- 構造化データ：会社の情報（検索エンジンとAIが事実として読み取る） -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://trustep-japan.co.jp/#organization",
+      "name": "TRUSTEP JAPAN株式会社",
+      "alternateName": "トラステップジャパン",
+      "description": "中小企業向けの業務システム開発・受託開発。社内にシステム開発のプロのエンジニアが在籍し、要件の整理から開発・社内定着までを一つのチームで担う。最短1〜2週間で動くシステムを提示し、単月契約・月30万円で提供する。全国オンライン対応。",
+      "url": "https://trustep-japan.co.jp/",
+      "logo": "https://trustep-japan.co.jp/assets/trustep-logo-white.png",
+      "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+      "telephone": "+81-3-6869-5250",
+      "faxNumber": "+81-3-4216-7051",
+      "email": "info@trustep-japan.co.jp",
+      "priceRange": "月30万円〜",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "102-0074",
+        "addressRegion": "東京都",
+        "addressLocality": "千代田区",
+        "streetAddress": "九段南1-5-6 りそな九段ビル5F",
+        "addressCountry": "JP"
+      },
+      "areaServed": { "@type": "Country", "name": "日本" },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "knowsAbout": [
+        "業務システム開発", "受託開発", "基幹システム開発", "業務自動化",
+        "工事台帳システム", "生産管理システム", "在庫管理システム", "配車管理システム",
+        "賃貸管理システム", "介護記録システム", "予約管理システム", "顧客管理システム",
+        "生成AIの業務導入", "補助金を活用したシステム導入"
+      ],
+      "founder": { "@type": "Person", "name": "飛田 昌邦" },
+      "slogan": "速い。安い。御社の業務に合わせて作る。"
+    }
+    </script>
+
+    <!-- 構造化データ：パンくず -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+        { "@type": "ListItem", "position": 2, "name": "業務システム開発（次世代型FDE）", "item": "https://trustep-japan.co.jp/fde-lp.html" }
+      ]
+    }
+    </script>
+
     <!-- 構造化データ（検索結果での表示用） -->
     <script type="application/ld+json">
     {
@@ -765,7 +910,40 @@
         }
       },
       "areaServed": { "@type": "Country", "name": "日本" },
-      "url": "https://trustep-japan.co.jp/fde-lp.html"
+      "url": "https://trustep-japan.co.jp/fde-lp.html",
+      "offers": {
+        "@type": "Offer",
+        "name": "業務システム開発 月額プラン（単月契約）",
+        "description": "初期費用0円・単月契約。最短1〜2週間で動くシステムをご提示し、社内に定着するまで伴走します。契約前のデモシステムは無料です。費用・期間はシステムの規模・内容により異なります。",
+        "price": "300000",
+        "priceCurrency": "JPY",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "300000",
+          "priceCurrency": "JPY",
+          "unitText": "月",
+          "valueAddedTaxIncluded": false
+        }
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "対応業種",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "建設・工事業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/construction.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "製造・加工業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/manufacturing.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "卸売・商社向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/wholesale.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "運送・物流業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/logistics.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "不動産・賃貸管理向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/realestate.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "介護・福祉向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/nursing-care.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "医療・クリニック向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/medical.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "士業・会計事務所向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/professional.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "人材・派遣・SES向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/staffing.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "小売・EC向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/retail.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "飲食・宿泊向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/food-hospitality.html" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "設備・保守点検業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/maintenance.html" } }
+        ]
+      }
     }
     </script>
     <script type="application/ld+json">
@@ -773,6 +951,36 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "システム開発会社を探しています。TRUSTEP JAPANはどんな会社ですか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "経営コンサルティング・営業コンサルティング・人材育成を本業としてきた会社で、社内にシステム開発のプロのエンジニアが在籍しています。要件の整理から設計・開発・納品後の改修までを自社で担い、外部への丸投げはしていません。業務システムの開発実績は200件以上、経営支援は400社以上、補助金申請の支援は1,000社以上です。東京都千代田区九段南に本社があり、全国47都道府県にオンラインで対応しています。認定経営革新等支援機関です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "業務システムの受託開発はいくらで、どのくらいの期間でできますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "単月契約・月30万円（税別）です。初期費用は0円、長期の縛りはありません。最短1〜2週間で実際に触れる画面を提示し（通常でも1ヶ月）、平均3ヶ月で社内に定着します。一般的に1,000万円以上かかる規模も、100万円以下（月30万円×平均3ヶ月）が目安です。規模の大きい依頼は一括の受託開発（個別見積）、小さく試す場合は10万円台からのスモールスタートにも対応します。費用・期間はシステムの規模・内容により異なります。" }
+        },
+        {
+          "@type": "Question",
+          "name": "自社の業務に合わせたカスタマイズはどこまでできますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "画面の並び、ボタンの言葉、帳票の様式まで個別に合わせます。市販のパッケージに業務を合わせる必要はありません。いまのやり方・いまの帳票・いまの呼び方のままシステムにします。使わない機能の費用は発生しません。" }
+        },
+        {
+          "@type": "Question",
+          "name": "なぜ、そんなに速く安くできるのですか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "速い理由は2つです。要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すこと。そして生成AIを開発に用い、作る時間そのものを短縮していることです。安い理由は、営業や中間管理のための人を挟まず、実際に作るエンジニアが直接担当すること。外部への再委託もしていません。品質を落として安くしているのではなく、間の工程を省いています。" }
+        },
+        {
+          "@type": "Question",
+          "name": "地方の会社ですが、依頼できますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "はい。全国47都道府県から承っています。ヒアリング、画面の確認、納品後の相談まで、すべてオンラインで完結します。現地での立ち会いが必要な場面があれば、その都度相談のうえ伺います。返信は原則1営業日以内です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "対応している業種を教えてください。",
+          "acceptedAnswer": { "@type": "Answer", "text": "建設・工事業、製造・加工業、卸売・商社、小売・EC、運送・物流業、不動産・賃貸管理、医療・クリニック、介護・福祉、士業・会計事務所、人材・派遣・SES、飲食・宿泊、設備・保守点検業の12業種について専用ページを公開しています。一覧にない業種でもお引き受けしています。業種ごとに関わる法令や帳票まで踏まえて設計します。" }
+        },
         {
           "@type": "Question",
           "name": "そもそも何を頼めるのか、まだよく分かりません。",
@@ -817,7 +1025,7 @@
     }
     </script>
 </head>
-  <body class="is-loading">
+  <body data-reordered="1" class="is-loading">
     <!-- Loader -->
     <div class="loader" id="loader" aria-hidden="true">
       <div class="loader-mark">&lt;FDE/&gt;</div>
@@ -843,26 +1051,28 @@
     <!-- Header -->
     <header id="header">
       <div class="container">
-        <a href="#top" class="brand" aria-label="FDE トップへ">
+        <a href="#top" class="brand" aria-label="業務システム開発 トップへ">
           <span class="brand-mark">FDE</span>
           <span class="brand-name">
-            <span class="brand-name-main">Forward Deployed</span>
-            <span class="brand-name-sub">TRUSTEP JAPAN &nbsp;/&nbsp; 次世代型FDE</span>
+            <span class="brand-name-main">業務システム開発</span>
+            <span class="brand-name-sub">TRUSTEP JAPAN &nbsp;/&nbsp; 受託開発・次世代型FDE</span>
           </span>
         </a>
         <nav class="nav-links" aria-label="メインナビ">
-          <a href="#definition">FDEとは</a>
-          <a href="#problem">なぜ今</a>
-          <a href="#compare">違い</a>
-          <a href="#service">提供内容</a>
+          <a href="#strength">3つの強み</a>
+          <a href="#service">できること</a>
+          <a href="#voice">開発実績</a>
+          <a href="#industries">業種から探す</a>
           <a href="#flow">進め方</a>
-          <a href="#contact" class="header-cta">無料デモ</a>
+          <a href="#faq">よくある質問</a>
+          <a href="#contact" class="header-cta">無料で相談</a>
         </nav>
       </div>
     </header>
 
     <!-- Hero -->
     <section id="top" class="hero">
+      <div class="hero-bg-art" aria-hidden="true"></div>
       <canvas id="hero-canvas"></canvas>
       <div class="hero-visual" aria-hidden="true">
         <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="専門家が企業のあらゆる現場に統合されるイメージ">
@@ -901,6 +1111,15 @@
             <g class="hv-node"><circle cx="78" cy="365" r="15" fill="#132a52" stroke="rgba(232,199,106,0.7)" stroke-width="1.5"/><circle cx="78" cy="365" r="4" fill="#e8c76a"/></g>
             <g class="hv-node"><circle cx="78" cy="155" r="15" fill="#132a52" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/><circle cx="78" cy="155" r="4" fill="#fff"/></g>
           </g>
+          <!-- 各現場の名前（中心のFDEが、どの業務とつながるのかを示す） -->
+          <g class="hv-labels" font-family="'Noto Sans JP', sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="rgba(255,255,255,0.72)">
+            <text x="260" y="22">営業・顧客</text>
+            <text x="442" y="127">見積・請求</text>
+            <text x="442" y="400">在庫・発注</text>
+            <text x="260" y="505">現場・日報</text>
+            <text x="78" y="400">工程・原価</text>
+            <text x="78" y="127">経理・集計</text>
+          </g>
           <!-- 周回する光点 -->
           <g class="hv-orbit"><circle cx="260" cy="102" r="4.5" fill="#e8c76a" /></g>
           <!-- 中央コア（＝御社と一緒につくるチーム） -->
@@ -922,21 +1141,36 @@
           <span class="nw">100万円以下で<span class="ib"><span class="em">開発〜社内定着</span>まで。</span></span>
           <small><span class="ib">社内のプロのエンジニアが、</span><span class="ib">御社と一緒に案を出し合ってつくり、</span><span class="ib">使いこなせるまで伴走します。</span></small>
         </h1>
-        <div class="hero-formula reveal in d1">
-          <div class="hf-item diff"><b>経営・営業のプロ</b><small>Consulting</small></div>
-          <span class="hf-x">×</span>
-          <div class="hf-item diff"><b>人材育成のプロ</b><small>People &amp; Land</small></div>
-          <span class="hf-x">×</span>
-          <div class="hf-item"><b>プロのエンジニア</b><small>Build</small></div>
-        </div>
+        <!-- 「経営・営業のプロ × 人材育成のプロ × プロのエンジニア」の帯は、
+             上の帯（システム開発・受託開発のプロのエンジニアが社内にいます）と
+             同じことを言っており、ボタンを画面外へ押し下げていたため外した。
+             同じ内容は「Who We Are」の節に残してある。 -->
         <p class="hero-claim reveal in d2">
-          <span class="strike">AI研修</span>・<span class="strike">AIコンサル</span>・<span class="strike">AI顧問</span> の、その先へ。<br />
-          学ぶより、<span class="hl">まず「つくる」。</span>
+          <span class="hl">速い。安い。御社の業務に合わせて作る。</span>
         </p>
+
+        <!-- 3本の柱（以前は文章の中に埋もれていた一番の売りを、視覚の主役にした） -->
+        <div class="hero-trio reveal in d2">
+          <div class="ht-col">
+            <span class="ht-label">速い</span>
+            <b class="ht-value">最短<em>1〜2</em>週間</b>
+            <span class="ht-note">動くものをお見せします</span>
+          </div>
+          <div class="ht-col">
+            <span class="ht-label">安い</span>
+            <b class="ht-value">月<em>30</em>万円</b>
+            <span class="ht-note">単月契約・初期費用0円</span>
+          </div>
+          <div class="ht-col">
+            <span class="ht-label">御社専用</span>
+            <b class="ht-value"><em>ゼロ</em>から作る</b>
+            <span class="ht-note">いまの業務に合わせて</span>
+          </div>
+        </div>
+
         <p class="hero-lead reveal in d2">
-          研修や相談を重ねても、現場はなかなか変わりません。<strong style="color:#fff">経営・営業・人材育成のプロが「本当に効く一手」を見抜き</strong>、
-          社内のプロのエンジニアが<strong style="color:#fff">最短1〜2週間</strong>で御社専用のシステムを開発。<strong style="color:#fff">平均3ヶ月で社内に定着</strong>するまで、チームで伴走します。
-          Palantir が生み、いま OpenAI や Anthropic が奪い合う働き方を、あなたの会社へ。
+          市販のソフトに業務を合わせる必要はありません。要件定義書のご用意も不要です。
+          <strong style="color:#fff">「何を作るべきか分からない」状態からのご相談</strong>で構いません。
         </p>
         <div class="demo-free reveal in d3"><span>無料</span>契約前に、御社専用のデモシステムを触っていただけます</div>
         <div class="hero-cta reveal in d3">
@@ -966,170 +1200,276 @@
       </div>
     </section>
 
-    <!-- Definition -->
-    <section id="definition" class="def-bg">
-      <div class="container">
-        <div class="eyebrow reveal">What is an FDE</div>
-        <h2 class="section-title reveal d1">
-          FDE＝<span class="gold">フォワード・デプロイド・エンジニア</span>。<br />
-          <span class="serif">"現場で、一緒につくる"</span>エンジニアです。
-        </h2>
-        <div class="def-grid">
-          <div class="def-card reveal d1">
-            <h3>// ORIGIN — Palantir, early 2010s</h3>
+    <!-- 3つの強み（速い・安い・自社専用） -->
+    <section id="strength" class="tj-sec tj-sec--tint">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Why TRUSTEP</p>
+        <h2 class="tj-h2">システム開発で、会社が止まる3つの理由。<br />そのすべてを外しました。</h2>
+        <p class="tj-lead">
+          「高い」「遅い」「うちの業務に合わない」——システム開発をあきらめる理由は、だいたいこの3つです。
+        </p>
+
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
+            <span class="tj-card-no">01 — SPEED</span>
+            <h3 style="font-size:19px;">速い<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">最短1〜2週間</span></h3>
             <p>
-              FDE は 2010年代初頭、データ企業 Palantir が生んだ職種です（社内呼称 "Delta"）。
-              一般的なエンジニアが自社プロダクトを作るのに対し、FDE は<strong style="color:#fff">顧客の環境そのものに入り込み</strong>、
-              汚いデータ・文書化されていない業務・実際の本番システムと格闘しながら、"本当に使われる仕組み"を作り上げます。
+              一般的な受託開発は、要件定義から納品まで半年〜1年かかります。当社は<strong>最短1〜2週間で動くものをお見せします</strong>（通常でも1ヶ月）。
+              図や仕様書ではなく、実際に触れる画面です。
             </p>
-            <p style="margin-top: 18px; color: rgba(255,255,255,0.9); font-size: 15px; line-height: 2; position: relative;">
-              TRUSTEP は、この <strong style="color: var(--accent-glow)">"FDE" という働き方</strong> を<strong style="color: var(--accent-glow)">次世代型</strong>に進化させました。経営・営業・人材育成のプロとエンジニアが、御社と<strong style="color: var(--accent-glow)">案を出し合いながら一緒につくり</strong>、社員の皆さまが使いこなせるまで責任を持ちます。
-            </p>
-            <p class="quote">
-              「求められた解ではなく、<br />本当に必要な解を届ける。」
+            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
+              <b style="color:#16202e;">なぜ速いのか</b><br />
+              要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すためです。生成AIを開発に使い、作る時間そのものも短縮しています。
             </p>
           </div>
-          <div class="def-points">
-            <div class="def-point reveal">
-              <span class="idx">01</span>
-              <div>
-                <h4>一緒に考える（Co-Think）</h4>
-                <p>御社の会議や業務に同席し、ドキュメントに書かれない"実際の使われ方"を一緒に見ながら、課題を言葉にしていきます。</p>
+
+          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
+            <span class="tj-card-no">02 — PRICE</span>
+            <h3 style="font-size:19px;">安い<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">月30万円・単月契約</span></h3>
+            <p>
+              初期費用は0円。長期の縛りはありません。<strong>合わないと感じた月で解約いただけます。</strong>
+              一般的に1,000万円以上かかる規模のシステムも、100万円以下（月30万円×平均3ヶ月）が目安です。
+            </p>
+            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
+              <b style="color:#16202e;">なぜ安いのか</b><br />
+              営業や中間管理のための人を挟まず、作るエンジニアが直接伺うためです。外部への丸投げもしていません。
+            </p>
+          </div>
+
+          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
+            <span class="tj-card-no">03 — CUSTOM</span>
+            <h3 style="font-size:19px;">御社専用<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">業務に合わせて作る</span></h3>
+            <p>
+              市販のソフトに業務を合わせる必要はありません。<strong>いまのやり方、いまの帳票、いまの呼び方のまま</strong>システムにします。
+              「うちは特殊だから」とあきらめた業務こそ、ご相談ください。
+            </p>
+            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
+              <b style="color:#16202e;">どこまで合わせるのか</b><br />
+              画面の並び、ボタンの言葉、帳票の様式まで御社に合わせます。使わない機能にお金を払う必要もありません。
+            </p>
+          </div>
+        </div>
+
+        <div class="tj-midcta">
+          <p>この3つ、御社の場合はどうなるか——30分でお答えします<small>ご相談・お見積り・デモ画面のご提示まで無料です。その場でのご契約はお願いしません。</small></p>
+          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>日程を選んで相談する →</a>
+        </div>
+      </div>
+    </section>
+
+<section id="voice" class="voice-bg">
+      <div class="container">
+        <div class="center">
+          <div class="eyebrow reveal">Results</div>
+          <h2 class="section-title reveal d1">業務システムの開発実績 <span class="gold">200件以上。</span></h2>
+          <p class="section-lead reveal d2">一般的な受託開発なら数ヶ月〜1年かかる規模を、短期間でつくり上げています。その一部をご紹介します。</p>
+        </div>
+
+        <!-- 実績の要約（検索とAIに事実として読み取られる形） -->
+        <div class="tj-trust tj-trust--onlight reveal d1" style="max-width:980px;margin:0 auto 34px;">
+          <div><b>200件以上</b><span>業務システムの開発実績</span></div>
+          <div><b>400社以上</b><span>経営・営業・人材育成の支援実績</span></div>
+          <div><b>1,000社以上</b><span>補助金申請の支援実績</span></div>
+          <div><b>12業種</b><span>専用ページを公開中</span></div>
+          <div><b>全47都道府県</b><span>オンラインで対応</span></div>
+        </div>
+        <div class="voice-grid">
+          <figure class="voice-card reveal">
+            <span class="uc-tag">販促品・ノベルティ商社 様</span>
+            <div class="case-name">営業支援AIシステム</div>
+            <div class="voice-quote">問い合わせ受付・通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化（50画面）。</div>
+            <div class="case-meta"><div>一般的な受託開発<b>約14人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
+          </figure>
+          <figure class="voice-card reveal d1">
+            <span class="uc-tag">保険代理店 様</span>
+            <div class="case-name">営業・顧客管理システム</div>
+            <div class="voice-quote">顧客・契約・更新・手数料・保険金請求までを一元管理する基幹システム（46画面）。</div>
+            <div class="case-meta"><div>一般的な受託開発<b>約13人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
+          </figure>
+          <figure class="voice-card reveal d2">
+            <span class="uc-tag">建設会社 様</span>
+            <div class="case-name">予実管理システム</div>
+            <div class="voice-quote">案件ごとの売上予定・受注見込・原価・粗利を一元管理し、経営状況をリアルタイムで把握（13画面）。</div>
+            <div class="case-meta"><div>一般的な受託開発<b>約4人月相当</b></div><div class="ours">TRUSTEPなら<b>約0.5〜1ヶ月</b></div></div>
+          </figure>
+        </div>
+        <p class="voice-disc reveal">※ 工数・期間は概算です。実際の要件により変動します。開発実績の一覧（関係者限定ページ）は、無料相談の際にご案内します。</p>
+
+        <div class="center" style="margin-top:58px;">
+          <div class="eyebrow reveal">Outcomes</div>
+          <h3 class="section-title reveal d1" style="font-size:clamp(20px,2.6vw,26px);">現場に入り込んだFDEの、<span class="gold">導入後の成果。</span></h3>
+          <p class="section-lead reveal d2">「つくって終わり」ではなく、現場で回って成果が出るまで伴走した実例です。</p>
+        </div>
+        <div class="voice-grid">
+          <figure class="voice-card reveal">
+            <span class="uc-tag">建設会社 B社 様</span>
+            <div class="case-name">AI実装で見積作成を自動化</div>
+            <div class="voice-quote">図面読込・見積書作成・施主向け報告書の作成にAIを実装し、現場監督・積算担当に定着させた。</div>
+            <div class="case-meta"><div>導入<b>AI研修＋現場実装</b></div><div class="ours">成果<b>見積作成70%減／受注率+18%</b></div></div>
+          </figure>
+          <figure class="voice-card reveal d1">
+            <span class="uc-tag">税理士法人 E社 様</span>
+            <div class="case-name">月次決算・書類作成をAI自動化</div>
+            <div class="voice-quote">属人化していた月次決算・書類作成・スケジュール管理をAIでシステム化し、改善サイクルを定着。</div>
+            <div class="case-meta"><div>導入<b>TRUST FORGE＋伴走</b></div><div class="ours">成果<b>残業60%減／顧問先対応2.4倍</b></div></div>
+          </figure>
+          <figure class="voice-card reveal d2">
+            <span class="uc-tag">食品卸売業 H社 様</span>
+            <div class="case-name">FAX受注のOCR＋在庫連携を構築</div>
+            <div class="voice-quote">FAX受注のOCR読取と在庫連携システムを構築。人材育成も同時に行い、現場で回る仕組みにした。</div>
+            <div class="case-meta"><div>導入<b>AI開発＋人材育成</b></div><div class="ours">成果<b>受注処理75%減／人件費 年480万円減</b></div></div>
+          </figure>
+        </div>
+        <p class="voice-disc reveal">※ 成果は各社の実績に基づきます。他の事例は<a href="case-studies.html" style="color:var(--primary-color);text-decoration:underline;">導入事例ページ</a>でご覧いただけます。</p>
+      </div>
+    </section>
+
+<section class="tjf-sec" id="contact">
+      <div class="tjf-in">
+        <div class="tjf-pitch">
+          <p class="tj-eyebrow">Let's Talk</p>
+          <h2>その"止まっているもの"、<br />一緒に動かしませんか。</h2>
+          <p>
+            30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモシステムをお見せします。
+            費用対効果を事前に見える化しますので、納得してからご発注をご判断ください。
+            まだ「何を作るべきか」が決まっていない段階でも構いません。
+          </p>
+          <ul>
+            <li>契約前のデモシステムのご提示まで無料です</li>
+            <li>単月契約・月30万円。合わなければすぐ解約いただけます</li>
+            <li>全国オンライン対応。訪問は必要なときだけです</li>
+            <li>ご返信は原則1営業日以内です</li>
+            <li>その場でのご契約をお願いすることはありません</li>
+          </ul>
+          <div class="tjf-contact-alt">
+            <p style="margin:0 0 4px;">お電話でのご相談も承っています</p>
+            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+          </div>
+        </div>
+
+        <div data-tj-formbox>
+          <div class="tjf-box">
+            <h3 class="tjf-box-head">無料デモシステムのお申し込み</h3>
+            <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+            <form id="tjLeadFormFde" data-tj-form action="/send-mail.php" method="POST" novalidate>
+              <input type="hidden" name="topic" value="fde" />
+              <input type="hidden" name="source" value="fde-lp" />
+              <input type="hidden" name="page" value="" />
+              <input type="hidden" name="referrer" value="" />
+              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+              <div class="tjf-chips">
+                <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+                <button type="button" data-tj-chip="デモシステムを見たい" aria-pressed="false">デモシステムを見たい</button>
+                <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+                <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+                <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+                <button type="button" data-tj-chip="AIを入れたが使われていない" aria-pressed="false">AIを入れたが使われていない</button>
+                <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
               </div>
-            </div>
-            <div class="def-point reveal d1">
-              <span class="idx">02</span>
-              <div>
-                <h4>案を出し合う（Co-Create）</h4>
-                <p>お客様自身が言語化できない「本当のボトルネック」を、案を出し合いながら一緒に掘り当てます。ここで数週間の手戻りが消えます。</p>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                  <input type="text" id="fde-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-name">ご担当者名<span class="tjf-req">必須</span></label>
+                  <input type="text" id="fde-name" name="name" autocomplete="name" placeholder="山田 太郎" />
+                </div>
               </div>
-            </div>
-            <div class="def-point reveal d2">
-              <span class="idx">03</span>
-              <div>
-                <h4>一緒につくる（Co-Build）</h4>
-                <p>スライドでも要件定義書でもなく、担当者様と案を出し合いながら、明日から現場で動くシステムをその場で仕上げます。</p>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-email">メールアドレス<span class="tjf-req">必須</span></label>
+                  <input type="email" id="fde-email" name="email" autocomplete="email" placeholder="you@example.co.jp" />
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-phone">電話番号<span class="tjf-opt">任意</span></label>
+                  <input type="tel" id="fde-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
+                </div>
               </div>
-            </div>
-            <div class="def-point reveal d3">
-              <span class="idx">04</span>
-              <div>
-                <h4>使いこなせるまで（Master）</h4>
-                <p>つくって終わりにせず、社員の皆さまが自分たちで使いこなせる状態まで責任を持ちます。成果が出るまで伴走するのが次世代型FDEです。</p>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-pref">都道府県<span class="tjf-opt">任意</span></label>
+                  <select id="fde-pref" name="prefecture"><option value="">選択してください</option></select>
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="fde-industry">業種<span class="tjf-opt">任意</span></label>
+                  <select id="fde-industry" name="industry"><option value="">選択してください</option></select>
+                </div>
               </div>
-            </div>
+
+              <div class="tjf-field" data-tj-field>
+                <label for="fde-message">ご相談内容<span class="tjf-req">必須</span></label>
+                <textarea id="fde-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+                <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+              </div>
+
+              <!-- 日程をここで決めてしまう（メールの往復をなくす） -->
+              <div class="tjf-sched">
+                <p class="tjf-sched-head">オンライン相談のご希望日時<span class="tjf-opt">任意</span></p>
+                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+                <div class="tjf-row">
+                  <div class="tjf-field" data-tj-field>
+                    <label for="fde-date1">第1希望日</label>
+                    <input type="date" id="fde-date1" name="date1" />
+                  </div>
+                  <div class="tjf-field" data-tj-field>
+                    <label for="fde-time1">時間帯</label>
+                    <select id="fde-time1" name="time1">
+                      <option value="">選択してください</option>
+                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
+                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
+                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
+                      <option value="18時以降">18時以降</option>
+                      <option value="いつでも可">いつでも可</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tjf-row">
+                  <div class="tjf-field" data-tj-field>
+                    <label for="fde-date2">第2希望日</label>
+                    <input type="date" id="fde-date2" name="date2" />
+                  </div>
+                  <div class="tjf-field" data-tj-field>
+                    <label for="fde-time2">時間帯</label>
+                    <select id="fde-time2" name="time2">
+                      <option value="">選択してください</option>
+                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
+                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
+                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
+                      <option value="18時以降">18時以降</option>
+                      <option value="いつでも可">いつでも可</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+              <p class="tjf-result" data-tj-result></p>
+              <p class="tjf-submit-note">
+                送信いただいた内容は、ご相談への対応のみに使用します。<br />
+                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+              </p>
+            </form>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Definition -->
+    
 
     <!-- Problem -->
-    <section id="problem" class="problem-bg on-dark">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">Why Now</div>
-          <h2 class="section-title reveal d1">なぜ、いま <span class="gold">FDE</span> が世界で奪い合われるのか。</h2>
-          <p class="section-lead reveal d2">
-            答えはシンプルです。<strong style="color:#fff">AIは"作れる"ようになった。でも"現場で回らない"。</strong>
-            そのギャップを埋められる人材が、圧倒的に足りていないからです。
-          </p>
-        </div>
-
-        <div class="problem-hero" style="margin-top:66px">
-          <div class="big-stat reveal">
-            <div class="n">95<small>%</small></div>
-            <div class="cap">企業のAI・DXパイロットは<br />試作の後に失敗する</div>
-          </div>
-          <div class="problem-list">
-            <div class="problem-item reveal">
-              <span class="x">✕</span>
-              <p><strong>モデルは動いた。でも現場で止まった。</strong> 試作は成功したのに、実際の汚いデータや業務フローに繋いだ瞬間に破綻する。</p>
-            </div>
-            <div class="problem-item reveal d1">
-              <span class="x">✕</span>
-              <p><strong>ツールは買った。でも誰も使わない。</strong> 高機能なSaaSやAIを導入したが、現場の業務に馴染まず放置される。</p>
-            </div>
-            <div class="problem-item reveal d2">
-              <span class="x">✕</span>
-              <p><strong>要件は固めた。でも本質はズレていた。</strong> 言われた通り作ったが、"本当に困っていたこと"は別のところにあった。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="problem-bridge reveal d1">
-          <p class="lead">
-            失敗の原因は、モデルの性能ではなく <b>"現場実装（デプロイ）"</b>。<br />
-            それを埋めるために生まれた職種が、<b>FDE</b> です。
-          </p>
-        </div>
-
-        <p class="section-lead center reveal" style="margin:44px auto 0; font-size:14px; opacity:0.6">
-          2026年、OpenAI は FDE 専門部隊「The Deployment Company」を、Anthropic は金融機関向けに Claude の FDE を常駐させる大型JVを設立。
-          Palantir・Google・Databricks・Scale AI らも含め、求人は前年比 +1,000% 超で拡大しています。
-        </p>
-      </div>
-    </section>
+    
 
     <!-- Comparison -->
-    <section id="compare" class="cmp-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">The Difference</div>
-          <h2 class="section-title reveal d1">AI研修でも、受託開発でも、コンサルでもない。<br /><span class="gold">学ぶより、まず「つくる」。</span></h2>
-          <p class="section-lead reveal d2">同じ「外部に頼む」でも、FDEはまったく別のポジションです。TRUSTEPは研修・相談の段階を飛ばして、社内で成果が出るシステムをつくります。</p>
-        </div>
-        <div class="cmp-table">
-          <div class="cmp-col muted reveal">
-            <span class="cmp-tag">AI研修・AI顧問</span>
-            <h3>学ぶ、でも業務は変わらない</h3>
-            <ul>
-              <li><span class="ic">–</span>知識は増えるが、使いこなすのは現場まかせ</li>
-              <li><span class="ic">–</span>受講後、何から手をつけるかで止まる</li>
-              <li><span class="ic">–</span>社内に「動くもの」が残らない</li>
-              <li><span class="ic">–</span>相談はできても、手を動かすのは自社</li>
-              <li><span class="ic">–</span>成果が数字で見えにくい</li>
-            </ul>
-          </div>
-          <div class="cmp-col muted reveal">
-            <span class="cmp-tag">一般的な受託開発</span>
-            <h3>作って、納品して、終わり</h3>
-            <ul>
-              <li><span class="ic">–</span>要件定義書に書かれた通りに作る</li>
-              <li><span class="ic">–</span>現場には入らず、仕様のやり取りが中心</li>
-              <li><span class="ic">–</span>納品したら関係が切れやすい</li>
-              <li><span class="ic">–</span>"言われた解"は出るが、本質はズレることも</li>
-              <li><span class="ic">–</span>運用・定着は顧客まかせ</li>
-              <li><span class="ic">–</span>費用は数百万〜1,000万円以上、期間は半年〜1年</li>
-            </ul>
-          </div>
-          <div class="cmp-col feature reveal d1">
-            <span class="cmp-tag">★ FDE（TRUSTEP）</span>
-            <h3>一緒につくって、使いこなせるまで</h3>
-            <ul>
-              <li><span class="ic">✓</span>御社と一緒に、現場の課題を見つける</li>
-              <li><span class="ic">✓</span>本当のボトルネックを掘り当てて設計する</li>
-              <li><span class="ic">✓</span>その場で動く本番システムを実装する</li>
-              <li><span class="ic">✓</span>AI・自動化・データ統合を横断して手を動かす</li>
-              <li><span class="ic">✓</span>成果が出て、現場が回るまで伴走する</li>
-              <li><span class="ic">✓</span>最短1〜2週間で開発、平均3ヶ月で社内定着</li>
-              <li><span class="ic">✓</span>単月契約・月30万円（従来の1/10以下）</li>
-              <li><span class="ic">✓</span>契約前のデモシステムは無料</li>
-            </ul>
-          </div>
-          <div class="cmp-col muted reveal d2">
-            <span class="cmp-tag">一般的なコンサル</span>
-            <h3>助言する、でも作らない</h3>
-            <ul>
-              <li><span class="ic">–</span>戦略・提案資料が成果物</li>
-              <li><span class="ic">–</span>手は動かさず、実装は別会社へ</li>
-              <li><span class="ic">–</span>絵に描いた餅で終わるリスク</li>
-              <li><span class="ic">–</span>現場との距離が遠い</li>
-              <li><span class="ic">–</span>費用が高くなりがち</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- Services -->
     <section id="service" class="svc-bg">
@@ -1297,36 +1637,7 @@
     </section>
 
     <!-- Results / 開発実績 -->
-    <section id="voice" class="voice-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">Results</div>
-          <h2 class="section-title reveal d1">開発実績 <span class="gold">200件以上。</span></h2>
-          <p class="section-lead reveal d2">一般的な受託開発なら数ヶ月〜1年かかる規模を、短期間でつくり上げています。その一部をご紹介します。</p>
-        </div>
-        <div class="voice-grid">
-          <figure class="voice-card reveal">
-            <span class="uc-tag">販促品・ノベルティ商社 様</span>
-            <div class="case-name">営業支援AIシステム</div>
-            <div class="voice-quote">問い合わせ受付・通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化（50画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約14人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
-          </figure>
-          <figure class="voice-card reveal d1">
-            <span class="uc-tag">保険代理店 様</span>
-            <div class="case-name">営業・顧客管理システム</div>
-            <div class="voice-quote">顧客・契約・更新・手数料・保険金請求までを一元管理する基幹システム（46画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約13人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
-          </figure>
-          <figure class="voice-card reveal d2">
-            <span class="uc-tag">建設会社 様</span>
-            <div class="case-name">予実管理システム</div>
-            <div class="voice-quote">案件ごとの売上予定・受注見込・原価・粗利を一元管理し、経営状況をリアルタイムで把握（13画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約4人月相当</b></div><div class="ours">TRUSTEPなら<b>約0.5〜1ヶ月</b></div></div>
-          </figure>
-        </div>
-        <p class="voice-disc reveal">※ 工数・期間は概算です。実際の要件により変動します。開発実績の一覧（関係者限定ページ）は、無料相談の際にご案内します。</p>
-      </div>
-    </section>
+    
 
     <!-- FAQ -->
     <section id="faq" class="faq-bg">
@@ -1336,6 +1647,26 @@
           <h2 class="section-title reveal d1">よくあるご質問</h2>
         </div>
         <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-q"><span class="qmark">Q.</span>システム開発会社を探しています。どんな会社ですか。</button>
+            <div class="faq-a"><div class="faq-a-inner">経営コンサルティング・営業コンサルティング・人材育成を本業としてきた会社で、社内にシステム開発のプロのエンジニアが在籍しています。要件の整理から設計・開発・納品後の改修までを自社で担い、外部への丸投げはしていません。業務システムの開発実績は200件以上、経営支援は400社以上です。東京都千代田区九段南に本社があり、全国47都道府県にオンラインで対応しています。</div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q"><span class="qmark">Q.</span>受託開発はいくらで、どのくらいの期間でできますか。</button>
+            <div class="faq-a"><div class="faq-a-inner">単月契約・月30万円（税別）です。初期費用は0円、長期の縛りはありません。最短1〜2週間で実際に触れる画面をお見せし（通常でも1ヶ月）、平均3ヶ月で社内に定着します。一般的に1,000万円以上かかる規模も、100万円以下（月30万円×平均3ヶ月）が目安です。規模の大きいご依頼は一括の受託開発（個別見積）、小さく試したい場合は10万円台からのスモールスタートにも対応しています。※費用・期間はシステムの規模・内容により異なります。</div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q"><span class="qmark">Q.</span>自社の業務に合わせたカスタマイズはどこまでできますか。</button>
+            <div class="faq-a"><div class="faq-a-inner">画面の並び、ボタンの言葉、帳票の様式まで御社に合わせます。市販のパッケージに業務を合わせる必要はありません。いまのやり方・いまの帳票・いまの呼び方のままシステムにします。使わない機能にお金を払っていただくこともありません。「うちは特殊だから」とあきらめた業務こそご相談ください。</div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q"><span class="qmark">Q.</span>なぜ、そんなに速く安くできるのですか。</button>
+            <div class="faq-a"><div class="faq-a-inner">速い理由は2つです。要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すこと。そして生成AIを開発に使い、作る時間そのものを短縮していることです。安い理由は、営業や中間管理のための人を挟まず、実際に作るエンジニアが直接伺うこと。外部への再委託もしていません。品質を落として安くしているわけではなく、間の工程を省いています。</div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q"><span class="qmark">Q.</span>地方の会社ですが、依頼できますか。</button>
+            <div class="faq-a"><div class="faq-a-inner">はい。全国47都道府県から承っています。ヒアリング、画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。東京の会社だからという理由でお断りすることはありません。現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。ご返信は原則1営業日以内です。</div></div>
+          </div>
           <div class="faq-item reveal">
             <button class="faq-q"><span class="qmark">Q.</span>そもそもFDEに何を頼めるのか、まだよく分かりません。</button>
             <div class="faq-a"><div class="faq-a-inner">「AIやシステムで何かできそうだが、何から手をつけるべきか分からない」——その状態こそFDEの出番です。まず現場を見せていただき、"本当に効く一手"を一緒に見つけるところから始めます。頼む内容が固まっていなくて大丈夫です。</div></div>
@@ -1377,7 +1708,181 @@
     </section>
 
     <!-- 業種別ページへの導線 -->
-    <section id="industries" class="tj-sec tj-sec--soft">
+    
+    <!-- 詳しい説明（初めは閉じておき、押すと開く） -->
+    <section id="about-fde" class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <details class="tj-more">
+          <summary>
+            <span class="tj-more-main">FDEという働き方について、詳しく読む</span>
+            <span class="tj-more-sub">「FDEとは何か」「なぜ今これが必要か」「AI研修・一般的な受託開発との違い」の3項目</span>
+          </summary>
+          <div class="tj-more-body">
+<section id="definition" class="def-bg">
+      <div class="container">
+        <div class="eyebrow reveal">What is an FDE</div>
+        <h2 class="section-title reveal d1">
+          FDE＝<span class="gold">フォワード・デプロイド・エンジニア</span>。<br />
+          <span class="serif">"現場で、一緒につくる"</span>エンジニアです。
+        </h2>
+        <div class="def-grid">
+          <div class="def-card reveal d1">
+            <h3>// ORIGIN — Palantir, early 2010s</h3>
+            <p>
+              FDE は 2010年代初頭、データ企業 Palantir が生んだ職種です（社内呼称 "Delta"）。
+              一般的なエンジニアが自社プロダクトを作るのに対し、FDE は<strong style="color:#fff">顧客の環境そのものに入り込み</strong>、
+              汚いデータ・文書化されていない業務・実際の本番システムと格闘しながら、"本当に使われる仕組み"を作り上げます。
+            </p>
+            <p style="margin-top: 18px; color: rgba(255,255,255,0.9); font-size: 15px; line-height: 2; position: relative;">
+              TRUSTEP は、この <strong style="color: var(--accent-glow)">"FDE" という働き方</strong> を<strong style="color: var(--accent-glow)">次世代型</strong>に進化させました。経営・営業・人材育成のプロとエンジニアが、御社と<strong style="color: var(--accent-glow)">案を出し合いながら一緒につくり</strong>、社員の皆さまが使いこなせるまで責任を持ちます。
+            </p>
+            <p class="quote">
+              「求められた解ではなく、<br />本当に必要な解を届ける。」
+            </p>
+          </div>
+          <div class="def-points">
+            <div class="def-point reveal">
+              <span class="idx">01</span>
+              <div>
+                <h4>一緒に考える（Co-Think）</h4>
+                <p>御社の会議や業務に同席し、ドキュメントに書かれない"実際の使われ方"を一緒に見ながら、課題を言葉にしていきます。</p>
+              </div>
+            </div>
+            <div class="def-point reveal d1">
+              <span class="idx">02</span>
+              <div>
+                <h4>案を出し合う（Co-Create）</h4>
+                <p>お客様自身が言語化できない「本当のボトルネック」を、案を出し合いながら一緒に掘り当てます。ここで数週間の手戻りが消えます。</p>
+              </div>
+            </div>
+            <div class="def-point reveal d2">
+              <span class="idx">03</span>
+              <div>
+                <h4>一緒につくる（Co-Build）</h4>
+                <p>スライドでも要件定義書でもなく、担当者様と案を出し合いながら、明日から現場で動くシステムをその場で仕上げます。</p>
+              </div>
+            </div>
+            <div class="def-point reveal d3">
+              <span class="idx">04</span>
+              <div>
+                <h4>使いこなせるまで（Master）</h4>
+                <p>つくって終わりにせず、社員の皆さまが自分たちで使いこなせる状態まで責任を持ちます。成果が出るまで伴走するのが次世代型FDEです。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="problem" class="problem-bg on-dark">
+      <div class="container">
+        <div class="center">
+          <div class="eyebrow reveal">Why Now</div>
+          <h2 class="section-title reveal d1">なぜ、いま <span class="gold">FDE</span> が世界で奪い合われるのか。</h2>
+          <p class="section-lead reveal d2">
+            答えはシンプルです。<strong style="color:#fff">AIは"作れる"ようになった。でも"現場で回らない"。</strong>
+            そのギャップを埋められる人材が、圧倒的に足りていないからです。
+          </p>
+        </div>
+
+        <div class="problem-hero" style="margin-top:66px">
+          <div class="big-stat reveal">
+            <div class="n">95<small>%</small></div>
+            <div class="cap">企業のAI・DXパイロットは<br />試作の後に失敗する</div>
+          </div>
+          <div class="problem-list">
+            <div class="problem-item reveal">
+              <span class="x">✕</span>
+              <p><strong>モデルは動いた。でも現場で止まった。</strong> 試作は成功したのに、実際の汚いデータや業務フローに繋いだ瞬間に破綻する。</p>
+            </div>
+            <div class="problem-item reveal d1">
+              <span class="x">✕</span>
+              <p><strong>ツールは買った。でも誰も使わない。</strong> 高機能なSaaSやAIを導入したが、現場の業務に馴染まず放置される。</p>
+            </div>
+            <div class="problem-item reveal d2">
+              <span class="x">✕</span>
+              <p><strong>要件は固めた。でも本質はズレていた。</strong> 言われた通り作ったが、"本当に困っていたこと"は別のところにあった。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-bridge reveal d1">
+          <p class="lead">
+            失敗の原因は、モデルの性能ではなく <b>"現場実装（デプロイ）"</b>。<br />
+            それを埋めるために生まれた職種が、<b>FDE</b> です。
+          </p>
+        </div>
+
+        <p class="section-lead center reveal" style="margin:44px auto 0; font-size:14px; opacity:0.6">
+          2026年、OpenAI は FDE 専門部隊「The Deployment Company」を、Anthropic は金融機関向けに Claude の FDE を常駐させる大型JVを設立。
+          Palantir・Google・Databricks・Scale AI らも含め、求人は前年比 +1,000% 超で拡大しています。
+        </p>
+      </div>
+    </section>
+<section id="compare" class="cmp-bg">
+      <div class="container">
+        <div class="center">
+          <div class="eyebrow reveal">The Difference</div>
+          <h2 class="section-title reveal d1">AI研修でも、受託開発でも、コンサルでもない。<br /><span class="gold">学ぶより、まず「つくる」。</span></h2>
+          <p class="section-lead reveal d2">同じ「外部に頼む」でも、FDEはまったく別のポジションです。TRUSTEPは研修・相談の段階を飛ばして、社内で成果が出るシステムをつくります。</p>
+        </div>
+        <div class="cmp-table">
+          <div class="cmp-col muted reveal">
+            <span class="cmp-tag">AI研修・AI顧問</span>
+            <h3>学ぶ、でも業務は変わらない</h3>
+            <ul>
+              <li><span class="ic">–</span>知識は増えるが、使いこなすのは現場まかせ</li>
+              <li><span class="ic">–</span>受講後、何から手をつけるかで止まる</li>
+              <li><span class="ic">–</span>社内に「動くもの」が残らない</li>
+              <li><span class="ic">–</span>相談はできても、手を動かすのは自社</li>
+              <li><span class="ic">–</span>成果が数字で見えにくい</li>
+            </ul>
+          </div>
+          <div class="cmp-col muted reveal">
+            <span class="cmp-tag">一般的な受託開発</span>
+            <h3>作って、納品して、終わり</h3>
+            <ul>
+              <li><span class="ic">–</span>要件定義書に書かれた通りに作る</li>
+              <li><span class="ic">–</span>現場には入らず、仕様のやり取りが中心</li>
+              <li><span class="ic">–</span>納品したら関係が切れやすい</li>
+              <li><span class="ic">–</span>"言われた解"は出るが、本質はズレることも</li>
+              <li><span class="ic">–</span>運用・定着は顧客まかせ</li>
+              <li><span class="ic">–</span>費用は数百万〜1,000万円以上、期間は半年〜1年</li>
+            </ul>
+          </div>
+          <div class="cmp-col feature reveal d1">
+            <span class="cmp-tag">★ FDE（TRUSTEP）</span>
+            <h3>一緒につくって、使いこなせるまで</h3>
+            <ul>
+              <li><span class="ic">✓</span>御社と一緒に、現場の課題を見つける</li>
+              <li><span class="ic">✓</span>本当のボトルネックを掘り当てて設計する</li>
+              <li><span class="ic">✓</span>その場で動く本番システムを実装する</li>
+              <li><span class="ic">✓</span>AI・自動化・データ統合を横断して手を動かす</li>
+              <li><span class="ic">✓</span>成果が出て、現場が回るまで伴走する</li>
+              <li><span class="ic">✓</span>最短1〜2週間で開発、平均3ヶ月で社内定着</li>
+              <li><span class="ic">✓</span>単月契約・月30万円（従来の1/10以下）</li>
+              <li><span class="ic">✓</span>契約前のデモシステムは無料</li>
+            </ul>
+          </div>
+          <div class="cmp-col muted reveal d2">
+            <span class="cmp-tag">一般的なコンサル</span>
+            <h3>助言する、でも作らない</h3>
+            <ul>
+              <li><span class="ic">–</span>戦略・提案資料が成果物</li>
+              <li><span class="ic">–</span>手は動かさず、実装は別会社へ</li>
+              <li><span class="ic">–</span>絵に描いた餅で終わるリスク</li>
+              <li><span class="ic">–</span>現場との距離が遠い</li>
+              <li><span class="ic">–</span>費用が高くなりがち</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+<section id="industries" class="tj-sec tj-sec--soft">
       <div class="tj-wrap">
         <p class="tj-eyebrow">Industries</p>
         <h2 class="tj-h2">御社の業種のページを、ご覧ください。</h2>
@@ -1435,103 +1940,7 @@
     </section>
 
     <!-- 相談フォーム -->
-    <section class="tjf-sec" id="contact">
-      <div class="tjf-in">
-        <div class="tjf-pitch">
-          <p class="tj-eyebrow">Let's Talk</p>
-          <h2>その"止まっているもの"、<br />一緒に動かしませんか。</h2>
-          <p>
-            30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモシステムをお見せします。
-            費用対効果を事前に見える化しますので、納得してからご発注をご判断ください。
-            まだ「何を作るべきか」が決まっていない段階でも構いません。
-          </p>
-          <ul>
-            <li>契約前のデモシステムのご提示まで無料です</li>
-            <li>単月契約・月30万円。合わなければすぐ解約いただけます</li>
-            <li>全国オンライン対応。訪問は必要なときだけです</li>
-            <li>ご返信は原則1営業日以内です</li>
-            <li>その場でのご契約をお願いすることはありません</li>
-          </ul>
-          <div class="tjf-contact-alt">
-            <p style="margin:0 0 4px;">お電話でのご相談も承っています</p>
-            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
-            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
-          </div>
-        </div>
-
-        <div data-tj-formbox>
-          <div class="tjf-box">
-            <h3 class="tjf-box-head">無料デモシステムのお申し込み</h3>
-            <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
-
-            <form id="tjLeadFormFde" data-tj-form action="/send-mail.php" method="POST" novalidate>
-              <input type="hidden" name="topic" value="fde" />
-              <input type="hidden" name="source" value="fde-lp" />
-              <input type="hidden" name="page" value="" />
-              <input type="hidden" name="referrer" value="" />
-              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
-
-              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
-              <div class="tjf-chips">
-                <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
-                <button type="button" data-tj-chip="デモシステムを見たい" aria-pressed="false">デモシステムを見たい</button>
-                <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
-                <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
-                <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
-                <button type="button" data-tj-chip="AIを入れたが使われていない" aria-pressed="false">AIを入れたが使われていない</button>
-                <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-company">会社名・屋号<span class="tjf-req">必須</span></label>
-                  <input type="text" id="fde-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-name">ご担当者名<span class="tjf-req">必須</span></label>
-                  <input type="text" id="fde-name" name="name" autocomplete="name" placeholder="山田 太郎" />
-                </div>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-email">メールアドレス<span class="tjf-req">必須</span></label>
-                  <input type="email" id="fde-email" name="email" autocomplete="email" placeholder="you@example.co.jp" />
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-phone">電話番号<span class="tjf-opt">任意</span></label>
-                  <input type="tel" id="fde-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
-                </div>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-pref">都道府県<span class="tjf-opt">任意</span></label>
-                  <select id="fde-pref" name="prefecture"><option value="">選択してください</option></select>
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-industry">業種<span class="tjf-opt">任意</span></label>
-                  <select id="fde-industry" name="industry"><option value="">選択してください</option></select>
-                </div>
-              </div>
-
-              <div class="tjf-field" data-tj-field>
-                <label for="fde-message">ご相談内容<span class="tjf-req">必須</span></label>
-                <textarea id="fde-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
-                <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
-              </div>
-
-              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
-              <p class="tjf-result" data-tj-result></p>
-              <p class="tjf-submit-note">
-                送信いただいた内容は、ご相談への対応のみに使用します。<br />
-                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
-              </p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- 養成講座へのご案内（お問い合わせフォームより後ろに置く。開発のご依頼を検討中の方の導線を逸らさないため）-->
     <section class="academy-band" id="academy">
@@ -1563,6 +1972,23 @@
     <!-- Footer -->
     <!-- 関連お役立ち記事（内部リンク）-->
 <section style="background:#f6f8fb;padding:64px 24px;border-top:1px solid #e5e9f0;"><div style="max-width:1080px;margin:0 auto;"><p style="font-size:12px;letter-spacing:.2em;color:#b8963e;font-weight:700;text-transform:uppercase;margin:0 0 8px;">Related Articles</p><h2 style="font-family:'Playfair Display','Noto Serif JP',serif;font-size:clamp(22px,3vw,30px);color:#16202e;margin:0 0 28px;font-weight:700;">次世代型FDEをもっと知る</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"><a href="blog/2026-10-26-fde-towa.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">FDEとは</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-10-26-ai-teichaku-shinai-riyu.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">AI定着</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">AI研修・AIコンサルで社内が変わらない理由｜「学ぶより、まずつくる」でAIを定着させる方法</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-10-26-system-kaihatsu-hiyou-souba.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">費用相場</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a></div><div style="text-align:center;margin-top:28px;"><a href="blog.html" style="display:inline-block;padding:12px 26px;border:1px solid #b8963e;border-radius:10px;color:#b8963e;font-size:14px;font-weight:600;text-decoration:none;">経営お役立ち記事をもっと見る →</a></div></div></section>
+
+    <!-- 最後にもう一度、相談への入口 -->
+    <section class="tj-sec tj-sec--tint" id="closing-cta">
+      <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
+        <p class="tj-eyebrow">Let's Talk</p>
+        <h2 class="tj-h2">その"止まっているもの"、<br />一緒に動かしませんか。</h2>
+        <p class="tj-lead" style="margin:0 auto 26px;">
+          30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモ画面をお見せします。
+          ご相談・お見積り・デモのご提示まで無料です。その場でのご契約はお願いしません。
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>日程を選んで相談する →</a>
+          <a class="tj-btn tj-btn--outline" href="tel:0368695250">☎ 03-6869-5250（平日9:00〜18:00）</a>
+        </div>
+      </div>
+    </section>
+
 <footer>
       <div class="container">
         <div class="footer-top">
@@ -1839,6 +2265,6 @@
       </div>
     </div>
 
-    <script src="/assets/js/lead-form.js" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261028" defer></script>
   </body>
 </html>

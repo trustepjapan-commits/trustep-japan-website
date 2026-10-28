@@ -52,6 +52,32 @@ echo -e "${YELLOW}  TRUSTEP JAPAN - Deploy (Robust v2)    ${NC}"
 echo -e "${YELLOW}========================================${NC}"
 echo ""
 
+# --- 公開前の下ごしらえ：読み直し用の番号を付け直す ---
+# サーバーの設定で、動きを決めるファイル（lead-form.js）は1週間ブラウザに
+# 保存される（.htaccess の access plus 1 week）。
+# ページ本体は毎回読み直される設定なので、ページ側の読み込み指定に日付の番号を
+# 付けておけば、別のファイルとみなされて新しいものが届く。
+#
+# ★ここで自動実行する理由（2026-10-28 追加）
+#   手で実行する運用にしていたため、業種ページを作り直したときに番号が外れ、
+#   「直したはずなのに直らない」状態が実際に起きた。
+#   公開のたびに必ず走らせることで、実行忘れをなくす。
+#
+# 失敗しても公開は止めない（番号が付かなくてもページ自体は正しく表示される）。
+if command -v node >/dev/null 2>&1 && [ -f tools/bust-asset-cache.mjs ]; then
+    echo -e "${YELLOW}[0/4] 読み直し用の番号を付け直し...${NC}"
+    if node tools/bust-asset-cache.mjs; then
+        :
+    else
+        echo -e "${RED}  注意: 番号の付け直しに失敗しました。公開はこのまま続けます。${NC}"
+        echo -e "${RED}        再訪問の方に古い動きが残る可能性があります。${NC}"
+    fi
+    echo ""
+else
+    echo -e "${RED}[0/4] node または tools/bust-asset-cache.mjs が見つかりません。番号の付け直しを飛ばします。${NC}"
+    echo ""
+fi
+
 # サーバー上のファイルサイズを取得（$2でサブディレクトリ指定可）
 remote_size() {
     local subdir="${2:-}"
@@ -114,7 +140,7 @@ echo -e "${GREEN}[1/3] コアHTML/ルートファイル...${NC}"
 for f in index.html about.html services.html news.html blog.html contact.html \
          faq.html recruit.html case-studies.html privacy-policy.html terms.html \
          admin.html .htaccess sitemap.xml robots.txt feed.xml \
-         send-mail.php lead-mail.php dm-lp.html 404.html site.webmanifest; do
+         send-mail.php lead-mail.php track.php access-report.php dm-lp.html 404.html site.webmanifest; do
     vput "$f" || FAILED=$((FAILED+1))
 done
 # IndexNowキーファイル(.txt)

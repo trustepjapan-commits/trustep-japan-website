@@ -4,13 +4,81 @@ Allow: /
 # 管理・内部・バックアップファイルはクロール対象外
 Disallow: /admin.html
 Disallow: /_reference-*
+Disallow: /_preview-*
 Disallow: /trustep-backup-*
+Disallow: /sales-tools/
+Disallow: /tools/
+Disallow: /contact-log.csv
+Disallow: /*.bak$
+Disallow: /*.bak-*
 
-# 主要検索エンジンを明示的に許可
+# ------------------------------------------------------------------
+# 主要検索エンジン
+# ------------------------------------------------------------------
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+# ------------------------------------------------------------------
+# AIの回答に引用してもらうための許可（AIO）
+#   ChatGPT・Claude・Gemini・Perplexity 等が当社の情報を
+#   回答の材料として読み取れるようにしています。
+#   ※ 引用を止めたくなった場合は、該当する行を Disallow: / に変えてください。
+# ------------------------------------------------------------------
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://trustep-japan.co.jp/sitemap.xml
