@@ -63,6 +63,7 @@
       :root {
         --navy: #071a35;
         --navy-deep: #040f22;
+        --navy-mid: #0b2d5c;
         --blue: #0757c9;
         --blue-light: #2f7ce8;
         --turquoise: #00a99d;
@@ -420,6 +421,28 @@
         background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
       }
 
+      /* ---------- 中盤の暗い帯（売上モデル） ---------- */
+      .sec-dark { background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 45%, var(--navy-mid) 100%); color: #fff; position: relative; overflow: hidden; }
+      .sec-dark::before {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(640px 400px at 88% 12%, rgba(0,169,157,.22), transparent 62%),
+                    radial-gradient(560px 380px at 6% 92%, rgba(7,87,201,.28), transparent 64%);
+      }
+      .sec-dark > .wrap { position: relative; }
+      .sec-dark .sec-title { color: #fff; }
+      .sec-dark .sec-lead, .sec-dark .sim-lead { color: #cfe1f6; }
+      .sec-dark .eyebrow { color: var(--turquoise-light); }
+      .sec-dark .model-card {
+        background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16);
+        border-left-color: var(--turquoise-light);
+      }
+      .sec-dark .model-card:nth-child(2) { border-left-color: var(--blue-light); }
+      .sec-dark .model-card h3 { color: #fff; }
+      .sec-dark .model-card p { color: #cfe1f6; }
+      .sec-dark .sim-title { color: #fff; }
+      .sec-dark .sim { background: rgba(255,255,255,.1); border: 1px solid rgba(25,199,186,.35); }
+      .sec-dark .disclaimer { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #a9c3dd; }
+
       /* ---------- 支援リスト ---------- */
       .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
       @media (max-width: 940px) { .support { grid-template-columns: repeat(2, 1fr); } }
@@ -453,6 +476,32 @@
         vertical-align: 2px;
       }
       .benefit.hl { border-color: rgba(0,169,157,.45); background: linear-gradient(180deg, rgba(0,169,157,.07), #fff); }
+
+      /* ---------- 特典のアイコン ---------- */
+      .benefit { grid-template-columns: 48px 1fr; grid-template-rows: auto 1fr; column-gap: 16px; row-gap: 4px; }
+      .benefit > .ic { grid-column: 1; grid-row: 1; }
+      .benefit > .no { grid-column: 1; grid-row: 2; }
+      .benefit > div  { grid-column: 2; grid-row: 1 / span 2; }
+      .benefit .ic {
+        width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+        background: linear-gradient(135deg, rgba(7,87,201,.12), rgba(0,169,157,.16));
+        color: var(--blue); margin-top: 2px;
+      }
+      .benefit.hl .ic { background: linear-gradient(135deg, rgba(0,169,157,.2), rgba(25,199,186,.26)); color: var(--turquoise-dark); }
+      .benefit .ic svg { width: 21px; height: 21px; }
+      .benefit .no { font-size: 11px; font-weight: 900; color: var(--text-muted); letter-spacing: .08em;
+        -webkit-text-fill-color: currentColor; background: none; display: block; margin-top: 6px; text-align: center; }
+
+      /* ---------- 本部サポートのアイコン ---------- */
+      .support-item h3 .chk { display: none; }
+      .support-item .ic {
+        width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+        background: linear-gradient(135deg, rgba(7,87,201,.12), rgba(0,169,157,.16));
+        color: var(--blue); margin-bottom: 14px;
+      }
+      .support-item.hl .ic { background: linear-gradient(135deg, rgba(0,169,157,.2), rgba(25,199,186,.26)); color: var(--turquoise-dark); }
+      .support-item .ic svg { width: 19px; height: 19px; }
+      .support-item h3 { padding-left: 0; }
 
       /* ---------- 流れ ---------- */
       .flow-list { margin-top: 40px; display: grid; gap: 14px; }
@@ -1185,7 +1234,7 @@
     </section>
 
     <!-- ===================== ⑥ 対象者・売上モデル ===================== -->
-    <section class="sec-soft">
+    <section class="sec-dark">
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">Revenue model</p>
@@ -1238,27 +1287,33 @@
 
         <div class="support">
           <article class="support-item reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>初回商談への本部同席</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-2a4 4 0 0 1 4-4h4"/><circle cx="9" cy="7" r="3"/><path d="M16 11l2 2 4-4"/></svg></span>
+            <h3>初回商談への本部同席</h3>
             <p>ヒアリングや提案を本部が支援。実際の商談を通じて、進め方を学べます。</p>
           </article>
           <article class="support-item reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>初案件の納品支援</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span>
+            <h3>初案件の納品支援</h3>
             <p>受注後の要望整理からシステム提供・納品まで、本部の支援を受けながら進めます。</p>
           </article>
           <article class="support-item reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>AIチャット相談</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <h3>AIチャット相談</h3>
             <p>営業やシステム活用など、日々の疑問をAIに相談。本部確認が必要な事項は所定の窓口につなぎます。</p>
           </article>
           <article class="support-item reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>提案資料・契約書の提供</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
+            <h3>提案資料・契約書の提供</h3>
             <p>提案資料と顧客向け契約書のひな形を提供。案件ごとの支援範囲や条件を整理して活用します。</p>
           </article>
           <article class="support-item hl reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>今なら、半年間・手厚い本部コンサル付き</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+            <h3>今なら、半年間・手厚い本部コンサル付き</h3>
             <p>加盟後6ヶ月間、営業・案件の進捗や課題を整理し、次の行動につなげます。</p>
           </article>
           <article class="support-item reveal">
-            <h3><span class="chk" aria-hidden="true">✓</span>実績・ノウハウの共有、状況に応じた案件紹介</h3>
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.9 6.9-1z"/></svg></span>
+            <h3>実績・ノウハウの共有、状況に応じた案件紹介</h3>
             <p>本部・加盟店の事例を利用ルールに沿って活用。案件内容や稼働状況に応じ、本部から紹介する場合もあります。</p>
           </article>
         </div>
@@ -1272,7 +1327,7 @@
     </section>
 
     <!-- ===================== ⑧ 特典・管理・動画予定 ===================== -->
-    <section class="sec-tint">
+    <section class="sec-soft">
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">Bonus &amp; team</p>
@@ -1321,7 +1376,7 @@
     </section>
 
     <!-- ===================== 加盟特典10選 ===================== -->
-    <section class="sec-soft" id="benefits" style="border-top:1px solid var(--line);">
+    <section id="benefits">
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">Benefits</p>
@@ -1333,6 +1388,7 @@
 
         <div class="benefits">
           <article class="benefit hl reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8"/><path d="M8 13h8M8 17h8M12 12v8"/></svg></span>
             <span class="no" aria-hidden="true">01</span>
             <div>
               <h3><span class="now">先着5社</span>加盟金0円</h3>
@@ -1340,6 +1396,7 @@
             </div>
           </article>
           <article class="benefit hl reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
             <span class="no" aria-hidden="true">02</span>
             <div>
               <h3><span class="now">先着5社</span>加盟後6ヶ月間の本部伴走</h3>
@@ -1347,6 +1404,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></span>
             <span class="no" aria-hidden="true">03</span>
             <div>
               <h3>Meta広告運用支援システム</h3>
@@ -1354,6 +1412,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
             <span class="no" aria-hidden="true">04</span>
             <div>
               <h3>営業コパイロット</h3>
@@ -1361,6 +1420,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
             <span class="no" aria-hidden="true">05</span>
             <div>
               <h3>顧客・案件管理システム</h3>
@@ -1368,6 +1428,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-2a4 4 0 0 1 4-4h4"/><circle cx="9" cy="7" r="3"/><path d="M16 11l2 2 4-4"/></svg></span>
             <span class="no" aria-hidden="true">06</span>
             <div>
               <h3>初回商談への本部同席</h3>
@@ -1375,6 +1436,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span>
             <span class="no" aria-hidden="true">07</span>
             <div>
               <h3>初案件の納品まで本部が伴走</h3>
@@ -1382,6 +1444,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
             <span class="no" aria-hidden="true">08</span>
             <div>
               <h3>提案資料・契約書のひな形一式</h3>
@@ -1389,6 +1452,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2a2.8 2.8 0 0 0-3-3z"/><path d="M12 15l-3-3a12 12 0 0 1 7-9 12 12 0 0 1 2 9 12 12 0 0 1-6 3z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></span>
             <span class="no" aria-hidden="true">09</span>
             <div>
               <h3>自社LP・集客導線の構築</h3>
@@ -1396,6 +1460,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
             <span class="no" aria-hidden="true">10</span>
             <div>
               <h3>AIチャット相談</h3>
@@ -1403,6 +1468,7 @@
             </div>
           </article>
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.9 6.9-1z"/></svg></span>
             <span class="no" aria-hidden="true">11</span>
             <div>
               <h3>本部の導入事例を提案に使える</h3>
@@ -1411,6 +1477,7 @@
           </article>
 
           <article class="benefit reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
             <span class="no" aria-hidden="true">12</span>
             <div>
               <h3><span class="now">先着5社</span>システム利用料が6ヶ月間無料</h3>
@@ -1432,7 +1499,7 @@
     </section>
 
     <!-- ===================== ⑨ 流れ・本部紹介 ===================== -->
-    <section>
+    <section class="sec-soft">
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">Process</p>
@@ -1464,7 +1531,7 @@
       </div>
     </section>
 
-    <section class="sec-soft">
+    <section>
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">Head office</p>
@@ -1517,7 +1584,7 @@
     </section>
 
     <!-- ===================== ⑩ FAQ ===================== -->
-    <section>
+    <section class="sec-soft">
       <div class="wrap">
         <div class="narrow" style="width:100%;">
           <p class="eyebrow reveal">FAQ</p>
@@ -1689,7 +1756,7 @@
     </div>
 
     <!-- ===================== AIアシスタント ===================== -->
-    <script src="/assets/js/grow-assistant.js?v=20261105i" defer></script>
+    <script src="/assets/js/grow-assistant.js?v=20261105j" defer></script>
 
     <!-- ===================== 構造化データ ===================== -->
     <script type="application/ld+json">
