@@ -59,6 +59,7 @@ $prefecture = tj_post('prefecture');
 $timing     = tj_post('timing');
 $page       = tj_post('page');
 $referrer   = tj_post('referrer');
+$entry      = mb_substr(tj_post('entry'), 0, 400);
 $source     = tj_post('source');
 // オンライン相談のご希望日時（入力があれば、こちらから日程を提案せずに済む）
 $date1      = tj_post('date1');
@@ -282,6 +283,7 @@ if ($hasSchedule) {
 $body .= "■ 流入情報（どこから来た問い合わせか）\n";
 $body .= "  送信ページ : " . ($page ?: '未取得') . "\n";
 $body .= "  参照元　　 : " . ($referrer ?: '未取得') . "\n";
+$body .= "  流入経路　 : " . ($entry ?: '未取得') . "\n";
 $body .= "  フォーム　 : " . ($source ?: '未指定') . "\n\n";
 $body .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
 $body .= "送信日時: " . date('Y-m-d H:i:s') . "\n";
@@ -307,7 +309,8 @@ if ($fh = @fopen($logFile, 'a')) {
     @fputcsv($fh, [
         date('Y-m-d H:i:s'), $company, $name, $email, $phone, $prefecture,
         $industry, $topicLabel, $budgetLabel, $timingLabel,
-        trim($date1 . ' ' . $time1), trim($date2 . ' ' . $time2), $page, $referrer,
+        trim($date1 . ' ' . $time1), trim($date2 . ' ' . $time2), $page,
+        trim($referrer . ($entry !== '' ? ' ｜ ' . $entry : '')),
         preg_replace('/\s+/u', ' ', $message)
     ]);
     @fclose($fh);

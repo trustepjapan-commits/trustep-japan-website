@@ -157,6 +157,7 @@
           <th style="min-width:100px;">お名前</th>
           <th style="min-width:160px;">連絡先</th>
           <th style="min-width:120px;">現在の事業</th>
+          <th>流入元</th>
           <th class="w-stage">段階</th>
           <th class="w-valid">有効相談</th>
           <th class="w-date">次回対応日</th>
@@ -188,8 +189,8 @@
   var LIMIT = 5;
   var STAGES = ['新規問い合わせ','連絡済み','相談予約','相談実施','条件説明','検討中','加盟','対象外・見送り'];
   var ACTIVE = ['相談予約','相談実施','条件説明','検討中'];
-  var COLS = ['date','company','name','contact','business','stage','valid','next','memo'];
-  var HEAD = ['受付日','会社名・屋号','お名前','連絡先','現在の事業','段階','有効相談','次回対応日','メモ'];
+  var COLS = ['date','company','name','contact','business','entry','stage','valid','next','memo'];
+  var HEAD = ['受付日','会社名・屋号','お名前','連絡先','現在の事業','流入元','段階','有効相談','次回対応日','メモ'];
 
   var tbody = document.getElementById('tbody');
   var rows = load();
@@ -233,6 +234,7 @@
       tr.appendChild(inputCell(i,'name','text','山田 太郎'));
       tr.appendChild(inputCell(i,'contact','text','メール／電話'));
       tr.appendChild(inputCell(i,'business','text','例）保険代理店'));
+      tr.appendChild(inputCell(i,'entry','text','例）Instagram広告A／検索'));
       tr.appendChild(selectCell(i,'stage',STAGES));
       tr.appendChild(selectCell(i,'valid',['','有効','対象外','判定前']));
       var nx = inputCell(i,'next','date'); nx.className = 'next'; tr.appendChild(nx);
