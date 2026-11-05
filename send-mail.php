@@ -149,7 +149,7 @@ if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
 // TRUSTEP GROW の加盟相談も同じ扱いにする。一人社長・個人事業主からの申し込みが中心で、
 // 会社名が空、お名前がローマ字、本文が短い（または空）という形になりやすい。
 // 捨てると本物の加盟検討者を黙って失うため、件名に【要確認】を付けて必ず届ける。
-$softTopics  = ['fde-academy', 'training-construction', 'training-real-estate', 'grow'];
+$softTopics  = ['fde-academy', 'training-construction', 'training-real-estate', 'training', 'grow'];
 $strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
 $flagForReview = false;
 
@@ -200,6 +200,7 @@ $topics = [
     'fde'              => '次世代型FDE（常駐型エンジニアチーム）',
     'fde-academy'      => '次世代型FDE養成講座（受講・無料説明会のお申し込み）',
     'training-construction' => '建設業（電気工事業）向け 生成AI研修（受講のお申し込み・ご相談）',
+    'training'         => '建設業向け 生成AI活用研修（受講のお申し込み・ご相談）',
     'training-real-estate' => '不動産仲介業向け Claude Code研修（受講のお申し込み・ご相談）',
     'system-dev'       => '業務システム開発のご相談',
     'industry'         => '業種別ページからのご相談',
