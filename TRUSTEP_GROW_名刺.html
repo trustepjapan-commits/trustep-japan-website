@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+   TRUSTEP GROW ／ 新FDE支援FC 加盟募集カード（名刺サイズ・両面）
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ----------------------------------------------------------------------------
+   サイズ: 仕上がり 91×55mm ＋ 塗り足し3mm = 97×61mm（1ページ1面・全2ページ）
+   印刷   : ブラウザで「印刷」→ 用紙サイズ「カスタム 97×61mm」／余白なし／
+            「背景のグラフィック」にチェック → PDF保存。ネット印刷にそのまま入稿できます。
+   画面上 : 点線が仕上がり線です（印刷には出ません）。外側3mmは断裁されます。
+  ----------------------------------------------------------------------------
+   掲載方針（LPと同じ）:
+     ・通常の加盟金額は未確定のため記載しない。「事前予約受付中」で立ち上げ期であることを示す
+     ・月30万円は想定単価。売上・収益の保証として書かない
+     ・1ヶ月以内は仕組みの構築期間であることを明記する
+  ============================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>TRUSTEP GROW 加盟募集カード（名刺・両面）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #071a35;
+    --navy-deep: #040f22;
+    --navy-mid: #0b2d5c;
+    --blue: #0757c9;
+    --turquoise: #00a99d;
+    --turquoise-light: #19c7ba;
+    --ink: #16202e;
+    --muted: #5a6b7d;
+    --line: rgba(7, 26, 53, .14);
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #cfd6de;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 24px 0;
+  }
+
+  @page { size: 97mm 61mm; margin: 0; }
+
+  .sheet-label {
+    width: 97mm; margin: 0 auto 6px; font-size: 11px; font-weight: 700;
+    color: #46566b; letter-spacing: .04em;
+  }
+
+  .card {
+    position: relative;
+    width: 97mm; height: 61mm;          /* 塗り足し込み */
+    margin: 0 auto 26px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  }
+
+  /* 仕上がり線（画面だけ） */
+  .trim {
+    position: absolute; left: 3mm; top: 3mm; width: 91mm; height: 55mm;
+    border: .3mm dashed rgba(255,0,0,.45); pointer-events: none; z-index: 50;
+  }
+
+  /* 内容は仕上がり線からさらに内側に置く */
+  .inner { position: absolute; left: 6mm; top: 5.6mm; width: 85mm; height: 49.8mm; }
+
+  /* ============ 表面 ============ */
+  .front { background: linear-gradient(118deg, var(--navy-deep) 0%, var(--navy) 46%, var(--navy-mid) 100%); color: #fff; }
+  .front::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(28mm 22mm at 86% 6%, rgba(0,169,157,.34), transparent 70%),
+      radial-gradient(26mm 20mm at 4% 96%, rgba(7,87,201,.4), transparent 72%);
+  }
+  .front .inner { display: flex; flex-direction: column; }
+
+  .badge-row { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.2mm; }
+  .badge {
+    background: var(--turquoise); color: #fff; border-radius: 99mm;
+    font-size: 2.5mm; font-weight: 900; letter-spacing: .06em; padding: .8mm 2.4mm;
+    white-space: nowrap;
+  }
+  .kicker { font-size: 2.4mm; font-weight: 700; color: #a9cdf5; letter-spacing: .02em; }
+  .kicker b { color: var(--turquoise-light); font-weight: 900; }
+
+  .head { font-size: 4.3mm; font-weight: 900; line-height: 1.22; letter-spacing: .005em; }
+  .head .free { color: var(--turquoise-light); }
+  .head small { display: block; font-size: 2.15mm; font-weight: 700; color: #cfe1f6; margin-top: .6mm; letter-spacing: .01em; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3mm; margin-top: 1.5mm; }
+  .fact {
+    background: rgba(255,255,255,.95); border-radius: 1.3mm; padding: .9mm .8mm; text-align: center;
+    color: var(--navy);
+  }
+  .fact.mid { background: #fff; outline: .4mm solid var(--turquoise); }
+  .fact .l { font-size: 1.85mm; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .fact .v { font-size: 3mm; font-weight: 900; line-height: 1.15; margin-top: .2mm; }
+  .fact .v em { font-size: 2mm; font-style: normal; font-weight: 900; }
+  .fact .s { font-size: 1.7mm; font-weight: 500; color: var(--muted); line-height: 1.25; margin-top: .2mm; }
+
+  .band {
+    margin-top: auto; display: flex; align-items: center; gap: 2mm;
+    background: linear-gradient(100deg, rgba(0,169,157,.95), rgba(7,87,201,.9));
+    border-radius: 1.5mm; padding: 1.2mm 1.8mm;
+  }
+  .band .txt { flex: 1; min-width: 0; }
+  .band .t1 { font-size: 2.7mm; font-weight: 900; line-height: 1.22; }
+  .band .t2 { font-size: 1.85mm; font-weight: 500; color: rgba(255,255,255,.92); line-height: 1.35; margin-top: .3mm; }
+  .band .qr { flex: none; width: 11.5mm; }
+  .band .qr img { width: 11.5mm; height: 11.5mm; display: block; background: #fff; padding: .35mm; border-radius: .6mm; }
+
+  .note { font-size: 1.6mm; line-height: 1.35; color: rgba(255,255,255,.6); margin-top: .8mm; }
+
+  /* ============ 裏面 ============ */
+  .back { background: #fff; }
+  .back::before {
+    content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2mm;
+    background: linear-gradient(90deg, var(--blue), var(--turquoise));
+  }
+  .back .inner { display: flex; flex-direction: column; }
+
+  .b-top { display: flex; align-items: center; justify-content: space-between; gap: 3mm; }
+  .b-logo img { height: 7mm; width: auto; display: block; }
+  .b-pre { font-size: 1.95mm; font-weight: 900; color: var(--turquoise); letter-spacing: .06em; text-align: right; line-height: 1.4; }
+  .b-pre b { display: block; font-size: 2.6mm; color: var(--navy); }
+
+  .b-lead { font-size: 2.2mm; line-height: 1.5; color: var(--muted); margin-top: 1.5mm; }
+  .b-lead b { color: var(--navy); font-weight: 900; }
+
+  .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1mm; margin-top: 1.5mm; }
+  .area {
+    border: .25mm solid var(--line); border-radius: 1mm; padding: .9mm .4mm; text-align: center;
+    font-size: 1.9mm; font-weight: 700; color: var(--navy); line-height: 1.3;
+  }
+
+  .b-list { margin-top: 1.2mm; display: grid; grid-template-columns: 1fr 1fr; gap: .2mm 2.2mm; }
+  .b-list li { font-size: 1.95mm; line-height: 1.45; color: var(--ink); padding-left: 2.4mm; position: relative; list-style: none; }
+  .b-list li::before {
+    content: ''; position: absolute; left: 0; top: .9mm; width: 1.2mm; height: 1.2mm;
+    border-radius: 50%; background: var(--turquoise);
+  }
+
+  .b-foot {
+    margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5mm;
+    border-top: .25mm solid var(--line); padding-top: 1.2mm;
+  }
+  .b-co { font-size: 1.9mm; line-height: 1.45; color: var(--muted); }
+  .b-co b { display: block; font-size: 2.35mm; color: var(--navy); font-weight: 900; margin-bottom: .2mm; }
+  .b-co .url { color: var(--blue); font-weight: 700; }
+  .b-qr { flex: none; text-align: center; }
+  .b-qr img { width: 12mm; height: 12mm; display: block; }
+  .b-qr span { display: block; font-size: 1.6mm; font-weight: 700; color: var(--muted); margin-top: .2mm; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet-label, .trim { display: none !important; }
+    .card { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+    .card:last-of-type { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<p class="sheet-label">表面（おもて）／ 仕上がり 91×55mm ＋ 塗り足し3mm</p>
+<div class="card front">
+  <div class="trim" aria-hidden="true"></div>
+  <div class="inner">
+
+    <div class="badge-row">
+      <span class="badge">事前予約 受付中</span>
+      <span class="kicker">経営 × 営業 × 人材育成 × <b>AI</b></span>
+    </div>
+
+    <h1 class="head">
+      <span class="free">加盟金0円</span>で、<br />
+      企業支援の事業をはじめる。
+      <small>新FDE支援FC ─ エンジニアを採用せず、一人から。</small>
+    </h1>
+
+    <div class="facts">
+      <div class="fact">
+        <p class="l">受注単価</p>
+        <p class="v">月30<em>万円</em></p>
+        <p class="s">想定単価</p>
+      </div>
+      <div class="fact mid">
+        <p class="l">立ち上げ</p>
+        <p class="v">1<em>ヶ月</em></p>
+        <p class="s">LP・集客導線まで</p>
+      </div>
+      <div class="fact">
+        <p class="l">本部支援</p>
+        <p class="v">6<em>ヶ月</em></p>
+        <p class="s">商談同席・納品伴走</p>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <p class="t1">まずは30分の無料相談から</p>
+        <p class="t2">事業の中身・本部の支援・費用と条件をご説明します。</p>
+      </div>
+      <div class="qr">
+        <img src="assets/images/grow-qr.svg" alt="加盟募集ページのQRコード" />
+      </div>
+    </div>
+
+    <p class="note">
+      ※ 月30万円は想定単価、1ヶ月は仕組みの構築期間です。受注・売上の時期や収益を保証するものではありません。
+    </p>
+
+  </div>
+</div>
+
+<p class="sheet-label">裏面（うら）</p>
+<div class="card back">
+  <div class="trim" aria-hidden="true"></div>
+  <div class="inner">
+
+    <div class="b-top">
+      <span class="b-logo"><img src="assets/images/trustep-grow-logo-sm.webp" alt="TRUSTEP GROW 新FDE支援FC" /></span>
+      <span class="b-pre">PRE-OPEN<b>事前予約受付中</b></span>
+    </div>
+
+    <p class="b-lead">
+      顧客の課題を聞き、<b>AIと本部の仕組み</b>で解決まで伴走する事業です。専門知識がない段階からでも、本部の支援を受けながら始められます。
+    </p>
+
+    <div class="areas">
+      <span class="area">業務改善</span>
+      <span class="area">販路開拓</span>
+      <span class="area">新規事業</span>
+      <span class="area">人材育成<br />・採用</span>
+    </div>
+
+    <ul class="b-list">
+      <li>加盟金0円（事前予約期間）</li>
+      <li>加盟後6ヶ月間の本部伴走</li>
+      <li>初回商談への本部同席</li>
+      <li>初案件の納品まで伴走</li>
+      <li>顧客・案件管理システム</li>
+      <li>Meta広告運用支援システム</li>
+    </ul>
+
+    <div class="b-foot">
+      <p class="b-co">
+        <b>TRUSTEP JAPAN株式会社</b>
+        〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F<br />
+        TEL 03-6869-5250（平日 9:00-18:00）／ info@trustep-japan.co.jp<br />
+        <span class="url">trustep-japan.co.jp/grow/</span>
+      </p>
+      <span class="b-qr">
+        <img src="assets/images/grow-qr.svg" alt="加盟募集ページのQRコード" />
+        <span>無料相談</span>
+      </span>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
