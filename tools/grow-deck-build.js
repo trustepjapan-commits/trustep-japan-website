@@ -14,6 +14,7 @@ const THEME = {
 };
 
 const F = 'Yu Gothic';
+const LOGO = '/tmp/grow-pdf-extract/logo-000.png';   // 企画書から書き出したGROWロゴ（白背景）
 const NAVY = '071A35', NAVY2 = '0B2D5C', BLUE = '0757C9', TQ = '00A99D',
       TQL = '19C7BA', MUTED = '5A6B7D', LINE = 'DCE3EC', BG = 'F4F7FB';
 
@@ -88,13 +89,18 @@ pres.addSection({ title: 'はじめに' });
 let s = pres.addSlide({ masterName: 'TITLE_DARK', sectionTitle: 'はじめに' });
 s.addText('加盟いただく方が\n受け取るもの', { placeholder: 'title' });
 s.addText('TRUSTEP GROW ／ 新FDE支援FC\n事前予約 先着5社｜2026年11月', { placeholder: 'body' });
-s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 2.6, w: 3.8, h: 2.3, rectRadius: 0.12,
+// ロゴ（白背景のカードに載せる）
+s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 2.05, w: 3.8, h: 1.5, rectRadius: 0.12,
+  fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, objectName: 'cover-logo-card' });
+s.addImage({ path: LOGO, x: 9.0, y: 2.33, w: 3.2, h: 0.94, objectName: 'cover-logo' });
+// 事前予約のバッジ
+s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 3.75, w: 3.8, h: 1.75, rectRadius: 0.12,
   fill: { color: TQ }, line: { color: TQ }, objectName: 'cover-badge' });
-s.addText('事前予約', { x: 8.95, y: 2.85, w: 3.3, h: 0.35, fontSize: 13, bold: true,
+s.addText('事前予約', { x: 8.95, y: 3.98, w: 3.3, h: 0.35, fontSize: 13, bold: true,
   color: 'FFFFFF', fontFace: F, isTextBox: true, margin: 0 });
-s.addText('先着 5 社', { x: 8.95, y: 3.2, w: 3.3, h: 0.9, fontSize: 36, bold: true,
+s.addText('先着 5 社', { x: 8.95, y: 4.3, w: 3.3, h: 0.78, fontSize: 34, bold: true,
   color: 'FFFFFF', fontFace: F, isTextBox: true, margin: 0 });
-s.addText('加盟金0円・12の特典', { x: 8.95, y: 4.1, w: 3.3, h: 0.5, fontSize: 12,
+s.addText('加盟金0円・12の特典', { x: 8.95, y: 5.06, w: 3.3, h: 0.4, fontSize: 12,
   color: 'E6FAF8', fontFace: F, isTextBox: true, margin: 0 });
 s.addNotes('加盟検討者に、無料相談の場でお見せする資料です。金額はLPには載せていません。');
 
