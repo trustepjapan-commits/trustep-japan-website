@@ -146,7 +146,10 @@ if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
 // ただし、明らかな機械送信（キリル文字等・URL大量・ダミー社名・既知の迷惑IP）は従来どおり捨てる。
 // 研修の受講申し込みも同じ扱いにする。個人名義・短い文面で送られることが多く、
 // 迷惑メール判定に引っかかりやすいが、捨てると本物の受講希望者を黙って失うため。
-$softTopics  = ['fde-academy', 'training-construction'];
+// TRUSTEP GROW の加盟相談も同じ扱いにする。一人社長・個人事業主からの申し込みが中心で、
+// 会社名が空、お名前がローマ字、本文が短い（または空）という形になりやすい。
+// 捨てると本物の加盟検討者を黙って失うため、件名に【要確認】を付けて必ず届ける。
+$softTopics  = ['fde-academy', 'training-construction', 'training-real-estate', 'grow'];
 $strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
 $flagForReview = false;
 
@@ -165,9 +168,18 @@ if ($score >= 4) {
 // =========================== スパムフィルター ここまで =====================
 
 // ---------------------------------------------------------------------------
-// 必須項目（会社名・氏名・本文は必須。連絡先はメールまたは電話のいずれか）
+// 必須項目
+//   通常のフォーム : 会社名・氏名・本文が必須。連絡先はメールまたは電話のいずれか。
+//   TRUSTEP GROW  : 加盟の無料相談は「お名前・メール・同意」だけで送れる設計のため、
+//                   会社名・本文を必須にすると、画面で送れた申し込みがここで落ちる。
+//                   この区分だけ、お名前とメールを必須とする。
 // ---------------------------------------------------------------------------
-if ($company === '' || $name === '' || $message === '' || ($email === '' && $phone === '')) {
+if ($topic === 'grow') {
+    if ($name === '' || $email === '') {
+        echo json_encode(['success' => false, 'message' => 'Required fields missing']);
+        exit;
+    }
+} elseif ($company === '' || $name === '' || $message === '' || ($email === '' && $phone === '')) {
     echo json_encode(['success' => false, 'message' => 'Required fields missing']);
     exit;
 }
@@ -188,6 +200,7 @@ $topics = [
     'fde'              => '次世代型FDE（常駐型エンジニアチーム）',
     'fde-academy'      => '次世代型FDE養成講座（受講・無料説明会のお申し込み）',
     'training-construction' => '建設業（電気工事業）向け 生成AI研修（受講のお申し込み・ご相談）',
+    'training-real-estate' => '不動産仲介業向け Claude Code研修（受講のお申し込み・ご相談）',
     'system-dev'       => '業務システム開発のご相談',
     'industry'         => '業種別ページからのご相談',
     'top-seller'       => 'Top Seller Advance（営業改革）',
@@ -195,6 +208,7 @@ $topics = [
     'claude'           => 'Claude Training Program',
     '0to1'             => '0to1 Service（新規事業開発）',
     'early-management' => '早期経営改善計画策定支援',
+    'grow'             => 'TRUSTEP GROW（新FDE支援FC）加盟の無料相談',
     'other'            => 'その他・複合的なご相談',
 ];
 $topicLabel = isset($topics[$topic]) ? $topics[$topic] : ($topic !== '' ? $topic : 'ご相談');
@@ -311,12 +325,24 @@ if ($result) {
         // 「デモ画面」「ご発注」といった受託の言葉が届くと、何に申し込んだのか分からなくなるため、
         // この区分だけ件名・本文を講座向けに差し替える。他の区分は従来のまま。
         $isAcademyReply = ($topic === 'fde-academy');
+        // TRUSTEP GROW は加盟の無料相談。システム開発のご依頼ではないため、
+        // 「デモ画面」「ご発注」といった受託の言葉が届くと何に申し込んだのか分からなくなる。
+        $isGrowReply = ($topic === 'grow');
 
-        $replySubject = $isAcademyReply
-            ? '【TRUSTEP JAPAN】次世代型FDE養成講座 無料説明会のお申し込みありがとうございます'
-            : '【TRUSTEP JAPAN】お問い合わせありがとうございます';
-        $replyBody  = $name . " 様\n\n";
         if ($isAcademyReply) {
+            $replySubject = '【TRUSTEP JAPAN】次世代型FDE養成講座 無料説明会のお申し込みありがとうございます';
+        } elseif ($isGrowReply) {
+            $replySubject = '【TRUSTEP GROW】無料相談のお申し込みありがとうございます';
+        } else {
+            $replySubject = '【TRUSTEP JAPAN】お問い合わせありがとうございます';
+        }
+        $replyBody  = $name . " 様\n\n";
+        if ($isGrowReply) {
+            $replyBody .= "この度は TRUSTEP GROW（新FDE支援FC）の無料相談にお申し込みいただき、\n";
+            $replyBody .= "誠にありがとうございます。\n\n";
+            $replyBody .= "以下の内容でお申し込みを受け付けました。\n";
+            $replyBody .= "内容を確認のうえ、担当者より無料相談の日程についてご連絡いたします。\n\n";
+        } elseif ($isAcademyReply) {
             $replyBody .= "この度は次世代型FDE養成講座の無料説明会にお申し込みいただき、\n";
             $replyBody .= "誠にありがとうございます。\n\n";
             $replyBody .= "以下の内容でお申し込みを受け付けました。\n";
@@ -333,7 +359,16 @@ if ($result) {
         $replyBody .= $isAcademyReply ? "【お申し込み】" . $topicLabel . "\n" : "【ご相談区分】" . $topicLabel . "\n";
         $replyBody .= $isAcademyReply ? "【ご記入内容】\n" . $message . "\n" : "【ご相談内容】\n" . $message . "\n";
         $replyBody .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
-        if ($isAcademyReply) {
+        if ($isGrowReply) {
+            $replyBody .= "■ このあとの流れ\n";
+            $replyBody .= "  1. 担当者より、ご都合を伺うご連絡をいたします\n";
+            $replyBody .= "  2. 無料相談で、事業の内容・本部の支援・ご自身の事業との相性・\n";
+            $replyBody .= "     費用・条件をご説明し、ご質問にお答えします\n";
+            $replyBody .= "  3. 内容をご確認のうえ、ご自身でご判断ください\n\n";
+            $replyBody .= "※ 無料相談に費用はかかりません。その場で加盟契約をお願いすることはありません。\n";
+            $replyBody .= "※ 加盟金以外の費用・特典の適用条件・各サポートの範囲は、相談時にご案内します。\n";
+            $replyBody .= "※ 全国オンラインで対応しております。\n\n";
+        } elseif ($isAcademyReply) {
             $replyBody .= "■ このあとの流れ\n";
             $replyBody .= "  1. 担当者より、ご都合を伺うご連絡をいたします\n";
             $replyBody .= "  2. 45分のオンライン個別説明会で、カリキュラム・受講料・\n";
