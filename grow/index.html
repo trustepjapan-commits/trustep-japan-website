@@ -520,12 +520,177 @@
       }
 
       /* ---------- スクロール表示 ---------- */
-      .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
       .reveal.in { opacity: 1; transform: none; }
+      /* 同じ並びのものが、わずかにずれて出てくる */
+      .reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; }
+      .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+
+      /* ---------- 読み進みの進捗バー ---------- */
+      .progress {
+        position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 95;
+        transform: scaleX(0); transform-origin: 0 50%;
+        background: linear-gradient(90deg, var(--blue), var(--turquoise-light));
+        will-change: transform;
+      }
+
+      /* ---------- ヒーローの光の流れ ---------- */
+      .hero-beams { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .hero-beams i {
+        position: absolute; top: -40%; width: 1px; height: 180%;
+        background: linear-gradient(180deg, transparent, rgba(25,199,186,.55), transparent);
+        animation: beamFall 7s linear infinite;
+      }
+      .hero-beams i:nth-child(1) { left: 14%; animation-duration: 8s; animation-delay: -1s; }
+      .hero-beams i:nth-child(2) { left: 31%; animation-duration: 11s; animation-delay: -5s; opacity: .6; }
+      .hero-beams i:nth-child(3) { left: 58%; animation-duration: 9s;  animation-delay: -3s; background: linear-gradient(180deg, transparent, rgba(47,124,232,.6), transparent); }
+      .hero-beams i:nth-child(4) { left: 76%; animation-duration: 13s; animation-delay: -7s; opacity: .5; }
+      .hero-beams i:nth-child(5) { left: 92%; animation-duration: 10s; animation-delay: -2s; background: linear-gradient(180deg, transparent, rgba(47,124,232,.5), transparent); }
+      @keyframes beamFall { from { transform: translateY(-60%); } to { transform: translateY(60%); } }
+
+      .hero-orb {
+        position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px);
+        animation: orbDrift 18s ease-in-out infinite alternate;
+      }
+      .hero-orb.a { width: 420px; height: 420px; right: -80px; top: -60px; background: rgba(0,169,157,.3); }
+      .hero-orb.b { width: 380px; height: 380px; left: -100px; bottom: -80px; background: rgba(7,87,201,.34); animation-duration: 23s; animation-delay: -6s; }
+      @keyframes orbDrift {
+        from { transform: translate3d(0,0,0) scale(1); }
+        to   { transform: translate3d(28px,-26px,0) scale(1.1); }
+      }
+
+      /* ヒーロー見出しを1行ずつ立ち上げる */
+      .hero h1 .ln { display: block; overflow: hidden; }
+      .hero h1 .ln > span {
+        display: block; transform: translateY(105%);
+        animation: lineUp .95s var(--ease) forwards;
+      }
+      .hero h1 .ln:nth-child(1) > span { animation-delay: .15s; }
+      .hero h1 .ln:nth-child(2) > span { animation-delay: .3s; }
+      @keyframes lineUp { to { transform: translateY(0); } }
+
+      .hero-kicker, .hero h2.hero-sub, .hero p.hero-body,
+      .hero-tagline, .hero-offer, .hero .cta-block, .hero-visual {
+        animation: heroFade .9s var(--ease) backwards;
+      }
+      .hero-kicker { animation-delay: .05s; }
+      .hero h2.hero-sub { animation-delay: .45s; }
+      .hero p.hero-body { animation-delay: .55s; }
+      .hero-tagline { animation-delay: .65s; }
+      .hero-offer { animation-delay: .75s; }
+      .hero .cta-block { animation-delay: .85s; }
+      .hero-visual { animation-delay: .5s; }
+      @keyframes heroFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+      /* ヒーロー右の流れ図：順に出て、光が走る */
+      .flow-node { position: relative; overflow: hidden; opacity: 0; animation: nodeIn .6s var(--ease) forwards; }
+      .flow-node:nth-child(2) { animation-delay: .75s; }
+      .flow-node:nth-child(3) { animation-delay: .9s; }
+      .flow-node:nth-child(4) { animation-delay: 1.05s; }
+      .flow-node:nth-child(5) { animation-delay: 1.2s; }
+      .flow-node:nth-child(6) { animation-delay: 1.35s; }
+      @keyframes nodeIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+      .flow-node::after {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(100deg, transparent 20%, rgba(25,199,186,.22) 50%, transparent 80%);
+        transform: translateX(-100%);
+        animation: nodeSweep 6s ease-in-out infinite;
+      }
+      .flow-node:nth-child(2)::after { animation-delay: 2.2s; }
+      .flow-node:nth-child(3)::after { animation-delay: 2.6s; }
+      .flow-node:nth-child(4)::after { animation-delay: 3s; }
+      .flow-node:nth-child(5)::after { animation-delay: 3.4s; }
+      .flow-node:nth-child(6)::after { animation-delay: 3.8s; }
+      @keyframes nodeSweep {
+        0% { transform: translateX(-100%); }
+        28%, 100% { transform: translateX(100%); }
+      }
+
+      /* ---------- CTAボタンに光を通す ---------- */
+      .btn--cta { position: relative; overflow: hidden; }
+      .btn--cta::after {
+        content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+        transform: skewX(-18deg);
+        animation: ctaShine 4.5s ease-in-out infinite;
+      }
+      @keyframes ctaShine { 0% { left: -60%; } 42%, 100% { left: 130%; } }
+
+      /* ---------- 5段階カード：線が伸びて、順に点灯 ---------- */
+      .steps { position: relative; }
+      .steps::before {
+        content: ''; position: absolute; left: 0; top: 39px; height: 2px; width: 100%;
+        background: linear-gradient(90deg, var(--blue), var(--turquoise));
+        opacity: .55; transform: scaleX(0); transform-origin: 0 50%;
+        transition: transform 1.3s var(--ease);
+      }
+      .steps.in::before { transform: scaleX(1); }
+      @media (max-width: 1000px) { .steps::before { display: none; } }
+      .step .num { position: relative; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+      .step:hover .num { transform: scale(1.12) rotate(-4deg); box-shadow: 0 8px 20px rgba(0,169,157,.4); }
+
+      /* ---------- カードに光沢 ---------- */
+      .card, .system-card, .support-item, .flow-item, .sim { position: relative; overflow: hidden; }
+      .card::before, .system-card::before, .support-item::before {
+        content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(0,169,157,.1), transparent);
+        transform: skewX(-18deg); transition: left .75s var(--ease); pointer-events: none;
+      }
+      .card:hover::before, .system-card:hover::before, .support-item:hover::before { left: 130%; }
+      .support-item, .flow-item { transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); }
+      .support-item:hover, .flow-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(0,169,157,.4); }
+      .flow-item .no { transition: transform .35s var(--ease); display: inline-block; }
+      .flow-item:hover .no { transform: translateX(5px); }
+
+      /* ---------- 画面イメージ：読み込み中のような流れ ---------- */
+      .mock-line { position: relative; overflow: hidden; }
+      .mock-line::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+        transform: translateX(-100%); animation: shimmer 2.6s ease-in-out infinite;
+      }
+      .mock-line:nth-child(2)::after { animation-delay: .25s; }
+      .mock-line:nth-child(3)::after { animation-delay: .5s; }
+      @keyframes shimmer { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(100%); } }
+      .mock-tile { transition: transform .3s var(--ease), border-color .3s var(--ease); }
+      .mockup:hover .mock-tile { border-color: rgba(0,169,157,.4); }
+
+      /* ---------- 売上試算カード ---------- */
+      .sim { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+      .sim:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(7,26,53,.3); }
+      .sim .m { font-variant-numeric: tabular-nums; }
+      .sim::after {
+        content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+        background: linear-gradient(90deg, var(--blue), var(--turquoise-light));
+        transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s var(--ease);
+      }
+      .sim.in::after { transform: scaleX(1); }
+
+      /* ---------- 最終CTAのロゴを浮かせる ---------- */
+      .final-logo { animation: logoFloat 5s ease-in-out infinite; }
+      @keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+      /* ---------- FAQ の開閉をなめらかに ---------- */
+      .faq details { transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+      .faq details[open] { border-color: rgba(0,169,157,.4); box-shadow: var(--shadow-sm); }
+      .faq details[open] .ans { animation: ansIn .45s var(--ease); }
+      @keyframes ansIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+      /* 動きを減らす設定のときは、すべて止めて最終状態で見せる */
+      @media (prefers-reduced-motion: reduce) {
+        .hero h1 .ln > span { transform: none; animation: none; }
+        .hero-beams, .hero-orb, .btn--cta::after, .flow-node::after, .mock-line::after { display: none; }
+        .flow-node { opacity: 1; animation: none; }
+        .final-logo { animation: none; }
+        .steps::before, .sim::after { transform: scaleX(1); transition: none; }
+        .progress { display: none; }
+      }
     </style>
   </head>
 
   <body>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+
     <!-- ===================== ヘッダー ===================== -->
     <header class="site">
       <div class="wrap site-inner">
@@ -542,6 +707,9 @@
 
     <!-- ===================== ① ヒーロー ===================== -->
     <section class="hero" id="top">
+      <span class="hero-orb a" aria-hidden="true"></span>
+      <span class="hero-orb b" aria-hidden="true"></span>
+      <span class="hero-beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <svg class="hero-grid-bg" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <pattern id="gridp" width="46" height="46" patternUnits="userSpaceOnUse">
@@ -554,7 +722,7 @@
       <div class="wrap hero-inner">
         <div>
           <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>AIが、あなたの事業を動かす。</p>
-          <h1>集客も、営業も、<br />システム構築も。</h1>
+          <h1><span class="ln"><span>集客も、営業も、</span></span><span class="ln"><span>システム構築も。</span></span></h1>
           <h2 class="hero-sub">AIを力に、企業の成長を支える事業へ。</h2>
           <p class="hero-body">
             エンジニアを採用せず、企業の業務改善を支援する次世代のフランチャイズ。一人社長から中小企業まで、本部の仕組みとチームの実績を活用して、新しい収益の柱をつくる。
@@ -1277,19 +1445,75 @@
           try { if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); } } catch (e) {}
         };
 
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---- 読み進みの進捗バー ---- */
+        function initProgress() {
+          var bar = document.getElementById('readProgress');
+          if (!bar || reduceMotion) return;
+          var ticking = false;
+          function paint() {
+            var h = document.documentElement.scrollHeight - window.innerHeight;
+            var r = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+            bar.style.transform = 'scaleX(' + r + ')';
+            ticking = false;
+          }
+          window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(paint); }
+          }, { passive: true });
+          window.addEventListener('resize', paint);
+          paint();
+        }
+
+        /* ---- 同じ並びのものを、少しずつずらして出す ---- */
+        function applyStagger() {
+          $$('.cards, .steps, .support, .model-head, .sim-grid, .system, .flow-list, .faq').forEach(function (group) {
+            var n = 0;
+            Array.prototype.forEach.call(group.children, function (child) {
+              if (!child.classList.contains('reveal')) return;
+              n++;
+              if (n > 1 && n <= 5) child.classList.add('d' + (n - 1));
+            });
+          });
+        }
+
         /* ---- スクロールで表示 ---- */
         function initReveal() {
-          var items = $$('.reveal');
+          var items = $$('.reveal').concat($$('.steps'));
           if (!('IntersectionObserver' in window)) {
             items.forEach(function (el) { el.classList.add('in'); });
             return;
           }
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-              if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+              if (!en.isIntersecting) return;
+              en.target.classList.add('in');
+              if (en.target.classList.contains('sim')) countUp(en.target);
+              io.unobserve(en.target);
             });
           }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
           items.forEach(function (el) { io.observe(el); });
+        }
+
+        /* ---- 売上試算の数字を 0 から数え上げる ---- */
+        function countUp(simCard) {
+          var el = simCard.querySelector('.m');
+          if (!el || reduceMotion) return;
+          var parts = /^(\D*?)([\d,]+)(.*)$/.exec(el.textContent || '');
+          if (!parts) return;
+          var head = parts[1], target = parseInt(parts[2].replace(/,/g, ''), 10), tail = parts[3];
+          if (!isFinite(target)) return;
+          var started = null, dur = 1100;
+          function frame(ts) {
+            if (started === null) started = ts;
+            var p = Math.min(1, (ts - started) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var v = Math.round(target * eased);
+            el.textContent = head + v.toLocaleString('ja-JP') + tail;
+            if (p < 1) window.requestAnimationFrame(frame);
+          }
+          el.textContent = head + '0' + tail;
+          window.requestAnimationFrame(frame);
         }
 
         /* ---- 相談ボタンの計測（押した場所を記録） ---- */
@@ -1471,7 +1695,10 @@
           });
         }
 
-        function boot() { initReveal(); initCtaTracking(); initSticky(); initForm(); }
+        function boot() {
+          applyStagger(); initReveal(); initProgress();
+          initCtaTracking(); initSticky(); initForm();
+        }
         if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
         else { boot(); }
       })();
