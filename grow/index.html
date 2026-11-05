@@ -397,6 +397,30 @@
       .support-item p { font-size: 14px; color: var(--text-muted); line-height: 1.9; }
       .support-item.hl { border-color: rgba(0,169,157,.5); background: linear-gradient(180deg, rgba(0,169,157,.06), #fff); }
 
+      /* ---------- 加盟特典10選 ---------- */
+      .benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
+      @media (max-width: 800px) { .benefits { grid-template-columns: 1fr; } }
+      .benefit {
+        display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start;
+        background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
+        box-shadow: var(--shadow-sm);
+        transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+      }
+      .benefit:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(0,169,157,.4); }
+      .benefit .no {
+        font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -.01em;
+        background: linear-gradient(135deg, var(--blue), var(--turquoise));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .benefit h3 { font-size: 16px; font-weight: 900; color: var(--navy); line-height: 1.6; margin-bottom: 8px; }
+      .benefit p { font-size: 13.8px; color: var(--text-muted); line-height: 1.95; }
+      .benefit .now {
+        display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: .06em;
+        background: var(--turquoise); color: #fff; border-radius: 999px; padding: 2px 10px; margin-right: 8px;
+        vertical-align: 2px;
+      }
+      .benefit.hl { border-color: rgba(0,169,157,.45); background: linear-gradient(180deg, rgba(0,169,157,.07), #fff); }
+
       /* ---------- 流れ ---------- */
       .flow-list { margin-top: 40px; display: grid; gap: 14px; }
       .flow-item {
@@ -1211,6 +1235,110 @@
       </div>
     </section>
 
+    <!-- ===================== 加盟特典10選 ===================== -->
+    <section class="sec-soft" style="border-top:1px solid var(--line);">
+      <div class="wrap">
+        <div class="narrow" style="width:100%;">
+          <p class="eyebrow reveal">Benefits</p>
+          <h2 class="sec-title reveal">加盟いただく方への、10の特典</h2>
+          <p class="sec-lead reveal">
+            事業を始めるときに「自分で用意しなければならないもの」を、本部が先に揃えています。ゼロから作る時間と費用を、顧客への提案に回していただくための特典です。
+          </p>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit hl reveal">
+            <span class="no" aria-hidden="true">01</span>
+            <div>
+              <h3><span class="now">今なら</span>加盟金0円</h3>
+              <p>通常かかる加盟金が0円です。加盟金以外の費用・利用条件は、ご状況によって変わるため無料相談で個別にご案内します。</p>
+            </div>
+          </article>
+
+          <article class="benefit hl reveal">
+            <span class="no" aria-hidden="true">02</span>
+            <div>
+              <h3><span class="now">今なら</span>加盟後6ヶ月間の本部伴走</h3>
+              <p>営業と案件の進捗・課題を本部と一緒に整理し、次の行動につなげます。立ち上げ期の判断を一人で抱えずに済みます。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">03</span>
+            <div>
+              <h3>Meta広告運用支援システム</h3>
+              <p>LPと広告を組み合わせ、見込み客の獲得から問い合わせ・商談へ。広告運用に伴う作業と判断を支えます。広告費などの負担条件は個別にご案内します。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">04</span>
+            <div>
+              <h3>顧客・案件管理システム</h3>
+              <p>顧客情報、商談・案件の進捗、対応履歴、次のアクション、売上の予実までを一元管理。一人での対応漏れ防止にも、担当者別の管理にも使えます。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">05</span>
+            <div>
+              <h3>初回商談への本部同席</h3>
+              <p>ヒアリングや提案を本部が支援します。資料で学ぶのではなく、実際の商談を通じて進め方を身につけられます。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">06</span>
+            <div>
+              <h3>初案件の納品まで本部が伴走</h3>
+              <p>受注後の要望整理からシステム提供・納品まで、本部の支援を受けながら進めます。失敗できない1件目を一人で抱えません。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">07</span>
+            <div>
+              <h3>提案資料・契約書のひな形一式</h3>
+              <p>提案資料と顧客向け契約書のひな形を提供。案件ごとの支援範囲や条件を整理して使えるため、書類をゼロから作る必要がありません。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">08</span>
+            <div>
+              <h3>自社LP・集客導線の構築</h3>
+              <p>TRUSTEP AIを使い、加盟後1ヶ月以内にLP制作から集客導線までを構築します。※1ヶ月以内は仕組みの構築期間で、売上が発生する時期を保証するものではありません。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">09</span>
+            <div>
+              <h3>AIチャット相談</h3>
+              <p>営業やシステム活用など、日々の疑問をAIに相談できます。本部の確認が必要な事項は、所定の窓口につなぎます。</p>
+            </div>
+          </article>
+
+          <article class="benefit reveal">
+            <span class="no" aria-hidden="true">10</span>
+            <div>
+              <h3>本部の導入事例を提案に使える</h3>
+              <p>公開の許可が取れている本部の導入事例を、利用ルールに沿って提案に使えます。自身の実績が少ない段階から、提供内容を具体的に伝えられます。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="narrow" style="width:100%;">
+          <p class="disclaimer reveal">
+            動画学習コンテンツは現在制作中で、10の特典には含めていません。開始時期・内容・視聴条件は、確定後にご案内します。各特典の適用条件・提供範囲・期間終了後の取り扱いは、無料相談で個別にご説明します。
+          </p>
+          <div class="cta-block reveal" style="text-align:center;">
+            <a class="btn btn--cta" href="#contact" data-cta="benefits">無料相談で事業の詳細を聞く</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== ⑨ 流れ・本部紹介 ===================== -->
     <section>
       <div class="wrap">
@@ -1466,7 +1594,7 @@
     </div>
 
     <!-- ===================== AIアシスタント ===================== -->
-    <script src="/assets/js/grow-assistant.js?v=20261105b" defer></script>
+    <script src="/assets/js/grow-assistant.js?v=20261105c" defer></script>
 
     <!-- ===================== 構造化データ ===================== -->
     <script type="application/ld+json">
