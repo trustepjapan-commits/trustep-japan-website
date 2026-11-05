@@ -32,9 +32,9 @@
     <title>AI活用の新規事業・FC加盟募集｜TRUSTEP GROW（新FDE支援FC）</title>
     <meta
       name="description"
-      content="一人社長から中小企業まで。営業コパイロットとTRUSTEP AIで企業の業務改善を支援する新FDE支援FC。エンジニアの採用を前提とせず、初回商談・初案件は本部が支援。今なら加盟金0円・加盟後6ヶ月間は手厚い本部コンサル付き。事業内容と加盟条件は無料相談で。"
+      content="一人社長から中小企業まで。業務改善・販路開拓・新規事業の立ち上げ・人材育成・人材採用まで、企業の成長を支援する新FDE支援FC。エンジニアの採用を前提とせず、初回商談・初案件は本部が支援。今なら加盟金0円・加盟後6ヶ月間は手厚い本部コンサル付き。事業内容と加盟条件は無料相談で。"
     />
-    <meta name="keywords" content="AI フランチャイズ,AI事業 独立,業務改善 フランチャイズ,法人向け ビジネスFC,一人社長 新規事業,中小企業 新規事業 AI,FDE,TRUSTEP GROW" />
+    <meta name="keywords" content="AI フランチャイズ,AI事業 独立,業務改善 フランチャイズ,販路開拓 支援,新規事業 立ち上げ支援,人材育成 支援,人材採用 支援,法人向け ビジネスFC,一人社長 新規事業,中小企業 新規事業 AI,FDE,TRUSTEP GROW" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#071A35" />
     <link rel="canonical" href="https://trustep-japan.co.jp/grow/" />
@@ -190,9 +190,6 @@
           radial-gradient(760px 420px at 82% 8%, rgba(0,169,157,.3), transparent 62%),
           radial-gradient(640px 420px at 6% 92%, rgba(7,87,201,.34), transparent 64%);
       }
-      .hero-grid-bg {
-        position: absolute; inset: 0; pointer-events: none; opacity: .3;
-      }
       .hero-inner { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
       @media (max-width: 960px) { .hero-inner { grid-template-columns: 1fr; } }
 
@@ -308,15 +305,45 @@
         font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
         background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px 10px;
       }
-      .mockup-body { padding: 16px; background: var(--bg-soft); }
-      .mock-line { height: 9px; border-radius: 999px; background: rgba(7,26,53,.1); margin-bottom: 9px; }
-      .mock-line.w70 { width: 70%; } .mock-line.w50 { width: 50%; } .mock-line.w85 { width: 85%; }
-      .mock-line.accent { background: linear-gradient(90deg, var(--blue), var(--turquoise)); }
-      .mock-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 12px; }
-      .mock-tile { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 11px; }
-      .mock-tile .lbl { font-size: 10px; color: var(--text-muted); font-weight: 700; }
-      .mock-tile .val { font-size: 15px; font-weight: 900; color: var(--navy); line-height: 1.4; }
       .mock-caption { font-size: 11.5px; color: var(--text-muted); padding: 10px 14px; border-top: 1px solid var(--line); background: #fff; line-height: 1.7; }
+
+      /* 画面イメージの中身 */
+      .mk { padding: 14px; background: var(--bg-soft); }
+      .mk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .mk-h { font-size: 11px; font-weight: 900; color: var(--navy); letter-spacing: .03em; }
+      .mk-pill { flex: none; font-size: 9.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px; background: rgba(0,169,157,.14); color: var(--turquoise-dark); }
+      .mk-chat { display: grid; gap: 6px; margin-bottom: 10px; }
+      .mk-b { max-width: 84%; font-size: 10.5px; line-height: 1.65; padding: 7px 10px; border-radius: 10px; margin: 0; }
+      .mk-b.them { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 3px; color: var(--text-muted); }
+      .mk-b.me { margin-left: auto; background: rgba(7,87,201,.1); border: 1px solid rgba(7,87,201,.22); border-bottom-right-radius: 3px; color: var(--navy); font-weight: 700; }
+      .mk-sug { background: #fff; border: 1px solid rgba(0,169,157,.38); border-radius: 10px; padding: 10px 12px; }
+      .mk-sug .lbl { display: block; font-size: 9.5px; font-weight: 900; color: var(--turquoise-dark); letter-spacing: .06em; margin-bottom: 6px; }
+      .mk-sug li { font-size: 10.5px; color: var(--text); line-height: 1.8; padding-left: 14px; position: relative; }
+      .mk-sug li::before { content: '→'; position: absolute; left: 0; color: var(--turquoise); font-weight: 900; }
+      .mk-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+      .mk-chip { font-size: 9.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--line); background: #fff; color: var(--text-muted); }
+      .mk-chip.ok { border-color: rgba(0,169,157,.45); background: rgba(0,169,157,.1); color: var(--turquoise-dark); }
+      .mk-bar { margin-top: 10px; }
+      .mk-bar .t { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+      .mk-bar .track { height: 7px; border-radius: 999px; background: rgba(7,26,53,.1); overflow: hidden; }
+      .mk-bar .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--turquoise)); }
+      .mk-steps { display: flex; align-items: center; gap: 4px; margin-bottom: 11px; }
+      .mk-steps span { flex: 1; text-align: center; font-size: 9px; font-weight: 700; padding: 5px 2px; border-radius: 6px; background: #fff; border: 1px solid var(--line); color: var(--text-muted); }
+      .mk-steps span.on { background: linear-gradient(135deg, var(--blue), var(--turquoise)); border-color: transparent; color: #fff; }
+      .mk-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .mk-kpi > div { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; }
+      .mk-kpi .l { font-size: 9px; color: var(--text-muted); font-weight: 700; margin: 0; }
+      .mk-kpi .v { font-size: 16px; font-weight: 900; color: var(--navy); line-height: 1.35; margin: 0; }
+      .mk-kpi .v em { font-size: 10px; font-style: normal; font-weight: 700; margin-left: 2px; }
+      .mk-table { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      .mk-row { display: grid; grid-template-columns: 1.3fr 1.2fr auto; gap: 8px; padding: 7px 10px; font-size: 10px; align-items: center; border-top: 1px solid var(--line); }
+      .mk-row:first-child { border-top: 0; background: var(--bg-tint); font-weight: 700; color: var(--navy); font-size: 9.5px; }
+      .mk-row .nm { color: var(--text); font-weight: 700; }
+      .mk-row .st { color: var(--text-muted); }
+      .mk-tag { font-size: 9px; font-weight: 700; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+      .mk-tag.a { background: rgba(0,169,157,.14); color: var(--turquoise-dark); }
+      .mk-tag.b { background: rgba(7,87,201,.12); color: var(--blue); }
+      .mk-tag.c { background: rgba(7,26,53,.07); color: var(--text-muted); }
 
       /* ---------- 二つの主力システム ---------- */
       .system { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 42px; }
@@ -534,19 +561,73 @@
         will-change: transform;
       }
 
-      /* ---------- ヒーローの光の流れ ---------- */
-      .hero-beams { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-      .hero-beams i {
-        position: absolute; top: -40%; width: 1px; height: 180%;
-        background: linear-gradient(180deg, transparent, rgba(25,199,186,.55), transparent);
-        animation: beamFall 7s linear infinite;
+      /* ---------- ヒーローの星空 ---------- */
+      .hero-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .hero-stars i {
+        position: absolute; left: 0; top: 0; width: 100%; height: 200%;
+        display: block; will-change: transform;
       }
-      .hero-beams i:nth-child(1) { left: 14%; animation-duration: 8s; animation-delay: -1s; }
-      .hero-beams i:nth-child(2) { left: 31%; animation-duration: 11s; animation-delay: -5s; opacity: .6; }
-      .hero-beams i:nth-child(3) { left: 58%; animation-duration: 9s;  animation-delay: -3s; background: linear-gradient(180deg, transparent, rgba(47,124,232,.6), transparent); }
-      .hero-beams i:nth-child(4) { left: 76%; animation-duration: 13s; animation-delay: -7s; opacity: .5; }
-      .hero-beams i:nth-child(5) { left: 92%; animation-duration: 10s; animation-delay: -2s; background: linear-gradient(180deg, transparent, rgba(47,124,232,.5), transparent); }
-      @keyframes beamFall { from { transform: translateY(-60%); } to { transform: translateY(60%); } }
+      /* 遠くの細かい星：ゆっくり流れる */
+      .hero-stars i.far {
+        background-image:
+          radial-gradient(1px 1px at 18px 42px, rgba(255,255,255,.85), transparent),
+          radial-gradient(1px 1px at 96px 128px, rgba(255,255,255,.7), transparent),
+          radial-gradient(1px 1px at 158px 36px, rgba(190,220,255,.75), transparent),
+          radial-gradient(1px 1px at 52px 186px, rgba(255,255,255,.65), transparent),
+          radial-gradient(1px 1px at 210px 104px, rgba(255,255,255,.8), transparent),
+          radial-gradient(1px 1px at 132px 220px, rgba(170,230,225,.7), transparent),
+          radial-gradient(1px 1px at 74px 12px, rgba(255,255,255,.6), transparent),
+          radial-gradient(1px 1px at 232px 168px, rgba(210,230,255,.7), transparent),
+          radial-gradient(1px 1px at 8px 112px, rgba(255,255,255,.55), transparent),
+          radial-gradient(1px 1px at 186px 248px, rgba(255,255,255,.6), transparent),
+          radial-gradient(1px 1px at 118px 68px, rgba(180,235,230,.6), transparent),
+          radial-gradient(1px 1px at 36px 236px, rgba(255,255,255,.5), transparent);
+        background-size: 260px 260px;
+        animation: starDrift 150s linear infinite;
+      }
+      /* 中くらいの星：少し速く、またたく */
+      .hero-stars i.mid {
+        background-image:
+          radial-gradient(1.6px 1.6px at 60px 80px, rgba(255,255,255,.95), transparent),
+          radial-gradient(1.6px 1.6px at 240px 190px, rgba(205,235,255,.9), transparent),
+          radial-gradient(1.4px 1.4px at 330px 60px, rgba(255,255,255,.85), transparent),
+          radial-gradient(1.6px 1.6px at 150px 300px, rgba(160,235,228,.85), transparent),
+          radial-gradient(1.4px 1.4px at 390px 250px, rgba(255,255,255,.8), transparent),
+          radial-gradient(1.6px 1.6px at 20px 350px, rgba(200,225,255,.85), transparent),
+          radial-gradient(1.4px 1.4px at 280px 400px, rgba(255,255,255,.75), transparent);
+        background-size: 420px 420px;
+        animation: starDrift 95s linear infinite, twinkle 5.5s ease-in-out infinite;
+      }
+      /* 近くの明るい星：いちばん速く、強くまたたく */
+      .hero-stars i.near {
+        background-image:
+          radial-gradient(2.4px 2.4px at 120px 150px, rgba(255,255,255,1), transparent),
+          radial-gradient(2.2px 2.2px at 470px 330px, rgba(25,199,186,.9), transparent),
+          radial-gradient(2.2px 2.2px at 300px 480px, rgba(140,190,255,.9), transparent);
+        background-size: 620px 620px;
+        animation: starDrift 62s linear infinite, twinkle 3.6s ease-in-out infinite .8s;
+      }
+      @keyframes starDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-40px, -50%, 0); } }
+      @keyframes twinkle { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+      /* 流れ星：ときどき、斜めに流れる */
+      .shooting { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .shooting i {
+        position: absolute; width: 150px; height: 1.5px; border-radius: 999px;
+        background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95));
+        filter: drop-shadow(0 0 5px rgba(160,220,255,.85));
+        opacity: 0; transform: rotate(-32deg);
+        animation: shoot 11s ease-in infinite;
+      }
+      .shooting i:nth-child(1) { top: 12%; left: -14%; animation-delay: 2s; }
+      .shooting i:nth-child(2) { top: 38%; left: 24%; animation-delay: 7.5s; animation-duration: 14s; width: 110px; }
+      .shooting i:nth-child(3) { top: 6%;  left: 56%; animation-delay: 12s; animation-duration: 17s; width: 180px; }
+      @keyframes shoot {
+        0%      { opacity: 0; transform: translate3d(0, 0, 0) rotate(-32deg); }
+        3%      { opacity: 1; }
+        13%     { opacity: 0; transform: translate3d(440px, 275px, 0) rotate(-32deg); }
+        100%    { opacity: 0; transform: translate3d(440px, 275px, 0) rotate(-32deg); }
+      }
 
       .hero-orb {
         position: absolute; border-radius: 50%; pointer-events: none; filter: blur(60px);
@@ -642,18 +723,11 @@
       .flow-item .no { transition: transform .35s var(--ease); display: inline-block; }
       .flow-item:hover .no { transform: translateX(5px); }
 
-      /* ---------- 画面イメージ：読み込み中のような流れ ---------- */
-      .mock-line { position: relative; overflow: hidden; }
-      .mock-line::after {
-        content: ''; position: absolute; inset: 0;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
-        transform: translateX(-100%); animation: shimmer 2.6s ease-in-out infinite;
-      }
-      .mock-line:nth-child(2)::after { animation-delay: .25s; }
-      .mock-line:nth-child(3)::after { animation-delay: .5s; }
-      @keyframes shimmer { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(100%); } }
-      .mock-tile { transition: transform .3s var(--ease), border-color .3s var(--ease); }
-      .mockup:hover .mock-tile { border-color: rgba(0,169,157,.4); }
+      /* ---------- 画面イメージ：触れると少し持ち上がる ---------- */
+      .mockup { transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+      .mockup:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+      .mk-kpi > div, .mk-row { transition: border-color .3s var(--ease); }
+      .mockup:hover .mk-kpi > div { border-color: rgba(0,169,157,.35); }
 
       /* ---------- 売上試算カード ---------- */
       .sim { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
@@ -679,7 +753,8 @@
       /* 動きを減らす設定のときは、すべて止めて最終状態で見せる */
       @media (prefers-reduced-motion: reduce) {
         .hero h1 .ln > span { transform: none; animation: none; }
-        .hero-beams, .hero-orb, .btn--cta::after, .flow-node::after, .mock-line::after { display: none; }
+        .shooting, .hero-orb, .btn--cta::after, .flow-node::after { display: none; }
+        .hero-stars i { animation: none; }
         .flow-node { opacity: 1; animation: none; }
         .final-logo { animation: none; }
         .steps::before, .sim::after { transform: scaleX(1); transition: none; }
@@ -709,15 +784,8 @@
     <section class="hero" id="top">
       <span class="hero-orb a" aria-hidden="true"></span>
       <span class="hero-orb b" aria-hidden="true"></span>
-      <span class="hero-beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <svg class="hero-grid-bg" aria-hidden="true" preserveAspectRatio="none">
-        <defs>
-          <pattern id="gridp" width="46" height="46" patternUnits="userSpaceOnUse">
-            <path d="M46 0 L0 0 0 46" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#gridp)" />
-      </svg>
+      <span class="hero-stars" aria-hidden="true"><i class="far"></i><i class="mid"></i><i class="near"></i></span>
+      <span class="shooting" aria-hidden="true"><i></i><i></i><i></i></span>
 
       <div class="wrap hero-inner">
         <div>
@@ -725,7 +793,7 @@
           <h1><span class="ln"><span>集客も、営業も、</span></span><span class="ln"><span>システム構築も。</span></span></h1>
           <h2 class="hero-sub">AIを力に、企業の成長を支える事業へ。</h2>
           <p class="hero-body">
-            エンジニアを採用せず、企業の業務改善を支援する次世代のフランチャイズ。一人社長から中小企業まで、本部の仕組みとチームの実績を活用して、新しい収益の柱をつくる。
+            エンジニアを採用せず、企業の業務改善、販路開拓支援、新規事業立ち上げ支援、人材育成、人材採用を支援する次世代のフランチャイズ。一人社長から中小企業まで、本部の仕組みとチームの実績を活用して、新しい収益の柱をつくる。
           </p>
           <p class="hero-tagline">経営は一人でも、事業はチームで。</p>
 
@@ -777,8 +845,8 @@
             <div class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8 12h8M12 8v8" /></svg>
             </div>
-            <h3>取引先にAI活用を提案したい</h3>
-            <p>顧客からAIや業務改善の相談を受けるが、応えられる手段がない。提案できる形にして、関係を深めたい。</p>
+            <h3>取引先の相談に応えたい</h3>
+            <p>顧客からAI活用・業務改善・売上づくり・人の採用や育成の相談を受けるが、応えられる手段がない。提案できる形にして、関係を深めたい。</p>
           </article>
           <article class="card reveal">
             <div class="ico" aria-hidden="true">
@@ -798,27 +866,30 @@
           <p class="eyebrow reveal">What we do</p>
           <h2 class="sec-title reveal">企業の「困った」を、使える仕組みに</h2>
           <p class="sec-lead reveal">
-            顧客の業務を聞き、課題を整理し、その企業に合ったシステムを提供する。導入後も、現場で使える状態になるまで支援する。それが、TRUSTEP GROWで展開するFDE支援です。
+            顧客の業務を聞き、課題を整理し、その企業に合った手を打つ。システムをつくるだけでなく、売り先を増やす、新しい事業を立ち上げる、人を育てる、人を採る——現場で成果が出る状態になるまで支援する。それが、TRUSTEP GROWで展開するFDE支援です。
           </p>
         </div>
 
         <div class="cards cols-3">
           <article class="card reveal">
-            <h3>支援する業務の例</h3>
+            <h3>支援する領域</h3>
             <p>
-              顧客・案件管理／見積書・請求書・報告書の作成／データの集計・可視化／問い合わせ対応／売上や原価の管理。日々の業務にある課題を見つけ、AIとシステムで改善につなげます。
+              <strong>業務改善</strong>：顧客・案件管理／見積書・請求書・報告書／データの集計・可視化／売上や原価の管理。<br />
+              <strong>販路開拓</strong>：集客導線づくりと商談の進め方。<br />
+              <strong>新規事業の立ち上げ</strong>：何から始めるかの整理と形にする工程。<br />
+              <strong>人材育成・人材採用</strong>：担当者の育成と、採用まわりの整え方。
             </p>
           </article>
           <article class="card reveal">
             <h3>加盟者が担うこと</h3>
             <p>
-              顧客との関係づくり、課題のヒアリング、提案・契約、システム提供の進行、操作説明や継続支援。顧客の業務を理解し、何を改善すると役立つかを一緒に考えます。
+              顧客との関係づくり、課題のヒアリング、提案・契約、支援の進行、操作説明や継続支援。顧客の事業を理解し、業務・販路・人のどこに手を打つと役立つかを一緒に考えます。
             </p>
           </article>
           <article class="card reveal">
             <h3>AIと本部が支えること</h3>
             <p>
-              システム構築にはTRUSTEP AI、商談には営業コパイロットを活用。本部は資料・ノウハウ・管理基盤を提供し、初回商談や初案件、立ち上げ期の改善を支援します。
+              システム構築にはTRUSTEP AI、商談には営業コパイロットを活用。販路開拓・新規事業・人材育成・人材採用の領域では、本部が中小企業支援で積み上げた進め方と資料をそのまま使えます。初回商談や初案件、立ち上げ期の改善も本部が支援します。
             </p>
           </article>
         </div>
@@ -868,18 +939,25 @@
               <span class="ttl">顧客・案件管理システム</span>
               <span class="tag">画面イメージ</span>
             </div>
-            <div class="mockup-body">
-              <div class="mock-line w85 accent"></div>
-              <div class="mock-line w70"></div>
-              <div class="mock-line w50"></div>
-              <div class="mock-row">
-                <div class="mock-tile"><div class="lbl">稼働案件</div><div class="val">—</div></div>
-                <div class="mock-tile"><div class="lbl">商談中</div><div class="val">—</div></div>
-                <div class="mock-tile"><div class="lbl">次回対応</div><div class="val">—</div></div>
+            <div class="mk">
+              <div class="mk-head">
+                <span class="mk-h">案件ダッシュボード</span>
+                <span class="mk-pill">今月</span>
+              </div>
+              <div class="mk-kpi">
+                <div><p class="l">稼働案件</p><p class="v">12<em>件</em></p></div>
+                <div><p class="l">商談中</p><p class="v">5<em>件</em></p></div>
+                <div><p class="l">今週の対応</p><p class="v">3<em>件</em></p></div>
+              </div>
+              <div class="mk-table">
+                <div class="mk-row"><span>顧客</span><span>次にやること</span><span>期限</span></div>
+                <div class="mk-row"><span class="nm">A建設</span><span class="st">見積書の提出</span><span class="mk-tag b">明日</span></div>
+                <div class="mk-row"><span class="nm">B運輸</span><span class="st">操作説明の訪問</span><span class="mk-tag a">今週</span></div>
+                <div class="mk-row"><span class="nm">C商事</span><span class="st">初回ヒアリング</span><span class="mk-tag c">来週</span></div>
               </div>
             </div>
             <p class="mock-caption">
-              掲載しているのは画面の構成を示すイメージです。実際の画面と数値は、無料相談時にデモでご覧いただけます。
+              画面の構成を示すイメージです。社名と数値はサンプルで、実在の顧客や実績ではありません。実際の画面は無料相談時にデモでご覧いただけます。
             </p>
           </div>
         </div>
@@ -912,12 +990,37 @@
             </p>
             <div class="mockup">
               <div class="mockup-bar"><span class="ttl">営業コパイロット</span><span class="tag">画面イメージ</span></div>
-              <div class="mockup-body">
-                <div class="mock-line w70 accent"></div>
-                <div class="mock-line w85"></div>
-                <div class="mock-line w50"></div>
+              <div class="mk">
+                <div class="mk-head">
+                  <span class="mk-h">商談メモ</span>
+                  <span class="mk-pill">記録中 12:48</span>
+                </div>
+                <div class="mk-chat">
+                  <p class="mk-b them">請求書の作成に、毎月3日くらいかかっていて…</p>
+                  <p class="mk-b me">その3日は、どなたが対応されていますか？</p>
+                  <p class="mk-b them">経理の担当が一人で。休むと止まります</p>
+                </div>
+                <div class="mk-sug">
+                  <span class="lbl">次に聞くとよいこと</span>
+                  <ul>
+                    <li>月あたりの請求は何件ほどですか</li>
+                    <li>ご判断されるのはどなたですか</li>
+                    <li>いつ頃までに形にしたいですか</li>
+                  </ul>
+                </div>
+                <div class="mk-chips">
+                  <span class="mk-chip ok">課題 ✓</span>
+                  <span class="mk-chip ok">現場の状況 ✓</span>
+                  <span class="mk-chip">予算</span>
+                  <span class="mk-chip">決裁者</span>
+                  <span class="mk-chip">導入時期</span>
+                </div>
+                <div class="mk-bar">
+                  <div class="t"><span>聞く 64%</span><span>話す 36%</span></div>
+                  <div class="track"><div class="fill" style="width:64%"></div></div>
+                </div>
               </div>
-              <p class="mock-caption">画面の構成を示すイメージです。実際の動作は無料相談でご覧いただけます。</p>
+              <p class="mock-caption">画面の構成を示すイメージです。会話と数値はサンプルで、実際の商談記録ではありません。実際の動作は無料相談でご覧いただけます。</p>
             </div>
           </article>
 
@@ -932,12 +1035,28 @@
             </p>
             <div class="mockup">
               <div class="mockup-bar"><span class="ttl">TRUSTEP AI</span><span class="tag">画面イメージ</span></div>
-              <div class="mockup-body">
-                <div class="mock-line w85 accent"></div>
-                <div class="mock-line w50"></div>
-                <div class="mock-line w70"></div>
+              <div class="mk">
+                <div class="mk-head">
+                  <span class="mk-h">案件：請求業務の自動化</span>
+                  <span class="mk-pill">構築中</span>
+                </div>
+                <div class="mk-steps">
+                  <span class="on">要望整理</span><span class="on">設計</span><span class="on">構築</span><span>検査</span><span>納品</span>
+                </div>
+                <div class="mk-table">
+                  <div class="mk-row"><span>つくる画面</span><span>いまの状態</span><span></span></div>
+                  <div class="mk-row"><span class="nm">請求書の一覧</span><span class="st">できあがり</span><span class="mk-tag a">確認済</span></div>
+                  <div class="mk-row"><span class="nm">請求書の発行</span><span class="st">組み立て中</span><span class="mk-tag b">作業中</span></div>
+                  <div class="mk-row"><span class="nm">入金の消し込み</span><span class="st">これから</span><span class="mk-tag c">待ち</span></div>
+                </div>
+                <div class="mk-chips">
+                  <span class="mk-chip ok">操作 ✓</span>
+                  <span class="mk-chip ok">権限 ✓</span>
+                  <span class="mk-chip">保存</span>
+                  <span class="mk-chip">出力</span>
+                </div>
               </div>
-              <p class="mock-caption">画面の構成を示すイメージです。実際の動作は無料相談でご覧いただけます。</p>
+              <p class="mock-caption">画面の構成と進め方を示すイメージです。案件名と状態はサンプルです。実際の動作は無料相談でご覧いただけます。</p>
             </div>
           </article>
         </div>
@@ -971,7 +1090,7 @@
           </article>
           <article class="model-card reveal">
             <h3>中小企業・新規事業を検討する企業へ</h3>
-            <p>既存の営業力や顧客基盤を活かし、AI活用・業務改善支援を新しい事業に。担当者の育成と役割分担を進め、対応できる顧客数の拡大を目指せます。</p>
+            <p>既存の営業力や顧客基盤を活かし、業務改善・販路開拓・新規事業・人材の支援を新しい事業に。担当者の育成と役割分担を進め、対応できる顧客数の拡大を目指せます。</p>
           </article>
         </div>
 
@@ -1131,7 +1250,7 @@
           <p class="eyebrow reveal">Head office</p>
           <h2 class="sec-title reveal">本部について</h2>
           <p class="sec-lead reveal">
-            TRUSTEP GROWは、TRUSTEP JAPAN株式会社が本部として運営します。中小企業の経営改善・営業支援・AI活用の現場で積み上げた進め方を、加盟店と共有します。
+            TRUSTEP GROWは、TRUSTEP JAPAN株式会社が本部として運営します。中小企業の経営改善・営業支援・AI活用・人材育成の現場で積み上げた進め方を、加盟店と共有します。
           </p>
         </div>
 
@@ -1151,7 +1270,7 @@
               大手総合商社で営業職として12年間勤務し、史上初となる「6年連続7回」の年間優秀社員賞を受賞。「知らないで損をしている経営者が多くいる」という想いからコンサルティング業へ転身し、2020年3月に独立・創業しました。
             </p>
             <p>
-              現在は業種業態を問わず中小企業の経営改善・業務革新を現場で遂行しています。TRUSTEP GROWでは、この営業と経営支援の進め方を、加盟店が自分の事業として使える形に整えてお渡しします。
+              現在は業種業態を問わず中小企業の経営改善・業務革新を現場で遂行しています。TRUSTEP GROWでは、この営業・経営支援・人材育成の進め方を、加盟店が自分の事業として使える形に整えてお渡しします。
             </p>
 
             <div class="hq-facts">
@@ -1347,7 +1466,7 @@
     </div>
 
     <!-- ===================== AIアシスタント ===================== -->
-    <script src="/assets/js/grow-assistant.js?v=20261105" defer></script>
+    <script src="/assets/js/grow-assistant.js?v=20261105b" defer></script>
 
     <!-- ===================== 構造化データ ===================== -->
     <script type="application/ld+json">
