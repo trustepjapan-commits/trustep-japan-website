@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+   TRUSTEP GROW ／ 事前予約 受付台帳（先着5社）
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ----------------------------------------------------------------------------
+   使い方 : このファイルをダブルクリックしてブラウザで開くだけです。
+            入力した内容は、開いたブラウザの中に自動保存されます（送信しません）。
+   注意   : 保存先はこの端末のブラウザの中だけです。別の端末や別のブラウザでは
+            見えません。ブラウザの履歴・サイトデータを消すと一緒に消えます。
+            大事な控えは「CSVで書き出す」で保存してください。
+   段階   : 企画書 24 / LEAD OPERATIONS の管理段階に合わせています。
+  ============================================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>TRUSTEP GROW 事前予約 受付台帳（先着5社）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#071a35; --navy-mid:#0b2d5c; --blue:#0757c9; --turquoise:#00a99d;
+    --turquoise-dark:#008b81; --ink:#16202e; --muted:#5a6b7d;
+    --bg:#f4f7fb; --line:rgba(7,26,53,.14); --warn:#d93c3c; --amber:#c47f12;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; padding:0 0 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(1180px,calc(100% - 32px));margin-inline:auto;}
+
+  header.top{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-mid) 100%);color:#fff;padding:22px 0;margin-bottom:22px;}
+  header.top .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;}
+  header.top h1{font-size:clamp(18px,2.4vw,23px);font-weight:900;line-height:1.4;}
+  header.top .sub{font-size:12.5px;color:#a9cdf5;margin-top:3px;}
+
+  .slots{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(25,199,186,.4);border-radius:12px;padding:10px 18px;}
+  .slots .n{font-size:34px;font-weight:900;line-height:1;color:#19c7ba;font-variant-numeric:tabular-nums;}
+  .slots .l{font-size:11.5px;color:#cfe1f6;line-height:1.5;}
+  .slots.full{border-color:rgba(217,60,60,.6);background:rgba(217,60,60,.18);}
+  .slots.full .n{color:#ff9b9b;}
+
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+  button{font-family:inherit;cursor:pointer;border:0;border-radius:9px;font-weight:700;font-size:13.5px;padding:10px 18px;transition:.2s;}
+  .btn-main{background:var(--turquoise);color:#fff;}
+  .btn-main:hover{background:var(--turquoise-dark);}
+  .btn-sub{background:#fff;color:var(--navy);border:1.5px solid var(--line);}
+  .btn-sub:hover{border-color:var(--turquoise);color:var(--turquoise-dark);}
+  .btn-del{background:transparent;color:var(--warn);padding:4px 8px;font-size:12px;}
+  .btn-del:hover{background:rgba(217,60,60,.1);}
+  .spacer{flex:1;}
+
+  .notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.85;color:var(--muted);margin-bottom:16px;}
+  .notice b{color:var(--navy);}
+  .notice.danger{border-left-color:var(--warn);background:#fff6f6;}
+
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto;box-shadow:0 2px 10px rgba(7,26,53,.06);}
+  table{width:100%;border-collapse:collapse;min-width:1160px;}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;font-size:13px;}
+  th{background:#eef4fb;color:var(--navy);font-weight:700;font-size:12px;white-space:nowrap;position:sticky;top:0;z-index:2;}
+  tr:last-child td{border-bottom:0;}
+  tr.joined{background:rgba(0,169,157,.07);}
+  tr.dropped{background:#f7f8fa;color:var(--muted);}
+  tr.overdue td.next{background:rgba(217,60,60,.1);}
+
+  td .no{font-weight:900;color:var(--navy);font-size:15px;font-variant-numeric:tabular-nums;}
+  input,select,textarea{
+    width:100%;font-family:inherit;font-size:13px;color:var(--ink);
+    border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;
+  }
+  input:hover,select:hover,textarea:hover{background:#f6f8fb;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--turquoise);background:#fff;box-shadow:0 0 0 2px rgba(0,169,157,.14);}
+  textarea{resize:vertical;min-height:34px;line-height:1.6;}
+  select{cursor:pointer;}
+  .w-date{width:128px;} .w-stage{width:152px;} .w-valid{width:96px;}
+  /* 段階・有効相談のプルダウンが切れないように幅を確保する */
+  tbody td:nth-child(2),tbody td:nth-child(9){min-width:128px;}
+  tbody td:nth-child(7){min-width:152px;}
+  tbody td:nth-child(8){min-width:96px;}
+
+  .tag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:99px;padding:2px 9px;white-space:nowrap;}
+  .tag.joined{background:rgba(0,169,157,.16);color:var(--turquoise-dark);}
+  .tag.active{background:rgba(7,87,201,.12);color:var(--blue);}
+  .tag.dropped{background:rgba(7,26,53,.08);color:var(--muted);}
+
+  .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+  @media(max-width:780px){.counts{grid-template-columns:repeat(2,1fr);}}
+  .count{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;}
+  .count .l{font-size:11.5px;color:var(--muted);font-weight:700;}
+  .count .v{font-size:24px;font-weight:900;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums;}
+  .count .v em{font-size:13px;font-style:normal;font-weight:700;margin-left:2px;}
+
+  .foot{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.9;}
+  .saved{font-size:12px;color:var(--turquoise-dark);font-weight:700;}
+
+  @media print{
+    body{background:#fff;}
+    .bar,.btn-del,.notice{display:none;}
+    .tablewrap{border:0;box-shadow:none;}
+    input,select,textarea{border:0;background:transparent;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>TRUSTEP GROW ／ 事前予約 受付台帳</h1>
+      <p class="sub">先着5社 ─ 加盟が5社に達した時点で、LPと名刺の表記を受付終了に切り替えます</p>
+    </div>
+    <div class="slots" id="slotBox">
+      <span class="n" id="slotLeft">5</span>
+      <span class="l">残り枠<br />（5社 − 加盟済み）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="counts">
+    <div class="count"><p class="l">受付した問い合わせ</p><p class="v" id="cTotal">0<em>件</em></p></div>
+    <div class="count"><p class="l">有効相談</p><p class="v" id="cValid">0<em>件</em></p></div>
+    <div class="count"><p class="l">進行中（相談予約〜検討中）</p><p class="v" id="cActive">0<em>件</em></p></div>
+    <div class="count"><p class="l">加盟</p><p class="v" id="cJoined">0<em>件</em></p></div>
+  </div>
+
+  <div class="notice" id="warnBox" hidden></div>
+
+  <div class="bar">
+    <button class="btn-main" id="addBtn">＋ 予約を1件追加</button>
+    <button class="btn-sub" id="exportBtn">CSVで書き出す</button>
+    <button class="btn-sub" id="importBtn">CSVから読み込む</button>
+    <input type="file" id="fileInput" accept=".csv,text/csv" hidden />
+    <button class="btn-sub" id="printBtn">印刷する</button>
+    <span class="spacer"></span>
+    <span class="saved" id="savedAt"></span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:42px;">#</th>
+          <th class="w-date">受付日</th>
+          <th style="min-width:130px;">会社名・屋号</th>
+          <th style="min-width:100px;">お名前</th>
+          <th style="min-width:160px;">連絡先</th>
+          <th style="min-width:120px;">現在の事業</th>
+          <th class="w-stage">段階</th>
+          <th class="w-valid">有効相談</th>
+          <th class="w-date">次回対応日</th>
+          <th style="min-width:180px;">メモ（判定の理由・経緯）</th>
+          <th style="width:46px;"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="notice" style="margin-top:16px;border-left-color:var(--turquoise);">
+    <b>段階の意味</b>（企画書の管理段階に合わせています）<br />
+    新規問い合わせ → 連絡済み → 相談予約 → 相談実施 → 条件説明 → 検討中 → <b>加盟</b>／対象外・見送り<br />
+    <b>有効相談</b>とは、加盟検討を目的としていて、連絡がつき、対象者や事業目的が合う問い合わせです。営業売込み・迷惑送信・顧客からの開発依頼は「対象外」にしてください。判定の理由をメモに残すと、広告と記事の改善に使えます。
+  </div>
+
+  <p class="foot">
+    入力内容は<b>この端末のブラウザの中だけ</b>に自動保存されます。外部には送信していません。<br />
+    別の端末と共有したいとき、またはブラウザのデータを消す前には、「CSVで書き出す」で控えを保存してください。<br />
+    フォームからの問い合わせは <code>contact-log.csv</code>（サーバー上・外部からは閲覧できません）にも記録されています。
+  </p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'trustep-grow-reservations-v1';
+  var LIMIT = 5;
+  var STAGES = ['新規問い合わせ','連絡済み','相談予約','相談実施','条件説明','検討中','加盟','対象外・見送り'];
+  var ACTIVE = ['相談予約','相談実施','条件説明','検討中'];
+  var COLS = ['date','company','name','contact','business','stage','valid','next','memo'];
+  var HEAD = ['受付日','会社名・屋号','お名前','連絡先','現在の事業','段階','有効相談','次回対応日','メモ'];
+
+  var tbody = document.getElementById('tbody');
+  var rows = load();
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var a = JSON.parse(raw); if (Array.isArray(a)) return a; }
+    } catch(e){}
+    return [];
+  }
+  function save(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify(rows));
+      var d = new Date();
+      document.getElementById('savedAt').textContent =
+        '保存しました（' + d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0') + '）';
+    } catch(e){
+      document.getElementById('savedAt').textContent = '※ この端末に保存できませんでした。CSVで控えを取ってください。';
+    }
+  }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function esc(s){ return String(s==null?'':s); }
+
+  function render(){
+    tbody.innerHTML = '';
+    rows.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      if (r.stage === '加盟') tr.className = 'joined';
+      else if (r.stage === '対象外・見送り') tr.className = 'dropped';
+      if (r.next && r.next < today() && r.stage !== '加盟' && r.stage !== '対象外・見送り') {
+        tr.className += ' overdue';
+      }
+
+      tr.appendChild(cell('<span class="no">' + (i+1) + '</span>'));
+      tr.appendChild(inputCell(i,'date','date'));
+      tr.appendChild(inputCell(i,'company','text','株式会社○○'));
+      tr.appendChild(inputCell(i,'name','text','山田 太郎'));
+      tr.appendChild(inputCell(i,'contact','text','メール／電話'));
+      tr.appendChild(inputCell(i,'business','text','例）保険代理店'));
+      tr.appendChild(selectCell(i,'stage',STAGES));
+      tr.appendChild(selectCell(i,'valid',['','有効','対象外','判定前']));
+      var nx = inputCell(i,'next','date'); nx.className = 'next'; tr.appendChild(nx);
+      tr.appendChild(textareaCell(i,'memo'));
+
+      var td = document.createElement('td');
+      var del = document.createElement('button');
+      del.className = 'btn-del'; del.textContent = '削除'; del.title = 'この行を削除';
+      del.addEventListener('click', function(){
+        if (!confirm((i+1) + '行目を削除します。よろしいですか？')) return;
+        rows.splice(i,1); save(); render();
+      });
+      td.appendChild(del); tr.appendChild(td);
+
+      tbody.appendChild(tr);
+    });
+    if (!rows.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 11;
+      td.style.cssText = 'text-align:center;color:#5a6b7d;padding:34px 10px;font-size:13.5px;';
+      td.textContent = 'まだ1件もありません。「＋ 予約を1件追加」を押して記録を始めてください。';
+      tr.appendChild(td); tbody.appendChild(tr);
+    }
+    recount();
+  }
+
+  function cell(html){ var td = document.createElement('td'); td.innerHTML = html; return td; }
+
+  function inputCell(i, key, type, ph){
+    var td = document.createElement('td');
+    var el = document.createElement('input');
+    el.type = type; el.value = esc(rows[i][key]); if (ph) el.placeholder = ph;
+    if (type === 'date') el.className = 'w-date';
+    el.addEventListener('input', function(){ rows[i][key] = el.value; save(); });
+    el.addEventListener('change', function(){ rows[i][key] = el.value; save(); render(); });
+    td.appendChild(el); return td;
+  }
+
+  function selectCell(i, key, opts){
+    var td = document.createElement('td');
+    var el = document.createElement('select');
+    opts.forEach(function(o){
+      var op = document.createElement('option');
+      op.value = o; op.textContent = o === '' ? '—' : o;
+      if (esc(rows[i][key]) === o) op.selected = true;
+      el.appendChild(op);
+    });
+    el.addEventListener('change', function(){ rows[i][key] = el.value; save(); render(); });
+    td.appendChild(el); return td;
+  }
+
+  function textareaCell(i, key){
+    var td = document.createElement('td');
+    var el = document.createElement('textarea');
+    el.rows = 1; el.value = esc(rows[i][key]);
+    el.addEventListener('input', function(){ rows[i][key] = el.value; save(); });
+    td.appendChild(el); return td;
+  }
+
+  function recount(){
+    var total = rows.length;
+    var joined = rows.filter(function(r){ return r.stage === '加盟'; }).length;
+    var active = rows.filter(function(r){ return ACTIVE.indexOf(r.stage) !== -1; }).length;
+    var valid  = rows.filter(function(r){ return r.valid === '有効'; }).length;
+    var left = Math.max(0, LIMIT - joined);
+
+    document.getElementById('cTotal').innerHTML = total + '<em>件</em>';
+    document.getElementById('cValid').innerHTML = valid + '<em>件</em>';
+    document.getElementById('cActive').innerHTML = active + '<em>件</em>';
+    document.getElementById('cJoined').innerHTML = joined + '<em>件</em>';
+    document.getElementById('slotLeft').textContent = left;
+    document.getElementById('slotBox').className = 'slots' + (left === 0 ? ' full' : '');
+
+    var w = document.getElementById('warnBox');
+    var overdue = rows.filter(function(r){
+      return r.next && r.next < today() && r.stage !== '加盟' && r.stage !== '対象外・見送り';
+    }).length;
+
+    var msg = '';
+    if (left === 0) {
+      msg += '<b>枠が埋まりました。</b>加盟が5社に達しています。LPと名刺の表記を「受付終了」に切り替えてください。'
+           + 'あわせて、本募集の開始時期をご案内できる状態にしてください。<br />';
+    } else if (joined + active >= LIMIT) {
+      msg += '<b>残り枠 ' + left + '社に対して、進行中が' + active + '件あります。</b>'
+           + 'すべて加盟に至ると枠を超えます。どの案件を優先するかを先に決めておいてください。<br />';
+    }
+    if (overdue) {
+      msg += '<b>次回対応日を過ぎている案件が ' + overdue + '件</b>あります（赤い欄）。先に連絡してください。';
+    }
+    w.innerHTML = msg;
+    w.hidden = !msg;
+    w.className = 'notice' + (left === 0 ? ' danger' : '');
+  }
+
+  document.getElementById('addBtn').addEventListener('click', function(){
+    rows.push({ date: today(), company:'', name:'', contact:'', business:'',
+                stage:'新規問い合わせ', valid:'判定前', next:'', memo:'' });
+    save(); render();
+    var els = tbody.querySelectorAll('tr:last-child input');
+    if (els[1]) els[1].focus();
+  });
+
+  /* ---- CSV ---- */
+  function csvCell(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }
+
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    var lines = [HEAD.map(csvCell).join(',')];
+    rows.forEach(function(r){ lines.push(COLS.map(function(c){ return csvCell(r[c]); }).join(',')); });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'TRUSTEP_GROW_事前予約台帳_' + today() + '.csv';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  document.getElementById('importBtn').addEventListener('click', function(){
+    document.getElementById('fileInput').click();
+  });
+
+  document.getElementById('fileInput').addEventListener('change', function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var parsed = parseCsv(String(rd.result).replace(/^﻿/,''));
+        if (parsed.length < 2) { alert('読み込める行がありませんでした。'); return; }
+        var body = parsed.slice(1).filter(function(a){ return a.join('').trim() !== ''; });
+        if (!confirm('いま表示している ' + rows.length + ' 件を、読み込んだ ' + body.length + ' 件で置き換えます。よろしいですか？')) return;
+        rows = body.map(function(a){
+          var o = {}; COLS.forEach(function(c,i){ o[c] = a[i] || ''; });
+          if (STAGES.indexOf(o.stage) === -1) o.stage = '新規問い合わせ';
+          return o;
+        });
+        save(); render();
+      } catch(e){ alert('読み込めませんでした。書き出したCSVをそのままお使いください。'); }
+      ev.target.value = '';
+    };
+    rd.readAsText(f, 'utf-8');
+  });
+
+  function parseCsv(text){
+    var out=[], row=[], cur='', q=false;
+    for (var i=0;i<text.length;i++){
+      var ch=text[i];
+      if (q){
+        if (ch === '"'){ if (text[i+1] === '"'){ cur+='"'; i++; } else q=false; }
+        else cur+=ch;
+      } else {
+        if (ch === '"') q=true;
+        else if (ch === ','){ row.push(cur); cur=''; }
+        else if (ch === '\n'){ row.push(cur); out.push(row); row=[]; cur=''; }
+        else if (ch !== '\r') cur+=ch;
+      }
+    }
+    if (cur !== '' || row.length){ row.push(cur); out.push(row); }
+    return out;
+  }
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
