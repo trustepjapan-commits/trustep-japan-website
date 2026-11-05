@@ -437,30 +437,6 @@
         vertical-align: 2px;
       }
       .benefit.hl { border-color: rgba(0,169,157,.45); background: linear-gradient(180deg, rgba(0,169,157,.07), #fff); }
-      .benefit .val {
-        margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
-        font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: .01em;
-      }
-      .benefit .val b { color: var(--blue); font-size: 16px; font-weight: 900; margin-left: 4px; font-variant-numeric: tabular-nums; }
-      .benefit .val.none b { color: var(--text-muted); font-size: 13px; }
-
-      /* 総額の帯 */
-      .total-band {
-        margin-top: 24px; border-radius: 16px; overflow: hidden;
-        background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid, #0b2d5c) 100%);
-        color: #fff; padding: clamp(24px, 4vw, 36px); text-align: center;
-        box-shadow: var(--shadow);
-      }
-      .total-band .l { font-size: clamp(14px, 2vw, 16px); font-weight: 700; color: #cfe1f6; }
-      .total-band .v {
-        font-size: clamp(34px, 7vw, 62px); font-weight: 900; line-height: 1.15; margin: 8px 0 4px;
-        letter-spacing: -.01em; font-variant-numeric: tabular-nums;
-      }
-      .total-band .v em { font-style: normal; font-size: .52em; margin-left: 2px; }
-      .total-band .v .yen { color: var(--turquoise-light); }
-      .total-band .arrow { font-size: clamp(15px, 2.4vw, 20px); font-weight: 900; margin-top: 14px; line-height: 1.6; }
-      .total-band .arrow strong { color: var(--turquoise-light); font-size: 1.25em; }
-      .total-band .note { margin-top: 14px; font-size: 11.5px; color: rgba(255,255,255,.6); line-height: 1.8; }
 
       /* ---------- 流れ ---------- */
       .flow-list { margin-top: 40px; display: grid; gap: 14px; }
@@ -1297,7 +1273,6 @@
             <div>
               <h3><span class="now">先着5社</span>加盟金0円</h3>
               <p>事前予約の先着5社にご加盟いただく方は、加盟金が0円です。加盟金以外の費用・利用条件は、ご状況によって変わるため無料相談で個別にご案内します。</p>
-              <p class="val">自社で用意すると<b>300万円</b></p>
             </div>
           </article>
           <article class="benefit hl reveal">
@@ -1305,7 +1280,6 @@
             <div>
               <h3><span class="now">先着5社</span>加盟後6ヶ月間の本部伴走</h3>
               <p>営業と案件の進捗・課題を本部と一緒に整理し、次の行動につなげます。立ち上げ期の判断を一人で抱えずに済みます。</p>
-              <p class="val">自社で用意すると<b>60万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1313,7 +1287,6 @@
             <div>
               <h3>Meta広告運用支援システム</h3>
               <p>LPと広告を組み合わせ、見込み客の獲得から問い合わせ・商談へ。広告運用に伴う作業と判断を支えます。広告費などの負担条件は個別にご案内します。</p>
-              <p class="val">自社で用意すると<b>300万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1321,7 +1294,6 @@
             <div>
               <h3>営業コパイロット</h3>
               <p>商談中に次に聞くべきことを支援し、商談後は良かった点・改善点・次の行動を振り返ります。AIロールプレイで練習も重ねられます。</p>
-              <p class="val">自社で用意すると<b>300万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1329,7 +1301,6 @@
             <div>
               <h3>顧客・案件管理システム</h3>
               <p>顧客情報、商談・案件の進捗、対応履歴、次のアクション、売上の予実までを一元管理。一人での対応漏れ防止にも、担当者別の管理にも使えます。</p>
-              <p class="val">自社で用意すると<b>100万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1337,7 +1308,6 @@
             <div>
               <h3>初回商談への本部同席</h3>
               <p>ヒアリングや提案を本部が支援します。資料で学ぶのではなく、実際の商談を通じて進め方を身につけられます。</p>
-              <p class="val">自社で用意すると<b>30万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1345,7 +1315,6 @@
             <div>
               <h3>初案件の納品まで本部が伴走</h3>
               <p>受注後の要望整理からシステム提供・納品まで、本部の支援を受けながら進めます。失敗できない1件目を一人で抱えません。</p>
-              <p class="val">自社で用意すると<b>90万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1353,7 +1322,6 @@
             <div>
               <h3>提案資料・契約書のひな形一式</h3>
               <p>提案資料と顧客向け契約書のひな形を提供。案件ごとの支援範囲や条件を整理して使えるため、書類をゼロから作る必要がありません。</p>
-              <p class="val">自社で用意すると<b>30万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1361,7 +1329,6 @@
             <div>
               <h3>自社LP・集客導線の構築</h3>
               <p>TRUSTEP AIを使い、加盟後1ヶ月以内にLP制作から集客導線までを構築します。※1ヶ月以内は仕組みの構築期間で、売上が発生する時期を保証するものではありません。</p>
-              <p class="val">自社で用意すると<b>50万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1369,7 +1336,6 @@
             <div>
               <h3>AIチャット相談</h3>
               <p>営業やシステム活用など、日々の疑問をAIに相談できます。本部の確認が必要な事項は、所定の窓口につなぎます。</p>
-              <p class="val">自社で用意すると<b>12万円</b></p>
             </div>
           </article>
           <article class="benefit reveal">
@@ -1377,7 +1343,6 @@
             <div>
               <h3>本部の導入事例を提案に使える</h3>
               <p>公開の許可が取れている本部の導入事例を、利用ルールに沿って提案に使えます。自身の実績が少ない段階から、提供内容を具体的に伝えられます。</p>
-              <p class="val none">金額ではなく、<b>信用として効きます</b></p>
             </div>
           </article>
 
@@ -1386,17 +1351,10 @@
             <div>
               <h3><span class="now">先着5社</span>システム利用料が6ヶ月間無料</h3>
               <p>顧客・案件管理システムの月額利用料が、加盟後6ヶ月間かかりません。本部伴走と同じ期間なので、最初の半年は支援もシステムも費用ゼロで始められます。</p>
-              <p class="val">自社で用意すると<b>18万円</b></p>
             </div>
           </article>
         </div>
 
-        <div class="total-band reveal">
-          <p class="l">自社で同じものを用意すると</p>
-          <p class="v">総額 約<span class="yen">1,290</span><em>万円</em></p>
-          <p class="arrow">事前予約の先着5社は、これが <strong>0円</strong></p>
-          <p class="note">金額は当社が開発・提供する場合の目安であり、過去の販売価格ではありません。実際の費用は内容・規模により変わります。</p>
-        </div>
 
         <div class="narrow" style="width:100%;">
           <p class="disclaimer reveal">
@@ -1665,7 +1623,7 @@
     </div>
 
     <!-- ===================== AIアシスタント ===================== -->
-    <script src="/assets/js/grow-assistant.js?v=20261105g" defer></script>
+    <script src="/assets/js/grow-assistant.js?v=20261105h" defer></script>
 
     <!-- ===================== 構造化データ ===================== -->
     <script type="application/ld+json">
