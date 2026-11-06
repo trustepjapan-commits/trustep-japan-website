@@ -559,6 +559,16 @@
       .final .offers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
       .final .btn-note { color: rgba(255,255,255,.66); }
       .crumb { background: var(--bg-soft); border-bottom: 1px solid var(--line); font-size: 12.5px; }
+      .more-links { display: grid; gap: 10px; margin-top: 22px; }
+      .more-links a {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px;
+      }
+      .more-links a span { display: block; font-size: 13px; color: var(--text-muted); line-height: 1.85; }
+      .more-links a b { display: block; font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.6; margin-bottom: 3px; }
+      .more-links a::after { content: '→'; color: var(--turquoise); font-weight: 900; flex: none; font-size: 17px; }
+      .more-links a:hover { border-color: var(--turquoise); }
+      .more-links a:hover b { color: var(--turquoise-dark); }
       .crumb ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 0; color: var(--text-muted); }
       .crumb li + li::before { content: "›"; margin-right: 6px; color: rgba(7,26,53,.32); }
       .crumb a { color: var(--blue); text-decoration: none; }
@@ -1666,6 +1676,15 @@
               <div class="ans">現在は事前予約を先着5社で受け付けており、この枠でご加盟いただく方は加盟金0円、加盟後6ヶ月間・手厚い本部コンサル付きです。5社に達した時点で受付を終了します。本募集の開始時期は未定で、決まり次第ご案内します。加盟金以外の費用・利用条件・期間終了後の支援は、個別相談でご案内します。</div>
             </details>
           </div>
+
+          <div class="more-links reveal">
+            <a href="/grow/faq/">
+              <span><b>加盟前のよくある質問 16 を読む</b>加盟金0円の理由、加盟金以外にかかる費用、案件が取れなかった場合、途中でやめられるか。</span>
+            </a>
+            <a href="/grow/blog/">
+              <span><b>加盟を検討する方向けの記事を読む</b>一人社長の新規事業の作り方など、判断の材料になる記事をまとめています。</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1799,6 +1818,8 @@
               TEL <a href="tel:0368695250">03-6869-5250</a>（平日 9:00-18:00）</p>
           </div>
           <nav class="f-links" aria-label="関連ページ">
+            <a href="/grow/faq/">加盟前のよくある質問</a>
+            <a href="/grow/blog/">加盟を検討する方向けの記事</a>
             <a href="/">TRUSTEP JAPAN 公式サイト</a>
             <a href="/about.html">会社概要</a>
             <a href="/fde-lp.html">現場伴走型 AI実装パートナー（FDE）</a>
