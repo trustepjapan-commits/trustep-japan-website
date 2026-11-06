@@ -1844,125 +1844,179 @@
 
     <!-- ===================== 構造化データ ===================== -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://trustep-japan.co.jp/#organization",
+      "name": "TRUSTEP JAPAN株式会社",
+      "url": "https://trustep-japan.co.jp/",
+      "logo": "https://trustep-japan.co.jp/assets/images/trustep-japan-logo.png",
+      "telephone": "+81-3-6869-5250",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "102-0074",
+        "addressRegion": "東京都",
+        "addressLocality": "千代田区",
+        "streetAddress": "九段南1-5-6 りそな九段ビル5F",
+        "addressCountry": "JP"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "飛田 昌邦"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trustep-japan.co.jp/#website",
+      "url": "https://trustep-japan.co.jp/",
+      "name": "TRUSTEP JAPAN",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://trustep-japan.co.jp/grow/#webpage",
+      "url": "https://trustep-japan.co.jp/grow/",
+      "name": "AIフランチャイズ加盟募集｜一人社長・中小企業の新規事業に｜TRUSTEP GROW",
+      "description": "エンジニアを採用せず、企業の業務改善・販路開拓・新規事業・人材を支援する事業にできるAIフランチャイズの加盟募集ページ。",
+      "inLanguage": "ja",
+      "datePublished": "2026-11-05",
+      "isPartOf": {
+        "@id": "https://trustep-japan.co.jp/#website"
+      },
+      "about": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "publisher": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "author": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "logo": "https://trustep-japan.co.jp/assets/images/trustep-japan-logo.png",
-          "telephone": "+81-3-6869-5250",
-          "address": {
-            "@type": "PostalAddress",
-            "postalCode": "102-0074",
-            "addressRegion": "東京都",
-            "addressLocality": "千代田区",
-            "streetAddress": "九段南1-5-6 りそな九段ビル5F",
-            "addressCountry": "JP"
-          },
-          "founder": { "@type": "Person", "name": "飛田 昌邦" }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://trustep-japan.co.jp/#website",
-          "url": "https://trustep-japan.co.jp/",
+          "@type": "ListItem",
+          "position": 1,
           "name": "TRUSTEP JAPAN",
-          "inLanguage": "ja",
-          "publisher": { "@id": "https://trustep-japan.co.jp/#organization" }
+          "item": "https://trustep-japan.co.jp/"
         },
         {
-          "@type": "WebPage",
-          "@id": "https://trustep-japan.co.jp/grow/#webpage",
-          "url": "https://trustep-japan.co.jp/grow/",
-          "name": "AIフランチャイズ加盟募集｜一人社長・中小企業の新規事業に｜TRUSTEP GROW",
-          "description": "エンジニアを採用せず、企業の業務改善・販路開拓・新規事業・人材を支援する事業にできるAIフランチャイズの加盟募集ページ。",
-          "inLanguage": "ja",
-          "datePublished": "2026-11-05",
-          "dateModified": "2026-11-05",
-          "isPartOf": { "@id": "https://trustep-japan.co.jp/#website" },
-          "about": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "publisher": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "author": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "reviewedBy": {
-            "@type": "Person",
-            "name": "飛田 昌邦",
-            "jobTitle": "代表取締役",
-            "worksFor": { "@id": "https://trustep-japan.co.jp/#organization" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス",
+          "item": "https://trustep-japan.co.jp/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TRUSTEP GROW",
+          "item": "https://trustep-japan.co.jp/grow/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "具体的に、どんな仕事をするのですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "企業の業務を聞き、課題を整理し、AIやシステムで改善する仕事です。たとえば、顧客や案件の管理、見積書・請求書・報告書の作成、日報や議事録づくり、データの集計と可視化といった毎月の手作業を減らします。つくって終わりではなく、導入後も現場で使える状態になるまで支援します。そこから販路開拓・新規事業の立ち上げ・人材育成・人材採用の支援へ広げることもできます。"
           }
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "TRUSTEP JAPAN", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "サービス", "item": "https://trustep-japan.co.jp/services.html" },
-            { "@type": "ListItem", "position": 3, "name": "TRUSTEP GROW", "item": "https://trustep-japan.co.jp/grow/" }
-          ]
+          "@type": "Question",
+          "name": "無料相談では、何がわかりますか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "次の5つがわかります。1. 事業の内容（どんな企業を相手に、何を提供し、どう対価をいただくのか）。2. 加盟の条件と費用（加盟金以外に必要な費用・利用条件・継続費用の考え方）。3. ご自身に向くかどうか（いまのご経験・顧客基盤・使える時間で成り立つか）。4. 始めてからの流れ（加盟後6ヶ月で本部が何をどこまで支援するか）。5. 事前予約の残り枠と、本募集との条件の違い。所要は約45分、オンラインで行います。その場で加盟契約をお願いすることはありません。"
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "具体的に、どんな仕事をするのですか",
-              "acceptedAnswer": { "@type": "Answer", "text": "企業の業務を聞き、課題を整理し、AIやシステムで改善する仕事です。たとえば、顧客や案件の管理、見積書・請求書・報告書の作成、日報や議事録づくり、データの集計と可視化といった毎月の手作業を減らします。つくって終わりではなく、導入後も現場で使える状態になるまで支援します。そこから販路開拓・新規事業の立ち上げ・人材育成・人材採用の支援へ広げることもできます。" }
-            },
-            {
-              "@type": "Question",
-              "name": "無料相談では、何がわかりますか",
-              "acceptedAnswer": { "@type": "Answer", "text": "次の5つがわかります。1. 事業の内容（どんな企業を相手に、何を提供し、どう対価をいただくのか）。2. 加盟の条件と費用（加盟金以外に必要な費用・利用条件・継続費用の考え方）。3. ご自身に向くかどうか（いまのご経験・顧客基盤・使える時間で成り立つか）。4. 始めてからの流れ（加盟後6ヶ月で本部が何をどこまで支援するか）。5. 事前予約の残り枠と、本募集との条件の違い。所要は約45分、オンラインで行います。その場で加盟契約をお願いすることはありません。" }
-            },
-            {
-              "@type": "Question",
-              "name": "TRUSTEP GROWとは、どんな事業ですか",
-              "acceptedAnswer": { "@type": "Answer", "text": "TRUSTEP GROWは、TRUSTEP JAPAN株式会社が本部として運営するAIフランチャイズ（FC）です。加盟された方は、企業の業務を聞き、課題を整理し、AIやシステムで改善する事業を行います。導入後も、現場で使える状態になるまで支援します。入口は顧客・案件管理、見積書や報告書の作成、データの集計といったAIによる業務効率化で、そこから販路開拓・新規事業の立ち上げ・人材育成・人材採用の支援へ広げられます。正式名称は「TRUSTEP GROW／新FDE支援フランチャイズ」、読み方は「トラステップ グロウ」です。" }
-            },
-            {
-              "@type": "Question",
-              "name": "誰向けのフランチャイズですか",
-              "acceptedAnswer": { "@type": "Answer", "text": "新しい収益の柱を探している一人社長・小規模事業者と、既存の営業力や顧客基盤を活かして新規事業を始めたい中小企業です。一人での加盟も、法人の新規事業としての加盟もできます。" }
-            },
-            {
-              "@type": "Question",
-              "name": "本部が支える範囲はどこまでですか",
-              "acceptedAnswer": { "@type": "Answer", "text": "集客の仕組みづくりから、商談、システムの提供、案件管理までです。営業コパイロットとTRUSTEP AIの2つのシステム、提案資料と契約書のひな形、顧客・案件管理の基盤を提供し、初回商談への同席と初案件の納品までの伴走を行います。" }
-            },
-            {
-              "@type": "Question",
-              "name": "AIやシステムの知識がなくても始められますか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "専門知識がない段階からでも、本部の仕組みと支援を活用して取り組めます。操作や顧客支援の進め方を学び、実践する必要があります。" }
-            },
-            {
-              "@type": "Question",
-              "name": "エンジニアの採用は必要ですか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "加盟者自身がエンジニアを採用することを前提としていません。システム構築にはTRUSTEP AIを活用します。" }
-            },
-            {
-              "@type": "Question",
-              "name": "一人でも加盟できますか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "はい。一人社長から中小企業まで対象としています。組織での新規事業展開にも対応します。" }
-            },
-            {
-              "@type": "Question",
-              "name": "1ヶ月以内に売上が発生しますか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "1ヶ月以内はLPや集客導線などの構築期間です。受注・売上が発生する時期を保証するものではありません。" }
-            },
-            {
-              "@type": "Question",
-              "name": "本部から案件を紹介してもらえますか？",
-              "acceptedAnswer": { "@type": "Answer", "text": "案件内容や対応分野、稼働状況に応じて紹介する場合があります。紹介件数や受注は保証していません。" }
-            },
-            {
-              "@type": "Question",
-              "name": "費用や本部コンサルの条件を知りたいです。",
-              "acceptedAnswer": { "@type": "Answer", "text": "現在は事前予約を先着5社で受け付けており、この枠でご加盟いただく方は加盟金0円、加盟後6ヶ月間・手厚い本部コンサル付きです。5社に達した時点で受付を終了します。本募集の開始時期は未定で、決まり次第ご案内します。加盟金以外の費用・利用条件・期間終了後の支援は、個別相談でご案内します。" }
-            }
-          ]
+          "@type": "Question",
+          "name": "TRUSTEP GROWとは、どんな事業ですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TRUSTEP GROWは、TRUSTEP JAPAN株式会社が本部として運営するAIフランチャイズ（FC）です。加盟された方は、企業の業務を聞き、課題を整理し、AIやシステムで改善する事業を行います。導入後も、現場で使える状態になるまで支援します。入口は顧客・案件管理、見積書や報告書の作成、データの集計といったAIによる業務効率化で、そこから販路開拓・新規事業の立ち上げ・人材育成・人材採用の支援へ広げられます。正式名称は「TRUSTEP GROW／新FDE支援フランチャイズ」、読み方は「トラステップ グロウ」です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "誰向けのフランチャイズですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新しい収益の柱を探している一人社長・小規模事業者と、既存の営業力や顧客基盤を活かして新規事業を始めたい中小企業です。一人での加盟も、法人の新規事業としての加盟もできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本部が支える範囲はどこまでですか",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "集客の仕組みづくりから、商談、システムの提供、案件管理までです。営業コパイロットとTRUSTEP AIの2つのシステム、提案資料と契約書のひな形、顧客・案件管理の基盤を提供し、初回商談への同席と初案件の納品までの伴走を行います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AIやシステムの知識がなくても始められますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "専門知識がない段階からでも、本部の仕組みと支援を活用して取り組めます。操作や顧客支援の進め方を学び、実践する必要があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "エンジニアの採用は必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加盟者自身がエンジニアを採用することを前提としていません。システム構築にはTRUSTEP AIを活用します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一人でも加盟できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。一人社長から中小企業まで対象としています。組織での新規事業展開にも対応します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1ヶ月以内に売上が発生しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1ヶ月以内はLPや集客導線などの構築期間です。受注・売上が発生する時期を保証するものではありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本部から案件を紹介してもらえますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "案件内容や対応分野、稼働状況に応じて紹介する場合があります。紹介件数や受注は保証していません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "費用や本部コンサルの条件を知りたいです。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現在は事前予約を先着5社で受け付けており、この枠でご加盟いただく方は加盟金0円、加盟後6ヶ月間・手厚い本部コンサル付きです。5社に達した時点で受付を終了します。本募集の開始時期は未定で、決まり次第ご案内します。加盟金以外の費用・利用条件・期間終了後の支援は、個別相談でご案内します。"
+          }
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- ===================== 画面の動き・フォーム ===================== -->
     <script>

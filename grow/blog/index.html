@@ -269,57 +269,108 @@
     </div>
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://trustep-japan.co.jp/#organization",
+      "name": "TRUSTEP JAPAN株式会社",
+      "url": "https://trustep-japan.co.jp/",
+      "telephone": "+81-3-6869-5250",
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "102-0074",
+        "addressRegion": "東京都",
+        "addressLocality": "千代田区",
+        "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
+        "addressCountry": "JP"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://trustep-japan.co.jp/grow/blog/#webpage",
+      "url": "https://trustep-japan.co.jp/grow/blog/",
+      "name": "加盟を検討する方向けの記事｜TRUSTEP GROW",
+      "description": "AIによる業務効率化の支援を新しい事業として始めたい方に向けた記事です。費用のかかり方、向かない人、うまくいかなかったときどうなるかまで、本部の立場から率直に書いています。",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "telephone": "+81-3-6869-5250",
-          "address": {
-            "@type": "PostalAddress",
-            "postalCode": "102-0074",
-            "addressRegion": "東京都",
-            "addressLocality": "千代田区",
-            "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
-            "addressCountry": "JP"
-          }
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TRUSTEP JAPAN",
+          "item": "https://trustep-japan.co.jp/"
         },
         {
-          "@type": "CollectionPage",
-          "@id": "https://trustep-japan.co.jp/grow/blog/#webpage",
-          "url": "https://trustep-japan.co.jp/grow/blog/",
-          "name": "加盟を検討する方向けの記事｜TRUSTEP GROW",
-          "description": "AIによる業務効率化の支援を新しい事業として始めたい方に向けた記事です。費用のかかり方、向かない人、うまくいかなかったときどうなるかまで、本部の立場から率直に書いています。",
-          "inLanguage": "ja",
-          "dateModified": "2026-11-06",
-          "publisher": { "@id": "https://trustep-japan.co.jp/#organization" }
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス",
+          "item": "https://trustep-japan.co.jp/services.html"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "TRUSTEP JAPAN", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "サービス", "item": "https://trustep-japan.co.jp/services.html" },
-            { "@type": "ListItem", "position": 3, "name": "TRUSTEP GROW", "item": "https://trustep-japan.co.jp/grow/" },
-            { "@type": "ListItem", "position": 4, "name": "記事一覧", "item": "https://trustep-japan.co.jp/grow/blog/" }
-          ]
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TRUSTEP GROW",
+          "item": "https://trustep-japan.co.jp/grow/"
         },
         {
-          "@type": "ItemList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "AIフランチャイズ加盟前のよくある質問 16", "url": "https://trustep-japan.co.jp/grow/faq/" },
-            { "@type": "ListItem", "position": 2, "name": "一人社長の新規事業の作り方｜仕入れゼロで第二の柱を立てる", "url": "https://trustep-japan.co.jp/grow/blog/hitori-shacho-shinki-jigyo.html" },
-            { "@type": "ListItem", "position": 3, "name": "加盟後、実際に何をするのか。本部がどこまでやるのか", "url": "https://trustep-japan.co.jp/grow/blog/kamei-go-no-shigoto.html" },
-            { "@type": "ListItem", "position": 4, "name": "エンジニアを採用せずに、業務システムをつくる仕組み", "url": "https://trustep-japan.co.jp/grow/blog/engineer-nashi-de-tsukuru.html" },
-            { "@type": "ListItem", "position": 5, "name": "新規事業を第二の柱にする、体制の作り方", "url": "https://trustep-japan.co.jp/grow/blog/hojin-dai2-no-hashira.html" },
-            { "@type": "ListItem", "position": 6, "name": "FDE（フォワード・デプロイド・エンジニア）とは？", "url": "https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html" }
-          ]
+          "@type": "ListItem",
+          "position": 4,
+          "name": "記事一覧",
+          "item": "https://trustep-japan.co.jp/grow/blog/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AIフランチャイズ加盟前のよくある質問 16",
+          "url": "https://trustep-japan.co.jp/grow/faq/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "一人社長の新規事業の作り方｜仕入れゼロで第二の柱を立てる",
+          "url": "https://trustep-japan.co.jp/grow/blog/hitori-shacho-shinki-jigyo.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "加盟後、実際に何をするのか。本部がどこまでやるのか",
+          "url": "https://trustep-japan.co.jp/grow/blog/kamei-go-no-shigoto.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "エンジニアを採用せずに、業務システムをつくる仕組み",
+          "url": "https://trustep-japan.co.jp/grow/blog/engineer-nashi-de-tsukuru.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "新規事業を第二の柱にする、体制の作り方",
+          "url": "https://trustep-japan.co.jp/grow/blog/hojin-dai2-no-hashira.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "FDE（フォワード・デプロイド・エンジニア）とは？",
+          "url": "https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html"
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
     <script src="/assets/js/grow-page.js?v=20261106a" defer></script>
   </body>
