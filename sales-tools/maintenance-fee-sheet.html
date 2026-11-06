@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--
+  ============================================================================
+   TRUSTEP JAPAN - 保守・メンテナンス費用のご案内（A4・1枚）
+   (sales-tools/maintenance-fee-sheet.html)
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ----------------------------------------------------------------------------
+   何のための資料か:
+     商談の終盤で必ず聞かれる「納品したあと、いくらかかるのか」に、
+     その場で1枚お渡しして答えるための資料です。
+
+   金額の決め方（2026-11-06 御社のご判断）:
+     ・納品後の保守は 月額5万円〜（税別）。開発の月額30万円の約6分の1。
+     ・サーバーなどの実費はお客様負担として明記する。
+     ★この2つは、これまでサイトにも提案資料にも書かれていなかった。
+       この資料が初出なので、ここの金額を変えるときは
+       Webサイト（fde-lp.html のよくある質問）と
+       提案資料（proposal-v2.html）の記載も合わせること。
+
+   見た目:
+     ご提案資料 v2.0（proposal-v2.html）と同じ色と書体にしてある。
+     2つを並べてお渡ししても、ちぐはぐに見えないようにするため。
+
+   ★A4たて1枚に収めること（文章を足すときの注意）
+     2026-11-06 時点で、中身の高さは 289.2mm。A4の297mmに対して
+     残りは 7.8mm しかない。数行足すと2枚目にあふれる。
+     足すときは、どこかを削るか、文字の大きさを 0.2pt 単位で詰めること。
+     確かめ方：ブラウザで開き、足もと（.foot）の margin-top を 0 にして
+     中身の高さを測る。そのままでは下に押しつけられていて正しく測れない。
+
+   ★右上の飾りについて
+     .sheet > * に position:relative を当てると、飾りの位置指定まで
+     打ち消されて左上に出てしまう。:not(.chev) で外してある。
+
+   PDFの作り方:
+     cd sales-tools && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+       --headless=new --disable-gpu --no-pdf-header-footer \
+       --virtual-time-budget=10000 \
+       --print-to-pdf="TRUSTEP_保守メンテナンス費用_A4.pdf" \
+       "file://$PWD/maintenance-fee-sheet.html"
+  ============================================================================
+-->
+<meta charset="UTF-8">
+<title>TRUSTEP JAPAN｜保守・メンテナンス費用のご案内</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --navy:#15325e; --navy-deep:#0f2a4f;
+    --blue:#1f63b8; --blue-pale:#e9f0fa;
+    --gold:#c9a227; --gold-lt:#d9b44a; --gold-pale:#f7f0dc;
+    --cream:#faf8f2; --line:#ddd6c6; --ink:#1b2432; --muted:#5b6471;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* ★A4のたて1枚。はみ出すと2枚目ができてしまうので、
+       下の「自己点検」で高さを測って確かめている。 */
+  @page{size:A4;margin:0}
+  html,body{width:210mm}
+  body{
+    font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;
+    background:#e9e6de;color:var(--ink);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sheet{
+    width:210mm;height:297mm;background:var(--cream);
+    position:relative;overflow:hidden;
+    padding:11mm 13mm 9mm;display:flex;flex-direction:column;
+  }
+  /* 右上の矢羽根（提案資料と同じ飾り） */
+  .chev{position:absolute;top:0;right:0;width:46mm;height:34mm;z-index:0}
+  .sheet > *:not(.chev){position:relative;z-index:1}
+
+  /* ---- 見出し ---- */
+  .head{border-bottom:2px solid var(--navy);padding-bottom:4mm;margin-bottom:4.5mm}
+  .brand{display:flex;align-items:baseline;gap:3mm;margin-bottom:2mm}
+  .brand b{font-size:11pt;font-weight:900;color:var(--navy);letter-spacing:.04em}
+  .brand span{font-size:8pt;color:var(--muted);letter-spacing:.08em}
+  h1{font-size:19pt;font-weight:900;color:var(--navy);line-height:1.25;letter-spacing:.01em}
+  .eyebrow{
+    font-size:8pt;font-weight:700;color:var(--gold);letter-spacing:.22em;
+    margin-top:2.5mm;
+  }
+  .eyebrow::after{
+    content:'';display:block;width:30mm;height:1.2mm;margin-top:2mm;
+    background:var(--gold);border-radius:1mm;
+  }
+
+  .lead{font-size:9pt;line-height:1.7;color:var(--ink);margin-bottom:4mm}
+  .lead b{color:var(--navy);font-weight:900}
+
+  /* ---- 2つの時期 ---- */
+  .phase{display:grid;grid-template-columns:1fr 7mm 1fr;align-items:stretch;margin-bottom:4.5mm}
+  .pbox{border:1.2px solid var(--line);border-radius:2.5mm;padding:4mm;background:#fff}
+  .pbox.now{background:var(--blue-pale);border-color:#c3d5ee}
+  .pbox.after{background:var(--gold-pale);border-color:#e6d7a8}
+  .ptag{
+    display:inline-block;font-size:7.5pt;font-weight:900;letter-spacing:.08em;
+    padding:1mm 3mm;border-radius:1mm;color:#fff;margin-bottom:3mm;
+  }
+  .now .ptag{background:var(--blue)}
+  .after .ptag{background:var(--gold);color:#2b2208}
+  .pname{font-size:11pt;font-weight:900;color:var(--navy);line-height:1.4}
+  .pprice{font-size:19pt;font-weight:900;color:var(--navy);line-height:1.2;margin-top:2mm}
+  .pprice small{font-size:9pt;font-weight:700;color:var(--muted)}
+  .pnote{font-size:8pt;line-height:1.7;color:var(--muted);margin-top:2.5mm}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16pt;font-weight:900}
+
+  /* ---- 表 ---- */
+  h2{
+    font-size:10.5pt;font-weight:900;color:var(--navy);
+    padding-left:3mm;border-left:1.5mm solid var(--gold);
+    line-height:1.3;margin-bottom:3mm;
+  }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:4mm}
+  /* 実費の表と、ご契約の条件を横に並べる。
+     たて1枚に収めるため（別々に置くと2枚目にあふれた）。 */
+  .two2{display:grid;grid-template-columns:1.3fr 1fr;gap:5mm;align-items:start;margin-bottom:0}
+  ul{list-style:none}
+  li{
+    font-size:8.5pt;line-height:1.62;padding-left:4.8mm;position:relative;
+    margin-bottom:1.8mm;color:var(--ink);
+  }
+  li::before{
+    content:'✓';position:absolute;left:0;top:0;
+    color:var(--navy);font-weight:900;font-size:8.5pt;
+  }
+  li.no::before{content:'—';color:#b4a98c}
+  li b{font-weight:900}
+  .boxnote{
+    font-size:7.7pt;line-height:1.62;color:var(--muted);
+    background:#fff;border:1px solid var(--line);border-radius:2mm;
+    padding:2.5mm 3mm;margin-top:2.5mm;
+  }
+
+  table{width:100%;border-collapse:collapse;margin-bottom:0}
+  th,td{
+    font-size:8.3pt;line-height:1.6;text-align:left;
+    padding:2.2mm 2.8mm;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  th{width:30%;font-weight:700;color:var(--navy);background:#f3efe4;white-space:nowrap}
+  td b{font-weight:900;color:var(--navy)}
+
+  .rule{
+    background:var(--navy);color:#fff;border-radius:2.5mm;
+    padding:4mm 4.5mm;margin-bottom:0;
+  }
+  .rule h3{font-size:10pt;font-weight:900;margin-bottom:2.5mm;color:var(--gold-lt)}
+  .rule ul{display:block}
+  .rule li{color:#eef2f8;font-size:8.3pt;margin-bottom:1.8mm}
+  .rule li::before{content:'●';color:var(--gold-lt);font-size:6pt;top:1.2mm}
+
+  /* ---- 足もと ---- */
+  .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:3.5mm}
+  .fine{font-size:7.6pt;line-height:1.7;color:var(--muted);margin-bottom:3mm}
+  .sign{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+  .sign .co{font-size:9.5pt;font-weight:900;color:var(--navy);line-height:1.5}
+  .sign .co span{display:block;font-size:7.6pt;font-weight:400;color:var(--muted);margin-top:1mm}
+  .sign .cta{
+    text-align:right;font-size:8pt;line-height:1.6;color:var(--navy);
+    border-left:1.5mm solid var(--gold);padding-left:3.5mm;
+  }
+  .sign .cta b{display:block;font-size:10.5pt;font-weight:900}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <svg class="chev" viewBox="0 0 160 120" aria-hidden="true">
+    <path d="M70 0 L160 0 L160 46 L116 0 Z" fill="#15325e"/>
+    <path d="M110 0 L160 52 L160 104 L58 0 Z" fill="#c9a227" opacity=".9"/>
+  </svg>
+
+  <div class="head">
+    <div class="brand"><b>TRUSTEP JAPAN株式会社</b><span>AIシステム開発（次世代型FDE）</span></div>
+    <h1>保守・メンテナンス費用の<br>ご案内</h1>
+    <p class="eyebrow">MAINTENANCE &amp; SUPPORT</p>
+  </div>
+
+  <p class="lead">
+    納品したあと、いくらかかるのか。<b>開発している間と、納品したあとで、費用の考え方が変わります。</b>
+    開発中は月額30万円に保守が含まれているため、別途のご請求はありません。納品後は月額5万円〜の保守プランをご用意しています。
+  </p>
+
+  <div class="phase">
+    <div class="pbox now">
+      <span class="ptag">開発している間</span>
+      <p class="pname">開発プラン（月額）</p>
+      <p class="pprice">30万円〜 <small>／月（税別）</small></p>
+      <p class="pnote">
+        保守・修正・ご相談はすべて含みます。別途の保守費はいただきません。<br>
+        初期費用0円／1ヶ月単位／最低契約期間なし。
+      </p>
+    </div>
+    <div class="arrow">▶</div>
+    <div class="pbox after">
+      <span class="ptag">納品したあと</span>
+      <p class="pname">保守プラン（月額）</p>
+      <p class="pprice">5万円〜 <small>／月（税別）</small></p>
+      <p class="pnote">
+        開発が終わり、運用に移ったあとの費用です。<br>
+        システムの規模（画面数・利用人数・外部連携の数）により変わります。
+      </p>
+    </div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>保守プランに含まれるもの</h2>
+      <ul>
+        <li><b>障害対応</b>　動かなくなったときの原因調査と復旧</li>
+        <li><b>データのバックアップ</b>　定期取得と、復元のご対応</li>
+        <li><b>軽微な修正</b>　文言・表示・項目の追加など</li>
+        <li><b>お問い合わせ対応</b>　平日 9:00〜18:00（メール・お電話）</li>
+        <li><b>土台の更新</b>　安全性に関わる更新への追随</li>
+        <li><b>稼働の見守り</b>　動かなくなっていないかの確認</li>
+      </ul>
+    </div>
+    <div>
+      <h2>含まれないもの（別途お見積り）</h2>
+      <ul>
+        <li class="no">新しい画面・新しい業務の追加</li>
+        <li class="no">外部サービスとの新規の連携</li>
+        <li class="no">大幅な作り替え・別システムへの移行</li>
+        <li class="no">他社がお作りになったシステムの引き取り</li>
+      </ul>
+      <p class="boxnote">
+        作り足しが続くご予定であれば、保守プランではなく<b>開発プラン（月額30万円〜）を続けていただく</b>ほうが、
+        結果として費用を抑えられます。どちらが向いているかは、ご相談のうえでお決めいただけます。
+      </p>
+    </div>
+  </div>
+
+  <div class="two2">
+    <div>
+      <h2>サーバーなどの実費（お客様のご負担）</h2>
+      <table>
+        <tr>
+          <th>サーバー・DB</th>
+          <td>月額 <b>1,000円〜5,000円程度</b>　規模により変わります。ご契約前に御社の実額をお示しします。</td>
+        </tr>
+        <tr>
+          <th>ドメイン</th>
+          <td>独自のURL。年額 <b>1,500円〜5,000円程度</b>　すでにお持ちの場合は不要です。</td>
+        </tr>
+        <tr>
+          <th>外部サービス</th>
+          <td>生成AI・地図・メール配信などのご利用料。使う分だけのお支払いです。</td>
+        </tr>
+        <tr>
+          <th>お支払い</th>
+          <td>各サービスへ<b>御社から直接</b>。当社の保守費には含まれません。</td>
+        </tr>
+      </table>
+    </div>
+    <div class="rule">
+      <h3>ご契約の条件</h3>
+      <ul>
+        <li>初期費用・着手金は0円</li>
+        <li>1ヶ月単位（長期の縛りなし）</li>
+        <li>いつでも終了いただけます</li>
+        <li>開発プランへの切り替えも可能</li>
+        <li>お作りしたシステムは御社のもの</li>
+        <li>金額はデモのご確認後に確定</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="fine">
+      ※ 記載の金額はすべて税別です。システムの規模・ご利用人数・外部サービスとの連携の有無により変わります。
+      正式な金額は、無料デモをご確認いただいたうえでお示しします。本資料の金額は2026年11月時点のものです。
+    </p>
+    <div class="sign">
+      <div class="co">
+        TRUSTEP JAPAN株式会社
+        <span>〒102-0074　東京都千代田区九段南1-5-6　りそな九段ビル5F<br>
+        TEL 03-6869-5250（平日 9:00〜18:00）／ info@trustep-japan.co.jp</span>
+      </div>
+      <div class="cta">
+        契約前に、御社専用のデモを無料で
+        <b>trustep-japan.co.jp/fde-lp.html</b>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
