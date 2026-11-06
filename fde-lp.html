@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap">
 <!-- 読み込み指定の版番号（?v=…）は、公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css?v=20261106">
+<link rel="stylesheet" href="/assets/css/industry.css">
 
 <script type="application/ld+json">
 {
@@ -314,7 +314,23 @@
           "name": "開発したあとの運用やサポートはどうなりますか。",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。"
+            "text": "納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。開発が終わって運用に移ったあとは、月額5万円〜（税別）の保守プランをご用意しています。障害への対応、データのバックアップ、軽微な修正、お問い合わせ対応が含まれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "納品後の保守は、いくらかかりますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "月額5万円〜（税別）です。開発中は月額30万円に保守が含まれているため、別途のご請求はありません。運用に移ったあとの保守プランが月額5万円〜で、システムの規模（画面数・ご利用人数・外部サービスとの連携の数）により変わります。新しい画面の追加や大幅な作り替えは含まれず、別途お見積りとなります。サーバーなどの実費（月額1,000〜5,000円程度）は、当社がまとめてお支払いし、実費分を別途ご請求します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "保守プランも、途中でやめられますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "やめられます。保守プランも1ヶ月単位で、長期の縛りはありません。初期費用もいただきません。作り足したいことが出てきた場合は、開発プラン（月額30万円〜）へ戻していただくこともできます。"
           }
         },
         {
@@ -1368,7 +1384,7 @@
     <div class="wrap">
       <p class="eyebrow eyebrow--gold">Price</p>
       <h2 class="h2--w">料金と開発期間</h2>
-      <p class="lead lead--w">料金は月額のみです。着手金・初期費用はいただきません。</p>
+      <p class="lead lead--w">料金は月額のみです。着手金・初期費用はいただきません。開発が終わって運用に移ったあとは、月額5万円〜（税別）の保守プランをご用意しています。</p>
 
       <div class="price-main">
         <p class="price-v">月額 <span data-tj-count="30" data-tj-suffix="万円">30万円</span><small>（税別）</small></p>
@@ -1654,7 +1670,15 @@
         </details>
         <details>
           <summary><span>開発したあとの運用やサポートはどうなりますか。</span></summary>
-          <div class="faq-a"><p>納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。</p></div>
+          <div class="faq-a"><p>納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。開発が終わって運用に移ったあとは、月額5万円〜（税別）の保守プランをご用意しています。障害への対応、データのバックアップ、軽微な修正、お問い合わせ対応が含まれます。</p></div>
+        </details>
+        <details>
+          <summary><span>納品後の保守は、いくらかかりますか。</span></summary>
+          <div class="faq-a"><p>月額5万円〜（税別）です。開発中は月額30万円に保守が含まれているため、別途のご請求はありません。運用に移ったあとの保守プランが月額5万円〜で、システムの規模（画面数・ご利用人数・外部サービスとの連携の数）により変わります。新しい画面の追加や大幅な作り替えは含まれず、別途お見積りとなります。サーバーなどの実費（月額1,000〜5,000円程度）は、当社がまとめてお支払いし、実費分を別途ご請求します。</p></div>
+        </details>
+        <details>
+          <summary><span>保守プランも、途中でやめられますか。</span></summary>
+          <div class="faq-a"><p>やめられます。保守プランも1ヶ月単位で、長期の縛りはありません。初期費用もいただきません。作り足したいことが出てきた場合は、開発プラン（月額30万円〜）へ戻していただくこともできます。</p></div>
         </details>
         <details>
           <summary><span>遠方ですが対応してもらえますか。</span></summary>
@@ -1818,7 +1842,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=20261106" defer></script>
+<script src="/assets/js/lead-form.js" defer></script>
 <script>
   /* ==================================================================
      「#apply」付きで来た方を、確実にフォームまで連れていく
