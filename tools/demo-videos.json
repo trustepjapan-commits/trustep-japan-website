@@ -1,0 +1,122 @@
+[
+  {
+    "id": "demo-kensetsu",
+    "industry": "建設業",
+    "page": "construction",
+    "label": "建設会社の予実管理システム",
+    "caption": "ログインから、ダッシュボード・案件一覧・予実管理・アラート・請求と入金まで。月を切り替えると、予算と実績の数字が入れ替わります。",
+    "alt": "建設会社向け予実管理システムのデモを操作している様子。ログインしてダッシュボードを開き、案件一覧・予実管理・アラート・請求と入金の各画面を順に表示している。予実管理では対象の月を切り替えると、売上・粗利・受注の予算と実績が表示される",
+    "video": "/assets/videos/demo-kensetsu.mp4",
+    "poster": "/assets/images/demo/demo-kensetsu-poster.webp",
+    "sec": 25.1,
+    "kb": 650
+  },
+  {
+    "id": "demo-promox",
+    "industry": "卸売・商社",
+    "page": "wholesale",
+    "label": "販促品商社の営業支援AIシステム",
+    "caption": "実際に納品した50画面規模のシステムです。問い合わせの受付から、通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しています。",
+    "alt": "販促品・ノベルティ商社向け営業支援AIシステムのデモを操作している様子。ログインして案件・顧客・見積・分析の各画面を順に表示し、問い合わせから提案見積までの対応状況が一覧で確認できる",
+    "video": "/assets/videos/demo-promox.mp4",
+    "poster": "/assets/images/demo/demo-promox-poster.webp",
+    "sec": 23.5,
+    "kb": 673
+  },
+  {
+    "id": "demo-invoice",
+    "industry": "全業種",
+    "page": null,
+    "label": "請求書の自動発行システム",
+    "caption": "案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。",
+    "alt": "請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる",
+    "video": "/assets/videos/demo-invoice.mp4",
+    "poster": "/assets/images/demo/demo-invoice-poster.webp",
+    "sec": 21.0,
+    "kb": 701
+  },
+  {
+    "id": "demo-zaiko",
+    "industry": "製造・加工業",
+    "page": "manufacturing",
+    "label": "在庫・発注管理システム",
+    "caption": "商品ごとの在庫数と発注点を管理し、入出庫の記録と在庫の分析までを一元化します。欠品と過剰在庫の両方を減らします。",
+    "alt": "在庫・発注管理システムのデモを操作している様子。商品・在庫、発注、入出庫、在庫分析の各画面を順に表示し、商品ごとの在庫数と発注状況が一覧で確認できる",
+    "video": "/assets/videos/demo-zaiko.mp4",
+    "poster": "/assets/images/demo/demo-zaiko-poster.webp",
+    "sec": 24.7,
+    "kb": 332
+  },
+  {
+    "id": "demo-haisha",
+    "industry": "運送・物流業",
+    "page": "logistics",
+    "label": "配車・運行管理システム",
+    "caption": "配送案件の配車から、乗務前後の点呼記録、車検と免許の期限管理までを一元化します。車検切れ・免許失効を事前に知らせます。",
+    "alt": "運送業向け配車・運行管理システムのデモを操作している様子。配送と配車、車両、点呼記録、運行分析の各画面を順に表示し、配送案件と乗務員の点呼状況が一覧で確認できる",
+    "video": "/assets/videos/demo-haisha.mp4",
+    "poster": "/assets/images/demo/demo-haisha-poster.webp",
+    "sec": 25.4,
+    "kb": 367
+  },
+  {
+    "id": "demo-clinic",
+    "industry": "医療・クリニック",
+    "page": "medical",
+    "label": "クリニックの予約・受付システム",
+    "caption": "予約の受付から当日の受付、患者情報の管理、来院状況の分析までをまとめます。電話対応と受付の待ち時間を減らします。",
+    "alt": "クリニック向け予約・受付システムのデモを操作している様子。予約と受付、患者、来院分析の各画面を順に表示し、当日の予約状況と患者情報が一覧で確認できる",
+    "video": "/assets/videos/demo-clinic.mp4",
+    "poster": "/assets/images/demo/demo-clinic-poster.webp",
+    "sec": 21.5,
+    "kb": 250
+  },
+  {
+    "id": "demo-keihi",
+    "industry": "士業・会計事務所",
+    "page": "professional",
+    "label": "経費精算・稟議システム",
+    "caption": "経費の申請から承認、経理処理、分析までを一本の流れにします。紙の回覧と差し戻しのやり取りをなくします。",
+    "alt": "経費精算・稟議ワークフローシステムのデモを操作している様子。経費申請、承認、経理処理、経費分析の各画面を順に表示し、申請ごとの承認状況が一覧で確認できる",
+    "video": "/assets/videos/demo-keihi.mp4",
+    "poster": "/assets/images/demo/demo-keihi-poster.webp",
+    "sec": 25.0,
+    "kb": 328
+  },
+  {
+    "id": "demo-kintai",
+    "industry": "人材・派遣・SES",
+    "page": "staffing",
+    "label": "勤怠・シフト・給与管理システム",
+    "caption": "打刻からシフト作成、休暇申請、労務の分析までを一元化します。集計の手作業と、時間外労働の見落としを減らします。",
+    "alt": "勤怠・シフト・給与管理システムのデモを操作している様子。従業員、勤怠打刻、シフト、労務分析の各画面を順に表示し、従業員ごとの勤怠状況が一覧で確認できる",
+    "video": "/assets/videos/demo-kintai.mp4",
+    "poster": "/assets/images/demo/demo-kintai-poster.webp",
+    "sec": 25.2,
+    "kb": 428
+  },
+  {
+    "id": "demo-tenpo",
+    "industry": "小売・EC",
+    "page": "retail",
+    "label": "多店舗の売上・分析システム",
+    "caption": "店舗ごとの日次売上を集め、横並びで比較できるようにします。各店からの報告を待たずに、その日の状況が分かります。",
+    "alt": "多店舗の売上管理・分析システムのデモを操作している様子。店舗、日次売上、売上分析の各画面を順に表示し、店舗ごとの売上が横並びで比較できる",
+    "video": "/assets/videos/demo-tenpo.mp4",
+    "poster": "/assets/images/demo/demo-tenpo-poster.webp",
+    "sec": 21.2,
+    "kb": 305
+  },
+  {
+    "id": "demo-shokunin",
+    "industry": "設備・保守点検業",
+    "page": "maintenance",
+    "label": "技能者・資格・現場配置の管理システム",
+    "caption": "技能者ごとの資格と免許の期限を管理し、現場への配置と育成状況まで追えるようにします。資格切れのまま現場へ出す事故を防ぎます。",
+    "alt": "技能者の育成・資格・配置管理システムのデモを操作している様子。技能者、資格と免許、現場配置、育成分析の各画面を順に表示し、技能者ごとの資格の期限と配置状況が確認できる",
+    "video": "/assets/videos/demo-shokunin.mp4",
+    "poster": "/assets/images/demo/demo-shokunin-poster.webp",
+    "sec": 24.9,
+    "kb": 591
+  }
+]

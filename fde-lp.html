@@ -1,2270 +1,1506 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>業務システム開発の依頼先をお探しの方へ｜社内にプロのエンジニア在籍・全国対応｜TRUSTEP JAPAN</title>
-    <meta
-      name="description"
-      content="システム開発・受託開発のプロのエンジニアが社内に在籍。業務システムの開発を全国オンラインで承ります。経営×営業×人材育成のプロが「何を作るべきか」から一緒に整理し、最短1〜2週間で開発、社内に定着するまで伴走。単月契約・月30万円、契約前のデモシステムは無料です。"
-    />
-    <meta name="keywords" content="業務システム開発,受託開発,システム開発会社,システム開発 依頼,中小企業 システム開発,自社専用システム,全国対応,オンライン,FDE,フォワードデプロイドエンジニア" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+<html lang="ja">
+<head>
+<!--
+  ============================================================================
+   TRUSTEP JAPAN - AIシステム開発（次世代型FDE）
+   このファイルは tools/build-fde-lp.mjs が作っています。
+   直接ここを直すと、次に作り直したときに消えます。
+   文章は tools/fde-lp-data.mjs、組み立ては tools/build-fde-lp.mjs を直してください。
 
-    <!-- Theme / Favicon -->
-    <meta name="theme-color" content="#0d1f3c" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f3c'/%3E%3Cpath d='M16 20 L48 20 M16 32 L38 32 M16 44 L30 44' stroke='%23e8c76a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='44' r='6' fill='none' stroke='%23e8c76a' stroke-width='3'/%3E%3C/svg%3E"
-    />
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+  ============================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>契約前に無料デモを確認できるAIシステム開発｜月額30万円〜｜TRUSTEP JAPAN</title>
+<meta name="description" content="御社専用のAIシステムを契約前に無料デモで確認。完成イメージ・開発費用・導入期間を把握してから契約できます。中小企業の業務効率化を月額30万円〜で支援。まずは無料相談から。">
+<meta name="keywords" content="AIシステム開発,AIシステム開発 費用,AIシステム開発 依頼,AI導入 中小企業,中小企業 業務効率化 AI,業務改善 システム開発,AI開発 低コスト,オーダーメイド システム開発,生成AI 業務効率化,社内業務 自動化,システム開発 月額制,中小企業 DX支援">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="author" content="TRUSTEP JAPAN株式会社">
+<link rel="canonical" href="https://trustep-japan.co.jp/fde-lp.html">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="業務システム開発の依頼先をお探しの方へ｜社内にプロのエンジニア在籍・全国対応｜TRUSTEP JAPAN" />
-    <meta
-      property="og:description"
-      content="システム開発・受託開発のプロのエンジニアが社内に在籍。「何を作るべきか」から一緒に整理し、最短1〜2週間で開発、社内に定着するまで伴走します。全国オンライン対応・契約前のデモシステムは無料。"
-    />
-    <meta property="og:locale" content="ja_JP" />
-    <meta property="og:url" content="https://trustep-japan.co.jp/fde-lp.html" />
-    <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
-    <meta property="og:site_name" content="TRUSTEP JAPAN" />
-    <link rel="canonical" href="https://trustep-japan.co.jp/fde-lp.html" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="1,000万円以上のシステムを100万円以下で｜TRUSTEPのFDE" />
-    <meta name="twitter:description" content="経営×営業×人材育成のプロ×プロのエンジニアが、開発から社内定着まで伴走。単月契約・月30万円、契約前のデモシステムは無料。" />
-    <meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRUSTEP JAPAN株式会社">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="契約前に無料デモを確認できるAIシステム開発｜月額30万円〜">
+<meta property="og:description" content="業務課題をうかがい、御社専用のオリジナルデモシステムを無料で作成します。機能・費用・期間を確認してから契約できる、中小企業向けのAIシステム開発。初期費用0円・1ヶ月から。">
+<meta property="og:url" content="https://trustep-japan.co.jp/fde-lp.html">
+<!-- ★共有されたときに出る画像。無いと、LINEやSlackに貼られても
+     文字だけになり、開いてもらえる割合が大きく下がる。
+     WebP に対応していない所があるため JPEG を指定する。 -->
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/ogp-fde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="契約前に、御社専用のAIシステムを無料で体験してから契約。月額30万円〜（税別）・初期費用0円・1ヶ月から。TRUSTEP JAPAN株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/ogp-fde.jpg">
+<meta name="twitter:title" content="契約前に無料デモを確認できるAIシステム開発｜月額30万円〜">
+<meta name="twitter:description" content="業務課題をうかがい、御社専用のオリジナルデモシステムを無料で作成します。機能・費用・期間を確認してから契約できる、中小企業向けのAIシステム開発。初期費用0円・1ヶ月から。">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <style>
-      /* ================================
-         Root Variables
-      ================================== */
-      :root {
-        --primary-color: #1a2f5e;
-        --primary-deep: #0d1f3c;
-        --primary-night: #050d1f;
-        --accent-color: #b8963e;
-        --accent-hover: #d4af50;
-        --accent-glow: #e8c76a;
-        --text-color: #16202e;
-        --text-muted: #61707f;
-        --bg-light: #f0f4fa;
-        --bg-gray: #f6f8fb;
-        --white: #ffffff;
-        --line: rgba(26, 47, 94, 0.1);
-        --font-main: 'Noto Sans JP', sans-serif;
-        --font-serif: 'Playfair Display', serif;
-        --font-mono: 'JetBrains Mono', monospace;
-        --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-        --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.001ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.001ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
-
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; }
-      body {
-        font-family: var(--font-main);
-        color: var(--text-color);
-        line-height: 1.85;
-        background-color: var(--white);
-        font-size: 16px;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-      }
-      a { text-decoration: none; color: inherit; transition: all 0.3s var(--ease-out-quart); }
-      ul { list-style: none; }
-      img { max-width: 100%; height: auto; vertical-align: bottom; }
-      button { font-family: inherit; cursor: pointer; }
-      .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; }
-      ::selection { background: var(--accent-glow); color: var(--primary-night); }
-
-      :focus-visible {
-        outline: 2px solid var(--accent-glow);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-
-      /* ================================
-         Loader
-      ================================== */
-      .loader {
-        position: fixed; inset: 0;
-        background: linear-gradient(135deg, #050d1f 0%, #0d1f3c 55%, #1a2f5e 100%);
-        z-index: 10000;
-        display: flex; align-items: center; justify-content: center;
-        flex-direction: column; gap: 26px;
-        transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
-      }
-      .loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-      .loader-mark {
-        font-family: var(--font-mono); font-weight: 700;
-        font-size: 40px; letter-spacing: 6px; color: var(--accent-glow);
-        opacity: 0; transform: translateY(12px);
-        animation: loaderIn 0.9s var(--ease-out-expo) 0.1s forwards;
-        text-shadow: 0 0 30px rgba(232, 199, 106, 0.4);
-      }
-      @keyframes loaderIn { to { opacity: 1; transform: translateY(0); } }
-      .loader-line {
-        width: 220px; height: 1px;
-        background: rgba(255, 255, 255, 0.12);
-        position: relative; overflow: hidden;
-      }
-      .loader-line::before {
-        content: ''; position: absolute; inset: 0;
-        background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
-        transform: translateX(-100%);
-        animation: loaderRun 1.4s ease-in-out infinite;
-      }
-      @keyframes loaderRun { 100% { transform: translateX(100%); } }
-      .loader-word {
-        font-size: 11px; letter-spacing: 7px; color: rgba(232, 199, 106, 0.75);
-        text-transform: uppercase; opacity: 0;
-        animation: loaderIn 0.8s var(--ease-out-expo) 0.4s forwards;
-      }
-      body.is-loading { overflow: hidden; }
-
-      /* ================================
-         Section Dot Nav
-      ================================== */
-      .section-nav {
-        position: fixed; top: 50%; right: 22px;
-        transform: translateY(-50%); z-index: 900;
-        display: flex; flex-direction: column; gap: 14px;
-        opacity: 0; transition: opacity 0.5s var(--ease-out-quart);
-      }
-      .section-nav.visible { opacity: 1; }
-      .section-nav a { position: relative; width: 12px; height: 12px; display: block; }
-      .section-nav a::before {
-        content: ''; position: absolute; top: 50%; left: 50%;
-        width: 8px; height: 8px; border-radius: 50%;
-        border: 1.5px solid rgba(26, 47, 94, 0.35);
-        transform: translate(-50%, -50%);
-        transition: all 0.35s var(--ease-out-quart);
-      }
-      .section-nav a:hover::before { border-color: var(--accent-color); transform: translate(-50%, -50%) scale(1.3); }
-      .section-nav a.active::before {
-        background: var(--accent-color); border-color: var(--accent-color);
-        box-shadow: 0 0 0 4px rgba(184, 150, 62, 0.18);
-      }
-      .section-nav a .label {
-        position: absolute; right: 22px; top: 50%;
-        transform: translateY(-50%) translateX(10px);
-        background: rgba(10, 25, 60, 0.92); color: #fff;
-        font-size: 12px; padding: 5px 12px; border-radius: 20px;
-        white-space: nowrap; opacity: 0; pointer-events: none;
-        transition: all 0.35s var(--ease-out-quart); font-weight: 500;
-      }
-      .section-nav a:hover .label { opacity: 1; transform: translateY(-50%) translateX(0); }
-      .section-nav.on-dark a::before { border-color: rgba(255, 255, 255, 0.4); }
-      .section-nav.on-dark a.active::before {
-        background: var(--accent-glow); border-color: var(--accent-glow);
-        box-shadow: 0 0 0 4px rgba(232, 199, 106, 0.2);
-      }
-      @media (max-width: 1100px) { .section-nav { display: none; } }
-
-      /* ================================
-         Header
-      ================================== */
-      header {
-        position: fixed; top: 0; left: 0; width: 100%;
-        background-color: rgba(255, 255, 255, 0.82);
-        backdrop-filter: saturate(180%) blur(20px);
-        -webkit-backdrop-filter: saturate(180%) blur(20px);
-        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
-        z-index: 1000; height: 78px; display: flex; align-items: center;
-        transition: all 0.4s var(--ease-out-quart);
-      }
-      header.scrolled {
-        height: 66px;
-        background-color: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 10px 40px rgba(10, 20, 45, 0.1);
-      }
-      header .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-      .brand { display: inline-flex; align-items: center; gap: 13px; }
-      .brand-mark {
-        width: 44px; height: 44px; border-radius: 12px; flex: none;
-        display: inline-flex; align-items: center; justify-content: center;
-        background: linear-gradient(135deg, #1a2f5e 0%, #0d1f3c 100%);
-        color: var(--accent-glow);
-        font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 1px;
-        box-shadow: 0 6px 18px rgba(26, 47, 94, 0.22);
-        transition: transform 0.4s var(--ease-out-expo);
-      }
-      .brand:hover .brand-mark { transform: rotate(-4deg) scale(1.05); }
-      .brand-name { display: inline-flex; flex-direction: column; line-height: 1.25; }
-      .brand-name-main { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--primary-deep); letter-spacing: 0.01em; }
-      .brand-name-sub { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-top: 2px; }
-      header.scrolled .brand-mark { width: 40px; height: 40px; }
-      .nav-links { display: flex; align-items: center; gap: 30px; }
-      .nav-links a:not(.header-cta) {
-        font-size: 14px; font-weight: 500; color: var(--primary-deep); position: relative; padding: 4px 0;
-      }
-      .nav-links a:not(.header-cta)::after {
-        content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
-        background: var(--accent-color); transition: width 0.35s var(--ease-out-quart);
-      }
-      .nav-links a:not(.header-cta):hover::after { width: 100%; }
-      .header-cta {
-        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
-        color: #fff; font-size: 14px; font-weight: 700; padding: 11px 22px; border-radius: 30px;
-        box-shadow: 0 6px 18px rgba(184, 150, 62, 0.32);
-      }
-      .header-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(184, 150, 62, 0.44); }
-      @media (max-width: 860px) { .nav-links a:not(.header-cta):not(.header-cta) { display: none; } .nav-links { gap: 0; } }
-
-      /* ================================
-         Buttons
-      ================================== */
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-        font-weight: 700; border-radius: 40px; border: none; letter-spacing: 0.02em;
-        padding: 18px 38px; font-size: 16px; transition: all 0.4s var(--ease-out-expo);
-      }
-      .btn-gold {
-        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
-        color: #fff; box-shadow: 0 12px 34px rgba(184, 150, 62, 0.4);
-      }
-      .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(184, 150, 62, 0.5); }
-      .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
-      .btn-ghost:hover { border-color: var(--accent-glow); color: var(--accent-glow); }
-      .btn-navy { background: linear-gradient(135deg, var(--primary-color), var(--primary-deep)); color: #fff; box-shadow: 0 12px 34px rgba(26,47,94,0.32); }
-      .btn-navy:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(26,47,94,0.44); }
-
-      /* ================================
-         Section shared
-      ================================== */
-      section { position: relative; padding: 118px 0; }
-      .eyebrow {
-        display: inline-flex; align-items: center; gap: 10px;
-        font-family: var(--font-mono); font-size: 12px; font-weight: 500;
-        letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-color);
-        margin-bottom: 22px;
-      }
-      .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent-color); }
-      .on-dark .eyebrow { color: var(--accent-glow); }
-      .on-dark .eyebrow::before { background: var(--accent-glow); }
-      .section-title { font-size: clamp(28px, 4.4vw, 46px); font-weight: 900; line-height: 1.32; letter-spacing: 0.01em; margin-bottom: 26px; }
-      .section-title .serif { font-family: var(--font-serif); font-style: italic; font-weight: 700; }
-      .section-title .gold { color: var(--accent-color); }
-      .on-dark .section-title { color: #fff; }
-      .on-dark .section-title .gold { color: var(--accent-glow); }
-      .section-lead { font-size: 17px; color: var(--text-muted); max-width: 720px; line-height: 2; }
-      .on-dark .section-lead { color: rgba(255,255,255,0.72); }
-      .center { text-align: center; }
-      .center .eyebrow { justify-content: center; }
-      .center .section-lead { margin-left: auto; margin-right: auto; }
-
-      /* Reveal */
-      .reveal { opacity: 0; transform: translateY(38px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
-      .reveal.in { opacity: 1; transform: none; }
-      .reveal.d1 { transition-delay: 0.1s; } .reveal.d2 { transition-delay: 0.2s; }
-      .reveal.d3 { transition-delay: 0.3s; } .reveal.d4 { transition-delay: 0.4s; }
-
-      /* ================================
-         Hero
-      ================================== */
-      .hero {
-        min-height: 100vh; display: flex; align-items: center;
-        background: radial-gradient(135% 115% at 10% 6%, #21396b 0%, #142a52 30%, #0e2246 44%, #091a35 70%, #050f22 100%);
-        overflow: hidden; padding: 130px 0 90px;
-        position: relative;
-      }
-      /* 背景の奥行き（画像を使わないので読みやすさも表示速度も落ちない）
-         ① 細かい方眼 ② 右上の金色の光 ③ 左下の青い光 */
-      .hero::before {
-        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: radial-gradient(80% 70% at 62% 34%, #000 0%, transparent 78%);
-        -webkit-mask-image: radial-gradient(80% 70% at 62% 34%, #000 0%, transparent 78%);
-      }
-      .hero::after {
-        content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background:
-          radial-gradient(42% 46% at 78% 24%, rgba(232, 199, 106, 0.14), transparent 70%),
-          radial-gradient(48% 42% at 6% 88%, rgba(58, 110, 200, 0.18), transparent 72%);
-      }
-
-      /* 背景の図（写真ではなく図形。拡大しても粗くならず、容量も小さい）
-         文字の乗る左側は暗く落とし、読みやすさを保つ */
-      .hero-bg-art {
-        position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background: url('/assets/images/fde-hero-bg.svg') center / cover no-repeat;
-        opacity: 0.5;
-        mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .35) 30%, #000 58%, #000 100%);
-        -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0, 0, 0, .35) 30%, #000 58%, #000 100%);
-      }
-      @media (max-width: 860px) {
-        /* スマホは文字が画面幅いっぱいに来るため、さらに薄くする */
-        .hero-bg-art { opacity: 0.26; }
-      }
-      /* 文字は背景の上に置く。
-         ★キャンバスと図は、もともと position: absolute で配置されている。
-           ここで position: relative を上書きすると横並びに戻り、
-           本文が画面の外へ押し出されるので触らないこと。 */
-      .hero > .container { z-index: 1; }
-      #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; z-index: 1; }
-      /* ヒーロー・ビジュアル（オリジナルSVG：専門家が各現場に統合されるネットワーク） */
-      .hero-visual {
-        position: absolute; top: 0; right: -2%; bottom: 0; width: 52%; z-index: 2;
-        display: flex; align-items: center; justify-content: center; pointer-events: none;
-      }
-      .hero-visual::before {
-        content: ''; position: absolute; inset: 0;
-        background: radial-gradient(58% 58% at 62% 46%, rgba(232,199,106,0.12), transparent 70%);
-      }
-      .hero-visual svg { position: relative; width: min(560px, 94%); height: auto; }
-      .hv-orbit { transform-origin: 260px 260px; animation: hvSpin 14s linear infinite; }
-      .hv-node { transform-origin: center; animation: hvPulse 3.2s ease-in-out infinite; }
-      .hv-node:nth-child(2) { animation-delay: .5s; } .hv-node:nth-child(3) { animation-delay: 1s; }
-      .hv-node:nth-child(4) { animation-delay: 1.5s; } .hv-node:nth-child(5) { animation-delay: 2s; }
-      .hv-node:nth-child(6) { animation-delay: 2.5s; }
-      @keyframes hvSpin { to { transform: rotate(360deg); } }
-      @keyframes hvPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-      @media (max-width: 900px) {
-        .hero-visual { width: 92%; right: 0; left: 0; margin: 0 auto; opacity: 0.16; justify-content: center; }
-      }
-      @media (max-width: 560px) { .hero-visual { opacity: 0.1; } }
-      .hero::after {
-        content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 160px;
-        background: linear-gradient(to bottom, transparent, rgba(240,244,250,0.06)); pointer-events: none; z-index: 3;
-      }
-      .hero .container { z-index: 4; }
-      /* ヒーローのテキストを全体的に左へ寄せる */
-      @media (min-width: 900px) {
-        .hero .container { margin-left: clamp(24px, 4vw, 56px); margin-right: auto; }
-      }
-      .hero h1, .hero-lead, .hero-claim { max-width: 600px; }
-      /* 格の違いを打ち出すクレーム文 */
-      .hero-claim {
-        font-size: clamp(16px, 2.1vw, 21px); font-weight: 700; color: #fff; line-height: 1.7;
-        margin-bottom: 18px; letter-spacing: 0.01em;
-      }
-
-      /* ================================
-         3本の柱（速い・安い・御社専用）
-         一番の売りを文章ではなく数字で見せる
-      ================================== */
-      .hero-trio {
-        display: grid; grid-template-columns: repeat(3, 1fr);
-        gap: 10px; margin: 0 0 18px; max-width: 660px;
-      }
-      .ht-col {
-        position: relative; padding: 14px 16px 13px;
-        display: flex; flex-direction: column; gap: 4px;
-        border-radius: 12px;
-        background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
-        border: 1px solid rgba(232, 199, 106, 0.26);
-        backdrop-filter: blur(6px);
-        transition: transform 0.3s var(--ease-out-expo), border-color 0.3s, box-shadow 0.3s;
-      }
-      .ht-col::after {
-        /* カードの上辺に細い金の線を通し、3枚が同じ格であることを示す */
-        content: ''; position: absolute; left: 14px; right: 14px; top: -1px; height: 2px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
-        opacity: 0.55;
-      }
-      .ht-col:hover {
-        transform: translateY(-3px);
-        border-color: rgba(232, 199, 106, 0.55);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-      }
-      .ht-label {
-        font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-        color: var(--accent-glow);
-      }
-      .ht-value {
-        font-size: clamp(17px, 2.3vw, 22px); font-weight: 900; color: #fff;
-        line-height: 1.25; letter-spacing: -0.01em; white-space: nowrap;
-      }
-      .ht-value em {
-        font-style: normal; font-family: var(--font-mono);
-        font-size: 1.32em; color: var(--accent-glow); letter-spacing: -0.02em;
-      }
-      .ht-note { font-size: 11.5px; color: rgba(255, 255, 255, 0.56); line-height: 1.6; }
-
-      @media (max-width: 720px) {
-        .hero-trio { grid-template-columns: 1fr; gap: 8px; }
-        .ht-col { padding: 12px 15px; flex-direction: row; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-        .ht-col::after { left: 15px; right: 15px; }
-        .ht-label { flex: 0 0 64px; }
-        .ht-note { flex: 1 1 100%; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .ht-col:hover { transform: none; }
-      }
-      .hero-claim .hl { color: var(--accent-glow); }
-      .hero-claim .strike { position: relative; color: rgba(255,255,255,0.55); font-weight: 500; }
-      .hero-claim .strike::after { content: ''; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: var(--sales-red, #e54b4b); transform: rotate(-4deg); }
-      .hero-eyebrow {
-        display: inline-flex; align-items: center; gap: 12px;
-        font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.2em;
-        color: var(--accent-glow); text-transform: uppercase; margin-bottom: 30px;
-        padding: 9px 18px; border: 1px solid rgba(232,199,106,0.3); border-radius: 30px;
-        background: rgba(232,199,106,0.06); backdrop-filter: blur(4px);
-      }
-      .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-glow); box-shadow: 0 0 10px var(--accent-glow); animation: pulse 2s ease-in-out infinite; }
-      @keyframes pulse { 50% { opacity: 0.4; transform: scale(1.4); } }
-      .hero h1 {
-        font-size: clamp(34px, 6.6vw, 74px); line-height: 1.24; font-weight: 900;
-        color: #fff; letter-spacing: 0.005em; margin-bottom: 24px;
-      }
-      .hero h1 .em { color: var(--accent-glow); position: relative; }
-      .hero h1 .serif { font-family: var(--font-serif); font-style: italic; }
-      /* 強みの方程式 */
-      .hero-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 12px; margin-bottom: 26px; max-width: 600px; }
-      .hf-item {
-        flex: 1 1 auto; min-width: 150px; padding: 13px 20px; border-radius: 14px;
-        background: rgba(255,255,255,0.05); border: 1px solid rgba(232,199,106,0.28);
-        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-        display: flex; flex-direction: column; gap: 3px;
-      }
-      .hf-item.diff { background: rgba(232,199,106,0.12); border-color: rgba(232,199,106,0.55); box-shadow: 0 8px 26px rgba(232,199,106,0.12); }
-      .hf-item b { color: #fff; font-weight: 700; font-size: clamp(14px, 1.7vw, 17px); line-height: 1.4; }
-      .hf-item small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--accent-glow); text-transform: uppercase; }
-      .hf-x { align-self: center; font-family: var(--font-serif); font-weight: 700; font-size: clamp(20px, 2.6vw, 28px); color: var(--accent-glow); flex: none; }
-      @media (max-width: 560px) { .hf-item { flex-basis: 100%; } .hf-x { transform: rotate(90deg); align-self: flex-start; margin-left: 24px; } }
-      .hero-sub {
-        font-family: var(--font-mono); font-size: clamp(13px, 1.8vw, 17px);
-        letter-spacing: 0.14em; color: rgba(255,255,255,0.55); margin-bottom: 26px;
-      }
-      .hero-lead { font-size: clamp(15px, 1.9vw, 18px); color: rgba(255,255,255,0.78); max-width: 640px; line-height: 2; margin-bottom: 42px; }
-      .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-      .hero-note { margin-top: 22px; font-size: 13px; color: rgba(255,255,255,0.5); }
-
-      .hero-stats {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
-        margin-top: 56px; border-top: 1px solid rgba(255,255,255,0.12);
-        max-width: 600px;
-      }
-      .hero-stat { padding: 26px 22px 4px 0; border-right: 1px solid rgba(255,255,255,0.1); }
-      .hero-stat:last-child { border-right: none; }
-      .hero-stat .num { font-family: var(--font-serif); font-size: clamp(30px, 4.6vw, 46px); font-weight: 900; color: var(--accent-glow); line-height: 1; }
-      .hero-stat .num small { font-size: 0.5em; }
-      .hero-stat .lbl { font-size: 12.5px; color: rgba(255,255,255,0.6); margin-top: 12px; line-height: 1.6; }
-      @media (max-width: 640px) {
-        .hero-stats { grid-template-columns: 1fr; }
-        .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 20px 0; }
-      }
-
-      /* ================================
-         Definition (What is FDE)
-      ================================== */
-      .def-bg { background: var(--white); }
-      .def-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 20px; }
-      @media (max-width: 900px) { .def-grid { grid-template-columns: 1fr; gap: 40px; } }
-      .def-card {
-        background: linear-gradient(160deg, #0d1f3c, #1a2f5e); border-radius: 22px; padding: 44px 40px;
-        color: #fff; position: relative; overflow: hidden; box-shadow: 0 30px 70px rgba(13,31,60,0.28);
-      }
-      .def-card::before {
-        content: '{ }'; position: absolute; top: -20px; right: 20px; font-family: var(--font-mono);
-        font-size: 140px; color: rgba(232,199,106,0.08); font-weight: 700;
-      }
-      .def-card h3 { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.1em; color: var(--accent-glow); margin-bottom: 22px; position: relative; }
-      .def-card p { color: rgba(255,255,255,0.82); font-size: 15.5px; line-height: 2; position: relative; }
-      .def-card .quote { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: #fff; line-height: 1.7; margin: 26px 0 0; padding-left: 20px; border-left: 3px solid var(--accent-glow); position: relative; }
-      .def-points { display: flex; flex-direction: column; gap: 22px; }
-      .def-point { display: flex; gap: 18px; align-items: flex-start; }
-      .def-point .idx { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-color); flex: none; width: 34px; height: 34px; border: 1px solid rgba(184,150,62,0.35); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
-      .def-point h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--primary-deep); }
-      .def-point p { font-size: 14.5px; color: var(--text-muted); line-height: 1.9; }
-
-      /* ================================
-         Problem (95%)
-      ================================== */
-      .problem-bg { background: radial-gradient(120% 100% at 80% 0%, #1a2f5e, #0d1f3c 60%, #050d1f); color: #fff; }
-      .problem-hero { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
-      @media (max-width: 900px) { .problem-hero { grid-template-columns: 1fr; gap: 44px; } }
-      .big-stat { text-align: center; }
-      .big-stat .n { font-family: var(--font-serif); font-weight: 900; font-size: clamp(90px, 16vw, 180px); line-height: 0.9; color: var(--accent-glow); text-shadow: 0 0 60px rgba(232,199,106,0.3); }
-      .big-stat .n small { font-size: 0.4em; color: rgba(255,255,255,0.6); }
-      .big-stat .cap { font-size: 15px; color: rgba(255,255,255,0.7); margin-top: 18px; letter-spacing: 0.04em; }
-      .problem-list { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
-      .problem-item { display: flex; gap: 16px; padding: 20px 24px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; }
-      .problem-item .x { color: #ff7a7a; font-size: 20px; flex: none; }
-      .problem-item p { font-size: 15px; color: rgba(255,255,255,0.82); line-height: 1.8; }
-      .problem-item strong { color: #fff; }
-      .problem-bridge { margin-top: 60px; text-align: center; padding: 44px 30px; border: 1px solid rgba(232,199,106,0.25); border-radius: 20px; background: rgba(232,199,106,0.05); }
-      .problem-bridge .lead { font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 3vw, 30px); color: #fff; line-height: 1.6; }
-      .problem-bridge .lead b { color: var(--accent-glow); font-style: normal; }
-
-      /* ================================
-         Comparison
-      ================================== */
-      .cmp-bg { background: var(--bg-gray); }
-      .cmp-table { margin-top: 46px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-      @media (max-width: 1100px) { .cmp-table { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 640px) { .cmp-table { grid-template-columns: 1fr; } }
-      .cmp-table .cmp-col { padding: 32px 24px; }
-      .cmp-table .cmp-col h3 { font-size: clamp(16px, 1.45vw, 19px); word-break: keep-all; overflow-wrap: anywhere; }
-      /* ---- 2026-10 追記: 名刺・資料と揃えた打ち出し ---- */
-      .hero-band { position: relative; display: block; width: fit-content; margin-bottom: 18px; padding: 9px 16px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(232,199,106,0.35); color: #fff; font-size: clamp(12.5px, 1.5vw, 15px); font-weight: 700; line-height: 1.6; max-width: 640px; }
-      .hero-band b { color: var(--accent-glow); }
-      .hero h1.h1-offer { font-size: clamp(21px, 5.8vw, 46px); line-height: 1.4; max-width: 780px; }
-      .hero h1.h1-offer small { display: block; font-size: clamp(15px, 1.7vw, 21px); line-height: 1.6; margin-top: 12px; color: rgba(255,255,255,0.88); font-weight: 700; }
-      @media (min-width: 900px) { .hero h1.h1-offer .nw { white-space: nowrap; } }
-      .header-cta { white-space: nowrap; }
-      .hero h1.h1-offer .ib { display: inline-block; }
-      @media (max-width: 480px) { .brand-name-sub { display: none; } }
-      .demo-free span { white-space: nowrap; }
-      @media (max-width: 560px) { .demo-free { border-radius: 18px; align-items: flex-start; padding-right: 14px; } }
-      .hero-note b { color: var(--accent-glow); }
-      /* ---- 数字3つを強調カード化 ---- */
-      .hero-stats.cards { border-top: none; max-width: 860px; gap: 16px; margin-top: 46px; position: relative; z-index: 5; }
-      .hero-stats.cards .hero-stat { border: 1px solid rgba(232,199,106,0.35); border-right: 1px solid rgba(232,199,106,0.35); border-radius: 18px; padding: 20px 20px 18px; background: rgba(13,31,60,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-align: center; }
-      .hero-stats.cards .hero-stat.hl { border: 2px solid var(--accent-glow); background: linear-gradient(160deg, rgba(232,199,106,0.22), rgba(13,31,60,0.8)); box-shadow: 0 14px 40px rgba(232,199,106,0.18); }
-      .hero-stats.cards .tag { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-glow); border: 1px solid rgba(232,199,106,0.5); border-radius: 999px; padding: 4px 14px; margin-bottom: 10px; }
-      .hero-stats.cards .hl .tag { background: var(--accent-glow); color: var(--primary-deep); border-color: var(--accent-glow); font-size: 14px; }
-      .hero-stats.cards .num.jp { font-size: clamp(34px, 3.4vw, 46px); }
-      .hero-stats.cards .lbl { white-space: nowrap; color: rgba(255,255,255,0.88); font-size: 13.5px; font-weight: 700; margin-top: 10px; }
-      .hero-stats.cards .lbl s { color: rgba(255,255,255,0.5); text-decoration-color: #e54b4b; text-decoration-thickness: 2px; font-weight: 500; }
-      .hero-stats.cards .lbl .arrow { color: var(--accent-glow); margin: 0 4px; }
-      .hero-sum { margin-top: 16px; max-width: 860px; position: relative; z-index: 5; padding: 14px 20px; border-radius: 14px; background: var(--accent-glow); color: var(--primary-deep); font-weight: 900; font-size: clamp(14px, 1.7vw, 19px); text-align: center; line-height: 1.5; }
-      .hero-sum b { font-size: 1.15em; }
-      .hero-sum .ib { display: inline-block; }
-      .hero-stats.cards .num .nomi { font-size: 0.5em; color: #fff; margin-left: 4px; background: rgba(232,199,106,0.25); border: 1px solid var(--accent-glow); border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
-      .hero-sum small { display: block; font-size: 11px; font-weight: 600; opacity: 0.75; margin-top: 2px; }
-      @media (max-width: 640px) { .hero-stats.cards { gap: 12px; } .hero-stats.cards .hero-stat { border-bottom: 1px solid rgba(232,199,106,0.35); } .hero-stats.cards .hero-stat.hl { border-bottom: 2px solid var(--accent-glow); } }
-      .hero-stat .num.jp { font-family: var(--font-main); font-size: clamp(26px, 2.9vw, 38px); white-space: nowrap; }
-      .hero-stat .num.jp small { font-size: 0.48em; }
-      .demo-free { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--accent-glow); color: var(--primary-deep); font-weight: 900; font-size: clamp(14px, 1.8vw, 17px); }
-      .demo-free span { background: var(--primary-deep); color: var(--accent-glow); border-radius: 999px; padding: 4px 12px; font-size: 0.85em; letter-spacing: 0.08em; }
-      .profile-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px auto 0; max-width: 820px; }
-      .profile-facts div { padding: 14px 20px; border-radius: 14px; border: 1px solid rgba(232,199,106,0.35); background: rgba(255,255,255,0.05); color: #fff; font-size: 13px; line-height: 1.5; }
-      .profile-facts b { display: block; font-size: 22px; color: var(--accent-glow); font-weight: 900; }
-      .case-meta { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .case-meta div { border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--text-muted); background: var(--bg-gray); line-height: 1.5; }
-      .case-meta div b { display: block; font-size: 17px; color: #9aa5b1; }
-      .case-meta div.ours { background: rgba(232,199,106,0.16); color: var(--primary-deep); }
-      .case-meta div.ours b { color: var(--accent-color); font-size: 18px; }
-      .case-meta div b { white-space: nowrap; }
-      #voice .voice-card::before { display: none; }
-      .case-name { font-size: 18px; font-weight: 800; color: var(--primary-deep); margin: 6px 0 10px; }
-      .cmp-col { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px 30px; transition: all 0.4s var(--ease-out-expo); }
-      .cmp-col.feature {
-        background: linear-gradient(160deg, #0d1f3c, #1a2f5e); border: none; color: #fff;
-        transform: scale(1.04); box-shadow: 0 30px 70px rgba(13,31,60,0.3); position: relative; z-index: 2;
-      }
-      .cmp-col:not(.feature):hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(26,47,94,0.12); }
-      .cmp-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: 5px 12px; border: 1px solid var(--line); border-radius: 20px; margin-bottom: 18px; }
-      .cmp-col.feature .cmp-tag { color: var(--primary-deep); background: var(--accent-glow); border: none; font-weight: 700; }
-      .cmp-col h3 { font-size: 22px; font-weight: 900; margin-bottom: 20px; color: var(--primary-deep); }
-      .cmp-col.feature h3 { color: #fff; }
-      .cmp-col ul { display: flex; flex-direction: column; gap: 13px; }
-      .cmp-col li { font-size: 14.5px; line-height: 1.7; display: flex; gap: 11px; color: var(--text-color); }
-      .cmp-col.feature li { color: rgba(255,255,255,0.85); }
-      .cmp-col li .ic { flex: none; color: var(--accent-color); font-weight: 700; }
-      .cmp-col.feature li .ic { color: var(--accent-glow); }
-      .cmp-col.muted li .ic { color: #c0c8d2; }
-
-      /* ================================
-         Services
-      ================================== */
-      .svc-bg { background: var(--white); }
-      .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 50px; }
-      @media (max-width: 800px) { .svc-grid { grid-template-columns: 1fr; } }
-      .svc-card {
-        border: 1px solid var(--line); border-radius: 20px; padding: 38px 34px;
-        background: #fff; transition: all 0.4s var(--ease-out-expo); position: relative; overflow: hidden;
-      }
-      .svc-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-color), var(--accent-glow)); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease-out-expo); }
-      .svc-card:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(26,47,94,0.12); border-color: transparent; }
-      .svc-card:hover::before { transform: scaleX(1); }
-      .svc-ico { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, rgba(26,47,94,0.08), rgba(184,150,62,0.12)); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
-      .svc-ico svg { width: 28px; height: 28px; stroke: var(--primary-color); fill: none; stroke-width: 1.7; }
-      .svc-num { position: absolute; top: 30px; right: 34px; font-family: var(--font-mono); font-size: 13px; color: var(--line); font-weight: 700; }
-      .svc-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; color: var(--primary-deep); }
-      .svc-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.95; }
-      .svc-card .tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-      .svc-card .tags span { font-size: 12px; padding: 5px 12px; background: var(--bg-light); border-radius: 20px; color: var(--primary-color); font-weight: 500; }
-
-      /* ================================
-         Use Cases
-      ================================== */
-      .uc-bg { background: var(--bg-gray); }
-      .uc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 50px; }
-      @media (max-width: 900px) { .uc-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 600px) { .uc-grid { grid-template-columns: 1fr; } }
-      .uc-card {
-        background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px 26px;
-        transition: all 0.4s var(--ease-out-expo); position: relative;
-      }
-      .uc-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(26,47,94,0.12); border-color: transparent; }
-      .uc-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--accent-color); background: rgba(184,150,62,0.1); padding: 5px 11px; border-radius: 20px; margin-bottom: 16px; }
-      .uc-card h3 { font-size: 17.5px; font-weight: 800; color: var(--primary-deep); margin-bottom: 12px; line-height: 1.5; }
-      .uc-card p { font-size: 14px; color: var(--text-muted); line-height: 1.9; }
-
-      /* ================================
-         Voice / Results
-      ================================== */
-      .voice-bg { background: linear-gradient(180deg, #fff, #f6f8fb); }
-      .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 50px; }
-      @media (max-width: 860px) { .voice-grid { grid-template-columns: 1fr; max-width: 620px; margin-left: auto; margin-right: auto; } }
-      .voice-card {
-        background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 34px 30px;
-        position: relative; box-shadow: 0 12px 34px rgba(26,47,94,0.06);
-      }
-      .voice-card::before {
-        content: '\201C'; position: absolute; top: 6px; left: 22px; font-family: var(--font-serif);
-        font-size: 90px; color: rgba(184,150,62,0.16); line-height: 1;
-      }
-      .voice-quote { position: relative; font-size: 15px; line-height: 1.95; color: var(--text-color); margin-bottom: 24px; }
-      .voice-by { display: flex; align-items: center; gap: 13px; }
-      .voice-avatar { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 18px; color: #fff; background: linear-gradient(135deg, var(--primary-color), var(--primary-deep)); }
-      .voice-by b { font-size: 14.5px; color: var(--primary-deep); display: block; }
-      .voice-by small { font-size: 12px; color: var(--text-muted); }
-      .voice-disc { text-align: center; margin-top: 34px; font-size: 12.5px; color: var(--text-muted); }
-
-      /* ================================
-         Flow
-      ================================== */
-      .flow-bg { background: linear-gradient(180deg, #f6f8fb, #fff); }
-      .flow-wrap { margin-top: 54px; position: relative; }
-      .flow-line { position: absolute; left: 31px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(to bottom, var(--accent-glow), rgba(184,150,62,0.2)); }
-      @media (max-width: 640px) { .flow-line { left: 23px; } }
-      .flow-step { display: grid; grid-template-columns: 64px 1fr; gap: 26px; padding-bottom: 42px; position: relative; }
-      .flow-step:last-child { padding-bottom: 0; }
-      .flow-dot { width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 2px solid var(--accent-color); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--primary-deep); z-index: 2; box-shadow: 0 8px 24px rgba(184,150,62,0.2); }
-      @media (max-width: 640px) { .flow-dot { width: 48px; height: 48px; font-size: 13px; } .flow-step { grid-template-columns: 48px 1fr; gap: 18px; } }
-      .flow-body { padding-top: 6px; }
-      .flow-body .phase { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--accent-color); text-transform: uppercase; margin-bottom: 8px; }
-      .flow-body h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; color: var(--primary-deep); }
-      .flow-body p { font-size: 14.5px; color: var(--text-muted); line-height: 1.95; max-width: 620px; }
-
-      /* ================================
-         Profile
-      ================================== */
-      .profile-bg { background: radial-gradient(120% 100% at 20% 0%, #1a2f5e, #0d1f3c 65%, #050d1f); color: #fff; }
-      .profile-body { max-width: 820px; margin: 0 auto; }
-      .profile-body.center { text-align: center; }
-      .profile-body.center .eyebrow { justify-content: center; }
-      .profile-body .eyebrow { color: var(--accent-glow); }
-      .profile-body .eyebrow::before { background: var(--accent-glow); }
-      .profile-body h2 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 900; color: #fff; margin-bottom: 10px; line-height: 1.35; }
-      .profile-body .role { font-family: var(--font-mono); font-size: 14px; color: var(--accent-glow); letter-spacing: 0.08em; margin-bottom: 28px; }
-      .profile-body p { color: rgba(255,255,255,0.8); font-size: 16px; line-height: 2.05; margin-bottom: 18px; }
-      .profile-skills { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-      .profile-skills span { font-family: var(--font-mono); font-size: 12.5px; padding: 8px 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 30px; color: rgba(255,255,255,0.82); }
-
-      /* ================================
-         FAQ
-      ================================== */
-      .faq-bg { background: var(--white); }
-      .faq-list { max-width: 860px; margin: 46px auto 0; }
-      .faq-item { border-bottom: 1px solid var(--line); }
-      .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 26px 44px 26px 0; font-size: 17px; font-weight: 700; color: var(--primary-deep); position: relative; display: flex; gap: 14px; align-items: flex-start; line-height: 1.6; }
-      .faq-q .qmark { font-family: var(--font-serif); font-style: italic; color: var(--accent-color); flex: none; }
-      .faq-q::after { content: '+'; position: absolute; right: 6px; top: 24px; font-size: 24px; font-weight: 300; color: var(--accent-color); transition: transform 0.4s var(--ease-out-expo); }
-      .faq-item.open .faq-q::after { transform: rotate(45deg); }
-      .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s var(--ease-out-expo); }
-      .faq-a-inner { padding: 0 44px 28px 32px; font-size: 15px; color: var(--text-muted); line-height: 2; }
-
-      /* ================================
-         Closing CTA
-      ================================== */
-      .cta-bg {
-        background: linear-gradient(135deg, #050d1f 0%, #0d1f3c 55%, #1a2f5e 100%);
-        color: #fff; text-align: center; overflow: hidden;
-      }
-      .cta-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 30%, rgba(232,199,106,0.1), transparent 70%); }
-      .cta-bg .container { z-index: 2; }
-      .cta-bg .eyebrow { justify-content: center; color: var(--accent-glow); }
-      .cta-bg .eyebrow::before { background: var(--accent-glow); }
-      .cta-bg h2 { font-size: clamp(30px, 5vw, 56px); font-weight: 900; line-height: 1.3; margin-bottom: 26px; }
-      .cta-bg h2 .serif { font-family: var(--font-serif); font-style: italic; color: var(--accent-glow); }
-      .cta-bg p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 620px; margin: 0 auto 44px; line-height: 2; }
-      .cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-      .cta-contacts { margin-top: 42px; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; font-size: 14px; color: rgba(255,255,255,0.6); }
-      .cta-contacts a { color: var(--accent-glow); font-family: var(--font-mono); }
-
-      /* ================================
-         Footer
-      ================================== */
-      footer { background: #050d1f; color: rgba(255,255,255,0.55); padding: 54px 0 40px; }
-      .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .footer-brand { display: flex; align-items: center; gap: 13px; }
-      .footer-brand .brand-mark { box-shadow: none; }
-      .footer-brand .fb-name { font-family: var(--font-serif); font-size: 18px; color: #fff; font-weight: 700; }
-      .footer-brand .fb-sub { font-size: 11px; letter-spacing: 0.16em; color: var(--accent-glow); text-transform: uppercase; }
-      .footer-nav { display: flex; gap: 26px; flex-wrap: wrap; }
-      .footer-nav a { font-size: 13.5px; }
-      .footer-nav a:hover { color: var(--accent-glow); }
-      .footer-bottom { padding-top: 26px; font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-      .footer-bottom .disc { max-width: 640px; line-height: 1.8; color: rgba(255,255,255,0.4); }
-
-      /* Back to top (左下へ — 右下はAIアシスタント) */
-      .to-top {
-        position: fixed; bottom: 28px; left: 28px; width: 46px; height: 46px; border-radius: 50%;
-        background: rgba(13,31,60,0.9); color: #fff; border: 1px solid rgba(232,199,106,0.35);
-        display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 800;
-        box-shadow: 0 10px 30px rgba(10,20,45,0.3); opacity: 0; pointer-events: none;
-        transform: translateY(16px); transition: all 0.4s var(--ease-out-expo); backdrop-filter: blur(6px);
-      }
-      .to-top:hover { color: var(--accent-glow); border-color: var(--accent-glow); }
-      .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
-      @media (max-width: 640px) { .to-top { bottom: 16px; left: 16px; width: 40px; height: 40px; } }
-
-      /* ================================
-         AI Assistant (Chatbot)
-      ================================== */
-      .cbot { position: fixed; bottom: 26px; right: 26px; z-index: 950; }
-      .cbot-toggle {
-        display: flex; align-items: center; gap: 11px; padding: 14px 22px 14px 16px; border: none;
-        border-radius: 40px; color: #fff; font-weight: 700; font-size: 15px;
-        background: linear-gradient(135deg, var(--primary-color), var(--primary-deep));
-        box-shadow: 0 12px 34px rgba(13,31,60,0.4); transition: all 0.4s var(--ease-out-expo);
-      }
-      .cbot-toggle:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(13,31,60,0.5); }
-      .cbot-toggle .av {
-        width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
-        background: linear-gradient(135deg, var(--accent-color), var(--accent-glow)); color: var(--primary-deep);
-        font-family: var(--font-mono); font-weight: 700; font-size: 13px;
-      }
-      .cbot-toggle .av::after { content: ''; position: absolute; margin: -22px 0 0 22px; width: 9px; height: 9px; border-radius: 50%; background: #46d17f; border: 2px solid var(--primary-deep); }
-      .cbot.open .cbot-toggle { opacity: 0; pointer-events: none; transform: scale(0.9); }
-      @media (max-width: 640px) { .cbot { bottom: 16px; right: 16px; } .cbot-toggle .label { display: none; } .cbot-toggle { padding: 12px; } }
-
-      .cbot-panel {
-        position: absolute; bottom: 0; right: 0; width: 380px; max-width: calc(100vw - 32px);
-        height: 560px; max-height: calc(100vh - 100px); background: #fff; border-radius: 20px;
-        box-shadow: 0 30px 80px rgba(10,20,45,0.35); display: flex; flex-direction: column; overflow: hidden;
-        opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.96); transform-origin: bottom right;
-        transition: all 0.42s var(--ease-out-expo); border: 1px solid rgba(26,47,94,0.08);
-      }
-      .cbot.open .cbot-panel { opacity: 1; pointer-events: auto; transform: none; }
-      .cbot-head {
-        background: linear-gradient(135deg, var(--primary-color), var(--primary-deep)); color: #fff;
-        padding: 18px 20px; display: flex; align-items: center; gap: 13px;
-      }
-      .cbot-head .av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-color), var(--accent-glow)); color: var(--primary-deep); font-family: var(--font-mono); font-weight: 700; font-size: 15px; }
-      .cbot-head .ttl { flex: 1; line-height: 1.35; }
-      .cbot-head .ttl b { font-size: 15px; font-weight: 700; display: block; }
-      .cbot-head .ttl span { font-size: 11.5px; color: rgba(255,255,255,0.7); }
-      .cbot-head .ttl span i { font-style: normal; color: #7ff0a8; }
-      .cbot-close { background: none; border: none; color: rgba(255,255,255,0.7); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; }
-      .cbot-close:hover { color: #fff; }
-      .cbot-msgs { flex: 1; overflow-y: auto; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; background: var(--bg-gray); }
-      .cbot-msg { display: flex; gap: 9px; align-items: flex-end; max-width: 88%; }
-      .cbot-msg .bubble { padding: 11px 15px; border-radius: 16px; font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
-      .cbot-msg.bot { align-self: flex-start; }
-      .cbot-msg.bot .bubble { background: #fff; color: var(--text-color); border: 1px solid var(--line); border-bottom-left-radius: 5px; box-shadow: 0 2px 8px rgba(10,20,45,0.04); }
-      .cbot-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-      .cbot-msg.user .bubble { background: linear-gradient(135deg, var(--primary-color), var(--primary-deep)); color: #fff; border-bottom-right-radius: 5px; }
-      .cbot-msg .mav { width: 26px; height: 26px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
-      .cbot-msg.bot .mav { background: linear-gradient(135deg, var(--accent-color), var(--accent-glow)); color: var(--primary-deep); }
-      .cbot-typing { display: flex; gap: 4px; padding: 13px 16px; }
-      .cbot-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); opacity: 0.4; animation: cbotDot 1.2s infinite; }
-      .cbot-typing span:nth-child(2) { animation-delay: 0.2s; } .cbot-typing span:nth-child(3) { animation-delay: 0.4s; }
-      @keyframes cbotDot { 0%,60%,100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
-      .cbot-quick { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 18px 12px; background: var(--bg-gray); }
-      .cbot-quick button { font-size: 12.5px; padding: 7px 13px; border: 1px solid rgba(26,47,94,0.18); background: #fff; color: var(--primary-color); border-radius: 20px; cursor: pointer; transition: all 0.25s; font-weight: 500; }
-      .cbot-quick button:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
-      .cbot-input { display: flex; gap: 9px; padding: 13px 14px; border-top: 1px solid var(--line); background: #fff; align-items: flex-end; }
-      .cbot-input textarea { flex: 1; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-family: inherit; font-size: 14px; resize: none; max-height: 96px; line-height: 1.5; outline: none; transition: border-color 0.25s; }
-      .cbot-input textarea:focus { border-color: var(--accent-color); }
-      .cbot-send { flex: none; width: 42px; height: 42px; border-radius: 12px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
-      .cbot-send:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,150,62,0.4); }
-      .cbot-send:disabled { opacity: 0.45; cursor: not-allowed; }
-      .cbot-note { font-size: 10.5px; color: var(--text-muted); text-align: center; padding: 0 14px 10px; background: #fff; line-height: 1.5; }
-
-      /* ===== 養成講座へのご案内バンド ===================================== */
-      .academy-band {
-        background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-color) 55%, #16305f 100%);
-        color: #fff;
-        padding: clamp(48px, 7vw, 86px) 0;
-      }
-      .academy-inner {
-        display: grid;
-        grid-template-columns: 1.35fr 0.65fr;
-        gap: clamp(28px, 4vw, 54px);
-        align-items: center;
-      }
-      @media (max-width: 860px) { .academy-inner { grid-template-columns: 1fr; gap: 28px; } }
-      .academy-eyebrow {
-        font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase;
-        font-weight: 700; color: var(--accent-glow); margin: 0 0 12px;
-      }
-      .academy-band h2 {
-        font-size: clamp(22px, 3.3vw, 34px); line-height: 1.45; font-weight: 800;
-        margin: 0 0 16px; color: #fff;
-      }
-      .academy-lead { font-size: 14.8px; line-height: 2; color: rgba(234, 240, 248, 0.84); margin: 0 0 20px; }
-      .academy-pts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 9px; }
-      .academy-pts li {
-        font-size: 12.8px; font-weight: 600; color: var(--accent-glow);
-        border: 1px solid rgba(232, 199, 106, 0.38); background: rgba(232, 199, 106, 0.08);
-        border-radius: 999px; padding: 6px 14px;
-      }
-      .academy-cta { text-align: center; }
-      .academy-cta .btn { width: 100%; justify-content: center; }
-      .academy-note { font-size: 12.2px; line-height: 1.85; color: rgba(234, 240, 248, 0.62); margin: 14px 0 0; }
-
-      /* ===== AIアシスタント 一時停止中（2026-10-27）=========================
-         サーバーにAnthropicのAPIキーが未設置のため、開いても応答できない。
-         （鍵の置き場所: サーバー上の .fde-secrets/anthropic-key.php）
-         鍵を置いたら、下の1行を削除すれば元どおり表示される。
-      ===================================================================== */
-      .cbot { display: none !important; }
-    </style>
-  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f3c'/%3E%3Cpath d='M16 20 L48 20 M16 32 L38 32 M16 44 L30 44' stroke='%23e8c76a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='44' r='6' fill='none' stroke='%23e8c76a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-    <!-- 問い合わせフォーム / 追従CTA 共通スタイル -->
-    <link rel="stylesheet" href="/assets/css/industry.css" />
 
-    <!-- 構造化データ：会社の情報（検索エンジンとAIが事実として読み取る） -->
-    <script type="application/ld+json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap">
+<!-- 読み込み指定の版番号（?v=…）は、公開時に tools/bust-asset-cache.mjs が自動で付けます -->
+<link rel="stylesheet" href="/assets/css/industry.css?v=20261106">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "@id": "https://trustep-japan.co.jp/#organization",
       "name": "TRUSTEP JAPAN株式会社",
-      "alternateName": "トラステップジャパン",
-      "description": "中小企業向けの業務システム開発・受託開発。社内にシステム開発のプロのエンジニアが在籍し、要件の整理から開発・社内定着までを一つのチームで担う。最短1〜2週間で動くシステムを提示し、単月契約・月30万円で提供する。全国オンライン対応。",
+      "alternateName": "トラステップ ジャパン株式会社",
       "url": "https://trustep-japan.co.jp/",
-      "logo": "https://trustep-japan.co.jp/assets/trustep-logo-white.png",
-      "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+      "email": "info@trustep-japan.co.jp",
       "telephone": "+81-3-6869-5250",
       "faxNumber": "+81-3-4216-7051",
-      "email": "info@trustep-japan.co.jp",
-      "priceRange": "月30万円〜",
       "address": {
         "@type": "PostalAddress",
         "postalCode": "102-0074",
+        "addressCountry": "JP",
         "addressRegion": "東京都",
         "addressLocality": "千代田区",
-        "streetAddress": "九段南1-5-6 りそな九段ビル5F",
-        "addressCountry": "JP"
+        "streetAddress": "九段南1-5-6 りそな九段ビル5F"
       },
-      "areaServed": { "@type": "Country", "name": "日本" },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
+      "founder": {
+        "@type": "Person",
+        "name": "飛田 昌邦",
+        "jobTitle": "代表取締役"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "日本"
       },
       "knowsAbout": [
-        "業務システム開発", "受託開発", "基幹システム開発", "業務自動化",
-        "工事台帳システム", "生産管理システム", "在庫管理システム", "配車管理システム",
-        "賃貸管理システム", "介護記録システム", "予約管理システム", "顧客管理システム",
-        "生成AIの業務導入", "補助金を活用したシステム導入"
-      ],
-      "founder": { "@type": "Person", "name": "飛田 昌邦" },
-      "slogan": "速い。安い。御社の業務に合わせて作る。"
-    }
-    </script>
-
-    <!-- 構造化データ：パンくず -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-        { "@type": "ListItem", "position": 2, "name": "業務システム開発（次世代型FDE）", "item": "https://trustep-japan.co.jp/fde-lp.html" }
+        "AIシステム開発",
+        "AIシステム開発 費用",
+        "AIシステム開発 依頼",
+        "AI導入 中小企業",
+        "中小企業 業務効率化 AI",
+        "業務改善 システム開発",
+        "AI開発 低コスト",
+        "オーダーメイド システム開発",
+        "生成AI 業務効率化",
+        "社内業務 自動化",
+        "システム開発 月額制",
+        "中小企業 DX支援"
       ]
-    }
-    </script>
-
-    <!-- 構造化データ（検索結果での表示用） -->
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
       "@type": "Service",
-      "name": "業務システム開発・受託開発（次世代型FDE）",
-      "serviceType": "業務システム開発・受託開発",
-      "description": "システム開発・受託開発のプロのエンジニアが社内に在籍。「何を作るべきか」の整理から開発、社内への定着までを一つのチームで担います。全国オンライン対応。",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#service",
+      "name": "AIシステム開発（次世代型FDE）",
+      "serviceType": "AIシステム開発・業務システム開発",
+      "description": "中小企業向けのAIシステム開発。ご契約の前に、業務課題をうかがったうえで御社専用のデモシステムを無料で作成し、機能・費用・期間をご提示します。月額30万円（税別）から、初期費用0円、最低契約期間1ヶ月。全国オンライン対応。",
       "provider": {
-        "@type": "Organization",
-        "name": "TRUSTEP JAPAN株式会社",
-        "url": "https://trustep-japan.co.jp",
-        "telephone": "+81-3-6869-5250",
-        "email": "info@trustep-japan.co.jp",
-        "address": {
-          "@type": "PostalAddress",
-          "postalCode": "102-0074",
-          "addressRegion": "東京都",
-          "addressLocality": "千代田区",
-          "streetAddress": "九段南1-5-6 りそな九段ビル5F",
-          "addressCountry": "JP"
-        }
+        "@id": "https://trustep-japan.co.jp/#organization"
       },
-      "areaServed": { "@type": "Country", "name": "日本" },
-      "url": "https://trustep-japan.co.jp/fde-lp.html",
+      "areaServed": {
+        "@type": "Country",
+        "name": "日本"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "中小企業"
+      },
       "offers": {
         "@type": "Offer",
-        "name": "業務システム開発 月額プラン（単月契約）",
-        "description": "初期費用0円・単月契約。最短1〜2週間で動くシステムをご提示し、社内に定着するまで伴走します。契約前のデモシステムは無料です。費用・期間はシステムの規模・内容により異なります。",
-        "price": "300000",
+        "name": "AIシステム開発 月額プラン（1ヶ月から）",
+        "description": "初期費用0円・最低契約期間1ヶ月。ご契約前のデモシステムの作成は無料です。",
         "priceCurrency": "JPY",
-        "availability": "https://schema.org/InStock",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "300000",
+          "price": 300000,
           "priceCurrency": "JPY",
           "unitText": "月",
           "valueAddedTaxIncluded": false
-        }
+        },
+        "availability": "https://schema.org/InStock",
+        "url": "https://trustep-japan.co.jp/fde-lp.html#apply"
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "対応業種",
+        "name": "開発できるシステムの例",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "建設・工事業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/construction.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "製造・加工業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/manufacturing.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "卸売・商社向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/wholesale.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "運送・物流業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/logistics.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "不動産・賃貸管理向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/realestate.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "介護・福祉向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/nursing-care.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "医療・クリニック向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/medical.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "士業・会計事務所向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/professional.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "人材・派遣・SES向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/staffing.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "小売・EC向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/retail.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "飲食・宿泊向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/food-hospitality.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "設備・保守点検業向け業務システム開発", "url": "https://trustep-japan.co.jp/industries/maintenance.html" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "見積書・請求書の自動作成",
+              "description": "案件情報を入れるだけで、見積書・請求書・納品書を自動で作成。過去の書類を探す手間と、転記の間違いをなくします。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "営業管理・顧客管理",
+              "description": "顧客・案件・進捗・担当者を一元管理。誰がどの案件をどこまで進めているかが、一覧で分かるようにします。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI議事録・報告書の作成",
+              "description": "打ち合わせの音声から議事録の下書きを作成。日報・報告書も、話した内容から形にします。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "予約・問い合わせ管理",
+              "description": "Webからの予約・問い合わせを自動で受け付け、担当者へ振り分け。対応漏れと二重予約を防ぎます。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AIチャット・社内FAQ",
+              "description": "社内の規程やマニュアルをAIに読ませ、質問に答えられるようにします。同じ質問への対応時間を減らします。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Excel業務の自動化",
+              "description": "いま使っているExcelの集計・転記・突き合わせを、そのままの考え方で自動化。使い慣れた形を壊しません。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "建設業向けの業務改善",
+              "description": "工事台帳、実行予算、原価管理、日報、写真台帳。現場と事務所で二重に入力している作業をまとめます。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "不動産業向けの業務管理",
+              "description": "物件管理、入居者情報、家賃の入金消込、更新案内。毎月決まって発生する事務作業を自動化します。"
+            }
+          }
         ]
       }
-    }
-    </script>
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#howto",
+      "name": "無料デモの相談から契約までの流れ",
+      "description": "ご契約の前に費用が発生することはありません。デモをご覧になったうえでお断りいただけます。",
+      "totalTime": "P3W",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "JPY",
+        "value": 0
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "お問い合わせ",
+          "text": "このページのフォームかお電話で、お気軽にご連絡ください。ご記入は30秒ほどです。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "無料相談（30分・オンライン）",
+          "text": "いま手間がかかっている業務をうかがいます。「何を作るべきか分からない」段階で構いません。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "御社専用のデモシステムを作成",
+          "text": "うかがった業務に合わせて、実際に動くデモをお作りします。費用はかかりません。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "デモのご確認と、費用・期間のご提示",
+          "text": "デモを一緒に触りながら、作る範囲・費用・期間を具体的にお示しします。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "ご契約のご判断",
+          "text": "納得いただけた場合のみご契約です。この時点でのお断りに費用はかかりません。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "開発・導入・運用",
+          "text": "開発後も、現場で使いこなせるようになるまで伴走します。"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#faq",
+      "inLanguage": "ja",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "システム開発会社を探しています。TRUSTEP JAPANはどんな会社ですか。",
-          "acceptedAnswer": { "@type": "Answer", "text": "経営コンサルティング・営業コンサルティング・人材育成を本業としてきた会社で、社内にシステム開発のプロのエンジニアが在籍しています。要件の整理から設計・開発・納品後の改修までを自社で担い、外部への丸投げはしていません。業務システムの開発実績は200件以上、経営支援は400社以上、補助金申請の支援は1,000社以上です。東京都千代田区九段南に本社があり、全国47都道府県にオンラインで対応しています。認定経営革新等支援機関です。" }
+          "name": "契約前に無料でデモを見られるとのことですが、本当に費用はかかりませんか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "かかりません。ご相談・業務のヒアリング・デモシステムの作成・費用と期間のご提示まで、すべて無料です。デモをご覧になったうえでお断りいただいても、費用は一切発生しません。その場でのご契約をお願いすることもありません。"
+          }
         },
         {
           "@type": "Question",
-          "name": "業務システムの受託開発はいくらで、どのくらいの期間でできますか。",
-          "acceptedAnswer": { "@type": "Answer", "text": "単月契約・月30万円（税別）です。初期費用は0円、長期の縛りはありません。最短1〜2週間で実際に触れる画面を提示し（通常でも1ヶ月）、平均3ヶ月で社内に定着します。一般的に1,000万円以上かかる規模も、100万円以下（月30万円×平均3ヶ月）が目安です。規模の大きい依頼は一括の受託開発（個別見積）、小さく試す場合は10万円台からのスモールスタートにも対応します。費用・期間はシステムの規模・内容により異なります。" }
+          "name": "AIシステム開発の費用はいくらですか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "月額30万円（税別）からです。初期費用・着手金は0円、最低契約期間は1ヶ月です。3ヶ月の開発であれば90万円（税別）が目安です。開発する範囲（画面数・データ量・外部サービスとの連携）と期間によって変わりますので、無料デモをご確認いただいたうえで金額をお示しします。"
+          }
         },
         {
           "@type": "Question",
-          "name": "自社の業務に合わせたカスタマイズはどこまでできますか。",
-          "acceptedAnswer": { "@type": "Answer", "text": "画面の並び、ボタンの言葉、帳票の様式まで個別に合わせます。市販のパッケージに業務を合わせる必要はありません。いまのやり方・いまの帳票・いまの呼び方のままシステムにします。使わない機能の費用は発生しません。" }
+          "name": "なぜ月額30万円で開発できるのですか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "社内にシステム開発のプロのエンジニアが在籍しており、生成AIを開発そのものに使っているためです。外部への再委託がなく、設計から開発までを社内で行うため、一般的な受託開発より短い期間で形にできます。"
+          }
         },
         {
           "@type": "Question",
-          "name": "なぜ、そんなに速く安くできるのですか。",
-          "acceptedAnswer": { "@type": "Answer", "text": "速い理由は2つです。要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すこと。そして生成AIを開発に用い、作る時間そのものを短縮していることです。安い理由は、営業や中間管理のための人を挟まず、実際に作るエンジニアが直接担当すること。外部への再委託もしていません。品質を落として安くしているのではなく、間の工程を省いています。" }
+          "name": "中小企業ですが、AI導入は難しくないでしょうか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「何を作るべきか分からない」段階からお引き受けしています。まず業務をうかがい、システムにすべきところと、しなくてよいところを一緒に整理します。難しい言葉は使いません。デモを実際に触っていただくことで、導入後のイメージを持ったうえでご判断いただけます。"
+          }
         },
         {
           "@type": "Question",
-          "name": "地方の会社ですが、依頼できますか。",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい。全国47都道府県から承っています。ヒアリング、画面の確認、納品後の相談まで、すべてオンラインで完結します。現地での立ち会いが必要な場面があれば、その都度相談のうえ伺います。返信は原則1営業日以内です。" }
+          "name": "どのくらいの期間で使えるようになりますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "画面数の少ないものであれば、最短で1〜2週間です。実績では、13画面の予実管理システムを約0.5〜1ヶ月、46〜50画面の基幹システムを約1〜4ヶ月で納品しています。規模により変わりますので、デモのご確認時に具体的な期間をお示しします。"
+          }
         },
         {
           "@type": "Question",
-          "name": "対応している業種を教えてください。",
-          "acceptedAnswer": { "@type": "Answer", "text": "建設・工事業、製造・加工業、卸売・商社、小売・EC、運送・物流業、不動産・賃貸管理、医療・クリニック、介護・福祉、士業・会計事務所、人材・派遣・SES、飲食・宿泊、設備・保守点検業の12業種について専用ページを公開しています。一覧にない業種でもお引き受けしています。業種ごとに関わる法令や帳票まで踏まえて設計します。" }
+          "name": "既存のシステムやExcelと連携できますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できる場合が多いです。いまお使いのExcelの考え方をそのまま残して自動化する、既存システムからデータを取り込む、といった形でお引き受けしています。連携できるかどうかも、無料相談の段階で確認いたします。"
+          }
         },
         {
           "@type": "Question",
-          "name": "そもそも何を頼めるのか、まだよく分かりません。",
-          "acceptedAnswer": { "@type": "Answer", "text": "「AIやシステムで何かできそうだが、何から手をつけるべきか分からない」——その状態こそ出番です。まず現場を見せていただき、本当に効く一手を一緒に見つけるところから始めます。頼む内容が固まっていなくて大丈夫です。" }
+          "name": "オーダーメイドのシステム開発にも対応していますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "対応しています。むしろ、ひな形をそのまま使うのではなく、御社の業務に合わせて作ることを基本にしています。既製のソフトが合わなかった、必要な機能が足りない、という理由でご相談いただくことが多くあります。"
+          }
         },
         {
           "@type": "Question",
-          "name": "受託開発会社に頼むのと何が違うんですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "受託は「決まった仕様を作って納品」が中心です。当社は、その手前の“何を作るべきか”の発掘から、実装、そして現場で使われて成果が出る“定着”までを、御社と一緒に案を出し合いながら一貫して担います。" }
+          "name": "開発したあとの運用やサポートはどうなりますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。"
+          }
         },
         {
           "@type": "Question",
-          "name": "どのくらいの期間・規模で頼めますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "最短1〜2週間で開発（通常でも1ヶ月）、平均3ヶ月で社内に定着します。単月契約なので、まずは1ヶ月から始めて、成果を見ながら続けるかどうかをご判断いただけます。" }
+          "name": "遠方ですが対応してもらえますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全国47都道府県に対応しています。ご相談・デモのご確認・開発中のやりとりは、すべてオンライン（Google Meet 等）で行えます。ご要望があれば訪問も承ります。"
+          }
         },
         {
           "@type": "Question",
-          "name": "ITやAIの専門知識がなくても大丈夫ですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい、まったく問題ありません。むしろ専門知識がない現場にこそ、隣で言語化しながら進める価値があります。専門用語は日常の言葉に翻訳しながら、意思決定に必要なことだけをお伝えします。" }
+          "name": "補助金は使えますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ご相談いただけます。当社は補助金申請のご支援を1,000社以上お手伝いしてきました。IT導入補助金・ものづくり補助金・省力化投資補助金など、御社の状況に合う制度があるかを含めてご案内します。ただし採択を保証するものではありません。"
+          }
         },
         {
           "@type": "Question",
-          "name": "費用感を教えてください。",
-          "acceptedAnswer": { "@type": "Answer", "text": "単月契約・月30万円のみです。ご契約前に無料のデモシステムで費用対効果を見える化しますので、納得してからご発注いただけます。費用・期間はシステムの規模・内容により異なります。" }
+          "name": "途中で解約できますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。1ヶ月単位のご契約ですので、長期の縛りはありません。合わないと感じられた場合は、その月で終了いただけます。"
+          }
         },
         {
           "@type": "Question",
-          "name": "契約前に、どんなシステムになるか確かめられますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい。2回目のお打ち合わせで、御社専用のデモシステムを無料で実際に操作していただけます。社内に持ち帰ってご検討いただき、ご納得いただいてからのご契約です。" }
-        },
-        {
-          "@type": "Question",
-          "name": "全国どこからでも相談できますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい。ヒアリングから画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。全47都道府県のお客様からご相談いただけます。現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。" }
-        },
-        {
-          "@type": "Question",
-          "name": "解約したら、作ったシステムはどうなりますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "そのままお使いいただけます。つくったシステムと蓄積したデータは、お客様のものです。サーバー代・AIの利用料などの実費の目安は、ご契約前にお伝えします。" }
+          "name": "どの業種に対応していますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "業種は問いません。これまでに建設業、製造業、卸売・商社、運送・物流、不動産、介護・福祉、医療、士業、人材・派遣、小売、飲食・宿泊、設備・保守点検などでご支援しています。業種別のご説明ページもご用意しています。"
+          }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://trustep-japan.co.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス",
+          "item": "https://trustep-japan.co.jp/services.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AIシステム開発（次世代型FDE）",
+          "item": "https://trustep-japan.co.jp/fde-lp.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#webpage",
+      "url": "https://trustep-japan.co.jp/fde-lp.html",
+      "name": "契約前に無料デモを確認できるAIシステム開発｜月額30万円〜｜TRUSTEP JAPAN",
+      "description": "御社専用のAIシステムを契約前に無料デモで確認。完成イメージ・開発費用・導入期間を把握してから契約できます。中小企業の業務効率化を月額30万円〜で支援。まずは無料相談から。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "dateModified": "2026-11-06",
+      "breadcrumb": {
+        "@id": "https://trustep-japan.co.jp/fde-lp.html#breadcrumb"
+      }
     }
-    </script>
+  ]
+}
+</script>
+
+<!-- Google アナリティクス -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<style>
+    :root{
+      --navy:#1a2f5e; --navy-deep:#0d1f3c; --navy-night:#050d1f;
+      --gold:#b8963e; --gold-lt:#d4af50; --gold-glow:#e8c76a;
+      /* ★明るい背景に文字として置く金。#b8963e は白地で 2.81 しかなく読みにくい。
+         #8a6c14 なら白地 4.96・薄青 4.58・薄金 4.55 で基準を満たす。
+         濃い背景の上では従来どおり --gold-glow を使う。 */
+      --gold-ink:#8a6c14;
+      --txt:#16202e; --muted:#5b6b7c;
+      --bg:#ffffff; --bg-lt:#f3f6fb; --line:rgba(26,47,94,.12);
+      --fs:'Playfair Display',serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Noto Sans JP',sans-serif; color:var(--txt);
+      background:var(--bg); line-height:1.85; font-size:16px;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .wrap--narrow{max-width:860px}
+
+    /* ---- 共通の見出し ---- */
+    .eyebrow{
+      font-family:var(--fs); font-size:12.5px; letter-spacing:.24em;
+      text-transform:uppercase; color:var(--gold-ink); font-weight:700; margin:0 0 10px;
+    }
+    .eyebrow--gold{color:var(--gold-glow)}
+    /* 濃い背景の上の小見出しは明るい金で（濃い金だと 3.91 で足りない） */
+    .hero .eyebrow{color:var(--gold-glow)}
+    h2{
+      font-size:clamp(23px,3.4vw,34px); line-height:1.5; font-weight:900;
+      margin:0 0 18px; letter-spacing:.01em;
+    }
+    .h2--w{color:#fff}
+    h3{font-size:17px;line-height:1.6;font-weight:800;margin:0 0 8px}
+    .lead{font-size:15.5px;color:var(--muted);margin:0 0 34px;max-width:70ch}
+    .lead--w{color:rgba(234,240,248,.85)}
+    .note{font-size:12.8px;color:var(--muted);margin:22px 0 0}
+
+    .sec{padding:clamp(56px,8vw,96px) 0}
+    .sec--light{background:var(--bg-lt)}
+    .sec--dark{
+      background:
+        radial-gradient(900px 440px at 85% 0%, rgba(184,150,62,.16), transparent 62%),
+        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-night) 100%);
+      color:#eaf0f8;
+    }
+    .sec-cta{margin-top:36px;text-align:center}
+
+    /* ---- ボタン ---- */
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;justify-content:center;
+      padding:17px 32px;border-radius:12px;font-weight:800;font-size:15.5px;
+      text-decoration:none;transition:transform .2s,box-shadow .2s;
+      line-height:1.4;text-align:center;
+    }
+    .btn .ar{transition:transform .2s}
+    .btn:hover .ar{transform:translateX(4px)}
+    .btn--gold{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#20170a;box-shadow:0 10px 26px rgba(184,150,62,.3)}
+    .btn--gold:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(184,150,62,.4)}
+    .btn--navy{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(26,47,94,.22)}
+    .btn--navy:hover{transform:translateY(-2px)}
+    .btn--ghost{background:transparent;color:#eaf0f8;border:1px solid rgba(234,240,248,.4)}
+    .btn--ghost:hover{background:rgba(234,240,248,.08)}
+
+    /* ---- 1. ファーストビュー ---- */
+    .hero{
+      position:relative;
+      background:
+        radial-gradient(1000px 520px at 78% 8%, rgba(184,150,62,.18), transparent 60%),
+        linear-gradient(158deg, var(--navy-deep) 0%, var(--navy-night) 100%);
+      color:#eaf0f8; padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
+      overflow:hidden;
+    }
+    .hero-art{
+      position:absolute;inset:0;
+      background:url('/assets/images/fde-hero-bg.svg') center/cover no-repeat;
+      opacity:.5;pointer-events:none;
+    }
+    /* ★ hero-in に position:relative を付けないこと。
+       以前これを付けて、見出しが画面の外へ押し出された。 */
+    .hero-in{position:relative;z-index:1}
+    .hero h1{
+      font-size:clamp(28px,5.4vw,52px);line-height:1.38;font-weight:900;
+      margin:0 0 16px;color:#fff;letter-spacing:.005em;
+    }
+    .hero h1 em{font-style:normal;color:var(--gold-glow)}
+    .hero-sub{font-size:clamp(16px,2.3vw,21px);font-weight:700;color:var(--gold-glow);margin:0 0 20px;line-height:1.6}
+    .hero-lead{font-size:15px;color:rgba(234,240,248,.82);margin:0 0 30px;max-width:64ch}
+    .hero-badges{
+      list-style:none;padding:0;margin:0 0 32px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:820px;
+    }
+    .hero-badges li{
+      background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.3);
+      border-radius:12px;padding:16px 12px;text-align:center;
+    }
+    .hero-badges b{display:block;font-size:clamp(15px,2vw,19px);font-weight:900;color:var(--gold-glow);line-height:1.4}
+    .hero-badges span{display:block;font-size:11.5px;color:rgba(234,240,248,.7);margin-top:4px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px}
+    .hero-note{font-size:12.5px;color:rgba(234,240,248,.62);margin:0}
+
+    /* ---- デモ画面の見せ方 ----
+       実際の画面であることが伝わるよう、ブラウザの枠で囲む。 */
+    .shot{
+      margin:0;border-radius:14px;overflow:hidden;background:#0b1526;
+      border:1px solid rgba(232,199,106,.28);
+      box-shadow:0 26px 60px rgba(0,0,0,.42);
+    }
+    .shot-bar{display:flex;gap:6px;align-items:center;padding:9px 13px;background:#16233c;border-bottom:1px solid rgba(255,255,255,.07)}
+    .shot-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+    .shot-bar i:first-child{background:#e8705f}
+    .shot-bar i:nth-child(2){background:#e8c76a}
+    .shot img{display:block;width:100%;height:auto}
+
+    /* ファーストビューの画面。少し傾けて、奥行きを出す */
+    .hero-shot{max-width:1100px;margin:44px auto 0;padding:0 20px;position:relative;z-index:1}
+    .hero-shot-tag{
+      display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+      color:#20170a;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+      border-radius:999px;padding:5px 16px;margin:0 0 14px;
+    }
+    .hero-shot .shot{transform:perspective(1600px) rotateX(3.2deg);transform-origin:top center}
+
+    /* 操作の様子（動画） */
+    .vid{max-width:1120px;margin:0 auto 48px}
+    .vid-tag{
+      display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+      color:#20170a;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+      border-radius:999px;padding:5px 16px;margin:0 0 14px;
+    }
+    .vid video{display:block;width:100%;height:auto;background:#0b1526}
+    .vid-note{font-size:13px;color:rgba(234,240,248,.82);margin:14px 0 0}
+    .vid-sec{margin-left:10px;font-size:11.5px;color:rgba(234,240,248,.6)}
+    /* 業種を切り替えるボタン */
+    .vid-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+    .vid-tabs button{
+      flex:1 1 200px;min-height:56px;text-align:left;cursor:pointer;
+      background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.26);
+      border-radius:12px;padding:11px 16px;color:rgba(234,240,248,.82);
+      font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.5;
+      transition:border-color .2s,background .2s;
+    }
+    .vid-tabs button span{display:block;font-size:13.5px;font-weight:700;color:#fff;margin-top:3px}
+    .vid-tabs button:hover{border-color:var(--gold-glow)}
+    .vid-tabs button[aria-selected="true"]{
+      background:rgba(232,199,106,.14);border-color:var(--gold-glow);color:var(--gold-glow);
+    }
+    .vid-panel[hidden]{display:none}
+    /* 動きを減らす設定の方には、自動再生を止めて表紙だけ見せる */
+    @media (prefers-reduced-motion:reduce){
+      .vid video{animation:none}
+    }
+
+    /* デモ画面の並び */
+    .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin:0 0 50px}
+    .gal-item{margin:0}
+    .gal-item figcaption{padding:16px 2px 0}
+    .gal-item h4{font-size:16px;font-weight:900;color:var(--gold-glow);margin:0 0 6px;line-height:1.5}
+    .gal-item figcaption p{font-size:13.6px;color:rgba(234,240,248,.8);margin:0}
+
+    /* 8分野のカード：画像つき */
+    .card--shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .card-img{line-height:0;border-bottom:1px solid var(--line);background:#eef2f8}
+    .card-img img{display:block;width:100%;height:auto}
+    .card--shot .card-b{padding:20px 20px 24px;flex:1}
+    .card--shot .ic{font-size:22px;display:block;margin-bottom:6px}
+
+    /* 実績カード：画像つき */
+    .case{overflow:hidden;padding:0}
+    .case-img{line-height:0;border-bottom:1px solid var(--line);background:#eef2f8}
+    .case-img img{display:block;width:100%;height:auto}
+    .case>*:not(.case-img){margin-left:22px;margin-right:22px}
+    .case-ind{margin-top:20px}
+    .case-n{margin-bottom:24px}
+
+    /* ---- 並べる ---- */
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      padding:24px 22px;box-shadow:0 2px 14px rgba(13,31,60,.04);
+    }
+    .card p{font-size:14px;color:var(--muted);margin:0}
+    .card--ic .ic{font-size:26px;display:block;margin-bottom:10px}
+
+    /* ---- 3. 無料デモ ---- */
+    .steps{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+    .steps li{background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.22);border-radius:14px;padding:24px 20px}
+    .steps .n{font-family:var(--fs);font-size:26px;font-weight:700;color:var(--gold-glow);display:block;margin-bottom:8px}
+    .steps h3{color:#fff}
+    .steps p{font-size:13.6px;color:rgba(234,240,248,.78);margin:0}
+    .know{background:rgba(232,199,106,.09);border:1px solid rgba(232,199,106,.3);border-radius:14px;padding:26px;margin:0 0 44px}
+    .know h3{color:var(--gold-glow);margin-bottom:12px}
+    .know ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .know li{font-size:14.2px;color:#eaf0f8;padding-left:24px;position:relative}
+    .know li::before{content:'✓';position:absolute;left:0;color:var(--gold-glow);font-weight:900}
+    .cmp-h{font-size:19px;color:#fff;margin:0 0 16px;font-weight:900}
+    .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+    .cmp th,.cmp td{padding:13px 14px;text-align:left;border-bottom:1px solid rgba(234,240,248,.14)}
+    .cmp thead th,.cmp tr:first-child th{font-weight:800;color:rgba(234,240,248,.7);font-size:12.8px}
+    .cmp th[scope="row"]{color:rgba(234,240,248,.72);font-weight:600;width:28%}
+    .cmp td{color:rgba(234,240,248,.86)}
+    .cmp .hl{background:rgba(232,199,106,.12);color:var(--gold-glow);font-weight:800}
+
+    /* ---- 5. 実績 ---- */
+    .case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;box-shadow:0 2px 14px rgba(13,31,60,.05)}
+    .case-ind{display:inline-block;font-size:12px;font-weight:800;color:var(--gold-ink);border:1px solid rgba(138,108,20,.45);border-radius:999px;padding:4px 13px;margin:0 0 12px}
+    .case h3{font-size:18px;margin-bottom:4px}
+    .case-client{font-size:12.8px;color:var(--muted);margin:0 0 12px}
+    .case-b{font-size:14px;color:var(--muted);margin:0 0 18px}
+    .case-n{margin:0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+    .case-n>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .case-n dt{font-size:12.5px;color:var(--muted);margin:0}
+    .case-n dd{margin:0;font-size:14px;font-weight:800;color:var(--navy)}
+    .case-n dd.hl{color:var(--gold-ink)}
+
+    /* ---- 6. 料金 ---- */
+    .price-main{text-align:center;margin:0 0 36px}
+    .price-v{font-size:clamp(34px,6.6vw,62px);font-weight:900;color:var(--gold-glow);margin:0;line-height:1.2}
+    .price-v small{font-size:.38em;font-weight:700;margin-left:8px;color:rgba(234,240,248,.7)}
+    .price-u{font-size:15px;color:rgba(234,240,248,.8);margin:6px 0 0}
+    .price-pts{margin-bottom:44px}
+    .ppt{background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.22);border-radius:14px;padding:20px 18px;text-align:center}
+    .ppt-t{font-size:12.5px;color:rgba(234,240,248,.7);margin:0 0 6px}
+    .ppt-v{font-size:21px;font-weight:900;color:var(--gold-glow);margin:0 0 8px}
+    .ppt-b{font-size:12.5px;color:rgba(234,240,248,.72);margin:0}
+    .what{display:grid;gap:12px;margin:0 0 40px}
+    .what-row{background:rgba(255,255,255,.04);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:18px 20px}
+    .what-t{font-weight:900;color:var(--gold-glow);margin:0 0 6px;font-size:15px}
+    .what-b{font-size:14px;color:rgba(234,240,248,.82);margin:0}
+    .varies{background:rgba(255,255,255,.05);border:1px solid rgba(234,240,248,.16);border-radius:14px;padding:24px}
+    .varies h3{color:#fff}
+    .varies p{font-size:14px;color:rgba(234,240,248,.8);margin:0}
+
+    /* ---- 7. 流れ ---- */
+    .flow{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:f}
+    .flow li{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+    .flow .n{font-family:var(--fs);font-size:26px;font-weight:700;color:var(--gold-ink);flex:0 0 auto;line-height:1.2}
+    .flow h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}
+    .flow .when{font-size:12px;font-weight:700;color:#6d5510;background:#fff;border:1px solid rgba(109,85,16,.3);border-radius:999px;padding:3px 12px}
+    .flow p{font-size:14px;color:var(--muted);margin:0}
+
+    /* ---- 8. 会社 ---- */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 36px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 14px;text-align:center}
+    .stat b{display:block;font-size:clamp(20px,3vw,28px);font-weight:900;color:var(--navy);line-height:1.3}
+    .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+    .info{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;min-width:540px}
+    .info th,.info td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    .info th{width:28%;background:#fafbfe;font-weight:700;color:var(--navy);white-space:nowrap}
+    .info td{color:var(--muted)}
+    .ind-links{margin-top:40px}
+    .ind-h{font-size:14px;font-weight:700;margin:0 0 14px}
+    .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .ind-grid a{
+      display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+      border-radius:10px;padding:14px;min-height:46px;text-decoration:none;color:var(--txt);font-size:13.6px;
+      transition:border-color .2s,transform .2s;
+    }
+    .ind-grid a:hover{border-color:var(--gold);transform:translateY(-1px)}
+
+    /* ---- 9. FAQ ---- */
+    .faq{display:grid;gap:10px}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .faq summary{
+      cursor:pointer;list-style:none;padding:18px 52px 18px 22px;position:relative;
+      font-weight:700;font-size:15px;line-height:1.6;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{
+      content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);
+      font-size:21px;color:var(--gold-ink);font-weight:700;
+    }
+    .faq details[open] summary::after{content:'−'}
+    .faq-a{padding:0 22px 20px}
+    .faq-a p{font-size:14.2px;color:var(--muted);margin:0}
+
+    /* ---- スマホ ---- */
+    @media (max-width:980px){
+      .gal{grid-template-columns:1fr;gap:22px}
+      .hero-shot .shot{transform:none}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .ind-grid{grid-template-columns:repeat(3,1fr)}
+      .hero-badges{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      body{font-size:15.5px;line-height:1.8}
+      .grid-3,.grid-4,.steps,.stats{grid-template-columns:1fr}
+      .ind-grid{grid-template-columns:repeat(2,1fr)}
+      .know ul{grid-template-columns:1fr}
+      .hero-cta .btn{width:100%}
+      .flow li{flex-direction:column;gap:8px}
+      .case-n>div{flex-direction:column;gap:2px}
+      /* 画面下の固定ボタンに隠れないよう、下に余白を取る */
+      body{padding-bottom:84px}
+    }
+</style>
 </head>
-  <body data-reordered="1" class="is-loading">
-    <!-- Loader -->
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader-mark">&lt;FDE/&gt;</div>
-      <div class="loader-line"></div>
-      <div class="loader-word">Forward Deployed Engineer</div>
+<body>
+
+  <!-- パンくず -->
+  <nav class="tj-crumbs" aria-label="パンくずリスト">
+    <div class="wrap">
+      <ol>
+        <li><a href="/index.html">ホーム</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/services.html">サービス</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page">AIシステム開発（次世代型FDE）</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ============ 1. ファーストビュー ============ -->
+  <section class="hero" id="top">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow">AI System Development</p>
+      <h1>契約前に、御社専用のAIシステムを<em>無料で体験</em>。</h1>
+      <p class="hero-sub">完成イメージも費用も確認してから、安心して開発をスタート。</p>
+      <p class="hero-lead">AIを活用して企業の業務を効率化。業務課題の整理から、システム開発・導入・運用まで一貫してサポートします。社内にシステム開発のプロのエンジニアがいるため、見積りだけでなく、実際に動くデモシステムをお見せできます。</p>
+
+      <ul class="hero-badges">
+        <li><b>月額30万円〜</b><span>税別</span></li>
+        <li><b>初期費用0円</b><span>着手金なし</span></li>
+        <li><b>1ヶ月から</b><span>長期契約の縛りなし</span></li>
+        <li><b>無料デモ</b><span>契約前に確認できます</span></li>
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn--gold" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a>
+        <a class="btn btn--ghost" href="tel:0368695250">☎ 03-6869-5250</a>
+      </div>
+      <p class="hero-note">全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</p>
     </div>
 
-    <!-- Section dot nav -->
-    <nav class="section-nav" id="sectionNav" aria-label="セクション一覧">
-      <a href="#top" data-label="トップ"><span class="label">トップ</span></a>
-      <a href="#definition" data-label="FDEとは"><span class="label">FDEとは</span></a>
-      <a href="#problem" data-label="なぜ今か"><span class="label">なぜ今か</span></a>
-      <a href="#compare" data-label="他との違い"><span class="label">他との違い</span></a>
-      <a href="#service" data-label="提供内容"><span class="label">提供内容</span></a>
-      <a href="#usecases" data-label="依頼例"><span class="label">依頼例</span></a>
-      <a href="#flow" data-label="進め方"><span class="label">進め方</span></a>
-      <a href="#profile" data-label="私たちについて"><span class="label">私たちについて</span></a>
-      <a href="#voice" data-label="開発実績"><span class="label">開発実績</span></a>
-      <a href="#faq" data-label="FAQ"><span class="label">FAQ</span></a>
-      <a href="#contact" data-label="お問い合わせ"><span class="label">お問い合わせ</span></a>
-    </nav>
+    <!-- 最初の画面で「本物のデモがある」ことを見せる -->
+    <div class="hero-shot">
+      <p class="hero-shot-tag">契約前にお見せしている実際の画面</p>
+      <figure class="shot ">
+          <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/demo/demo-kensetsu-dashboard.webp" alt="建設会社向け予実管理システムのダッシュボード画面。当月の売上予算3,000万円、売上見込2,700万円、売上実績2,100万円、予算達成率70%、粗利益630万円、要対応アラート3件などが一覧で表示されている" width="1100" height="688" loading="eager" decoding="async" fetchpriority="high">
+        </figure>
+    </div>
+  </section>
 
-    <!-- Header -->
-    <header id="header">
-      <div class="container">
-        <a href="#top" class="brand" aria-label="業務システム開発 トップへ">
-          <span class="brand-mark">FDE</span>
-          <span class="brand-name">
-            <span class="brand-name-main">業務システム開発</span>
-            <span class="brand-name-sub">TRUSTEP JAPAN &nbsp;/&nbsp; 受託開発・次世代型FDE</span>
-          </span>
-        </a>
-        <nav class="nav-links" aria-label="メインナビ">
-          <a href="#strength">3つの強み</a>
-          <a href="#service">できること</a>
-          <a href="#voice">開発実績</a>
-          <a href="#industries">業種から探す</a>
-          <a href="#flow">進め方</a>
-          <a href="#faq">よくある質問</a>
-          <a href="#contact" class="header-cta">無料で相談</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section id="top" class="hero">
-      <div class="hero-bg-art" aria-hidden="true"></div>
-      <canvas id="hero-canvas"></canvas>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="専門家が企業のあらゆる現場に統合されるイメージ">
-          <defs>
-            <radialGradient id="hvCore" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f4dd97" />
-              <stop offset="55%" stop-color="#e8c76a" />
-              <stop offset="100%" stop-color="#b8963e" />
-            </radialGradient>
-            <filter id="hvGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="7" result="b" />
-              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <!-- 外周リング -->
-          <g fill="none" stroke="rgba(232,199,106,0.22)">
-            <circle cx="260" cy="260" r="210" stroke-dasharray="3 9" />
-            <circle cx="260" cy="260" r="158" stroke="rgba(255,255,255,0.12)" />
-            <circle cx="260" cy="260" r="108" stroke-dasharray="2 7" />
-          </g>
-          <!-- 放射コネクション -->
-          <g stroke="rgba(232,199,106,0.35)" stroke-width="1.4">
-            <line x1="260" y1="260" x2="260" y2="50" />
-            <line x1="260" y1="260" x2="442" y2="155" />
-            <line x1="260" y1="260" x2="442" y2="365" />
-            <line x1="260" y1="260" x2="260" y2="470" />
-            <line x1="260" y1="260" x2="78" y2="365" />
-            <line x1="260" y1="260" x2="78" y2="155" />
-          </g>
-          <!-- 周辺ノード（企業の各現場） -->
-          <g class="hv-nodes">
-            <g class="hv-node"><circle cx="260" cy="50" r="15" fill="#132a52" stroke="rgba(232,199,106,0.7)" stroke-width="1.5"/><circle cx="260" cy="50" r="4" fill="#e8c76a"/></g>
-            <g class="hv-node"><circle cx="442" cy="155" r="15" fill="#132a52" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/><circle cx="442" cy="155" r="4" fill="#fff"/></g>
-            <g class="hv-node"><circle cx="442" cy="365" r="15" fill="#132a52" stroke="rgba(232,199,106,0.7)" stroke-width="1.5"/><circle cx="442" cy="365" r="4" fill="#e8c76a"/></g>
-            <g class="hv-node"><circle cx="260" cy="470" r="15" fill="#132a52" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/><circle cx="260" cy="470" r="4" fill="#fff"/></g>
-            <g class="hv-node"><circle cx="78" cy="365" r="15" fill="#132a52" stroke="rgba(232,199,106,0.7)" stroke-width="1.5"/><circle cx="78" cy="365" r="4" fill="#e8c76a"/></g>
-            <g class="hv-node"><circle cx="78" cy="155" r="15" fill="#132a52" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/><circle cx="78" cy="155" r="4" fill="#fff"/></g>
-          </g>
-          <!-- 各現場の名前（中心のFDEが、どの業務とつながるのかを示す） -->
-          <g class="hv-labels" font-family="'Noto Sans JP', sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="rgba(255,255,255,0.72)">
-            <text x="260" y="22">営業・顧客</text>
-            <text x="442" y="127">見積・請求</text>
-            <text x="442" y="400">在庫・発注</text>
-            <text x="260" y="505">現場・日報</text>
-            <text x="78" y="400">工程・原価</text>
-            <text x="78" y="127">経理・集計</text>
-          </g>
-          <!-- 周回する光点 -->
-          <g class="hv-orbit"><circle cx="260" cy="102" r="4.5" fill="#e8c76a" /></g>
-          <!-- 中央コア（＝御社と一緒につくるチーム） -->
-          <g filter="url(#hvGlow)">
-            <circle cx="260" cy="260" r="46" fill="url(#hvCore)" />
-            <circle cx="260" cy="260" r="46" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" />
-          </g>
-          <text x="260" y="267" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="19" font-weight="700" fill="#0d1f3c" letter-spacing="1">FDE</text>
-        </svg>
-      </div>
-      <div class="container">
-        <div class="hero-band reveal in"><b>システム開発・受託開発のプロのエンジニアが、社内にいます。</b>全国どこからでもご相談いただけます</div>
-        <div class="hero-eyebrow reveal in">
-          <span class="dot"></span>
-          開発実績 200件以上 ／ 経営支援 400社以上 ／ 全国オンライン対応
+  <!-- ============ 2. よくある業務課題 ============ -->
+  <section class="sec sec--light" id="problems">
+    <div class="wrap">
+      <p class="eyebrow">Issues</p>
+      <h2>こんな業務の困りごと、社内に残っていませんか。</h2>
+      <p class="lead">中小企業の業務効率化は、「何から手を付けるか」で止まることがほとんどです。下のどれか1つでも当てはまれば、お役に立てる可能性があります。</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Excelの手作業が終わらない</h3>
+          <p>毎月の集計、転記、突き合わせ。担当の方が何時間もかけている作業が、そのまま残っている。</p>
         </div>
-        <h1 class="reveal in d1 h1-offer">
-          <span class="nw"><span class="em">1,000万円以上</span>のシステムを、</span><br />
-          <span class="nw">100万円以下で<span class="ib"><span class="em">開発〜社内定着</span>まで。</span></span>
-          <small><span class="ib">社内のプロのエンジニアが、</span><span class="ib">御社と一緒に案を出し合ってつくり、</span><span class="ib">使いこなせるまで伴走します。</span></small>
-        </h1>
-        <!-- 「経営・営業のプロ × 人材育成のプロ × プロのエンジニア」の帯は、
-             上の帯（システム開発・受託開発のプロのエンジニアが社内にいます）と
-             同じことを言っており、ボタンを画面外へ押し下げていたため外した。
-             同じ内容は「Who We Are」の節に残してある。 -->
-        <p class="hero-claim reveal in d2">
-          <span class="hl">速い。安い。御社の業務に合わせて作る。</span>
-        </p>
-
-        <!-- 3本の柱（以前は文章の中に埋もれていた一番の売りを、視覚の主役にした） -->
-        <div class="hero-trio reveal in d2">
-          <div class="ht-col">
-            <span class="ht-label">速い</span>
-            <b class="ht-value">最短<em>1〜2</em>週間</b>
-            <span class="ht-note">動くものをお見せします</span>
-          </div>
-          <div class="ht-col">
-            <span class="ht-label">安い</span>
-            <b class="ht-value">月<em>30</em>万円</b>
-            <span class="ht-note">単月契約・初期費用0円</span>
-          </div>
-          <div class="ht-col">
-            <span class="ht-label">御社専用</span>
-            <b class="ht-value"><em>ゼロ</em>から作る</b>
-            <span class="ht-note">いまの業務に合わせて</span>
-          </div>
+        <div class="card">
+          <h3>担当者しか分からない</h3>
+          <p>手順がその人の頭の中にあり、休まれると業務が止まる。引き継ぎのたびにやり方が変わる。</p>
         </div>
-
-        <p class="hero-lead reveal in d2">
-          市販のソフトに業務を合わせる必要はありません。要件定義書のご用意も不要です。
-          <strong style="color:#fff">「何を作るべきか分からない」状態からのご相談</strong>で構いません。
-        </p>
-        <div class="demo-free reveal in d3"><span>無料</span>契約前に、御社専用のデモシステムを触っていただけます</div>
-        <div class="hero-cta reveal in d3">
-          <a href="#contact" class="btn btn-gold" data-tj-jump>30分で無料デモシステムを見る →</a>
-          <a href="#industries" class="btn btn-ghost">業種別の事例を見る</a>
+        <div class="card">
+          <h3>見積書・請求書の作成に時間がかかる</h3>
+          <p>過去の書類を探し、コピーして直す。桁の間違いや、送り忘れが起きる。</p>
         </div>
-        <p class="hero-note reveal in d3"><b>単月契約・月30万円</b> ／ 気に入らなければすぐ解約OK ／ 費用対効果を事前に見える化し、安心してご発注いただけます</p>
-
-        <div class="hero-stats cards reveal in d4">
-          <div class="hero-stat">
-            <div class="tag">開発スピード</div>
-            <div class="num jp"><small>最短</small>1〜2<small>週間</small></div>
-            <div class="lbl"><s>一般的には半年〜1年</s><br><span class="arrow">→</span>通常でも1ヶ月</div>
-          </div>
-          <div class="hero-stat hl">
-            <div class="tag">単月契約</div>
-            <div class="num jp"><small>月</small>30<small>万円</small><span class="nomi">のみ</span></div>
-            <div class="lbl">すぐ解約OK<br>従来の1/10以下</div>
-          </div>
-          <div class="hero-stat">
-            <div class="tag">定着まで伴走</div>
-            <div class="num jp"><small>平均</small>3<small>ヶ月</small></div>
-            <div class="lbl">で社内に定着<br>つくって終わりにしない</div>
-          </div>
+        <div class="card">
+          <h3>問い合わせ対応に追われる</h3>
+          <p>同じ質問に毎回答えている。担当者が外出していると、返事が翌日になる。</p>
         </div>
-        <div class="hero-sum reveal in d4"><span class="ib">＝ <b>1,000万円以上</b>のシステムを、</span><span class="ib"><b>100万円以下</b>で開発〜社内定着まで</span><small>※ 費用・期間はシステムの規模・内容により異なります</small></div>
-      </div>
-    </section>
-
-    <!-- 3つの強み（速い・安い・自社専用） -->
-    <section id="strength" class="tj-sec tj-sec--tint">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Why TRUSTEP</p>
-        <h2 class="tj-h2">システム開発で、会社が止まる3つの理由。<br />そのすべてを外しました。</h2>
-        <p class="tj-lead">
-          「高い」「遅い」「うちの業務に合わない」——システム開発をあきらめる理由は、だいたいこの3つです。
-        </p>
-
-        <div class="tj-grid tj-grid--3">
-          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
-            <span class="tj-card-no">01 — SPEED</span>
-            <h3 style="font-size:19px;">速い<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">最短1〜2週間</span></h3>
-            <p>
-              一般的な受託開発は、要件定義から納品まで半年〜1年かかります。当社は<strong>最短1〜2週間で動くものをお見せします</strong>（通常でも1ヶ月）。
-              図や仕様書ではなく、実際に触れる画面です。
-            </p>
-            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
-              <b style="color:#16202e;">なぜ速いのか</b><br />
-              要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すためです。生成AIを開発に使い、作る時間そのものも短縮しています。
-            </p>
-          </div>
-
-          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
-            <span class="tj-card-no">02 — PRICE</span>
-            <h3 style="font-size:19px;">安い<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">月30万円・単月契約</span></h3>
-            <p>
-              初期費用は0円。長期の縛りはありません。<strong>合わないと感じた月で解約いただけます。</strong>
-              一般的に1,000万円以上かかる規模のシステムも、100万円以下（月30万円×平均3ヶ月）が目安です。
-            </p>
-            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
-              <b style="color:#16202e;">なぜ安いのか</b><br />
-              営業や中間管理のための人を挟まず、作るエンジニアが直接伺うためです。外部への丸投げもしていません。
-            </p>
-          </div>
-
-          <div class="tj-card tj-rv" style="border-top:3px solid #b8963e;">
-            <span class="tj-card-no">03 — CUSTOM</span>
-            <h3 style="font-size:19px;">御社専用<br /><span style="font-size:26px;font-weight:900;color:#1a2f5e;">業務に合わせて作る</span></h3>
-            <p>
-              市販のソフトに業務を合わせる必要はありません。<strong>いまのやり方、いまの帳票、いまの呼び方のまま</strong>システムにします。
-              「うちは特殊だから」とあきらめた業務こそ、ご相談ください。
-            </p>
-            <p style="margin-top:12px;padding-top:12px;border-top:1px dashed #e5e9f0;font-size:13px;">
-              <b style="color:#16202e;">どこまで合わせるのか</b><br />
-              画面の並び、ボタンの言葉、帳票の様式まで御社に合わせます。使わない機能にお金を払う必要もありません。
-            </p>
-          </div>
+        <div class="card">
+          <h3>情報が散らばっている</h3>
+          <p>顧客情報、案件の進捗、原価。それぞれ別のファイルにあり、今の状況がすぐに分からない。</p>
         </div>
-
-        <div class="tj-midcta">
-          <p>この3つ、御社の場合はどうなるか——30分でお答えします<small>ご相談・お見積り・デモ画面のご提示まで無料です。その場でのご契約はお願いしません。</small></p>
-          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>日程を選んで相談する →</a>
+        <div class="card">
+          <h3>既製のソフトが業務に合わない</h3>
+          <p>必要のない機能が多く、肝心のところが足りない。結局Excelに戻ってしまった。</p>
         </div>
       </div>
-    </section>
+      <div class="sec-cta"><a class="btn btn--navy" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
+    </div>
+  </section>
 
-<section id="voice" class="voice-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">Results</div>
-          <h2 class="section-title reveal d1">業務システムの開発実績 <span class="gold">200件以上。</span></h2>
-          <p class="section-lead reveal d2">一般的な受託開発なら数ヶ月〜1年かかる規模を、短期間でつくり上げています。その一部をご紹介します。</p>
-        </div>
+  <!-- ============ 3. 契約前に無料デモを確認できる強み（このページの核） ============ -->
+  <section class="sec sec--dark" id="demo">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--gold">Free Demo</p>
+      <h2 class="h2--w">契約の前に、御社専用のデモシステムを無料でご確認いただけます。</h2>
+      <p class="lead lead--w">一般的なシステム開発は、契約してから作りはじめます。そのため、完成するまで「思っていたものと違う」「いくらかかるのか分からない」という不安が残ります。当社は、ご契約の前に御社の業務に合わせたオリジナルのデモシステムをお作りし、実際に動かしてご確認いただきます。</p>
 
-        <!-- 実績の要約（検索とAIに事実として読み取られる形） -->
-        <div class="tj-trust tj-trust--onlight reveal d1" style="max-width:980px;margin:0 auto 34px;">
-          <div><b>200件以上</b><span>業務システムの開発実績</span></div>
-          <div><b>400社以上</b><span>経営・営業・人材育成の支援実績</span></div>
-          <div><b>1,000社以上</b><span>補助金申請の支援実績</span></div>
-          <div><b>12業種</b><span>専用ページを公開中</span></div>
-          <div><b>全47都道府県</b><span>オンラインで対応</span></div>
+      <ol class="steps">
+        <li>
+          <span class="n">01</span>
+          <h3>業務課題をうかがう</h3>
+          <p>30分のオンライン相談で、いま手間がかかっている業務と、困っている場面をうかがいます。専門用語は使いません。</p>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <h3>御社専用のデモを作る</h3>
+          <p>うかがった業務に合わせて、実際に動くデモシステムを作ります。ひな形の使い回しではなく、御社の業務に沿った画面です。</p>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <h3>機能・費用・期間を提示する</h3>
+          <p>デモを一緒に触りながら、何をどこまで作るか、いくらで、どれくらいの期間かを具体的にお示しします。</p>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <h3>納得してからご契約</h3>
+          <p>完成イメージと費用が分かったうえでご判断いただけます。この段階でお断りいただいても費用はかかりません。</p>
+        </li>
+      </ol>
+
+      <div class="know">
+        <h3>無料デモで分かること</h3>
+        <ul>
+          <li>完成した画面が、実際にどう動くか</li>
+          <li>どの業務が、どれだけ楽になるか</li>
+          <li>開発にかかる費用と期間</li>
+          <li>社内で使いこなせそうかどうか</li>
+        </ul>
+      </div>
+
+      <!-- 操作の様子（実際にデモへログインして撮ったもの）。
+           業種の違う動画を、ボタンで切り替えて見せる。 -->
+<div class="vid" data-tj-videos>
+        <p class="vid-tag">実際のデモを操作している画面（音は出ません）</p>
+        <div class="vid-tabs" role="tablist" aria-label="見たいデモを選ぶ">
+          <button type="button" role="tab" id="vt-demo-kensetsu" aria-controls="vp-demo-kensetsu" aria-selected="true" data-tj-vtab="demo-kensetsu">建設業<span>建設会社の予実管理システム</span></button>
+          <button type="button" role="tab" id="vt-demo-promox" aria-controls="vp-demo-promox" aria-selected="false" data-tj-vtab="demo-promox">卸売・商社<span>販促品商社の営業支援AIシステム</span></button>
+          <button type="button" role="tab" id="vt-demo-invoice" aria-controls="vp-demo-invoice" aria-selected="false" data-tj-vtab="demo-invoice">全業種<span>請求書の自動発行システム</span></button>
         </div>
-        <div class="voice-grid">
-          <figure class="voice-card reveal">
-            <span class="uc-tag">販促品・ノベルティ商社 様</span>
-            <div class="case-name">営業支援AIシステム</div>
-            <div class="voice-quote">問い合わせ受付・通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化（50画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約14人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
+        <div class="vid-panel" id="vp-demo-kensetsu" role="tabpanel" aria-labelledby="vt-demo-kensetsu">
+          <figure class="shot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <video data-tj-video="/assets/videos/demo-kensetsu.mp4" poster="/assets/images/demo/demo-kensetsu-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="建設会社向け予実管理システムのデモを操作している様子。ログインしてダッシュボードを開き、案件一覧・予実管理・アラート・請求と入金の各画面を順に表示している。予実管理では対象の月を切り替えると、売上・粗利・受注の予算と実績が表示される"></video>
           </figure>
-          <figure class="voice-card reveal d1">
-            <span class="uc-tag">保険代理店 様</span>
-            <div class="case-name">営業・顧客管理システム</div>
-            <div class="voice-quote">顧客・契約・更新・手数料・保険金請求までを一元管理する基幹システム（46画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約13人月相当</b></div><div class="ours">TRUSTEPなら<b>約1〜4ヶ月</b></div></div>
+          <p class="vid-note">ログインから、ダッシュボード・案件一覧・予実管理・アラート・請求と入金まで。月を切り替えると、予算と実績の数字が入れ替わります。<span class="vid-sec">25.1秒</span></p>
+        </div>
+        <div class="vid-panel" id="vp-demo-promox" role="tabpanel" aria-labelledby="vt-demo-promox" hidden>
+          <figure class="shot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <video data-tj-video="/assets/videos/demo-promox.mp4" poster="/assets/images/demo/demo-promox-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="販促品・ノベルティ商社向け営業支援AIシステムのデモを操作している様子。ログインして案件・顧客・見積・分析の各画面を順に表示し、問い合わせから提案見積までの対応状況が一覧で確認できる"></video>
           </figure>
-          <figure class="voice-card reveal d2">
-            <span class="uc-tag">建設会社 様</span>
-            <div class="case-name">予実管理システム</div>
-            <div class="voice-quote">案件ごとの売上予定・受注見込・原価・粗利を一元管理し、経営状況をリアルタイムで把握（13画面）。</div>
-            <div class="case-meta"><div>一般的な受託開発<b>約4人月相当</b></div><div class="ours">TRUSTEPなら<b>約0.5〜1ヶ月</b></div></div>
+          <p class="vid-note">実際に納品した50画面規模のシステムです。問い合わせの受付から、通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しています。<span class="vid-sec">23.5秒</span></p>
+        </div>
+        <div class="vid-panel" id="vp-demo-invoice" role="tabpanel" aria-labelledby="vt-demo-invoice" hidden>
+          <figure class="shot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <video data-tj-video="/assets/videos/demo-invoice.mp4" poster="/assets/images/demo/demo-invoice-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="請求書自動発行システムのデモを操作している様子。ログインして請求書・取引先・入金・レポートの各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる"></video>
           </figure>
+          <p class="vid-note">案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。<span class="vid-sec">21秒</span></p>
         </div>
-        <p class="voice-disc reveal">※ 工数・期間は概算です。実際の要件により変動します。開発実績の一覧（関係者限定ページ）は、無料相談の際にご案内します。</p>
-
-        <div class="center" style="margin-top:58px;">
-          <div class="eyebrow reveal">Outcomes</div>
-          <h3 class="section-title reveal d1" style="font-size:clamp(20px,2.6vw,26px);">現場に入り込んだFDEの、<span class="gold">導入後の成果。</span></h3>
-          <p class="section-lead reveal d2">「つくって終わり」ではなく、現場で回って成果が出るまで伴走した実例です。</p>
-        </div>
-        <div class="voice-grid">
-          <figure class="voice-card reveal">
-            <span class="uc-tag">建設会社 B社 様</span>
-            <div class="case-name">AI実装で見積作成を自動化</div>
-            <div class="voice-quote">図面読込・見積書作成・施主向け報告書の作成にAIを実装し、現場監督・積算担当に定着させた。</div>
-            <div class="case-meta"><div>導入<b>AI研修＋現場実装</b></div><div class="ours">成果<b>見積作成70%減／受注率+18%</b></div></div>
-          </figure>
-          <figure class="voice-card reveal d1">
-            <span class="uc-tag">税理士法人 E社 様</span>
-            <div class="case-name">月次決算・書類作成をAI自動化</div>
-            <div class="voice-quote">属人化していた月次決算・書類作成・スケジュール管理をAIでシステム化し、改善サイクルを定着。</div>
-            <div class="case-meta"><div>導入<b>TRUST FORGE＋伴走</b></div><div class="ours">成果<b>残業60%減／顧問先対応2.4倍</b></div></div>
-          </figure>
-          <figure class="voice-card reveal d2">
-            <span class="uc-tag">食品卸売業 H社 様</span>
-            <div class="case-name">FAX受注のOCR＋在庫連携を構築</div>
-            <div class="voice-quote">FAX受注のOCR読取と在庫連携システムを構築。人材育成も同時に行い、現場で回る仕組みにした。</div>
-            <div class="case-meta"><div>導入<b>AI開発＋人材育成</b></div><div class="ours">成果<b>受注処理75%減／人件費 年480万円減</b></div></div>
-          </figure>
-        </div>
-        <p class="voice-disc reveal">※ 成果は各社の実績に基づきます。他の事例は<a href="case-studies.html" style="color:var(--primary-color);text-decoration:underline;">導入事例ページ</a>でご覧いただけます。</p>
       </div>
-    </section>
 
-<section class="tjf-sec" id="contact">
-      <div class="tjf-in">
-        <div class="tjf-pitch">
-          <p class="tj-eyebrow">Let's Talk</p>
-          <h2>その"止まっているもの"、<br />一緒に動かしませんか。</h2>
-          <p>
-            30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモシステムをお見せします。
-            費用対効果を事前に見える化しますので、納得してからご発注をご判断ください。
-            まだ「何を作るべきか」が決まっていない段階でも構いません。
-          </p>
-          <ul>
-            <li>契約前のデモシステムのご提示まで無料です</li>
-            <li>単月契約・月30万円。合わなければすぐ解約いただけます</li>
-            <li>全国オンライン対応。訪問は必要なときだけです</li>
-            <li>ご返信は原則1営業日以内です</li>
-            <li>その場でのご契約をお願いすることはありません</li>
-          </ul>
-          <div class="tjf-contact-alt">
-            <p style="margin:0 0 4px;">お電話でのご相談も承っています</p>
-            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
-            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      <!-- 実際のデモ画面を並べる（このページで一番見せたいところ） -->
+      <h3 class="cmp-h">これが、契約前にお見せしている画面です。</h3>
+      <p class="lead lead--w" style="margin-bottom:26px">下はすべて、実際にお作りしたデモシステムの画面です。企画書の絵ではなく、その場で触っていただけます。</p>
+      <div class="gal">
+        <figure class="gal-item">
+          <figure class="shot ">
+          <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/demo/demo-kensetsu-dashboard.webp" alt="建設会社向け予実管理システムのダッシュボード画面。当月の売上予算3,000万円、売上見込2,700万円、売上実績2,100万円、予算達成率70%、粗利益630万円、要対応アラート3件などが一覧で表示されている" width="1100" height="688" loading="lazy" decoding="async">
+        </figure>
+          <figcaption>
+            <h4>建設会社の予実管理</h4>
+            <p>当月の売上予算・見込・実績・粗利・要対応アラートが一画面に。経営会議の資料づくりが不要になります。</p>
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <figure class="shot ">
+          <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/demo/demo-ai-knowledge.webp" alt="社内規程をAIが検索して答える画面。「有給休暇は何日前までに申請すればいいですか？」という質問に対し、就業規則第12条と年次有給休暇・特別休暇規程第6条を根拠として示し、該当する条文の箇所が色付きで表示されている" width="1100" height="688" loading="lazy" decoding="async">
+        </figure>
+          <figcaption>
+            <h4>AIが社内規程から答える</h4>
+            <p>「有給は何日前まで？」に、就業規則の第何条が根拠かを示して回答。AIの言いっぱなしにしません。</p>
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <figure class="shot ">
+          <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/demo/demo-zumen-takeoff.webp" alt="図面から数量を拾い出して見積書を作る画面。図面上の部材を自動で数え、材料ごとの数量と金額が一覧になっている" width="1100" height="688" loading="lazy" decoding="async">
+        </figure>
+          <figcaption>
+            <h4>図面から見積書まで</h4>
+            <p>図面上の部材を数え、材料ごとの数量と金額に。拾い出しの時間と、数え間違いを減らします。</p>
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <figure class="shot ">
+          <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <img src="/assets/images/demo/demo-ai-meeting.webp" alt="打ち合わせの音声から提案書と見積書を自動で作るAIの画面。会話の内容が整理され、提案の項目と金額が自動で組み立てられている" width="1100" height="688" loading="lazy" decoding="async">
+        </figure>
+          <figcaption>
+            <h4>打ち合わせから提案書・見積へ</h4>
+            <p>話した内容をAIが整理し、提案の項目と金額まで組み立てます。議事録の清書が不要になります。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3 class="cmp-h">一般的なシステム開発との違い</h3>
+      <div class="tbl-wrap">
+        <table class="cmp">
+          <caption class="sr-only">一般的なシステム開発とTRUSTEPのFDEの比較</caption>
+          <tr><th scope="col"></th><th scope="col">一般的な開発</th><th scope="col" class="hl">TRUSTEP の FDE</th></tr>
+          <tr><th scope="row">契約前に見られるもの</th><td>提案書・見積書</td><td class="hl">実際に動くデモシステム</td></tr>
+          <tr><th scope="row">完成イメージ</th><td>完成するまで分からない</td><td class="hl">契約前に確認できる</td></tr>
+          <tr><th scope="row">初期費用</th><td>数百万円の着手金が必要なことも</td><td class="hl">0円</td></tr>
+          <tr><th scope="row">契約期間</th><td>半年〜1年の一括契約が中心</td><td class="hl">1ヶ月から</td></tr>
+          <tr><th scope="row">費用</th><td>規模により1,000万円以上になることも</td><td class="hl">月額30万円〜（税別）</td></tr>
+          <tr><th scope="row">合わなかったとき</th><td>契約期間の途中では止めにくい</td><td class="hl">1ヶ月単位で見直せます</td></tr>
+        </table>
+      </div>
+
+      <div class="sec-cta"><a class="btn btn--gold" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 実際に開発できるシステム ============ -->
+  <section class="sec" id="systems">
+    <div class="wrap">
+      <p class="eyebrow">What We Build</p>
+      <h2>実際に開発できるシステムの例</h2>
+      <p class="lead">下は、これまでにご依頼の多かった領域です。ここに無いものでもお引き受けしています。「できるかどうか」も含めて、無料相談でお聞かせください。</p>
+      <div class="grid grid-4">
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-invoice.webp" alt="請求書自動発行システムの画面。請求先ごとの請求状況と入金予定が一覧で表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">📄</span>
+            <h3>見積書・請求書の自動作成</h3>
+            <p>案件情報を入れるだけで、見積書・請求書・納品書を自動で作成。過去の書類を探す手間と、転記の間違いをなくします。</p>
           </div>
         </div>
-
-        <div data-tj-formbox>
-          <div class="tjf-box">
-            <h3 class="tjf-box-head">無料デモシステムのお申し込み</h3>
-            <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
-
-            <form id="tjLeadFormFde" data-tj-form action="/send-mail.php" method="POST" novalidate>
-              <input type="hidden" name="topic" value="fde" />
-              <input type="hidden" name="source" value="fde-lp" />
-              <input type="hidden" name="page" value="" />
-              <input type="hidden" name="referrer" value="" />
-              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
-
-              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
-              <div class="tjf-chips">
-                <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
-                <button type="button" data-tj-chip="デモシステムを見たい" aria-pressed="false">デモシステムを見たい</button>
-                <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
-                <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
-                <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
-                <button type="button" data-tj-chip="AIを入れたが使われていない" aria-pressed="false">AIを入れたが使われていない</button>
-                <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-company">会社名・屋号<span class="tjf-req">必須</span></label>
-                  <input type="text" id="fde-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-name">ご担当者名<span class="tjf-req">必須</span></label>
-                  <input type="text" id="fde-name" name="name" autocomplete="name" placeholder="山田 太郎" />
-                </div>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-email">メールアドレス<span class="tjf-req">必須</span></label>
-                  <input type="email" id="fde-email" name="email" autocomplete="email" placeholder="you@example.co.jp" />
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-phone">電話番号<span class="tjf-opt">任意</span></label>
-                  <input type="tel" id="fde-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
-                </div>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-pref">都道府県<span class="tjf-opt">任意</span></label>
-                  <select id="fde-pref" name="prefecture"><option value="">選択してください</option></select>
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="fde-industry">業種<span class="tjf-opt">任意</span></label>
-                  <select id="fde-industry" name="industry"><option value="">選択してください</option></select>
-                </div>
-              </div>
-
-              <div class="tjf-field" data-tj-field>
-                <label for="fde-message">ご相談内容<span class="tjf-req">必須</span></label>
-                <textarea id="fde-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
-                <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
-              </div>
-
-              <!-- 日程をここで決めてしまう（メールの往復をなくす） -->
-              <div class="tjf-sched">
-                <p class="tjf-sched-head">オンライン相談のご希望日時<span class="tjf-opt">任意</span></p>
-                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
-                <div class="tjf-row">
-                  <div class="tjf-field" data-tj-field>
-                    <label for="fde-date1">第1希望日</label>
-                    <input type="date" id="fde-date1" name="date1" />
-                  </div>
-                  <div class="tjf-field" data-tj-field>
-                    <label for="fde-time1">時間帯</label>
-                    <select id="fde-time1" name="time1">
-                      <option value="">選択してください</option>
-                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
-                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
-                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
-                      <option value="18時以降">18時以降</option>
-                      <option value="いつでも可">いつでも可</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="tjf-row">
-                  <div class="tjf-field" data-tj-field>
-                    <label for="fde-date2">第2希望日</label>
-                    <input type="date" id="fde-date2" name="date2" />
-                  </div>
-                  <div class="tjf-field" data-tj-field>
-                    <label for="fde-time2">時間帯</label>
-                    <select id="fde-time2" name="time2">
-                      <option value="">選択してください</option>
-                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
-                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
-                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
-                      <option value="18時以降">18時以降</option>
-                      <option value="いつでも可">いつでも可</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
-              <p class="tjf-result" data-tj-result></p>
-              <p class="tjf-submit-note">
-                送信いただいた内容は、ご相談への対応のみに使用します。<br />
-                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
-              </p>
-            </form>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-sales.webp" alt="営業支援AIシステムのトップ画面。問い合わせの受付状況、提案中の案件、担当者ごとの進捗が表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">📊</span>
+            <h3>営業管理・顧客管理</h3>
+            <p>顧客・案件・進捗・担当者を一元管理。誰がどの案件をどこまで進めているかが、一覧で分かるようにします。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-meeting.webp" alt="打ち合わせ記録の一覧画面。日時・相手・要約・次のアクションが自動で整理されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">🎙</span>
+            <h3>AI議事録・報告書の作成</h3>
+            <p>打ち合わせの音声から議事録の下書きを作成。日報・報告書も、話した内容から形にします。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-reserve.webp" alt="予約・顧客・売上管理システムの画面。予約状況がカレンダーと一覧で表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">📅</span>
+            <h3>予約・問い合わせ管理</h3>
+            <p>Webからの予約・問い合わせを自動で受け付け、担当者へ振り分け。対応漏れと二重予約を防ぎます。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-chat.webp" alt="Webサイトに設置する自動応答チャットボットの管理画面。質問と回答の履歴、対応状況が表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">💬</span>
+            <h3>AIチャット・社内FAQ</h3>
+            <p>社内の規程やマニュアルをAIに読ませ、質問に答えられるようにします。同じ質問への対応時間を減らします。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-excel.webp" alt="Excel・CSVの手作業集計を自動化するシステムの画面。取り込んだファイルから集計結果が自動で作られている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">🔢</span>
+            <h3>Excel業務の自動化</h3>
+            <p>いま使っているExcelの集計・転記・突き合わせを、そのままの考え方で自動化。使い慣れた形を壊しません。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-construction.webp" alt="建設業の統合案件管理システムのダッシュボード。案件ごとの進捗・原価・利益が一覧で表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">🏗</span>
+            <h3>建設業向けの業務改善</h3>
+            <p>工事台帳、実行予算、原価管理、日報、写真台帳。現場と事務所で二重に入力している作業をまとめます。</p>
+          </div>
+        </div>
+        <div class="card card--shot">
+          <div class="card-img"><img src="/assets/images/demo/card-realestate.webp" alt="賃貸管理システムの画面。物件ごとの入居状況、家賃の入金消込、滞納状況が表示されている" width="720" height="450" loading="lazy" decoding="async"></div>
+          <div class="card-b">
+            <span class="ic" aria-hidden="true">🏠</span>
+            <h3>不動産業向けの業務管理</h3>
+            <p>物件管理、入居者情報、家賃の入金消込、更新案内。毎月決まって発生する事務作業を自動化します。</p>
           </div>
         </div>
       </div>
-    </section>
+      <div class="sec-cta"><a class="btn btn--navy" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
+    </div>
+  </section>
 
-    <!-- Definition -->
-    
+  <!-- ============ 5. 開発実績 ============ -->
+  <section class="sec sec--light" id="cases">
+    <div class="wrap">
+      <p class="eyebrow">Works</p>
+      <h2>開発実績</h2>
+      <p class="lead">実際にお引き受けし、納品した案件です。社名は伏せています。画面数は、実際に作った画面の数です。</p>
+      <div class="grid grid-3">
+        <article class="case">
+          <div class="case-img"><img src="/assets/images/demo/case-kensetsu.webp" alt="建設会社向け予実管理システムの予算管理画面。案件ごとの売上予定・原価・粗利が一覧で管理されている" width="880" height="550" loading="lazy" decoding="async"></div>
+          <p class="case-ind">建設業</p>
+          <h3>予実管理システム</h3>
+          <p class="case-client">建設会社 様</p>
+          <p class="case-b">案件ごとの売上予定・受注見込・原価・粗利を一元管理し、経営状況をその場で把握できるようにしました。</p>
+          <dl class="case-n">
+            <div><dt>画面数</dt><dd>13画面</dd></div>
+            <div><dt>一般的な開発なら</dt><dd>約4人月相当</dd></div>
+            <div><dt>当社の納品期間</dt><dd class="hl">約0.5〜1ヶ月</dd></div>
+          </dl>
+        </article>
+        <article class="case">
+          <div class="case-img"><img src="/assets/images/demo/case-hoken.webp" alt="保険代理店向け営業・顧客管理システムのダッシュボード。顧客数、契約件数、更新予定、手数料の状況が表示されている" width="880" height="550" loading="lazy" decoding="async"></div>
+          <p class="case-ind">保険代理店</p>
+          <h3>営業・顧客管理システム</h3>
+          <p class="case-client">保険代理店 様</p>
+          <p class="case-b">顧客・契約・更新・手数料・保険金請求までを一元管理する基幹システムを構築しました。</p>
+          <dl class="case-n">
+            <div><dt>画面数</dt><dd>46画面</dd></div>
+            <div><dt>一般的な開発なら</dt><dd>約13人月相当</dd></div>
+            <div><dt>当社の納品期間</dt><dd class="hl">約1〜4ヶ月</dd></div>
+          </dl>
+        </article>
+        <article class="case">
+          <div class="case-img"><img src="/assets/images/demo/case-shosha.webp" alt="販促品商社向け営業支援AIシステムの活動履歴画面。問い合わせから提案・見積・フォローまでの対応履歴が時系列で並んでいる" width="880" height="550" loading="lazy" decoding="async"></div>
+          <p class="case-ind">卸売・商社</p>
+          <h3>営業支援AIシステム</h3>
+          <p class="case-client">販促品・ノベルティ商社 様</p>
+          <p class="case-b">問い合わせ受付・通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しました。</p>
+          <dl class="case-n">
+            <div><dt>画面数</dt><dd>50画面</dd></div>
+            <div><dt>一般的な開発なら</dt><dd>約14人月相当</dd></div>
+            <div><dt>当社の納品期間</dt><dd class="hl">約1〜4ヶ月</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="note">「一般的な開発なら」は、同じ画面数を一般的な受託開発で作った場合の工数の目安です（1人月＝1人が1ヶ月作業する量）。実際の費用は開発会社により異なります。</p>
+    </div>
+  </section>
 
-    <!-- Problem -->
-    
+  <!-- ============ 6. 料金・開発期間 ============ -->
+  <section class="sec sec--dark" id="price">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--gold">Price</p>
+      <h2 class="h2--w">料金と開発期間</h2>
+      <p class="lead lead--w">料金は月額のみです。着手金・初期費用はいただきません。</p>
 
-    <!-- Comparison -->
-    
+      <div class="price-main">
+        <p class="price-v">月額 30万円<small>（税別）</small></p>
+        <p class="price-u">／ 1ヶ月から</p>
+      </div>
 
-    <!-- Services -->
-    <section id="service" class="svc-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">What We Do</div>
-          <h2 class="section-title reveal d1">現場で"詰まっている"ものを、<br /><span class="gold">動く形にして返します。</span></h2>
-          <p class="section-lead reveal d2">技術領域を横断して、必要なものを必要なだけ。一つに閉じず、成果から逆算して手を動かします。</p>
+      <div class="grid grid-4 price-pts">
+        <div class="ppt">
+          <p class="ppt-t">初期費用</p>
+          <p class="ppt-v">0円</p>
+          <p class="ppt-b">着手金・初期設定費はいただきません。</p>
         </div>
-        <div class="svc-grid">
-          <div class="svc-card reveal">
-            <span class="svc-num">01</span>
-            <div class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <h3>課題の発掘・言語化</h3>
-            <p>「何かをAIで効率化したいが、何から手をつければいいか分からない」——その状態のままで大丈夫です。御社と一緒に案を出し合いながら、本当に効く一手を見つけて言語化します。</p>
-            <div class="tags"><span>業務ヒアリング</span><span>ボトルネック特定</span><span>要件の翻訳</span></div>
-          </div>
-          <div class="svc-card reveal d1">
-            <span class="svc-num">02</span>
-            <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></div>
-            <h3>AI・自動化の現場実装</h3>
-            <p>生成AIの業務組み込み、問い合わせ対応の自動化、文書生成、データ集計・可視化。デモではなく、明日から現場で使える本番システムとして実装します。</p>
-            <div class="tags"><span>生成AI組み込み</span><span>業務自動化</span><span>社内ツール</span></div>
-          </div>
-          <div class="svc-card reveal d2">
-            <span class="svc-num">03</span>
-            <div class="svc-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
-            <h3>データ統合・環境構築</h3>
-            <p>バラバラなデータやシステムを繋ぎ、AIが実力を発揮できる土台を整えます。クラウド環境の構築も含め、動く状態まで一気通貫で対応します。</p>
-            <div class="tags"><span>データ連携</span><span>API統合</span><span>クラウド構築</span></div>
-          </div>
-          <div class="svc-card reveal d3">
-            <span class="svc-num">04</span>
-            <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <h3>定着・内製化の伴走</h3>
-            <p>作って終わりにしません。人材育成のプロとして、使う人の教育から運用の型づくりまで伴走し、平均3ヶ月で社内に定着させます。属人化させないための仕組みも残します。</p>
-            <div class="tags"><span>運用伴走</span><span>社内教育</span><span>内製化支援</span></div>
-          </div>
+        <div class="ppt">
+          <p class="ppt-t">最低契約期間</p>
+          <p class="ppt-v">1ヶ月</p>
+          <p class="ppt-b">長期契約の縛りはありません。</p>
+        </div>
+        <div class="ppt">
+          <p class="ppt-t">契約前のデモ</p>
+          <p class="ppt-v">無料</p>
+          <p class="ppt-b">デモの作成に費用はかかりません。</p>
+        </div>
+        <div class="ppt">
+          <p class="ppt-t">3ヶ月の開発例</p>
+          <p class="ppt-v">90万円〜</p>
+          <p class="ppt-b">月額30万円 × 3ヶ月（税別）。</p>
         </div>
       </div>
-    </section>
 
-    <!-- Use Cases -->
-    <section id="usecases" class="uc-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">Use Cases</div>
-          <h2 class="section-title reveal d1">こんな時に、<span class="gold">頼めます。</span></h2>
-          <p class="section-lead reveal d2">「これってお願いできる？」——迷ったら、まずこの中で近いものを。ここに無い課題でも、現場を見れば"効く一手"は見つかります。</p>
+      <h3 class="cmp-h">月額30万円で、どこまでできるのか</h3>
+      <div class="what">
+        <div class="what-row">
+          <p class="what-t">1ヶ月（30万円）</p>
+          <p class="what-b">画面数の少ない業務システム。見積書の自動作成、日報の入力と集計、問い合わせの受付と振り分けなど。実績では13画面の予実管理システムを約0.5〜1ヶ月で納品しています。</p>
         </div>
-        <div class="uc-grid">
-          <div class="uc-card reveal">
-            <span class="uc-tag">問い合わせ・対応</span>
-            <h3>問い合わせ対応に追われている</h3>
-            <p>メール・チャット・電話の一次対応を、生成AIで自動化。よくある質問はAIが即答し、人は本当に必要な対応に集中できます。</p>
-          </div>
-          <div class="uc-card reveal d1">
-            <span class="uc-tag">集計・レポート</span>
-            <h3>Excelの手作業集計が重い</h3>
-            <p>毎月の転記・集計・グラフ化を自動化。バラバラのデータをまとめ、見たい数字がいつでも見えるダッシュボードにします。</p>
-          </div>
-          <div class="uc-card reveal d2">
-            <span class="uc-tag">書類・文書</span>
-            <h3>見積・報告書の作成に時間がかかる</h3>
-            <p>過去データや入力内容から、見積書・提案書・報告書のドラフトをAIが自動生成。作成時間を大幅に短縮します。</p>
-          </div>
-          <div class="uc-card reveal">
-            <span class="uc-tag">AIの立て直し</span>
-            <h3>AIを入れたが現場で使われず放置</h3>
-            <p>「導入したのに使われない」ツールを、実際の業務フローに馴染む形へ作り直し。定着まで伴走して"使われる"状態にします。</p>
-          </div>
-          <div class="uc-card reveal d1">
-            <span class="uc-tag">データ活用</span>
-            <h3>データはあるのに活かせていない</h3>
-            <p>点在するシステム・ファイルを統合し、意思決定に使える形へ。AIが実力を発揮できる土台を整えます。</p>
-          </div>
-          <div class="uc-card reveal d2">
-            <span class="uc-tag">まず何から</span>
-            <h3>何をAI化すべきか分からない</h3>
-            <p>これこそFDEの出番。業務を一緒に見ながら「最初に効く一手」を見つけて、無料のデモシステムで一緒に確かめます。</p>
-          </div>
+        <div class="what-row">
+          <p class="what-t">3ヶ月（90万円）</p>
+          <p class="what-b">複数の業務をまたぐシステム。顧客管理と見積・請求がつながる形、現場の入力と事務所の集計がつながる形など。</p>
+        </div>
+        <div class="what-row">
+          <p class="what-t">4ヶ月以上</p>
+          <p class="what-b">基幹システムの置き換え。実績では46〜50画面の規模を約1〜4ヶ月で納品しています。</p>
         </div>
       </div>
-    </section>
 
-    <!-- Flow -->
-    <section id="flow" class="flow-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">How It Works</div>
-          <h2 class="section-title reveal d1">一緒に考え、一緒につくり、<span class="gold">使いこなせるまで。</span></h2>
-          <p class="section-lead reveal d2">最短1〜2週間で開発、平均3ヶ月で社内定着。ご契約の前に、無料のデモシステムで確かめていただけます。</p>
-        </div>
-        <div class="flow-wrap">
-          <div class="flow-line"></div>
-          <div class="flow-step reveal">
-            <div class="flow-dot">01</div>
-            <div class="flow-body">
-              <div class="phase">Co-Think — 1回目のお打ち合わせ（無料）</div>
-              <h3>ヒアリング：一緒に考える</h3>
-              <p>まずは30分の無料相談から。御社の業務・データ・既存システムを見せていただき、"何が本当に止まっているのか"を経営・営業・人材の視点で一緒に整理します。</p>
-            </div>
+      <div class="varies">
+        <h3>費用が変わる場合</h3>
+        <p>開発する範囲（画面数・扱うデータの量・外部サービスとの連携の有無）と、期間によって費用は変わります。規模の大きいご依頼は、月額ではなく一括の受託開発としてお見積りする場合があります。いずれの場合も、無料デモをご確認いただいたうえで、金額と期間をお示ししてからのご契約です。</p>
+      </div>
+
+      <div class="sec-cta"><a class="btn btn--gold" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. 無料相談から契約までの流れ ============ -->
+  <section class="sec" id="flow">
+    <div class="wrap">
+      <p class="eyebrow">Flow</p>
+      <h2>無料相談から契約までの流れ</h2>
+      <p class="lead">ご契約の前に費用が発生することはありません。デモをご覧になったうえでお断りいただけます。</p>
+      <ol class="flow">
+        <li>
+          <span class="n">01</span>
+          <div class="flow-b">
+            <h3>お問い合わせ<span class="when">当日〜1営業日</span></h3>
+            <p>このページのフォームかお電話で、お気軽にご連絡ください。ご記入は30秒ほどです。</p>
           </div>
-          <div class="flow-step reveal">
-            <div class="flow-dot">02</div>
-            <div class="flow-body">
-              <div class="phase">Co-Create — 2回目のお打ち合わせ（無料）</div>
-              <h3>御社専用のデモシステムで確かめる</h3>
-              <p>ヒアリングをもとに"最初に効く一手"を見極め、御社専用のデモシステムを実際に操作していただきます。費用対効果も見える化するので、社内に持ち帰り、ご納得いただいてからご契約へ。</p>
-            </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div class="flow-b">
+            <h3>無料相談（30分・オンライン）<span class="when">30分</span></h3>
+            <p>いま手間がかかっている業務をうかがいます。「何を作るべきか分からない」段階で構いません。</p>
           </div>
-          <div class="flow-step reveal">
-            <div class="flow-dot">03</div>
-            <div class="flow-body">
-              <div class="phase">Co-Build — ご契約後 最短1〜2週間</div>
-              <h3>一緒に、その場でつくり上げる</h3>
-              <p>単月契約・月30万円。最短1〜2週間（通常でも1ヶ月）で、現場で使える本番システムに仕上げます。週1回のお打ち合わせで動くものを見ながら、フィードバックを即反映します。</p>
-            </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div class="flow-b">
+            <h3>御社専用のデモシステムを作成<span class="when">数日〜2週間</span></h3>
+            <p>うかがった業務に合わせて、実際に動くデモをお作りします。費用はかかりません。</p>
           </div>
-          <div class="flow-step reveal">
-            <div class="flow-dot">04</div>
-            <div class="flow-body">
-              <div class="phase">Master — 平均3ヶ月で使いこなせるまで</div>
-              <h3>成果を出し、自走できる状態にする</h3>
-              <p>人材育成のプロとして、使う人の教育と運用の型づくりまで伴走し、平均3ヶ月で社内に定着。御社だけで回せる状態へ。単月契約なので、続けるかどうかは毎月ご判断いただけます。</p>
-            </div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div class="flow-b">
+            <h3>デモのご確認と、費用・期間のご提示<span class="when">60分</span></h3>
+            <p>デモを一緒に触りながら、作る範囲・費用・期間を具体的にお示しします。</p>
           </div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div class="flow-b">
+            <h3>ご契約のご判断<span class="when">ご検討の期間</span></h3>
+            <p>納得いただけた場合のみご契約です。この時点でのお断りに費用はかかりません。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">06</span>
+          <div class="flow-b">
+            <h3>開発・導入・運用<span class="when">1ヶ月〜</span></h3>
+            <p>開発後も、現場で使いこなせるようになるまで伴走します。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="sec-cta"><a class="btn btn--navy" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 会社の信頼性 ============ -->
+  <section class="sec sec--light" id="company">
+    <div class="wrap">
+      <p class="eyebrow">Company</p>
+      <h2>運営会社</h2>
+      <p class="lead">システム開発の会社であると同時に、経営コンサルティングの会社です。「作ること」だけでなく、業務そのものの整理からお手伝いできます。</p>
+
+      <div class="stats">
+        <div class="stat"><b>1,000社</b><span>補助金申請のご支援</span></div>
+        <div class="stat"><b>400社</b><span>経営のご支援</span></div>
+        <div class="stat"><b>47都道府県</b><span>全国オンライン対応</span></div>
+        <div class="stat"><b>社内</b><span>エンジニアが在籍</span></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="info">
+          <caption class="sr-only">運営会社の情報</caption>
+          <tbody>
+            <tr><th scope="row">会社名</th><td>TRUSTEP JAPAN株式会社（トラステップ ジャパン株式会社）</td></tr>
+            <tr><th scope="row">代表者</th><td>代表取締役　飛田 昌邦</td></tr>
+            <tr><th scope="row">所在地（本社）</th><td>〒102-0074　東京都千代田区九段南1-5-6　りそな九段ビル5F</td></tr>
+            <tr><th scope="row">茨城営業所</th><td>〒301-0824　茨城県龍ケ崎市下町4872-11 3F</td></tr>
+            <tr><th scope="row">電話番号</th><td>03-6869-5250（平日 9:00〜18:00）</td></tr>
+            <tr><th scope="row">FAX</th><td>03-4216-7051</td></tr>
+            <tr><th scope="row">メールアドレス</th><td>info@trustep-japan.co.jp</td></tr>
+            <tr><th scope="row">事業内容</th><td>AIシステム開発・業務システム開発／経営コンサルティング／補助金申請支援／法人向け生成AI研修</td></tr>
+            <tr><th scope="row">対応地域</th><td>全国（オンライン対応。ご要望に応じて訪問も承ります）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ind-links">
+        <p class="ind-h">業種ごとのご説明ページもご用意しています</p>
+        <div class="ind-grid">
+          <a href="/industries/construction.html"><i aria-hidden="true">🏗</i><span>建設・工事業</span></a>
+          <a href="/industries/manufacturing.html"><i aria-hidden="true">🏭</i><span>製造・加工業</span></a>
+          <a href="/industries/wholesale.html"><i aria-hidden="true">📦</i><span>卸売・商社</span></a>
+          <a href="/industries/logistics.html"><i aria-hidden="true">🚚</i><span>運送・物流業</span></a>
+          <a href="/industries/realestate.html"><i aria-hidden="true">🏠</i><span>不動産・賃貸管理</span></a>
+          <a href="/industries/nursing-care.html"><i aria-hidden="true">🤝</i><span>介護・福祉</span></a>
+          <a href="/industries/medical.html"><i aria-hidden="true">🏥</i><span>医療・クリニック</span></a>
+          <a href="/industries/professional.html"><i aria-hidden="true">⚖️</i><span>士業・会計事務所</span></a>
+          <a href="/industries/staffing.html"><i aria-hidden="true">👥</i><span>人材・派遣・SES</span></a>
+          <a href="/industries/retail.html"><i aria-hidden="true">🛒</i><span>小売・EC</span></a>
+          <a href="/industries/food-hospitality.html"><i aria-hidden="true">🍽</i><span>飲食・宿泊</span></a>
+          <a href="/industries/maintenance.html"><i aria-hidden="true">🔧</i><span>設備・保守点検業</span></a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Profile -->
-    <section id="profile" class="profile-bg on-dark">
-      <div class="container">
-        <div class="profile-body center">
-          <div class="eyebrow reveal">Who We Are</div>
-          <h2 class="reveal d1">経営 × 営業 × 人材育成のプロと、<br />プロのエンジニアのチーム。</h2>
-          <div class="role reveal d1">TRUSTEP JAPAN — Next-Gen FDE Team</div>
-          <p class="reveal d2">
-            TRUSTEP JAPAN は、経営コンサルティング・営業コンサルティング・人材育成を本業としてきた会社です。
-            そこに社内のプロのエンジニアが加わり、「何をつくれば会社が良くなるか」から、開発・社内定着までを一つのチームでお引き受けします。
-          </p>
-          <p class="reveal d2">
-            代表の飛田昌邦は、大手総合商社の営業職として12年間勤務し、史上初「6年連続7回」の年間優秀社員賞を獲得。
-            2020年に創業し、紹介を中心に支援実績は400社以上。シリコンバレーの巨大AI企業が奪い合う"働き方"を、中小・成長企業の身の丈に合った規模でお届けします。
-          </p>
-          <div class="profile-facts reveal d3">
-            <div><b>200件以上</b>システム開発実績</div>
-            <div><b>400社以上</b>経営支援実績</div>
-            <div><b>認定</b>経営革新等支援機関</div>
-          </div>
-          <div class="profile-skills reveal d3">
-            <span>経営コンサルティング</span>
-            <span>営業コンサルティング</span>
-            <span>人材育成・社内教育</span>
-            <span>生成AI / LLM実装</span>
-            <span>業務自動化</span>
-            <span>Webシステム開発</span>
-            <span>データ統合</span>
-            <span>クラウド構築</span>
-            <span>要件の言語化</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results / 開発実績 -->
-    
-
-    <!-- FAQ -->
-    <section id="faq" class="faq-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">FAQ</div>
-          <h2 class="section-title reveal d1">よくあるご質問</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>システム開発会社を探しています。どんな会社ですか。</button>
-            <div class="faq-a"><div class="faq-a-inner">経営コンサルティング・営業コンサルティング・人材育成を本業としてきた会社で、社内にシステム開発のプロのエンジニアが在籍しています。要件の整理から設計・開発・納品後の改修までを自社で担い、外部への丸投げはしていません。業務システムの開発実績は200件以上、経営支援は400社以上です。東京都千代田区九段南に本社があり、全国47都道府県にオンラインで対応しています。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>受託開発はいくらで、どのくらいの期間でできますか。</button>
-            <div class="faq-a"><div class="faq-a-inner">単月契約・月30万円（税別）です。初期費用は0円、長期の縛りはありません。最短1〜2週間で実際に触れる画面をお見せし（通常でも1ヶ月）、平均3ヶ月で社内に定着します。一般的に1,000万円以上かかる規模も、100万円以下（月30万円×平均3ヶ月）が目安です。規模の大きいご依頼は一括の受託開発（個別見積）、小さく試したい場合は10万円台からのスモールスタートにも対応しています。※費用・期間はシステムの規模・内容により異なります。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>自社の業務に合わせたカスタマイズはどこまでできますか。</button>
-            <div class="faq-a"><div class="faq-a-inner">画面の並び、ボタンの言葉、帳票の様式まで御社に合わせます。市販のパッケージに業務を合わせる必要はありません。いまのやり方・いまの帳票・いまの呼び方のままシステムにします。使わない機能にお金を払っていただくこともありません。「うちは特殊だから」とあきらめた業務こそご相談ください。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>なぜ、そんなに速く安くできるのですか。</button>
-            <div class="faq-a"><div class="faq-a-inner">速い理由は2つです。要件定義書のやり取りを往復せず、動く画面を見ながらその場で直すこと。そして生成AIを開発に使い、作る時間そのものを短縮していることです。安い理由は、営業や中間管理のための人を挟まず、実際に作るエンジニアが直接伺うこと。外部への再委託もしていません。品質を落として安くしているわけではなく、間の工程を省いています。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>地方の会社ですが、依頼できますか。</button>
-            <div class="faq-a"><div class="faq-a-inner">はい。全国47都道府県から承っています。ヒアリング、画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。東京の会社だからという理由でお断りすることはありません。現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。ご返信は原則1営業日以内です。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>そもそもFDEに何を頼めるのか、まだよく分かりません。</button>
-            <div class="faq-a"><div class="faq-a-inner">「AIやシステムで何かできそうだが、何から手をつけるべきか分からない」——その状態こそFDEの出番です。まず現場を見せていただき、"本当に効く一手"を一緒に見つけるところから始めます。頼む内容が固まっていなくて大丈夫です。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>受託開発会社に頼むのと何が違うんですか？</button>
-            <div class="faq-a"><div class="faq-a-inner">受託は「決まった仕様を作って納品」が中心です。FDEは、その手前の"何を作るべきか"の発掘から、実装、そして現場で使われて成果が出る"定着"までを、御社と一緒に案を出し合いながら一貫して担います。「作ったのに使われない」を構造的に防ぎ、費用も一般的な受託開発の1/10以下が目安です。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>どのくらいの期間・規模で頼めますか？</button>
-            <div class="faq-a"><div class="faq-a-inner">最短1〜2週間で開発（通常でも1ヶ月）、平均3ヶ月で社内に定着します。単月契約なので、まずは1ヶ月から始めて、成果を見ながら続けるかどうかをご判断いただけます。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>ITやAIの専門知識がなくても大丈夫ですか？</button>
-            <div class="faq-a"><div class="faq-a-inner">はい、まったく問題ありません。むしろ専門知識がない現場にこそ、隣で言語化しながら進めるFDEの価値があります。専門用語は日常の言葉に翻訳しながら、意思決定に必要なことだけをお伝えします。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>費用感を教えてください。</button>
-            <div class="faq-a"><div class="faq-a-inner">単月契約・月30万円のみです。一般的に1,000万円以上かかる規模のシステムも、100万円以下（月30万円×平均3ヶ月）で開発から社内定着までお引き受けします。ご契約前に無料のデモシステムで費用対効果を見える化しますので、納得してから安心してご発注いただけます。※ 費用・期間はシステムの規模・内容により異なります。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>契約前に、どんなシステムになるか確かめられますか？</button>
-            <div class="faq-a"><div class="faq-a-inner">はい。2回目のお打ち合わせで、御社専用のデモシステムを無料で実際に操作していただけます。社内に持ち帰ってご検討いただき、ご納得いただいてからのご契約です。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>単月契約とは？本当にすぐ解約できますか？</button>
-            <div class="faq-a"><div class="faq-a-inner">はい。1ヶ月単位のご契約で、長期の縛りはありません。気に入らなければすぐに解約していただけます。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>解約したら、作ったシステムはどうなりますか？</button>
-            <div class="faq-a"><div class="faq-a-inner">そのままお使いいただけます。つくったシステムと蓄積したデータは、お客様のものです。サーバー代・AIの利用料などの実費の目安は、ご契約前にお伝えします。</div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q"><span class="qmark">Q.</span>作ったあと、自分たちだけで運用できますか？</button>
-            <div class="faq-a"><div class="faq-a-inner">はい、そこまでを目指します。属人化させないよう運用の型とナレッジを残し、御社だけで回せる状態（内製化）まで引き上げます。もちろん、その後の継続的な改善伴走もご相談いただけます。</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 業種別ページへの導線 -->
-    
-    <!-- 詳しい説明（初めは閉じておき、押すと開く） -->
-    <section id="about-fde" class="tj-sec tj-sec--soft">
-      <div class="tj-wrap">
-        <details class="tj-more">
-          <summary>
-            <span class="tj-more-main">FDEという働き方について、詳しく読む</span>
-            <span class="tj-more-sub">「FDEとは何か」「なぜ今これが必要か」「AI研修・一般的な受託開発との違い」の3項目</span>
-          </summary>
-          <div class="tj-more-body">
-<section id="definition" class="def-bg">
-      <div class="container">
-        <div class="eyebrow reveal">What is an FDE</div>
-        <h2 class="section-title reveal d1">
-          FDE＝<span class="gold">フォワード・デプロイド・エンジニア</span>。<br />
-          <span class="serif">"現場で、一緒につくる"</span>エンジニアです。
-        </h2>
-        <div class="def-grid">
-          <div class="def-card reveal d1">
-            <h3>// ORIGIN — Palantir, early 2010s</h3>
-            <p>
-              FDE は 2010年代初頭、データ企業 Palantir が生んだ職種です（社内呼称 "Delta"）。
-              一般的なエンジニアが自社プロダクトを作るのに対し、FDE は<strong style="color:#fff">顧客の環境そのものに入り込み</strong>、
-              汚いデータ・文書化されていない業務・実際の本番システムと格闘しながら、"本当に使われる仕組み"を作り上げます。
-            </p>
-            <p style="margin-top: 18px; color: rgba(255,255,255,0.9); font-size: 15px; line-height: 2; position: relative;">
-              TRUSTEP は、この <strong style="color: var(--accent-glow)">"FDE" という働き方</strong> を<strong style="color: var(--accent-glow)">次世代型</strong>に進化させました。経営・営業・人材育成のプロとエンジニアが、御社と<strong style="color: var(--accent-glow)">案を出し合いながら一緒につくり</strong>、社員の皆さまが使いこなせるまで責任を持ちます。
-            </p>
-            <p class="quote">
-              「求められた解ではなく、<br />本当に必要な解を届ける。」
-            </p>
-          </div>
-          <div class="def-points">
-            <div class="def-point reveal">
-              <span class="idx">01</span>
-              <div>
-                <h4>一緒に考える（Co-Think）</h4>
-                <p>御社の会議や業務に同席し、ドキュメントに書かれない"実際の使われ方"を一緒に見ながら、課題を言葉にしていきます。</p>
-              </div>
-            </div>
-            <div class="def-point reveal d1">
-              <span class="idx">02</span>
-              <div>
-                <h4>案を出し合う（Co-Create）</h4>
-                <p>お客様自身が言語化できない「本当のボトルネック」を、案を出し合いながら一緒に掘り当てます。ここで数週間の手戻りが消えます。</p>
-              </div>
-            </div>
-            <div class="def-point reveal d2">
-              <span class="idx">03</span>
-              <div>
-                <h4>一緒につくる（Co-Build）</h4>
-                <p>スライドでも要件定義書でもなく、担当者様と案を出し合いながら、明日から現場で動くシステムをその場で仕上げます。</p>
-              </div>
-            </div>
-            <div class="def-point reveal d3">
-              <span class="idx">04</span>
-              <div>
-                <h4>使いこなせるまで（Master）</h4>
-                <p>つくって終わりにせず、社員の皆さまが自分たちで使いこなせる状態まで責任を持ちます。成果が出るまで伴走するのが次世代型FDEです。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-<section id="problem" class="problem-bg on-dark">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">Why Now</div>
-          <h2 class="section-title reveal d1">なぜ、いま <span class="gold">FDE</span> が世界で奪い合われるのか。</h2>
-          <p class="section-lead reveal d2">
-            答えはシンプルです。<strong style="color:#fff">AIは"作れる"ようになった。でも"現場で回らない"。</strong>
-            そのギャップを埋められる人材が、圧倒的に足りていないからです。
-          </p>
-        </div>
-
-        <div class="problem-hero" style="margin-top:66px">
-          <div class="big-stat reveal">
-            <div class="n">95<small>%</small></div>
-            <div class="cap">企業のAI・DXパイロットは<br />試作の後に失敗する</div>
-          </div>
-          <div class="problem-list">
-            <div class="problem-item reveal">
-              <span class="x">✕</span>
-              <p><strong>モデルは動いた。でも現場で止まった。</strong> 試作は成功したのに、実際の汚いデータや業務フローに繋いだ瞬間に破綻する。</p>
-            </div>
-            <div class="problem-item reveal d1">
-              <span class="x">✕</span>
-              <p><strong>ツールは買った。でも誰も使わない。</strong> 高機能なSaaSやAIを導入したが、現場の業務に馴染まず放置される。</p>
-            </div>
-            <div class="problem-item reveal d2">
-              <span class="x">✕</span>
-              <p><strong>要件は固めた。でも本質はズレていた。</strong> 言われた通り作ったが、"本当に困っていたこと"は別のところにあった。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="problem-bridge reveal d1">
-          <p class="lead">
-            失敗の原因は、モデルの性能ではなく <b>"現場実装（デプロイ）"</b>。<br />
-            それを埋めるために生まれた職種が、<b>FDE</b> です。
-          </p>
-        </div>
-
-        <p class="section-lead center reveal" style="margin:44px auto 0; font-size:14px; opacity:0.6">
-          2026年、OpenAI は FDE 専門部隊「The Deployment Company」を、Anthropic は金融機関向けに Claude の FDE を常駐させる大型JVを設立。
-          Palantir・Google・Databricks・Scale AI らも含め、求人は前年比 +1,000% 超で拡大しています。
-        </p>
-      </div>
-    </section>
-<section id="compare" class="cmp-bg">
-      <div class="container">
-        <div class="center">
-          <div class="eyebrow reveal">The Difference</div>
-          <h2 class="section-title reveal d1">AI研修でも、受託開発でも、コンサルでもない。<br /><span class="gold">学ぶより、まず「つくる」。</span></h2>
-          <p class="section-lead reveal d2">同じ「外部に頼む」でも、FDEはまったく別のポジションです。TRUSTEPは研修・相談の段階を飛ばして、社内で成果が出るシステムをつくります。</p>
-        </div>
-        <div class="cmp-table">
-          <div class="cmp-col muted reveal">
-            <span class="cmp-tag">AI研修・AI顧問</span>
-            <h3>学ぶ、でも業務は変わらない</h3>
-            <ul>
-              <li><span class="ic">–</span>知識は増えるが、使いこなすのは現場まかせ</li>
-              <li><span class="ic">–</span>受講後、何から手をつけるかで止まる</li>
-              <li><span class="ic">–</span>社内に「動くもの」が残らない</li>
-              <li><span class="ic">–</span>相談はできても、手を動かすのは自社</li>
-              <li><span class="ic">–</span>成果が数字で見えにくい</li>
-            </ul>
-          </div>
-          <div class="cmp-col muted reveal">
-            <span class="cmp-tag">一般的な受託開発</span>
-            <h3>作って、納品して、終わり</h3>
-            <ul>
-              <li><span class="ic">–</span>要件定義書に書かれた通りに作る</li>
-              <li><span class="ic">–</span>現場には入らず、仕様のやり取りが中心</li>
-              <li><span class="ic">–</span>納品したら関係が切れやすい</li>
-              <li><span class="ic">–</span>"言われた解"は出るが、本質はズレることも</li>
-              <li><span class="ic">–</span>運用・定着は顧客まかせ</li>
-              <li><span class="ic">–</span>費用は数百万〜1,000万円以上、期間は半年〜1年</li>
-            </ul>
-          </div>
-          <div class="cmp-col feature reveal d1">
-            <span class="cmp-tag">★ FDE（TRUSTEP）</span>
-            <h3>一緒につくって、使いこなせるまで</h3>
-            <ul>
-              <li><span class="ic">✓</span>御社と一緒に、現場の課題を見つける</li>
-              <li><span class="ic">✓</span>本当のボトルネックを掘り当てて設計する</li>
-              <li><span class="ic">✓</span>その場で動く本番システムを実装する</li>
-              <li><span class="ic">✓</span>AI・自動化・データ統合を横断して手を動かす</li>
-              <li><span class="ic">✓</span>成果が出て、現場が回るまで伴走する</li>
-              <li><span class="ic">✓</span>最短1〜2週間で開発、平均3ヶ月で社内定着</li>
-              <li><span class="ic">✓</span>単月契約・月30万円（従来の1/10以下）</li>
-              <li><span class="ic">✓</span>契約前のデモシステムは無料</li>
-            </ul>
-          </div>
-          <div class="cmp-col muted reveal d2">
-            <span class="cmp-tag">一般的なコンサル</span>
-            <h3>助言する、でも作らない</h3>
-            <ul>
-              <li><span class="ic">–</span>戦略・提案資料が成果物</li>
-              <li><span class="ic">–</span>手は動かさず、実装は別会社へ</li>
-              <li><span class="ic">–</span>絵に描いた餅で終わるリスク</li>
-              <li><span class="ic">–</span>現場との距離が遠い</li>
-              <li><span class="ic">–</span>費用が高くなりがち</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-          </div>
+  <!-- ============ 9. よくある質問 ============ -->
+  <section class="sec" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>よくあるご質問</h2>
+      <div class="faq">
+        <details>
+          <summary><span>契約前に無料でデモを見られるとのことですが、本当に費用はかかりませんか。</span></summary>
+          <div class="faq-a"><p>かかりません。ご相談・業務のヒアリング・デモシステムの作成・費用と期間のご提示まで、すべて無料です。デモをご覧になったうえでお断りいただいても、費用は一切発生しません。その場でのご契約をお願いすることもありません。</p></div>
+        </details>
+        <details>
+          <summary><span>AIシステム開発の費用はいくらですか。</span></summary>
+          <div class="faq-a"><p>月額30万円（税別）からです。初期費用・着手金は0円、最低契約期間は1ヶ月です。3ヶ月の開発であれば90万円（税別）が目安です。開発する範囲（画面数・データ量・外部サービスとの連携）と期間によって変わりますので、無料デモをご確認いただいたうえで金額をお示しします。</p></div>
+        </details>
+        <details>
+          <summary><span>なぜ月額30万円で開発できるのですか。</span></summary>
+          <div class="faq-a"><p>社内にシステム開発のプロのエンジニアが在籍しており、生成AIを開発そのものに使っているためです。外部への再委託がなく、設計から開発までを社内で行うため、一般的な受託開発より短い期間で形にできます。</p></div>
+        </details>
+        <details>
+          <summary><span>中小企業ですが、AI導入は難しくないでしょうか。</span></summary>
+          <div class="faq-a"><p>「何を作るべきか分からない」段階からお引き受けしています。まず業務をうかがい、システムにすべきところと、しなくてよいところを一緒に整理します。難しい言葉は使いません。デモを実際に触っていただくことで、導入後のイメージを持ったうえでご判断いただけます。</p></div>
+        </details>
+        <details>
+          <summary><span>どのくらいの期間で使えるようになりますか。</span></summary>
+          <div class="faq-a"><p>画面数の少ないものであれば、最短で1〜2週間です。実績では、13画面の予実管理システムを約0.5〜1ヶ月、46〜50画面の基幹システムを約1〜4ヶ月で納品しています。規模により変わりますので、デモのご確認時に具体的な期間をお示しします。</p></div>
+        </details>
+        <details>
+          <summary><span>既存のシステムやExcelと連携できますか。</span></summary>
+          <div class="faq-a"><p>できる場合が多いです。いまお使いのExcelの考え方をそのまま残して自動化する、既存システムからデータを取り込む、といった形でお引き受けしています。連携できるかどうかも、無料相談の段階で確認いたします。</p></div>
+        </details>
+        <details>
+          <summary><span>オーダーメイドのシステム開発にも対応していますか。</span></summary>
+          <div class="faq-a"><p>対応しています。むしろ、ひな形をそのまま使うのではなく、御社の業務に合わせて作ることを基本にしています。既製のソフトが合わなかった、必要な機能が足りない、という理由でご相談いただくことが多くあります。</p></div>
+        </details>
+        <details>
+          <summary><span>開発したあとの運用やサポートはどうなりますか。</span></summary>
+          <div class="faq-a"><p>納品して終わりにはしません。現場で使いこなせるようになるまで伴走します。使ってみて出てきた「ここを変えたい」にも、契約期間中は対応いたします。</p></div>
+        </details>
+        <details>
+          <summary><span>遠方ですが対応してもらえますか。</span></summary>
+          <div class="faq-a"><p>全国47都道府県に対応しています。ご相談・デモのご確認・開発中のやりとりは、すべてオンライン（Google Meet 等）で行えます。ご要望があれば訪問も承ります。</p></div>
+        </details>
+        <details>
+          <summary><span>補助金は使えますか。</span></summary>
+          <div class="faq-a"><p>ご相談いただけます。当社は補助金申請のご支援を1,000社以上お手伝いしてきました。IT導入補助金・ものづくり補助金・省力化投資補助金など、御社の状況に合う制度があるかを含めてご案内します。ただし採択を保証するものではありません。</p></div>
+        </details>
+        <details>
+          <summary><span>途中で解約できますか。</span></summary>
+          <div class="faq-a"><p>できます。1ヶ月単位のご契約ですので、長期の縛りはありません。合わないと感じられた場合は、その月で終了いただけます。</p></div>
+        </details>
+        <details>
+          <summary><span>どの業種に対応していますか。</span></summary>
+          <div class="faq-a"><p>業種は問いません。これまでに建設業、製造業、卸売・商社、運送・物流、不動産、介護・福祉、医療、士業、人材・派遣、小売、飲食・宿泊、設備・保守点検などでご支援しています。業種別のご説明ページもご用意しています。</p></div>
         </details>
       </div>
-    </section>
-
-<section id="industries" class="tj-sec tj-sec--soft">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Industries</p>
-        <h2 class="tj-h2">御社の業種のページを、ご覧ください。</h2>
-        <p class="tj-lead">
-          業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。
-          一覧に無い業種でもお引き受けしています。
-        </p>
-        <div class="tj-ind-links">
-          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
-          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
-        </div>
-        <div class="tj-midcta">
-          <p>一覧に御社の業種がありませんでしたか？<small>業種を問わずお引き受けしています。業務の内容を伺って判断します。</small></p>
-          <a class="tj-btn tj-btn--navy" href="#contact" data-tj-jump>業種を伝えて相談する →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 全国対応 -->
-    <section class="tj-sec tj-sec--tint">
-      <div class="tj-wrap">
-        <div class="tj-nation">
-          <div>
-            <p class="tj-eyebrow">Nationwide</p>
-            <h2 class="tj-h2">全国どこの会社でも、ご相談いただけます。</h2>
-            <p class="tj-lead" style="margin-bottom:22px;">
-              ヒアリングから画面のご確認、ご納品後のご相談まで、すべてオンラインで完結します。
-              東京の会社だから、という理由でお断りすることはありません。
-              現地での立ち会いが必要な場面があれば、そのときにご相談のうえ伺います。
-            </p>
-            <ul class="tj-hero-points">
-              <li style="color:#16202e;">オンライン会議とメールだけで、ご相談から納品まで進みます</li>
-              <li style="color:#16202e;">初回の30分相談は無料。まだ考えが固まっていない段階でも構いません</li>
-              <li style="color:#16202e;">ご返信は原則1営業日以内。遠方のお客様をお待たせしません</li>
-            </ul>
-          </div>
-          <div>
-            <p style="font-size:12.5px;font-weight:700;color:#61707f;margin:0 0 12px;">対応エリア（全47都道府県）</p>
-            <div class="tj-pref-cloud">
-              <span>北海道</span><span>青森</span><span>岩手</span><span>宮城</span><span>秋田</span><span>山形</span><span>福島</span><span>茨城</span><span>栃木</span><span>群馬</span><span>埼玉</span><span>千葉</span><span>東京</span><span>神奈川</span><span>新潟</span><span>富山</span><span>石川</span><span>福井</span><span>山梨</span><span>長野</span><span>岐阜</span><span>静岡</span><span>愛知</span><span>三重</span><span>滋賀</span><span>京都</span><span>大阪</span><span>兵庫</span><span>奈良</span><span>和歌山</span><span>鳥取</span><span>島根</span><span>岡山</span><span>広島</span><span>山口</span><span>徳島</span><span>香川</span><span>愛媛</span><span>高知</span><span>福岡</span><span>佐賀</span><span>長崎</span><span>熊本</span><span>大分</span><span>宮崎</span><span>鹿児島</span><span>沖縄</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 相談フォーム -->
-    
-
-    <!-- 養成講座へのご案内（お問い合わせフォームより後ろに置く。開発のご依頼を検討中の方の導線を逸らさないため）-->
-    <section class="academy-band" id="academy">
-      <div class="container">
-        <div class="academy-inner">
-          <div class="academy-copy">
-            <p class="academy-eyebrow">FDE ACADEMY</p>
-            <h2>「依頼する」だけでなく、<br />「作れる人」になりたい方へ。</h2>
-            <p class="academy-lead">
-              このページでご紹介している次世代型FDEの仕事を、そのままお教えする養成講座を開講しています。
-              独立をお考えの個人の方から、新規事業としてFDE事業を立ち上げたい法人様、
-              社内で内製できる人材を育てたい企業様まで。当社の実案件のなかで12週間かけてお渡しします。
-            </p>
-            <ul class="academy-pts">
-              <li>プログラミング未経験から受講可</li>
-              <li>当社の実案件でOJT</li>
-              <li>法人向けの導入コースあり</li>
-              <li>全国オンライン対応</li>
-            </ul>
-          </div>
-          <div class="academy-cta">
-            <a href="fde-academy-lp.html" class="btn btn-gold">次世代型FDE養成講座を見る →</a>
-            <p class="academy-note">受講料・定員・開講日は無料の個別説明会でご案内しています。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <!-- 関連お役立ち記事（内部リンク）-->
-<section style="background:#f6f8fb;padding:64px 24px;border-top:1px solid #e5e9f0;"><div style="max-width:1080px;margin:0 auto;"><p style="font-size:12px;letter-spacing:.2em;color:#b8963e;font-weight:700;text-transform:uppercase;margin:0 0 8px;">Related Articles</p><h2 style="font-family:'Playfair Display','Noto Serif JP',serif;font-size:clamp(22px,3vw,30px);color:#16202e;margin:0 0 28px;font-weight:700;">次世代型FDEをもっと知る</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;"><a href="blog/2026-10-26-fde-towa.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">FDEとは</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-10-26-ai-teichaku-shinai-riyu.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">AI定着</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">AI研修・AIコンサルで社内が変わらない理由｜「学ぶより、まずつくる」でAIを定着させる方法</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a><a href="blog/2026-10-26-system-kaihatsu-hiyou-souba.html" style="display:block;background:#fff;border:1px solid #e5e9f0;border-radius:14px;padding:22px;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.03);"><span style="font-size:11px;color:#b8963e;letter-spacing:.05em;font-weight:700;">費用相場</span><h3 style="font-size:15px;color:#16202e;margin:8px 0 0;line-height:1.6;font-weight:700;">中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方</h3><span style="display:inline-block;margin-top:12px;font-size:12px;color:#61707f;">続きを読む →</span></a></div><div style="text-align:center;margin-top:28px;"><a href="blog.html" style="display:inline-block;padding:12px 26px;border:1px solid #b8963e;border-radius:10px;color:#b8963e;font-size:14px;font-weight:600;text-decoration:none;">経営お役立ち記事をもっと見る →</a></div></div></section>
-
-    <!-- 最後にもう一度、相談への入口 -->
-    <section class="tj-sec tj-sec--tint" id="closing-cta">
-      <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
-        <p class="tj-eyebrow">Let's Talk</p>
-        <h2 class="tj-h2">その"止まっているもの"、<br />一緒に動かしませんか。</h2>
-        <p class="tj-lead" style="margin:0 auto 26px;">
-          30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモ画面をお見せします。
-          ご相談・お見積り・デモのご提示まで無料です。その場でのご契約はお願いしません。
-        </p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a class="tj-btn tj-btn--gold" href="#contact" data-tj-jump>日程を選んで相談する →</a>
-          <a class="tj-btn tj-btn--outline" href="tel:0368695250">☎ 03-6869-5250（平日9:00〜18:00）</a>
-        </div>
-      </div>
-    </section>
-
-<footer>
-      <div class="container">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <span class="brand-mark">FDE</span>
-            <div>
-              <div class="fb-name">TRUSTEP JAPAN株式会社</div>
-              <div class="fb-sub">次世代型FDE ＝ 御社と一緒につくる、エンジニアチーム</div>
-            </div>
-          </div>
-          <nav class="footer-nav">
-            <a href="#definition">FDEとは</a>
-            <a href="#problem">なぜ今</a>
-            <a href="#service">提供内容</a>
-            <a href="#flow">進め方</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">お問い合わせ</a>
-            <a href="fde-academy-lp.html">次世代型FDE養成講座</a>
-          </nav>
-        </div>
-        <div class="footer-bottom">
-          <p class="disc">
-            本ページ内の統計（AI導入の失敗率・FDE求人の成長率・報酬水準等）は、2026年時点の公開情報・業界レポートに基づく一般的な参考値です。個別の成果を保証するものではありません。費用・期間はシステムの規模・内容により異なります。
-          </p>
-          <p>© 2026 TRUSTEP JAPAN Co., Ltd. All rights reserved.</p>
-        </div>
-      </div>
-    </footer>
-
-    <!-- AI Assistant -->
-    <div class="cbot" id="cbot">
-      <button class="cbot-toggle" id="cbotToggle" aria-label="AIアシスタントを開く">
-        <span class="av">AI</span>
-        <span class="label">AIに質問する</span>
-      </button>
-      <div class="cbot-panel" id="cbotPanel" role="dialog" aria-label="FDE AIアシスタント">
-        <div class="cbot-head">
-          <span class="av">AI</span>
-          <div class="ttl">
-            <b>FDE アシスタント</b>
-            <span><i>●</i> オンライン ／ AIが即回答します</span>
-          </div>
-          <button class="cbot-close" id="cbotClose" aria-label="閉じる">✕</button>
-        </div>
-        <div class="cbot-msgs" id="cbotMsgs" aria-live="polite"></div>
-        <div class="cbot-quick" id="cbotQuick">
-          <button data-q="FDEって結局なにをしてくれるの？">FDEって何をしてくれる？</button>
-          <button data-q="受託開発やコンサルと何が違いますか？">受託・コンサルとの違いは？</button>
-          <button data-q="費用感と進め方を教えてください。">費用感・進め方は？</button>
-          <button data-q="うちの会社でも相談できますか？">うちでも相談できる？</button>
-        </div>
-        <div class="cbot-input">
-          <textarea id="cbotInput" rows="1" placeholder="メッセージを入力…" aria-label="メッセージを入力"></textarea>
-          <button class="cbot-send" id="cbotSend" aria-label="送信">➤</button>
-        </div>
-        <div class="cbot-note">AIによる自動回答です。正確な内容は無料相談でご確認ください。</div>
-      </div>
+      <div class="sec-cta"><a class="btn btn--navy" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
     </div>
+  </section>
 
-    <!-- Back to top -->
-    <a href="#top" class="to-top" id="toTop" aria-label="トップへ戻る">↑</a>
-
-    <script>
-      // Loader
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          document.getElementById('loader').classList.add('gone');
-          document.body.classList.remove('is-loading');
-        }, 700);
-      });
-
-      // Header scroll
-      const header = document.getElementById('header');
-      const sectionNav = document.getElementById('sectionNav');
-      const toTop = document.getElementById('toTop');
-      const onScroll = () => {
-        const y = window.scrollY;
-        header.classList.toggle('scrolled', y > 40);
-        sectionNav.classList.toggle('visible', y > 500);
-        toTop.classList.toggle('show', y > 700);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // Reveal on scroll
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el));
-
-      // Section dot nav — active state + on-dark detection
-      const navLinks = [...document.querySelectorAll('.section-nav a')];
-      const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
-      const darkSections = new Set(['top', 'problem', 'profile', 'contact']);
-      const spy = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const id = e.target.id;
-            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-            sectionNav.classList.toggle('on-dark', darkSections.has(id));
-          }
-        });
-      }, { threshold: 0.5 });
-      sections.forEach((s) => s && spy.observe(s));
-
-      // FAQ accordion
-      document.querySelectorAll('.faq-item').forEach((item) => {
-        const q = item.querySelector('.faq-q');
-        const a = item.querySelector('.faq-a');
-        q.addEventListener('click', () => {
-          const open = item.classList.contains('open');
-          document.querySelectorAll('.faq-item.open').forEach((o) => {
-            if (o !== item) { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
-          });
-          item.classList.toggle('open', !open);
-          a.style.maxHeight = open ? null : a.scrollHeight + 'px';
-        });
-      });
-
-      // Hero particle canvas — subtle "network / deployment" field
-      const canvas = document.getElementById('hero-canvas');
-      const ctx = canvas.getContext('2d');
-      let W, H, pts, raf;
-      const DPR = Math.min(window.devicePixelRatio || 1, 2);
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function resize() {
-        W = canvas.clientWidth; H = canvas.clientHeight;
-        canvas.width = W * DPR; canvas.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        const count = Math.min(72, Math.floor(W / 22));
-        pts = Array.from({ length: count }, () => ({
-          x: Math.random() * W, y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-          r: Math.random() * 1.6 + 0.6,
-        }));
-      }
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > W) p.vx *= -1;
-          if (p.y < 0 || p.y > H) p.vy *= -1;
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j]; const dx = p.x - q.x, dy = p.y - q.y;
-            const d = Math.hypot(dx, dy);
-            if (d < 128) {
-              ctx.strokeStyle = 'rgba(232,199,106,' + (1 - d / 128) * 0.14 + ')';
-              ctx.lineWidth = 1;
-              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-            }
-          }
-          ctx.fillStyle = 'rgba(232,199,106,0.55)';
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        }
-        raf = requestAnimationFrame(draw);
-      }
-      if (canvas && !prefersReduced) {
-        resize(); draw();
-        window.addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); draw(); });
-      }
-
-      // ================= AI Assistant =================
-      (function () {
-        const CHAT_ENDPOINT = 'fde-chat.php'; // 同一サーバー上のPHPプロキシ（Anthropic APIを中継）
-        const cbot = document.getElementById('cbot');
-        const toggle = document.getElementById('cbotToggle');
-        const closeBtn = document.getElementById('cbotClose');
-        const panel = document.getElementById('cbotPanel');
-        const msgsEl = document.getElementById('cbotMsgs');
-        const quickEl = document.getElementById('cbotQuick');
-        const input = document.getElementById('cbotInput');
-        const sendBtn = document.getElementById('cbotSend');
-        if (!cbot) return;
-
-        const history = []; // {role, content} — サーバーへ送る会話履歴
-        let busy = false;
-        let greeted = false;
-
-        const GREETING =
-          'こんにちは。FDE（フォワード・デプロイド・エンジニア）についてのご質問に、AIがその場でお答えします。\n' +
-          '「何を頼めるの？」「受託と何が違う？」「費用感は？」など、お気軽にどうぞ。';
-
-        function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-
-        function addMsg(role, text) {
-          const wrap = document.createElement('div');
-          wrap.className = 'cbot-msg ' + (role === 'user' ? 'user' : 'bot');
-          const av = role === 'user' ? '' : '<span class="mav">AI</span>';
-          wrap.innerHTML = av + '<div class="bubble">' + esc(text) + '</div>';
-          msgsEl.appendChild(wrap);
-          msgsEl.scrollTop = msgsEl.scrollHeight;
-          return wrap;
-        }
-
-        function showTyping() {
-          const wrap = document.createElement('div');
-          wrap.className = 'cbot-msg bot';
-          wrap.innerHTML = '<span class="mav">AI</span><div class="bubble"><div class="cbot-typing"><span></span><span></span><span></span></div></div>';
-          msgsEl.appendChild(wrap);
-          msgsEl.scrollTop = msgsEl.scrollHeight;
-          return wrap;
-        }
-
-        function openChat() {
-          cbot.classList.add('open');
-          if (!greeted) { addMsg('bot', GREETING); greeted = true; }
-          setTimeout(() => input.focus(), 300);
-        }
-        function closeChat() { cbot.classList.remove('open'); }
-
-        toggle.addEventListener('click', openChat);
-        closeBtn.addEventListener('click', closeChat);
-
-        input.addEventListener('input', () => {
-          input.style.height = 'auto';
-          input.style.height = Math.min(input.scrollHeight, 96) + 'px';
-        });
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
-        });
-        sendBtn.addEventListener('click', send);
-        quickEl.addEventListener('click', (e) => {
-          const b = e.target.closest('button[data-q]');
-          if (b && !busy) { input.value = b.getAttribute('data-q'); send(); }
-        });
-
-        async function send() {
-          const text = input.value.trim();
-          if (!text || busy) return;
-          busy = true; sendBtn.disabled = true;
-          input.value = ''; input.style.height = 'auto';
-          quickEl.style.display = 'none';
-          addMsg('user', text);
-          history.push({ role: 'user', content: text });
-          const typing = showTyping();
-
-          try {
-            const res = await fetch(CHAT_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ messages: history }),
-            });
-            const data = await res.json().catch(() => ({}));
-            typing.remove();
-            if (!res.ok || !data.reply) {
-              const msg = (data && data.error) ? data.error
-                : 'うまく応答できませんでした。恐れ入りますが、無料相談フォームからお問い合わせください。';
-              addMsg('bot', msg);
-            } else {
-              addMsg('bot', data.reply);
-              history.push({ role: 'assistant', content: data.reply });
-            }
-          } catch (err) {
-            typing.remove();
-            addMsg('bot', '通信エラーが発生しました。時間をおいて再度お試しいただくか、無料相談フォームをご利用ください。');
-          } finally {
-            busy = false; sendBtn.disabled = false; input.focus();
-          }
-        }
-      })();
-    </script>
-
-    <!-- 追従CTAバー -->
-    <div class="tj-sticky" data-tj-sticky>
-      <div class="tj-sticky-in">
-        <div class="tj-sticky-txt">
-          <b>システム開発のご相談は、30分の無料相談から</b>
-          <span>全国オンライン対応／契約前のデモは無料／ご返信は原則1営業日以内</span>
+  <!-- ============ 10. 無料デモ問い合わせフォーム ============ -->
+  <section class="tjf-sec" id="apply">
+    <div class="tjf-in">
+      <div class="tjf-pitch">
+        <p class="tj-eyebrow">Free Demo</p>
+        <h2>御社専用の無料デモを、まずはご相談ください。</h2>
+        <p>入力は約30秒です。「何を作るべきか分からない」段階で構いません。いま手間がかかっている業務をお聞かせいただければ、システムにできるところを一緒に整理します。</p>
+        <ul>
+          <li>ご相談・お見積り・デモシステムのご提示まで無料です</li>
+          <li>全国オンライン対応。訪問は必要なときだけです</li>
+          <li>ご返信は原則1営業日以内です</li>
+          <li>その場でのご契約をお願いすることはありません</li>
+        </ul>
+        <div class="tjf-contact-alt">
+          <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+          <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+          <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
         </div>
-        <div class="tj-sticky-btns">
-          <a class="s-tel" href="tel:0368695250">☎ 電話</a>
-          <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+      </div>
+
+      <div data-tj-formbox>
+        <div class="tjf-box">
+          <h3 class="tjf-box-head">無料デモ・無料相談のお申し込み</h3>
+          <p class="tjf-box-sub">入力は<b>約30秒</b>。必須は4項目です。このままこの画面で送信いただけます。</p>
+
+          <form id="tjf_fde" data-tj-form action="/send-mail.php" method="POST" novalidate>
+            <input type="hidden" name="topic" value="fde">
+            <input type="hidden" name="source" value="lp/fde-lp">
+            <input type="hidden" name="page" value="">
+            <input type="hidden" name="referrer" value="">
+            <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+            <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+            <div class="tjf-chips">
+              <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+              <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+              <button type="button" data-tj-chip="まず無料デモを見たい" aria-pressed="false">まず無料デモを見たい</button>
+              <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+              <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+              <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+            </div>
+
+            <div class="tjf-row">
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                <input type="text" id="tjf_fde-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+              </div>
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde-name">ご担当者名<span class="tjf-req">必須</span></label>
+                <input type="text" id="tjf_fde-name" name="name" autocomplete="name" placeholder="山田 太郎">
+              </div>
+            </div>
+
+            <div class="tjf-row">
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde-email">メールアドレス<span class="tjf-req">必須</span></label>
+                <input type="email" id="tjf_fde-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+              </div>
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde-phone">電話番号<span class="tjf-opt">任意</span></label>
+                <input type="tel" id="tjf_fde-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+              </div>
+            </div>
+
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_fde-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_fde-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_fde-message">いま手間がかかっている業務<span class="tjf-req">必須</span></label>
+              <textarea id="tjf_fde-message" name="message" placeholder="例）毎月の請求書作成に3日かかっています。案件情報はExcelでバラバラに管理しており、担当者しか分かりません。何から手を付けるべきか相談したいです。"></textarea>
+              <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+            </div>
+
+            <div class="tjf-sched">
+              <p class="tjf-sched-head">オンライン相談のご希望日時<span class="tjf-opt">任意</span></p>
+              <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_fde-date1">第1希望日</label>
+                  <input type="date" id="tjf_fde-date1" name="date1">
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_fde-time1">時間帯</label>
+                  <select id="tjf_fde-time1" name="time1">
+                    <option value="">選択してください</option>
+                    <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
+                    <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
+                    <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
+                    <option value="18時以降">18時以降</option>
+                    <option value="いつでも可">いつでも可</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>御社専用の無料デモを相談する</button>
+            <p class="tjf-result" data-tj-result></p>
+            <p class="tjf-submit-note">
+              送信いただいた内容は、ご相談への対応のみに使用します。<br>
+              <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+            </p>
+          </form>
         </div>
       </div>
     </div>
+  </section>
 
-    <script src="/assets/js/lead-form.js?v=20261028" defer></script>
-  </body>
+  <footer class="tj-foot">
+    <div class="wrap">
+      <p class="tj-foot-name">TRUSTEP JAPAN株式会社</p>
+      <p>AIシステム開発・業務システム開発／経営コンサルティング／補助金申請支援／法人向け生成AI研修</p>
+      <p>〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F ／ TEL 03-6869-5250 ／ info@trustep-japan.co.jp</p>
+      <nav class="tj-foot-links" aria-label="フッターナビゲーション">
+        <a href="/index.html">ホーム</a>
+        <a href="/services.html">サービス</a>
+        <a href="/industries/index.html">業種から探す</a>
+        <a href="/case-studies.html">導入事例</a>
+        <a href="/claude-training-lp.html">Claude研修プログラム</a>
+        <a href="/about.html">会社概要</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="/privacy-policy.html">プライバシーポリシー</a>
+      </nav>
+      <p class="tj-foot-up">最終更新日：2026-11-06</p>
+      <p class="tj-foot-c">© TRUSTEP JAPAN Co., Ltd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+<!-- 画面下に常に出る相談ボタン -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>契約前に、御社専用の無料デモをご確認いただけます</b>
+      <span>月額30万円〜（税別）／初期費用0円／1ヶ月から／ご返信は原則1営業日以内</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料デモを相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=20261106" defer></script>
+<script>
+  /* 操作動画
+     ・1本あたり700KB前後。見ない方に読み込ませないよう preload="none" にしている。
+       この指定があると、src を入れただけでは通信は起きず、再生したときに初めて読む。
+     ・画面に入ったら再生、外れたら止める（通信と電池を使わないため）
+     ・業種のボタンで切り替える
+     ・動きを減らす設定の方には自動再生せず、操作ボタンを出す
+
+     ★観測器は切断しない。
+       以前は一度画面に入った時点で観測をやめる作りにしていたが、
+       読み込みの途中で一瞬だけ条件を満たして観測をやめてしまい、
+       スクロールしても再生が始まらないことがあった。 */
+  (function () {
+    var box = document.querySelector('[data-tj-videos]');
+    if (!box) return;
+    var vids = [].slice.call(box.querySelectorAll('video'));
+    if (!vids.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    vids.forEach(function (v) {
+      if (!v.src) v.src = v.getAttribute('data-tj-video'); /* preload="none" なのでここでは通信しない */
+      if (reduce) v.controls = true;
+    });
+
+    function shown() {
+      var p = box.querySelector('.vid-panel:not([hidden])');
+      return p ? p.querySelector('video') : null;
+    }
+    function play(v) {
+      if (!v || reduce) return;
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { v.controls = true; });
+    }
+
+    box.querySelectorAll('[data-tj-vtab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-tj-vtab');
+        box.querySelectorAll('[data-tj-vtab]').forEach(function (o) { o.setAttribute('aria-selected', String(o === b)); });
+        box.querySelectorAll('.vid-panel').forEach(function (p) {
+          var on = p.id === 'vp-' + id;
+          p.hidden = !on;
+          var v = p.querySelector('video');
+          if (!v) return;
+          if (on) play(v); else { try { v.pause(); } catch (e) {} }
+        });
+      });
+    });
+
+    if (reduce) return;
+    if (!('IntersectionObserver' in window)) { play(shown()); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = shown();
+        if (!v) return;
+        if (e.isIntersecting) play(v);
+        else { try { v.pause(); } catch (err) {} }
+      });
+    }, { rootMargin: '200px', threshold: 0 }).observe(box);
+  })();
+</script>
+
+<style>
+  /* パンくずとフッター（このページだけの指定） */
+  .tj-crumbs{background:var(--navy-night);padding:10px 0;font-size:12.5px}
+  .tj-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+  .tj-crumbs a{color:rgba(234,240,248,.82);text-decoration:none;display:inline-block;padding:6px 2px}
+  .tj-crumbs a:hover{color:var(--gold-glow);text-decoration:underline}
+  .tj-crumbs li[aria-hidden]{color:rgba(234,240,248,.6)}
+  .tj-crumbs span{color:var(--gold-glow)}
+  .tj-foot{background:var(--navy-night);color:rgba(234,240,248,.72);padding:48px 0 36px;font-size:13px;text-align:center}
+  .tj-foot p{margin:0 0 6px}
+  .tj-foot-name{font-size:17px;font-weight:900;color:#fff;margin-bottom:10px}
+  .tj-foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:20px 0}
+  .tj-foot-links a{color:rgba(234,240,248,.82);text-decoration:none;font-size:13px;display:inline-block;padding:10px 2px}
+  .tj-foot-links a:hover{color:var(--gold-glow);text-decoration:underline}
+  .tj-foot-up{font-size:12px;color:rgba(234,240,248,.5);margin-top:14px}
+  .tj-foot-c{font-size:12px;color:rgba(234,240,248,.62)}
+</style>
+</body>
 </html>

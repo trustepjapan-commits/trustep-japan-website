@@ -114,6 +114,7 @@ const head = ({ title, desc, canonical, keywords, ldJson }) => `<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+    <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
     <link rel="stylesheet" href="/assets/css/industry.css" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
@@ -202,6 +203,48 @@ const nationSection = (d) => `    <!-- 全国対応 -->
  *  ★実在しない案件を実績として書かないため、見出しもラベルも分けている。
  *  実際の案件データをもらったら case-data に足して再生成すれば差し替わる。
  * ------------------------------------------------------------------------- */
+/* ------------------------------------------------------------------ *
+ *  その業種のデモ操作動画
+ *  tools/record-demo-video.mjs が撮って tools/demo-videos.json に書き出す。
+ *  業種別ご案内メールから直接このページへ来た方に、
+ *  自分の業務が動いている画面を見せるため。
+ * ------------------------------------------------------------------ */
+let VIDEOS = [];
+const vidFile = join(__dirname, 'demo-videos.json');
+if (existsSync(vidFile)) VIDEOS = JSON.parse(readFileSync(vidFile, 'utf8'));
+
+/* その業種に合うデモが公開されていない業種（不動産・介護福祉・飲食宿泊）には、
+   業種を問わず使える「請求書の自動発行」を置く。
+   その場合は、業種名を出さず「全業種で使える例」として見せる。 */
+function videoSection(slug) {
+  let v = VIDEOS.find((x) => x.page === slug);
+  const own = !!v;
+  if (!v) v = VIDEOS.find((x) => x.page === null);
+  if (!v) return '';
+  const lead = own
+    ? `下は、${esc(v.industry)}向けにお作りした<strong style="color:#e8c76a">${esc(v.label)}</strong>を操作している画面です。企画書の絵ではなく、その場で触っていただけます。`
+    : `下は、業種を問わずご依頼の多い<strong style="color:#e8c76a">${esc(v.label)}</strong>を操作している画面です。企画書の絵ではなく、その場で触っていただけます。御社の業務に合わせた画面は、ご相談のうえでお作りします。`;
+  return `    <!-- デモの操作動画（この業種のもの） -->
+    <section class="tj-sec tj-sec--dark tj-vid-sec">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow" style="color:#e8c76a">Free Demo</p>
+        <h2 class="tj-h2" style="color:#fff">契約の前に、実際に動く画面をご確認いただけます。</h2>
+        <p class="tj-lead" style="color:rgba(234,240,248,.85)">${lead}</p>
+        <figure class="tj-shot">
+          <span class="tj-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <video data-tj-video="${v.video}" poster="${v.poster}" width="1120" height="700"
+            muted loop playsinline preload="none" aria-label="${esc(v.alt)}"></video>
+        </figure>
+        <p class="tj-vid-note">${esc(v.caption)}<span>${v.sec}秒・音は出ません</span></p>
+        <div style="text-align:center;margin-top:30px">
+          <a class="tj-btn tj-btn--gold tj-btn--lg" href="#apply" data-tj-jump>御社専用の無料デモを相談する →</a>
+        </div>
+      </div>
+    </section>
+
+`;
+}
+
 function loadCases(slug) {
   const p = join(CASE_DIR, `${slug}.json`);
   if (!existsSync(p)) return [];
@@ -565,6 +608,27 @@ const tailScripts = () => `    <script src="/assets/js/lead-form.js" defer></scr
         }, { threshold: 0.08 });
         document.querySelectorAll('.tj-rv').forEach(function (el) { io.observe(el); });
       })();
+
+      /* デモの操作動画
+         ・1本あたり250〜700KB。見ない方に読み込ませないよう preload="none" にしている。
+           この指定があると、src を入れただけでは通信は起きず、再生したときに初めて読む。
+         ・画面に入ったら再生、外れたら止める
+         ・動きを減らす設定の方には自動再生せず、操作ボタンを出す */
+      (function () {
+        var v = document.querySelector('[data-tj-video]');
+        if (!v) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!v.src) v.src = v.getAttribute('data-tj-video');
+        if (reduce) { v.controls = true; return; }
+        function play() { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        if (!('IntersectionObserver' in window)) { play(); return; }
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) play();
+            else { try { v.pause(); } catch (err) {} }
+          });
+        }, { rootMargin: '200px' }).observe(v);
+      })();
     </script>
   </body>
 </html>
@@ -786,6 +850,7 @@ ${trustBlock}
     </section>
 `
 
+    + videoSection(d.slug)
     + casesSection(d)
     + teamSection()
     + nationSection(d)

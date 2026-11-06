@@ -25,7 +25,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/industry.css" />
+    <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
+    <link rel="stylesheet" href="/assets/css/industry.css?v=20261106" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -448,7 +449,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=20261028" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261106" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {
@@ -457,6 +458,27 @@
           es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
         }, { threshold: 0.08 });
         document.querySelectorAll('.tj-rv').forEach(function (el) { io.observe(el); });
+      })();
+
+      /* デモの操作動画
+         ・1本あたり250〜700KB。見ない方に読み込ませないよう preload="none" にしている。
+           この指定があると、src を入れただけでは通信は起きず、再生したときに初めて読む。
+         ・画面に入ったら再生、外れたら止める
+         ・動きを減らす設定の方には自動再生せず、操作ボタンを出す */
+      (function () {
+        var v = document.querySelector('[data-tj-video]');
+        if (!v) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!v.src) v.src = v.getAttribute('data-tj-video');
+        if (reduce) { v.controls = true; return; }
+        function play() { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        if (!('IntersectionObserver' in window)) { play(); return; }
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) play();
+            else { try { v.pause(); } catch (err) {} }
+          });
+        }, { rootMargin: '200px' }).observe(v);
       })();
     </script>
   </body>

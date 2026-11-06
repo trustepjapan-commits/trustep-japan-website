@@ -49,7 +49,11 @@ const VER =
 /* 版番号を付ける対象。今回中身を直したものだけに絞る。
    関係ないファイルに付けると、再訪問の方の読み込みが無駄に遅くなる。 */
 const ASSETS = [
-  { path: 'assets/js/lead-form.js', kind: 'js' }
+  { path: 'assets/js/lead-form.js', kind: 'js' },
+  /* 見た目を決めるファイル。
+     2026-11-06 に追加。読みやすさの修正（申し込みボタンの文字色・押す部分の高さ）を
+     公開したのに、ブラウザが1週間前のものを使い続けて反映されなかったため。 */
+  { path: 'assets/css/industry.css', kind: 'css' }
 ];
 
 const targets = ASSETS.filter((a) => ONLY === 'all' || a.kind === ONLY);

@@ -25,7 +25,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/industry.css" />
+    <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
+    <link rel="stylesheet" href="/assets/css/industry.css?v=20261106" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -295,6 +296,24 @@
         </p>
       </div>
     </section>
+    <!-- デモの操作動画（この業種のもの） -->
+    <section class="tj-sec tj-sec--dark tj-vid-sec">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow" style="color:#e8c76a">Free Demo</p>
+        <h2 class="tj-h2" style="color:#fff">契約の前に、実際に動く画面をご確認いただけます。</h2>
+        <p class="tj-lead" style="color:rgba(234,240,248,.85)">下は、業種を問わずご依頼の多い<strong style="color:#e8c76a">請求書の自動発行システム</strong>を操作している画面です。企画書の絵ではなく、その場で触っていただけます。御社の業務に合わせた画面は、ご相談のうえでお作りします。</p>
+        <figure class="tj-shot">
+          <span class="tj-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <video data-tj-video="/assets/videos/demo-invoice.mp4" poster="/assets/images/demo/demo-invoice-poster.webp" width="1120" height="700"
+            muted loop playsinline preload="none" aria-label="請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる"></video>
+        </figure>
+        <p class="tj-vid-note">案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。<span>21秒・音は出ません</span></p>
+        <div style="text-align:center;margin-top:30px">
+          <a class="tj-btn tj-btn--gold tj-btn--lg" href="#apply" data-tj-jump>御社専用の無料デモを相談する →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 実績・構成例 -->
     <section class="tj-sec" id="cases">
       <div class="tj-wrap">
@@ -729,7 +748,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=20261028" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261106" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {
@@ -738,6 +757,27 @@
           es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
         }, { threshold: 0.08 });
         document.querySelectorAll('.tj-rv').forEach(function (el) { io.observe(el); });
+      })();
+
+      /* デモの操作動画
+         ・1本あたり250〜700KB。見ない方に読み込ませないよう preload="none" にしている。
+           この指定があると、src を入れただけでは通信は起きず、再生したときに初めて読む。
+         ・画面に入ったら再生、外れたら止める
+         ・動きを減らす設定の方には自動再生せず、操作ボタンを出す */
+      (function () {
+        var v = document.querySelector('[data-tj-video]');
+        if (!v) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!v.src) v.src = v.getAttribute('data-tj-video');
+        if (reduce) { v.controls = true; return; }
+        function play() { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        if (!('IntersectionObserver' in window)) { play(); return; }
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) play();
+            else { try { v.pause(); } catch (err) {} }
+          });
+        }, { rootMargin: '200px' }).observe(v);
       })();
     </script>
   </body>

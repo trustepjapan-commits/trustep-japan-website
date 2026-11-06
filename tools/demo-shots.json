@@ -1,0 +1,77 @@
+{
+  "demo-kensetsu-dashboard": {
+    "file": "/assets/images/demo/demo-kensetsu-dashboard.webp",
+    "alt": "建設会社向け予実管理システムのダッシュボード画面。当月の売上予算3,000万円、売上見込2,700万円、売上実績2,100万円、予算達成率70%、粗利益630万円、要対応アラート3件などが一覧で表示されている",
+    "w": 1280
+  },
+  "demo-ai-knowledge": {
+    "file": "/assets/images/demo/demo-ai-knowledge.webp",
+    "alt": "社内規程をAIが検索して答える画面。「有給休暇は何日前までに申請すればいいですか？」という質問に対し、就業規則第12条と年次有給休暇・特別休暇規程第6条を根拠として示し、該当する条文の箇所が色付きで表示されている",
+    "w": 1280
+  },
+  "demo-zumen-takeoff": {
+    "file": "/assets/images/demo/demo-zumen-takeoff.webp",
+    "alt": "図面から数量を拾い出して見積書を作る画面。図面上の部材を自動で数え、材料ごとの数量と金額が一覧になっている",
+    "w": 1280
+  },
+  "demo-ai-meeting": {
+    "file": "/assets/images/demo/demo-ai-meeting.webp",
+    "alt": "打ち合わせの音声から提案書と見積書を自動で作るAIの画面。会話の内容が整理され、提案の項目と金額が自動で組み立てられている",
+    "w": 1280
+  },
+  "card-invoice": {
+    "file": "/assets/images/demo/card-invoice.webp",
+    "alt": "請求書自動発行システムの画面。請求先ごとの請求状況と入金予定が一覧で表示されている",
+    "w": 720
+  },
+  "card-sales": {
+    "file": "/assets/images/demo/card-sales.webp",
+    "alt": "営業支援AIシステムのトップ画面。問い合わせの受付状況、提案中の案件、担当者ごとの進捗が表示されている",
+    "w": 720
+  },
+  "card-meeting": {
+    "file": "/assets/images/demo/card-meeting.webp",
+    "alt": "打ち合わせ記録の一覧画面。日時・相手・要約・次のアクションが自動で整理されている",
+    "w": 720
+  },
+  "card-reserve": {
+    "file": "/assets/images/demo/card-reserve.webp",
+    "alt": "予約・顧客・売上管理システムの画面。予約状況がカレンダーと一覧で表示されている",
+    "w": 720
+  },
+  "card-chat": {
+    "file": "/assets/images/demo/card-chat.webp",
+    "alt": "Webサイトに設置する自動応答チャットボットの管理画面。質問と回答の履歴、対応状況が表示されている",
+    "w": 720
+  },
+  "card-excel": {
+    "file": "/assets/images/demo/card-excel.webp",
+    "alt": "Excel・CSVの手作業集計を自動化するシステムの画面。取り込んだファイルから集計結果が自動で作られている",
+    "w": 720
+  },
+  "card-construction": {
+    "file": "/assets/images/demo/card-construction.webp",
+    "alt": "建設業の統合案件管理システムのダッシュボード。案件ごとの進捗・原価・利益が一覧で表示されている",
+    "w": 720
+  },
+  "card-realestate": {
+    "file": "/assets/images/demo/card-realestate.webp",
+    "alt": "賃貸管理システムの画面。物件ごとの入居状況、家賃の入金消込、滞納状況が表示されている",
+    "w": 720
+  },
+  "case-kensetsu": {
+    "file": "/assets/images/demo/case-kensetsu.webp",
+    "alt": "建設会社向け予実管理システムの予算管理画面。案件ごとの売上予定・原価・粗利が一覧で管理されている",
+    "w": 880
+  },
+  "case-hoken": {
+    "file": "/assets/images/demo/case-hoken.webp",
+    "alt": "保険代理店向け営業・顧客管理システムのダッシュボード。顧客数、契約件数、更新予定、手数料の状況が表示されている",
+    "w": 880
+  },
+  "case-shosha": {
+    "file": "/assets/images/demo/case-shosha.webp",
+    "alt": "販促品商社向け営業支援AIシステムの活動履歴画面。問い合わせから提案・見積・フォローまでの対応履歴が時系列で並んでいる",
+    "w": 880
+  }
+}

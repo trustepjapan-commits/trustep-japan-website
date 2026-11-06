@@ -227,7 +227,9 @@ body.tj-ind a { color: var(--tj-navy); }
   transition: transform 0.22s var(--tj-ease), box-shadow 0.22s var(--tj-ease), background 0.2s;
   line-height: 1.4; text-align: center;
 }
-.tj-btn--gold { background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%); color: #fff; box-shadow: 0 10px 28px rgba(184, 150, 62, 0.3); }
+/* ★文字色は濃い色にする（白文字だと金の背景に対して 2.09 で読みにくい。
+   濃色なら 8.45。サイト全体の申し込みボタンに効く） */
+.tj-btn--gold { background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%); color: #20170a; box-shadow: 0 10px 28px rgba(184, 150, 62, 0.3); }
 .tj-btn--gold:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(184, 150, 62, 0.4); }
 .tj-btn--navy { background: var(--tj-navy); color: #fff; }
 .tj-btn--navy:hover { background: var(--tj-navy-deep); transform: translateY(-2px); }
@@ -442,7 +444,9 @@ body.tj-ind a { color: var(--tj-navy); }
 .tjf-box { background: #fff; border-radius: 20px; padding: clamp(24px, 3.4vw, 38px); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.3); color: var(--tj-text); }
 .tjf-box-head { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--tj-navy); }
 .tjf-box-sub { margin: 0 0 24px; font-size: 13px; color: var(--tj-muted); }
-.tjf-box-sub b { color: var(--tj-gold); }
+/* ★強調の金文字は、白地だと --tj-gold(#b8963e) で 2.81 しかなく読みにくい。
+   濃い金 #8a6c14 にして 4.96 にする。 */
+.tjf-box-sub b, .tjf-sched-note b { color: #8a6c14; }
 
 .tjf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 @media (max-width: 620px) { .tjf-row { grid-template-columns: 1fr; } }
@@ -452,7 +456,8 @@ body.tj-ind a { color: var(--tj-navy); }
   display: block; font-size: 12.8px; font-weight: 700; color: var(--tj-text); margin-bottom: 6px;
 }
 .tjf-req { color: #c9302c; font-size: 11px; margin-left: 5px; font-weight: 700; }
-.tjf-opt { color: #9aa7b4; font-size: 11px; margin-left: 5px; font-weight: 500; }
+/* ★補足の文字は #9aa7b4 だと白地で 2.45。#5b6b7c にして 5.47 */
+.tjf-opt { color: #5b6b7c; font-size: 11px; margin-left: 5px; font-weight: 500; }
 
 .tjf-field input[type="text"],
 .tjf-field input[type="email"],
@@ -475,13 +480,15 @@ body.tj-ind a { color: var(--tj-navy); }
   border-color: #c9302c; box-shadow: 0 0 0 3px rgba(201, 48, 44, 0.1);
 }
 .tjf-err { margin: 6px 0 0; font-size: 12px; color: #c9302c; font-weight: 600; }
-.tjf-hint { margin: 6px 0 0; font-size: 11.5px; color: #9aa7b4; }
+.tjf-hint { margin: 6px 0 0; font-size: 12px; color: #5b6b7c; }
 
 /* チップ（相談テーマ） */
 .tjf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+/* ★指で押す部分は高さ44px以上にする。
+   従来は37pxで、スマホで隣のボタンを押してしまうことがあった。 */
 .tjf-chips button {
-  padding: 8px 14px; border-radius: 999px; border: 1px solid #d7dee8; background: #fff;
-  font-family: inherit; font-size: 12.8px; color: var(--tj-muted); cursor: pointer;
+  padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #d7dee8; background: #fff;
+  font-family: inherit; font-size: 13px; color: var(--tj-muted); cursor: pointer;
   transition: all 0.18s; font-weight: 600;
 }
 .tjf-chips button:hover { border-color: var(--tj-gold); color: var(--tj-navy); }
@@ -495,14 +502,14 @@ body.tj-ind a { color: var(--tj-navy); }
 }
 .tjf-sched-head { margin: 0 0 4px; font-size: 13.2px; font-weight: 700; color: var(--tj-navy); }
 .tjf-sched-note { margin: 0 0 12px; font-size: 12px; color: var(--tj-muted); line-height: 1.75; }
-.tjf-sched-note b { color: var(--tj-gold); }
+.tjf-sched-note b { color: #8a6c14; }
 .tjf-sched .tjf-field { margin-bottom: 11px; }
 .tjf-sched input[type="date"] { min-height: 46px; }
 
 /* ハニーポット（人の目に触れない） */
 .tjf-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 
-.tjf-submit-note { margin: 12px 0 0; font-size: 11.8px; color: #9aa7b4; text-align: center; line-height: 1.8; }
+.tjf-submit-note { margin: 12px 0 0; font-size: 12px; color: #5b6b7c; text-align: center; line-height: 1.8; }
 .tjf-submit-note a { color: var(--tj-muted); }
 
 .tjf-result { margin: 14px 0 0; font-size: 13.5px; font-weight: 600; }
@@ -549,7 +556,8 @@ body.tj-ind a { color: var(--tj-navy); }
 }
 .tj-sticky-btns .s-tel { background: rgba(255, 255, 255, 0.1); color: #eaf0f8; border: 1px solid rgba(255, 255, 255, 0.22); }
 .tj-sticky-btns .s-tel:hover { background: rgba(255, 255, 255, 0.18); }
-.tj-sticky-btns .s-form { background: linear-gradient(135deg, var(--tj-gold), var(--tj-gold-hover)); color: #fff; }
+/* ★画面下の固定ボタンも同じ理由で濃い文字にする */
+.tj-sticky-btns .s-form { background: linear-gradient(135deg, var(--tj-gold), var(--tj-gold-hover)); color: #20170a; font-weight: 800; }
 .tj-sticky-btns .s-form:hover { transform: translateY(-2px); }
 @media (max-width: 720px) {
   .tj-sticky-txt { display: none; }
@@ -601,3 +609,20 @@ body.tj-ind a { color: var(--tj-navy); }
  * SLNK-WM1: work=assets/css/industry.css ts=202610270230
  * License inquiries: nomura.y@soloptilink.com
  * SLNK-WM1:END:FOOT ------------------------------------------------------ */
+
+
+/* ============================================================
+   デモの操作動画（業種ページ）
+   実際に動く画面であることが一目で伝わるよう、ブラウザの枠で囲む。
+   ============================================================ */
+.tj-vid-sec .tj-shot {
+  margin: 0; border-radius: 14px; overflow: hidden; background: #0b1526;
+  border: 1px solid rgba(232, 199, 106, 0.28); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.42);
+}
+.tj-shot-bar { display: flex; gap: 6px; align-items: center; padding: 9px 13px; background: #16233c; border-bottom: 1px solid rgba(255,255,255,.07); }
+.tj-shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.tj-shot-bar i:first-child { background: #e8705f; }
+.tj-shot-bar i:nth-child(2) { background: #e8c76a; }
+.tj-shot video { display: block; width: 100%; height: auto; }
+.tj-vid-note { font-size: 13.5px; color: rgba(234,240,248,.82); margin: 16px 0 0; line-height: 1.8; }
+.tj-vid-note span { display: block; font-size: 11.5px; color: rgba(234,240,248,.62); margin-top: 4px; }
