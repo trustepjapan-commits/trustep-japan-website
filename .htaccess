@@ -76,6 +76,10 @@ RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
   ExpiresByType image/x-icon "access plus 1 year"
   # 公開している資料（PDF）は中身が大きいので、一度見た方には
   # 持っているものを使っていただく。通信量を増やさないため。
-  # 資料を差し替えたときは、ファイル名を変えて置き換える。
+  # ★資料を差し替えるときは、必ずファイル名を変えること。
+  #   このサーバーは前段でも中身を抱えており（応答に x-nginx-cache が出る）、
+  #   2026-11-06 には、FTPで消したあともそのURLが元の中身を返し続けた。
+  #   同じ名前のまま差し替えると、前に見た方には古い資料が出続ける。
+  #   本当に消すには、お名前.comの管理画面でキャッシュ削除が要る。
   ExpiresByType application/pdf "access plus 1 month"
 </IfModule>
