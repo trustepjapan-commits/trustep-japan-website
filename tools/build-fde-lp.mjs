@@ -220,6 +220,10 @@ function secHero() {
   <!-- ============ 1. ファーストビュー ============ -->
   <section class="hero" id="top">
     <div class="hero-art" aria-hidden="true"></div>
+    <!-- AIらしさを出す、つながりが動く図。
+         ★中身は飾りなので、読み上げには出さない（aria-hidden）。
+         　動きを減らす設定の方には、後ろのJSが描かずに止める。 -->
+    <canvas class="hero-net" data-tj-net aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <p class="eyebrow">${esc(hero.eyebrow)}</p>
       <h1>${hero.h1}</h1>
@@ -308,7 +312,11 @@ ${VIDEOS.map((v, i) => `          <button type="button" role="tab" id="vt-${v.id
 ${VIDEOS.map((v, i) => `        <div class="vid-panel" id="vp-${v.id}" role="tabpanel" aria-labelledby="vt-${v.id}"${i === 0 ? '' : ' hidden'}>
           <figure class="shot">
             <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <video data-tj-video="${v.video}" poster="${v.poster}" width="1120" height="700"
+            <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
+                 全部に入れると、ブラウザが隠れている分まで先に読み込み、
+                 表紙だけで350KBほど余計に通信していた（実測）。
+                 残りは切り替えたときに入れる。 -->
+            <video data-tj-video="${v.video}" ${i === 0 ? `poster="${v.poster}"` : `data-tj-poster="${v.poster}"`} width="1120" height="700"
               muted loop playsinline preload="none" aria-label="${esc(v.alt)}"></video>
           </figure>
           <p class="vid-note">${esc(v.caption)}<span class="vid-sec">${v.sec}秒</span></p>
@@ -401,7 +409,7 @@ function secPricing() {
       <p class="lead lead--w">${esc(pricing.lead)}</p>
 
       <div class="price-main">
-        <p class="price-v">${esc(pricing.main.price)}<small>${esc(pricing.main.tax)}</small></p>
+        <p class="price-v">月額 <span data-tj-count="30" data-tj-suffix="万円">30万円</span><small>${esc(pricing.main.tax)}</small></p>
         <p class="price-u">${esc(pricing.main.unit)}</p>
       </div>
 
@@ -463,7 +471,13 @@ function secCompany() {
       <p class="lead">${esc(company.lead)}</p>
 
       <div class="stats">
-${company.stats.map((s) => `        <div class="stat"><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('\n')}
+${company.stats.map((s) => {
+  const m = String(s.v).match(/^([\d,]+)(.*)$/);
+  const inner = m
+    ? `<span data-tj-count="${m[1].replace(/,/g, '')}" data-tj-suffix="${esc(m[2])}">${esc(s.v)}</span>`
+    : esc(s.v);
+  return `        <div class="stat"><b>${inner}</b><span>${esc(s.l)}</span></div>`;
+}).join('\n')}
       </div>
 
       <div class="tbl-wrap">
@@ -691,8 +705,18 @@ const css = `
     .hero-art{
       position:absolute;inset:0;
       background:url('/assets/images/fde-hero-bg.svg') center/cover no-repeat;
-      opacity:.5;pointer-events:none;
+      opacity:.38;pointer-events:none;
     }
+    /* つながりが動く図（AIらしさ）。文字の下に敷く */
+    .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+    /* 流れる光の筋 */
+    .hero::after{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(104deg,transparent 44%,rgba(232,199,106,.09) 48%,transparent 52%);
+      background-size:260% 100%;
+      animation:tjSweep 9s linear infinite;
+    }
+    @keyframes tjSweep{from{background-position:140% 0}to{background-position:-40% 0}}
     /* ★ hero-in に position:relative を付けないこと。
        以前これを付けて、見出しが画面の外へ押し出された。 */
     .hero-in{position:relative;z-index:1}
@@ -894,6 +918,62 @@ const css = `
     .faq-a{padding:0 22px 20px}
     .faq-a p{font-size:14.2px;color:var(--muted);margin:0}
 
+    /* ================================================================
+       動き
+       ★ずれ（CLS）を起こさないこと。
+         大きさや位置が変わる動きは使わず、透明度とわずかな上下移動だけにする。
+         移動量は12pxに抑え、要素の場所は最初から確定させている。
+       ★JSが動かない場合も中身は見える。
+         .tj-rv は「JSが動いたとき」だけ透明になる（下の .js-on 付き指定）。
+       ================================================================ */
+    .js-on .tj-rv{opacity:0;transform:translateY(12px)}
+    .js-on .tj-rv.is-in{
+      opacity:1;transform:none;
+      transition:opacity .62s cubic-bezier(.22,1,.36,1), transform .62s cubic-bezier(.22,1,.36,1);
+    }
+    /* 並んだものは少しずつ遅らせる */
+    .js-on .tj-rv.is-in:nth-child(2){transition-delay:.07s}
+    .js-on .tj-rv.is-in:nth-child(3){transition-delay:.14s}
+    .js-on .tj-rv.is-in:nth-child(4){transition-delay:.21s}
+    .js-on .tj-rv.is-in:nth-child(5){transition-delay:.28s}
+    .js-on .tj-rv.is-in:nth-child(6){transition-delay:.35s}
+    .js-on .tj-rv.is-in:nth-child(7){transition-delay:.42s}
+    .js-on .tj-rv.is-in:nth-child(8){transition-delay:.49s}
+
+    /* カードに触れたときの浮き上がり */
+    .card,.case,.ppt,.steps li,.flow li,.stat,.gal-item{
+      transition:transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s, border-color .26s;
+    }
+    .card:hover,.case:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,31,60,.1);border-color:rgba(138,108,20,.4)}
+    .ppt:hover,.steps li:hover{transform:translateY(-3px);border-color:rgba(232,199,106,.55)}
+
+    /* 数字が増える動き（幅が変わらないよう、等幅の数字で表示する） */
+    [data-tj-count]{font-variant-numeric:tabular-nums}
+
+    /* デモ画面を読み取っている風の走査線（AIらしさ） */
+    .shot{position:relative}
+    .js-on .shot.is-in::after{
+      content:'';position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;
+      background:linear-gradient(180deg, rgba(232,199,106,0) 0%, rgba(232,199,106,.16) 55%, rgba(232,199,106,0) 100%);
+      animation:tjScan 2.6s cubic-bezier(.4,0,.2,1) .25s 2;
+    }
+    @keyframes tjScan{from{transform:translateY(-120px)}to{transform:translateY(780px)}}
+
+    /* 見出しの下に引かれる線 */
+    .js-on h2.tj-rv.is-in::after{
+      content:'';display:block;width:0;height:3px;margin-top:12px;border-radius:2px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-glow));
+      animation:tjLine .7s cubic-bezier(.22,1,.36,1) .2s forwards;
+    }
+    @keyframes tjLine{to{width:78px}}
+
+    /* ★動きを減らす設定の方には、いっさい動かさない */
+    @media (prefers-reduced-motion:reduce){
+      .js-on .tj-rv{opacity:1;transform:none;transition:none}
+      .hero::after,.js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
+      .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
+    }
+
     /* ---- スマホ ---- */
     @media (max-width:980px){
       .gal{grid-template-columns:1fr;gap:22px}
@@ -1049,6 +1129,158 @@ ${secForm()}
 </div>
 <script src="/assets/js/lead-form.js" defer></script>
 <script>
+  /* ==================================================================
+     動き（このページだけ）
+     ・中身はJSが無くても見える。JSが動いたときだけ .js-on を付け、
+       そこで初めて「出てくる前は透明」という指定が効く。
+     ・動きを減らす設定の方には、何もしない。
+     ・画面に入った要素だけを動かし、一度動いたら観測をやめる（軽くする）。
+     ================================================================== */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    document.documentElement.classList.add('js-on');
+
+    /* --- 1. 出てくる動きを付ける対象を選ぶ --- */
+    var sel = '.sec > .wrap > *, .hero-badges li, .grid > *, .steps li, .flow li, .stats .stat,'
+            + ' .faq details, .ind-grid a, .what-row, .ppt, .gal-item, .shot, .vid, .know, .varies, .tbl-wrap';
+    var items = [];
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest('.hero')) return;              /* ファーストビューは最初から見せる */
+      if (el.closest('[data-tj-formbox]')) return;  /* 入力欄は動かさない（押しにくくなる） */
+      el.classList.add('tj-rv');
+      items.push(el);
+    });
+
+    /* ★見えなくなる事故を防ぐ作り
+       画面に入ったかの判定は、ブラウザや状況によって取りこぼすことがある。
+       取りこぼすと「中身が透明のまま」になり、ページが白紙に見える。
+       そこで次の3つで必ず出るようにしている。
+         (1) 読み込んだ直後に、すでに画面内にあるものを出す
+         (2) 画面に入った合図（IntersectionObserver）で出す
+         (3) スクロールのたびにも自分で確かめる（取りこぼしの保険）
+         (4) それでも残ったものは3秒後にすべて出す（最後の保険） */
+    function inView(el) {
+      var r = el.getBoundingClientRect();
+      return r.top < (window.innerHeight || 0) + 80 && r.bottom > -80;
+    }
+    function reveal(el) {
+      if (el.classList.contains('is-in')) return;
+      el.classList.add('is-in');
+      if (io) io.unobserve(el);
+    }
+    function sweep() {
+      for (var i = items.length - 1; i >= 0; i--) {
+        if (inView(items[i])) reveal(items[i]);
+      }
+    }
+
+    var io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    sweep();                                                   /* (1) */
+    /* ★スクロールの合図は1か所にまとめる。
+       以前は「出てくる動き」と「数字の動き」で別々に待ち時間を取り合い、
+       片方が先に待ちを確保すると、もう片方が一度も動かなかった。 */
+    var t = null;
+    function onScroll() {
+      if (t) return;
+      t = setTimeout(function () { t = null; sweep(); if (window.__tjCount) window.__tjCount(); }, 120);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { sweep(); if (window.__tjCount) window.__tjCount(); }, { passive: true });
+    setTimeout(function () {                                   /* (4) */
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      if (io) io.disconnect();
+    }, 3000);
+
+    /* --- 2. 数字が増える動き --- */
+    var counters = [].slice.call(document.querySelectorAll('[data-tj-count]'));
+    function runCount(el) {
+      if (el.dataset.tjDone) return;
+      el.dataset.tjDone = '1';
+      var to = parseFloat(el.getAttribute('data-tj-count'));
+      var suffix = el.getAttribute('data-tj-suffix') || '';
+      var start = null, dur = 1100;
+      function tick(t) {
+        if (!start) start = t;
+        var p = Math.min(1, (t - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased).toLocaleString('ja-JP') + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    function sweepCount() {
+      counters.forEach(function (el) { if (inView(el)) runCount(el); });
+    }
+    window.__tjCount = sweepCount;
+    sweepCount();
+
+    /* --- 3. ファーストビューの「つながり」の図 --- */
+    var cv = document.querySelector('[data-tj-net]');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pts = [], raf = null, visible = true;
+
+    function size() {
+      var r = cv.getBoundingClientRect();
+      w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      /* 点の数は画面の広さに合わせる。スマホでは減らして電池を使わない */
+      var n = w < 700 ? 22 : (w < 1100 ? 36 : 52);
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+          r: Math.random() * 1.5 + .9
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      var link = w < 700 ? 110 : 150;
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d > link) continue;
+          ctx.strokeStyle = 'rgba(232,199,106,' + (0.17 * (1 - d / link)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(232,199,106,.52)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    function start() { if (!raf) raf = requestAnimationFrame(draw); }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    size(); start();
+    var rs; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { size(); }, 200); }, { passive: true });
+    /* ファーストビューが画面から外れたら止める（通信・電池のため） */
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visible = e.isIntersecting; visible ? start() : stop(); });
+    }, { threshold: 0 }).observe(cv);
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? stop() : (visible && start());
+    });
+  })();
+</script>
+<script>
   /* 操作動画
      ・1本あたり700KB前後。見ない方に読み込ませないよう preload="none" にしている。
        この指定があると、src を入れただけでは通信は起きず、再生したときに初めて読む。
@@ -1091,7 +1323,11 @@ ${secForm()}
           p.hidden = !on;
           var v = p.querySelector('video');
           if (!v) return;
-          if (on) play(v); else { try { v.pause(); } catch (e) {} }
+          if (on) {
+            var ps = v.getAttribute('data-tj-poster');
+            if (ps && !v.poster) { v.poster = ps; v.removeAttribute('data-tj-poster'); }
+            play(v);
+          } else { try { v.pause(); } catch (e) {} }
         });
       });
     });

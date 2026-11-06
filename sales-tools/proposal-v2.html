@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--
+  ============================================================================
+   TRUSTEP JAPAN - AIシステム開発 ご提案資料 v2.0
+   (sales-tools/proposal-v2.html)
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ----------------------------------------------------------------------------
+   v1.1 からの主な変更:
+     ・最大の訴求を「契約前に、御社専用のデモを無料で確認できる」に変更
+       （Webサイトの訴求と揃えた。v1.1では14ページ目に置かれていた）
+     ・料金の書き方を「月額30万円〜・初期費用0円・1ヶ月から」に統一
+     ・実際に開発できるシステム8分野、業種別の対応、デモ動画10本を追加
+     ・実績の数え方を明確化（公開しているシステム数と、納品事例を分けて記載）
+
+   PDFの作り方:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+       --headless=new --disable-gpu --no-pdf-header-footer \
+       --print-to-pdf=出力先.pdf file://（このファイルの絶対パス）
+  ============================================================================
+-->
+<meta charset="UTF-8">
+<title>TRUSTEP JAPAN｜AIシステム開発 ご提案資料 v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+  /* ============================================================
+     見た目
+     参考：Top Seller Advance「Top Seller Unlock」提案資料
+       ・クリーム色の地に、濃紺と金
+       ・日本語の見出しを特大・極太にし、下に英語の小見出しと金の下線
+       ・右上に濃紺と金の重なった矢羽根
+       ・下にページ番号つきのフッター
+     ★文字は参考資料に合わせて大きくしている（見えやすさのため）
+     ============================================================ */
+  :root{
+    --navy:#15325e; --navy-deep:#0f2a4f; --navy-ink:#0b2murky;
+    --navy-d:#0d2purple;
+    --blue:#1f63b8; --blue-lt:#4b8ad6; --blue-pale:#e9f0fa;
+    --gold:#c9a227; --gold-lt:#d9b44a; --gold-pale:#f7f0dc;
+    --txt:#16233a; --muted:#4a5868; --line:#d7ddea;
+    --cream:#faf8f2; --cream-2:#f4f1e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Sans JP',sans-serif;color:var(--txt);background:#8a93a0;-webkit-font-smoothing:antialiased}
+
+  /* 1枚 = 1ページ（16:9） */
+  .slide{
+    position:relative;z-index:0;width:1333px;height:750px;overflow:hidden;
+    margin:0 auto 20px;padding:46px 62px 58px;page-break-after:always;break-after:page;
+    background:var(--cream);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .slide--pale{background:var(--cream-2)}
+  .slide--navy{
+    background:
+      radial-gradient(900px 540px at 88% 4%, rgba(75,138,214,.26), transparent 62%),
+      linear-gradient(152deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+  }
+
+  /* 右上の矢羽根（参考資料の意匠） */
+  .nodes{position:absolute;right:0;top:0;width:290px;height:218px;z-index:0;pointer-events:none}
+
+  /* 左上の色帯は使わない（参考資料には無い） */
+  .bar{display:none}
+
+  /* 見出し */
+  h1{font-size:60px;line-height:1.26;font-weight:900;letter-spacing:.005em}
+  h2{
+    font-size:54px;line-height:1.2;font-weight:900;letter-spacing:.005em;
+    color:var(--navy);margin:0 0 4px;
+  }
+  .slide--navy h2{color:#fff}
+  .eyebrow{
+    font-size:15px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 12px;position:relative;padding-bottom:13px;
+  }
+  .eyebrow::after{content:'';position:absolute;left:0;bottom:0;width:122px;height:4px;background:var(--gold);border-radius:2px}
+  /* 英語ラベルの無い見出しにも、金の下線を引く */
+  h2:not(.h2--w) + .sub::before, h2 + .sub::before{
+    content:'';display:block;width:122px;height:4px;background:var(--gold);border-radius:2px;margin:14px 0 16px;
+  }
+  .accent{color:var(--blue)}
+  .accent-g{color:var(--gold-lt)}
+  .sub{font-size:18px;color:var(--muted);margin-bottom:26px;line-height:1.72;font-weight:500}
+  .slide--navy .sub{color:rgba(255,255,255,.88)}
+  h3{font-size:21px;line-height:1.45;font-weight:900;color:var(--navy)}
+  .slide--navy h3{color:#fff}
+
+  /* 下部の締め帯 */
+  .band{
+    background:#e8edf7;color:var(--navy);text-align:center;font-weight:900;font-size:19px;
+    padding:17px 24px;border-radius:10px;margin-top:22px;border-left:7px solid var(--navy);
+  }
+  .band--blue{background:var(--navy);color:#fff}
+  .slide--navy .band{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--gold)}
+  .slide--navy .band--blue{background:var(--blue);border-left-color:var(--gold-lt)}
+
+  /* フッター */
+  .foot{
+    position:absolute;left:62px;right:62px;bottom:24px;display:flex;gap:14px;align-items:center;
+    font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.02em;
+  }
+  .foot span:last-child{color:var(--gold);font-weight:900;font-size:17px}
+  .foot::before{content:'';order:1;width:2px;height:16px;background:var(--gold);display:block}
+  .foot span:first-child{order:0}
+  .foot span:last-child{order:2}
+  .slide--navy .foot{color:rgba(255,255,255,.7)}
+  .slide--navy .foot span:last-child{color:var(--gold-lt)}
+
+  /* カード */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1.5px solid var(--navy);border-radius:16px;padding:22px 22px 24px}
+  .card p{font-size:15px;color:var(--muted);line-height:1.75;margin-top:9px;font-weight:500}
+  .card--w{background:#fff}
+  .slide--navy .card{background:rgba(255,255,255,.07);border-color:rgba(217,180,74,.4)}
+  .slide--navy .card p{color:rgba(255,255,255,.85)}
+  .num{
+    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;
+    background:var(--navy);color:#fff;font-weight:900;font-size:18px;margin-bottom:12px
+  }
+
+  /* チェック行 */
+  .checks{display:grid;gap:11px}
+  .checks li{
+    list-style:none;display:flex;gap:14px;align-items:flex-start;background:#fff;
+    border:1.5px solid var(--navy);border-radius:12px;padding:15px 20px;font-size:18px;font-weight:600;line-height:1.6
+  }
+  /* ★チェック印は、金地に白だと 2.42 で読みにくい。濃紺地に白（11.9）にする */
+  .checks i{
+    flex:0 0 auto;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;
+    font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px;font-weight:900
+  }
+  .slide--navy .checks i{background:var(--gold);color:#1a1405}
+
+  /* 表 */
+  table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:16px}
+  th,td{padding:15px 16px;text-align:center;vertical-align:middle}
+  th.lbl,td.lbl{text-align:left;font-weight:900;color:var(--navy);width:21%;font-size:16px}
+  thead th{font-weight:900;font-size:17px;color:#fff;background:#9aa4b4;border-radius:10px}
+  thead th.us{background:var(--navy)}
+  tbody td{background:#fff;color:var(--muted);font-weight:500;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  tbody td.us{background:var(--blue-pale);color:var(--navy);font-weight:900;border:1.5px solid var(--navy)}
+  tbody tr td:first-child{border-radius:10px 0 0 10px;border-left:1px solid var(--line)}
+  tbody tr td:last-child{border-radius:0 10px 10px 0;border-right:1px solid var(--line)}
+
+  /* 料金 */
+  .price-big{font-size:86px;font-weight:900;line-height:1.08;color:var(--gold-lt)}
+  .price-big small{font-size:.3em;margin-left:10px;color:rgba(255,255,255,.8);font-weight:700}
+  .pbox{background:rgba(255,255,255,.09);border:1.5px solid rgba(217,180,74,.42);border-radius:14px;padding:20px 18px;text-align:center}
+  .pbox b{display:block;font-size:30px;color:var(--gold-lt);font-weight:900;margin:8px 0}
+  .pbox span{font-size:14px;color:rgba(255,255,255,.82);line-height:1.6;display:block;font-weight:500}
+
+  /* 流れ */
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+  .step{background:#fff;border:1.5px solid var(--navy);border-radius:13px;padding:17px 14px}
+  .step .n{font-size:13px;font-weight:900;color:#fff;background:var(--navy);border-radius:7px;padding:4px 11px;display:inline-block;margin-bottom:10px;letter-spacing:.04em}
+  .step h3{font-size:17px;line-height:1.4}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.62;margin-top:7px;font-weight:500}
+  .step .when{font-size:12.5px;color:var(--gold);font-weight:900;margin-top:9px;display:block}
+
+  /* 画面の写し */
+  .shot{border-radius:12px;overflow:hidden;background:#0b1526;border:1.5px solid rgba(217,180,74,.45);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+  .shot-bar{display:flex;gap:5px;align-items:center;padding:8px 12px;background:#16233c}
+  .shot-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .shot-bar i:first-child{background:#e8705f}
+  .shot-bar i:nth-child(2){background:#e8c76a}
+  .shot img{display:block;width:100%;height:auto}
+  .shot-cap{font-size:13.5px;color:rgba(255,255,255,.86);margin-top:10px;line-height:1.55;font-weight:500}
+  .shot-cap b{color:var(--gold-lt);display:block;font-size:16px;margin-bottom:3px;font-weight:900}
+  /* ★6ページ目（デモ画面）は中身が多く、フッターに重なっていた。
+     このページだけ余白と説明文を詰める。 */
+  #slide-shots .sub{margin-bottom:18px}
+  #slide-shots .shot img{max-height:356px;object-fit:cover;object-position:top}
+
+  /* 表紙 */
+  /* 表紙・締めの飾り：参考資料に合わせ、斜めの帯と菱形にする */
+  .cover-mark{
+    position:absolute;right:-60px;top:-240px;width:760px;height:1240px;
+    background:linear-gradient(180deg, rgba(75,138,214,.3), rgba(75,138,214,.12));
+    transform:rotate(32deg);transform-origin:top right;
+  }
+  .cover-mark2{
+    position:absolute;right:120px;top:120px;width:470px;height:470px;
+    background:rgba(255,255,255,.07);transform:rotate(45deg);
+    border:2px solid rgba(217,180,74,.45);
+  }
+  .cover-tag{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:19px;padding:13px 26px;border-radius:10px;margin:0 8px 10px 0}
+  .cover-info{font-size:15px;line-height:2;color:rgba(255,255,255,.88);font-weight:500}
+  .cover-info b{color:var(--gold-lt);display:inline-block;width:100px;font-weight:900}
+
+  @page{size:1333px 750px;margin:0}
+  @media print{
+    body{background:#fff}
+    .slide{margin:0;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. 表紙 ============ -->
+<section class="slide slide--navy">
+  <div class="cover-mark"></div><div class="cover-mark2"></div>
+  <div style="position:relative;z-index:1">
+    <h1>契約前に、御社専用の<br><span class="accent-g">AIシステムを無料で体験</span>。</h1>
+    <p class="eyebrow" style="margin-top:28px">AI SYSTEM DEVELOPMENT</p>
+    <p style="font-size:21px;font-weight:700;margin-top:18px;color:#e3c576;line-height:1.6">
+      完成イメージも費用も確認してから、安心して開発をスタート。
+    </p>
+    <div>
+      <span class="cover-tag">月額 30万円〜（税別）</span>
+      <span class="cover-tag">初期費用 0円</span>
+      <span class="cover-tag">1ヶ月から</span>
+    </div>
+    <div style="position:absolute;left:0;bottom:-158px">
+      <p style="font-size:21px;font-weight:900;margin-bottom:9px">TRUSTEP JAPAN株式会社</p>
+      <p class="cover-info">
+        <b>Webサイト</b>https://trustep-japan.co.jp/fde-lp.html<br>
+        <b>メール</b>info@trustep-japan.co.jp<br>
+        <b>電話番号</b>03-6869-5250<br>
+        <span style="color:rgba(255,255,255,.5);font-size:12px">資料バージョン v2.0（2026年11月）</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. お悩み ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>こんな業務の困りごと、<span class="accent">残っていませんか？</span></h2>
+  <p class="sub">下のどれか1つでも当てはまれば、お役に立てる可能性があります。</p>
+  <ul class="checks">
+    <li><i>✓</i><span><b>Excelの手作業が終わらない</b>　毎月の集計、転記、突き合わせに何時間もかけている</span></li>
+    <li><i>✓</i><span><b>担当者しか分からない</b>　手順がその人の頭の中にあり、休まれると業務が止まる</span></li>
+    <li><i>✓</i><span><b>見積書・請求書の作成に時間がかかる</b>　過去の書類を探し、桁の間違いや送り忘れが起きる</span></li>
+    <li><i>✓</i><span><b>問い合わせ対応に追われる</b>　同じ質問に毎回答え、担当者が外出すると返事が翌日になる</span></li>
+    <li><i>✓</i><span><b>情報が散らばっている</b>　顧客・進捗・原価が別のファイルにあり、今の状況がすぐ分からない</span></li>
+    <li><i>✓</i><span><b>既製のソフトが業務に合わない</b>　要らない機能が多く、肝心のところが足りない</span></li>
+  </ul>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>2</span></div>
+</section>
+
+<!-- ============ 3. 4つの壁 ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <p style="text-align:center;font-size:17px;font-weight:700;color:var(--muted)">AI・DX推進で、多くの企業がぶつかる</p>
+  <h2 style="text-align:center;font-size:44px;margin-bottom:34px">「4つの壁」</h2>
+  <div class="grid g4">
+    <div class="card"><span class="num">1</span><h3 class="accent">知識の壁</h3>
+      <p>研修は受けたが、自社のどの業務にどう活かせばいいか分からない。次の一歩が踏み出せない。</p></div>
+    <div class="card"><span class="num">2</span><h3 class="accent">時間の壁</h3>
+      <p>毎日数時間、報告書のための転記作業に追われ、本来やるべき付加価値の高い仕事ができない。</p></div>
+    <div class="card"><span class="num">3</span><h3 class="accent">人材の壁</h3>
+      <p>社内にITに詳しい人がおらず、ちょっとした相談すらできない。DX担当が孤立している。</p></div>
+    <div class="card"><span class="num">4</span><h3 class="accent">コストの壁</h3>
+      <p>開発会社に頼むほどではないが、自分たちでやるには限界がある。高額な初期投資は難しい。</p></div>
+  </div>
+  <div class="band">この4つを、<span class="accent-g">「契約前に動くものを無料で見ていただく」</span>ことで、まとめて解消します。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>3</span></div>
+</section>
+
+<!-- ============ 4. 最大の強み（無料デモ） ============ -->
+<section class="slide slide--navy">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity=".9"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#ffffff"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#d9b44a" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#d9b44a"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#d9b44a" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>契約の前に、御社専用のデモシステムを<br><span class="accent-g">無料でご確認いただけます。</span></h2>
+    <p class="eyebrow">FREE DEMO ─ 本サービス最大の特徴</p>
+  <p class="sub" style="max-width:96ch">
+    一般的なシステム開発は、契約してから作りはじめます。そのため、完成するまで「思っていたものと違う」「いくらかかるのか分からない」という不安が残ります。
+    当社は、ご契約の前に御社の業務に合わせたオリジナルのデモシステムをお作りし、実際に動かしてご確認いただきます。
+  </p>
+  <div class="grid g4" style="margin-top:6px">
+    <div class="pbox" style="text-align:left;padding:20px 18px">
+      <span style="color:#e3c576;font-weight:900;font-size:13px">STEP 01</span>
+      <b style="font-size:17px">業務課題をうかがう</b>
+      <span>30分のオンライン相談で、手間がかかっている業務を伺います。専門用語は使いません。</span></div>
+    <div class="pbox" style="text-align:left;padding:20px 18px">
+      <span style="color:#e3c576;font-weight:900;font-size:13px">STEP 02</span>
+      <b style="font-size:17px">御社専用のデモを作る</b>
+      <span>ひな形の使い回しではなく、御社の業務に沿った、実際に動く画面をお作りします。</span></div>
+    <div class="pbox" style="text-align:left;padding:20px 18px">
+      <span style="color:#e3c576;font-weight:900;font-size:13px">STEP 03</span>
+      <b style="font-size:17px">機能・費用・期間を提示</b>
+      <span>デモを一緒に触りながら、何をどこまで作るか、いくらで、どれくらいかかるかをお示しします。</span></div>
+    <div class="pbox" style="text-align:left;padding:20px 18px">
+      <span style="color:#e3c576;font-weight:900;font-size:13px">STEP 04</span>
+      <b style="font-size:17px">納得してからご契約</b>
+      <span>完成イメージと費用が分かったうえでご判断いただけます。お断りいただいても費用はかかりません。</span></div>
+  </div>
+  <div class="band band--blue" style="margin-top:26px">
+    「頼んでみないと、何ができるか分からない」をなくします。ここまで、費用は一切かかりません。
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>4</span></div>
+</section>
+
+<!-- ============ 5. 一般的な開発との違い ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>一般的なシステム開発との<span class="accent">違い</span></h2>
+  <p class="sub">「契約前に何が見られるか」が、最も大きな違いです。</p>
+  <table>
+    <thead><tr><th class="lbl"></th><th>一般的な開発</th><th class="us">TRUSTEP の AIシステム開発</th></tr></thead>
+    <tbody>
+      <tr><td class="lbl">契約前に見られるもの</td><td>提案書・見積書</td><td class="us">実際に動くデモシステム</td></tr>
+      <tr><td class="lbl">完成イメージ</td><td>完成するまで分からない</td><td class="us">契約前に確認できる</td></tr>
+      <tr><td class="lbl">初期費用</td><td>数百万円の着手金が必要なことも</td><td class="us">0円</td></tr>
+      <tr><td class="lbl">契約期間</td><td>半年〜1年の一括契約が中心</td><td class="us">1ヶ月から</td></tr>
+      <tr><td class="lbl">費用</td><td>規模により1,000万円以上になることも</td><td class="us">月額30万円〜（税別）</td></tr>
+      <tr><td class="lbl">合わなかったとき</td><td>契約期間の途中では止めにくい</td><td class="us">1ヶ月単位で見直せます</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>5</span></div>
+</section>
+
+<!-- ============ 6. デモ画面（実物） ============ -->
+<section class="slide slide--navy" id="slide-shots">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity=".9"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#ffffff"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#d9b44a" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#d9b44a"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#d9b44a" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>これが、契約前にお見せしている画面です。</h2>
+    <p class="eyebrow">ACTUAL SCREENS</p>
+  <p class="sub">すべて実際にお作りしたデモシステムの画面です。企画書の絵ではなく、その場で触っていただけます。</p>
+  <div class="grid g2" style="gap:22px">
+    <div>
+      <figure class="shot"><span class="shot-bar"><i></i><i></i><i></i></span>
+        <img src="../assets/images/demo/demo-kensetsu-dashboard.webp" alt="建設会社向け予実管理システムのダッシュボード画面" width="1280" height="800"></figure>
+      <p class="shot-cap"><b>建設会社の予実管理</b>当月の売上予算・見込・実績・粗利・要対応アラートが一画面に。経営会議の資料づくりが不要になります。</p>
+    </div>
+    <div>
+      <figure class="shot"><span class="shot-bar"><i></i><i></i><i></i></span>
+        <img src="../assets/images/demo/demo-ai-knowledge.webp" alt="社内規程をAIが根拠つきで回答する画面" width="1280" height="800"></figure>
+      <p class="shot-cap"><b>AIが社内規程から答える</b>「有給は何日前まで？」に、就業規則の第何条が根拠かを示して回答。AIの言いっぱなしにしません。</p>
+    </div>
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>6</span></div>
+</section>
+
+<!-- ============ 7. 開発できるシステム ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>実際に開発できるシステムの<span class="accent">例</span></h2>
+  <p class="sub">ご依頼の多い領域です。ここに無いものでもお引き受けしています。</p>
+  <div class="grid g4" style="gap:14px">
+    <div class="card card--w"><h3>見積書・請求書の自動作成</h3><p>案件情報を入れるだけで書類を自動作成。探す手間と転記の間違いをなくします。</p></div>
+    <div class="card card--w"><h3>営業管理・顧客管理</h3><p>顧客・案件・進捗・担当者を一元管理。誰がどこまで進めているかが一覧で分かります。</p></div>
+    <div class="card card--w"><h3>AI議事録・報告書の作成</h3><p>打ち合わせの音声から議事録の下書きを作成。日報・報告書も話した内容から形にします。</p></div>
+    <div class="card card--w"><h3>予約・問い合わせ管理</h3><p>Webからの受付を自動で担当者へ振り分け。対応漏れと二重予約を防ぎます。</p></div>
+    <div class="card card--w"><h3>AIチャット・社内FAQ</h3><p>社内の規程やマニュアルをAIに読ませ、質問に答えられるようにします。</p></div>
+    <div class="card card--w"><h3>Excel業務の自動化</h3><p>いまのExcelの考え方をそのまま残して自動化。使い慣れた形を壊しません。</p></div>
+    <div class="card card--w"><h3>建設業向けの業務改善</h3><p>工事台帳、実行予算、原価管理、日報、写真台帳の二重入力をまとめます。</p></div>
+    <div class="card card--w"><h3>不動産業向けの業務管理</h3><p>物件管理、入居者情報、家賃の入金消込、更新案内を自動化します。</p></div>
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>7</span></div>
+</section>
+
+<!-- ============ 8. 業種別の対応 ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>業種ごとに、<span class="accent">動く画面</span>をご用意しています</h2>
+  <p class="sub">Webサイトの業種別ページでは、その業種のシステムを操作している動画をご覧いただけます（全12業種）。</p>
+  <div class="grid g4" style="gap:12px">
+    <div class="card"><h3 style="font-size:16px">建設・工事業</h3><p>予実管理／工事台帳／原価</p></div>
+    <div class="card"><h3 style="font-size:16px">製造・加工業</h3><p>在庫・発注管理／入出庫</p></div>
+    <div class="card"><h3 style="font-size:16px">卸売・商社</h3><p>営業支援AI／見積・提案</p></div>
+    <div class="card"><h3 style="font-size:16px">運送・物流業</h3><p>配車・運行管理／点呼記録</p></div>
+    <div class="card"><h3 style="font-size:16px">医療・クリニック</h3><p>予約・受付／患者管理</p></div>
+    <div class="card"><h3 style="font-size:16px">士業・会計事務所</h3><p>経費精算・稟議ワークフロー</p></div>
+    <div class="card"><h3 style="font-size:16px">人材・派遣・SES</h3><p>勤怠・シフト・給与管理</p></div>
+    <div class="card"><h3 style="font-size:16px">小売・EC</h3><p>多店舗の売上・分析</p></div>
+    <div class="card"><h3 style="font-size:16px">設備・保守点検業</h3><p>技能者・資格・現場配置</p></div>
+    <div class="card"><h3 style="font-size:16px">不動産・賃貸管理</h3><p>物件・入居者・入金消込</p></div>
+    <div class="card"><h3 style="font-size:16px">介護・福祉</h3><p>記録・加算・シフト</p></div>
+    <div class="card"><h3 style="font-size:16px">飲食・宿泊</h3><p>予約・顧客・売上管理</p></div>
+  </div>
+  <div class="band">trustep-japan.co.jp/industries/　─　業種を選ぶと、その業種のシステムが動いている画面をご覧いただけます。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>8</span></div>
+</section>
+
+<!-- ============ 9. 料金 ============ -->
+<section class="slide slide--navy">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity=".9"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#ffffff"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#d9b44a" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#d9b44a"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#d9b44a" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>料金と開発期間</h2>
+    <p class="eyebrow">PRICE</p>
+  <p class="sub">料金は月額のみです。着手金・初期費用はいただきません。</p>
+  <div style="text-align:center;margin:10px 0 26px">
+    <p class="price-big">月額 30万円<small>（税別）</small></p>
+    <p style="font-size:16px;color:rgba(255,255,255,.8);margin-top:5px">／ 1ヶ月から</p>
+  </div>
+  <div class="grid g4">
+    <div class="pbox"><span>初期費用</span><b>0円</b><span>着手金・初期設定費はいただきません。</span></div>
+    <div class="pbox"><span>最低契約期間</span><b>1ヶ月</b><span>長期契約の縛りはありません。</span></div>
+    <div class="pbox"><span>契約前のデモ</span><b>無料</b><span>デモの作成に費用はかかりません。</span></div>
+    <div class="pbox"><span>3ヶ月の開発例</span><b>90万円〜</b><span>月額30万円 × 3ヶ月（税別）。</span></div>
+  </div>
+  <p style="font-size:13px;color:rgba(255,255,255,.72);margin-top:22px;line-height:1.8">
+    ※ 開発する範囲（画面数・扱うデータの量・外部サービスとの連携の有無）と期間によって費用は変わります。規模の大きいご依頼は、月額ではなく一括の受託開発としてお見積りする場合があります。
+    いずれの場合も、無料デモをご確認いただいたうえで、金額と期間をお示ししてからのご契約です。
+  </p>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>9</span></div>
+</section>
+
+<!-- ============ 10. 月額30万円でどこまで ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>月額30万円で、<span class="accent">どこまでできるのか</span></h2>
+  <p class="sub">これまでにお引き受けした案件をもとにした目安です。</p>
+  <div class="grid g3">
+    <div class="card card--w" style="border-top:4px solid var(--blue-lt)">
+      <h3 style="font-size:22px;color:var(--navy)">1ヶ月<span style="font-size:15px;color:var(--muted)">（30万円）</span></h3>
+      <p style="font-size:14px">画面数の少ない業務システム。見積書の自動作成、日報の入力と集計、問い合わせの受付と振り分けなど。</p>
+      <p style="margin-top:14px;font-weight:900;color:var(--blue);font-size:14px">実績：13画面の予実管理システムを約0.5〜1ヶ月で納品</p></div>
+    <div class="card card--w" style="border-top:4px solid var(--blue)">
+      <h3 style="font-size:22px;color:var(--navy)">3ヶ月<span style="font-size:15px;color:var(--muted)">（90万円）</span></h3>
+      <p style="font-size:14px">複数の業務をまたぐシステム。顧客管理と見積・請求がつながる形、現場の入力と事務所の集計がつながる形など。</p>
+      <p style="margin-top:14px;font-weight:900;color:var(--blue);font-size:14px">一般的な開発なら 1,000万円以上の規模が目安</p></div>
+    <div class="card card--w" style="border-top:4px solid var(--navy)">
+      <h3 style="font-size:22px;color:var(--navy)">4ヶ月以上</h3>
+      <p style="font-size:14px">基幹システムの置き換え。複数部門にまたがる業務を、一つの仕組みにまとめます。</p>
+      <p style="margin-top:14px;font-weight:900;color:var(--blue);font-size:14px">実績：46〜50画面の基幹システムを約1〜4ヶ月で納品</p></div>
+  </div>
+  <div class="band">一般的に1,000万円以上かかる規模のシステムも、100万円以下（30万円 × 平均3ヶ月）が目安です。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>10</span></div>
+</section>
+
+<!-- ============ 11. 他社との違い ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>他社サービスとの<span class="accent">違い</span></h2>
+  <p class="sub">「実装」と「コスト」のバランスが、私たちの最大の強みです。</p>
+  <table>
+    <thead><tr><th class="lbl">項目</th><th>システム開発会社</th><th class="us">TRUSTEP</th><th>コンサルティング</th></tr></thead>
+    <tbody>
+      <tr><td class="lbl">コスト</td><td>高い（初期費用・保守費大）</td><td class="us">月額30万円〜・初期費用0円</td><td>高い（月額報酬大）</td></tr>
+      <tr><td class="lbl">契約前に見られるもの</td><td>提案書・見積書</td><td class="us">動くデモシステム（無料）</td><td>提案資料</td></tr>
+      <tr><td class="lbl">スピード</td><td>遅い（要件定義に数ヶ月）</td><td class="us">最短1〜2週間で画面を提示</td><td>普通（提案までが中心）</td></tr>
+      <tr><td class="lbl">柔軟性</td><td>低い（契約範囲外は別料金）</td><td class="us">高い（1ヶ月単位で見直せる）</td><td>普通（助言が主）</td></tr>
+      <tr><td class="lbl">提供価値</td><td>システムの納品</td><td class="us">実務の自動化・定着まで伴走</td><td>戦略・改善提案</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>11</span></div>
+</section>
+
+<!-- ============ 12. 経営×営業×システム ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>TRUSTEPだからできる「<span class="accent">経営 × 営業 × システム</span>」</h2>
+  <p class="sub">経営・営業コンサルティングの会社が、社内エンジニアと一緒に「御社専用のシステム」をつくります。</p>
+  <div class="grid g3">
+    <div class="card card--w"><span class="num" style="background:var(--navy)">経営</span>
+      <h3>経営コンサルティングの実績</h3>
+      <p>経営課題・数字・組織まで理解したうえで、システム化によって会社がどう良くなるかから一緒に考えます。支援実績400社以上。</p></div>
+    <div class="card card--w"><span class="num">営業</span>
+      <h3>営業コンサルティングの実績</h3>
+      <p>現場の売り方・顧客対応を知っているから、営業の現場で本当に使われる仕組みに落とし込めます。</p></div>
+    <div class="card card--w"><span class="num" style="background:var(--gold)">開発</span>
+      <h3>社内エンジニアによる開発</h3>
+      <p>外注ではなく社内のシステムエンジニアが対応。御社の業務に合わせて、完全カスタマイズでつくり込みます。</p></div>
+  </div>
+  <div class="band">自社にIT人材がいなくても大丈夫。実績と信頼を積み重ねてきたTRUSTEPだからこそ実現できるサービスです。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>12</span></div>
+</section>
+
+<!-- ============ 13. 導入の流れ ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>無料相談から契約までの<span class="accent">流れ</span></h2>
+  <p class="sub">ご契約の前に費用が発生することはありません。デモをご覧になったうえでお断りいただけます。</p>
+  <div class="flow">
+    <div class="step"><span class="n">STEP 01</span><h3>お問い合わせ</h3><p>フォームかお電話でご連絡ください。ご記入は30秒ほどです。</p><span class="when">当日〜1営業日</span></div>
+    <div class="step"><span class="n">STEP 02</span><h3>無料相談</h3><p>手間がかかっている業務を伺います。「何を作るべきか分からない」段階で構いません。</p><span class="when">30分・オンライン</span></div>
+    <div class="step"><span class="n">STEP 03</span><h3>デモを作成</h3><p>伺った業務に合わせて、実際に動くデモをお作りします。</p><span class="when">数日〜2週間・無料</span></div>
+    <div class="step"><span class="n">STEP 04</span><h3>費用・期間をご提示</h3><p>デモを触りながら、作る範囲・費用・期間を具体的にお示しします。</p><span class="when">60分</span></div>
+    <div class="step"><span class="n">STEP 05</span><h3>ご契約のご判断</h3><p>納得いただけた場合のみご契約。お断りに費用はかかりません。</p><span class="when">ご検討の期間</span></div>
+    <div class="step"><span class="n">STEP 06</span><h3>開発・導入・運用</h3><p>開発後も、現場で使いこなせるようになるまで伴走します。</p><span class="when">1ヶ月〜</span></div>
+  </div>
+  <div class="band band--blue">要件定義に数ヶ月かかる従来型の開発とは違い、ご契約から約1ヶ月で「使える形」に。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>13</span></div>
+</section>
+
+<!-- ============ 14. 開発実績 ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>開発<span class="accent">実績</span></h2>
+  <p class="sub">実際にお引き受けし、納品した案件です。社名は伏せています。画面数は、実際に作った画面の数です。</p>
+  <div class="grid g3">
+    <div class="card card--w">
+      <span style="display:inline-block;font-size:12px;font-weight:900;color:var(--gold-ink);border:1px solid rgba(138,108,20,.4);border-radius:99px;padding:4px 13px">卸売・商社</span>
+      <h3 style="font-size:21px;margin:12px 0 3px">営業支援AIシステム</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">販促品・ノベルティ商社 様</p>
+      <p style="font-size:13.5px">問い合わせ受付・通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しました。</p>
+      <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">画面数</span><b>50画面</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">一般的な開発なら</span><b>約14人月相当</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">当社の納品期間</span><b style="color:var(--gold-ink)">約1〜4ヶ月</b></div>
+      </div></div>
+    <div class="card card--w">
+      <span style="display:inline-block;font-size:12px;font-weight:900;color:var(--gold-ink);border:1px solid rgba(138,108,20,.4);border-radius:99px;padding:4px 13px">保険代理店</span>
+      <h3 style="font-size:21px;margin:12px 0 3px">営業・顧客管理システム</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">保険代理店 様</p>
+      <p style="font-size:13.5px">顧客・契約・更新・手数料・保険金請求までを一元管理する基幹システムを構築しました。</p>
+      <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">画面数</span><b>46画面</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">一般的な開発なら</span><b>約13人月相当</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">当社の納品期間</span><b style="color:var(--gold-ink)">約1〜4ヶ月</b></div>
+      </div></div>
+    <div class="card card--w">
+      <span style="display:inline-block;font-size:12px;font-weight:900;color:var(--gold-ink);border:1px solid rgba(138,108,20,.4);border-radius:99px;padding:4px 13px">建設業</span>
+      <h3 style="font-size:21px;margin:12px 0 3px">予実管理システム</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">建設会社 様</p>
+      <p style="font-size:13.5px">案件ごとの売上予定・受注見込・原価・粗利を一元管理し、経営状況をその場で把握できるようにしました。</p>
+      <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">画面数</span><b>13画面</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">一般的な開発なら</span><b>約4人月相当</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:5px"><span style="color:var(--muted)">当社の納品期間</span><b style="color:var(--gold-ink)">約0.5〜1ヶ月</b></div>
+      </div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:16px;line-height:1.7">
+    ※「一般的な開発なら」は、同じ画面数を一般的な受託開発で作った場合の工数の目安です（1人月＝1人が1ヶ月作業する量）。実際の費用は開発会社により異なります。<br>
+    ※ このほか、実績サイトで102件のシステムを公開しています。うち49件は、実際に操作できる体験デモをご用意しています。
+  </p>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>14</span></div>
+</section>
+
+<!-- ============ 15. こんな企業様に ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>こんな<span class="accent">企業様</span>に、ぜひご依頼ください</h2>
+  <div class="grid g2" style="margin-top:22px">
+    <div>
+      <div class="band band--blue" style="margin:0 0 15px">社内オリジナルのシステムをつくりたい</div>
+      <ul class="checks">
+        <li><i>✓</i><span>社内業務を効率化したい</span></li>
+        <li><i>✓</i><span>新規事業の仕組みをつくりたい</span></li>
+        <li><i>✓</i><span>社内の課題を最先端のシステムで解決したい</span></li>
+        <li><i>✓</i><span>既製品のツールでは業務に合わない</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="band" style="margin:0 0 15px">何がつくれるか、まだ分からない</div>
+      <ul class="checks">
+        <li><i>✓</i><span>どんなシステムが社内でつくれるか分からない</span></li>
+        <li><i>✓</i><span>つくっても使いこなせるか不安</span></li>
+        <li><i>✓</i><span>社内にIT・DXの担当者がいない</span></li>
+        <li><i>✓</i><span>何から相談すればいいか分からない</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card card--w" style="margin-top:20px;border:2px solid var(--blue)">
+    <h3>分からなくても大丈夫です。</h3>
+    <p style="font-size:15px">しっかりヒアリングし、御社の業務に落とし込んだデモを無料でお見せしたうえで、ご納得いただいてからご契約いただきます。</p>
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>15</span></div>
+</section>
+
+<!-- ============ 16. よくあるご質問 ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>よくある<span class="accent">ご質問</span></h2>
+  <div class="grid g2" style="gap:14px;margin-top:20px">
+    <div class="card card--w"><h3>契約前の無料デモは、本当に費用がかかりませんか？</h3>
+      <p>かかりません。ご相談・ヒアリング・デモの作成・費用と期間のご提示まで、すべて無料です。お断りいただいても費用は発生しません。</p></div>
+    <div class="card card--w"><h3>なぜ月額30万円で開発できるのですか？</h3>
+      <p>社内にプロのエンジニアが在籍し、生成AIを開発そのものに使っているためです。外部への再委託がなく、設計から開発までを社内で行います。</p></div>
+    <div class="card card--w"><h3>解約したら、つくったシステムはどうなりますか？</h3>
+      <p>そのままお使いいただけます。つくったシステムと蓄積したデータは、お客様のものです。解約後の維持費はサーバー代・AIの利用料などの実費のみです。</p></div>
+    <div class="card card--w"><h3>社内にIT担当がいなくても大丈夫ですか？</h3>
+      <p>大丈夫です。「何を作るべきか分からない」段階からお引き受けし、操作説明やマニュアル作成まで対応。社内で使いこなせるまで伴走します。</p></div>
+    <div class="card card--w"><h3>既存のシステムやExcelと連携できますか？</h3>
+      <p>できる場合が多いです。いまお使いのExcelの考え方をそのまま残して自動化する形でもお引き受けしています。無料相談の段階で確認いたします。</p></div>
+    <div class="card card--w"><h3>補助金は使えますか？</h3>
+      <p>ご相談いただけます。補助金申請のご支援を1,000件以上お手伝いしてきました。御社に合う制度があるかを含めてご案内します（採択を保証するものではありません）。</p></div>
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>16</span></div>
+</section>
+
+<!-- ============ 17. 情報の取り扱い ============ -->
+<section class="slide">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>情報の<span class="accent">取り扱い</span>について</h2>
+  <p class="sub">大切な社内データを、安心してお預けいただくために</p>
+  <div class="grid g2" style="gap:16px">
+    <div class="card card--w"><h3>秘密保持契約の締結</h3>
+      <p style="font-size:14px">ご契約前のヒアリング段階から、ご希望に応じて秘密保持契約を締結します。</p></div>
+    <div class="card card--w"><h3>業務データをAIの学習に使わない</h3>
+      <p style="font-size:14px">入力したデータがAIの学習に使われない、法人向けのサービスを利用して構築します。</p></div>
+    <div class="card card--w"><h3>アクセス権限の管理</h3>
+      <p style="font-size:14px">役割ごとに見られる情報を分け、ログイン管理で必要な人だけが使える状態にします。</p></div>
+    <div class="card card--w"><h3>契約終了時のデータ返却・削除</h3>
+      <p style="font-size:14px">ご契約終了時は、お預かりしたデータの返却・削除に対応します。</p></div>
+  </div>
+  <div class="band">国の認定経営革新等支援機関として、お客様の情報を責任をもってお預かりします。</div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>17</span></div>
+</section>
+
+<!-- ============ 18. 会社概要 ============ -->
+<section class="slide slide--pale">
+  <span class="bar"></span>
+  <svg class="nodes" viewBox="0 0 290 218" aria-hidden="true" opacity="1"><path d="M196 0 L290 0 L290 96 L244 50 Z" fill="#15325e"/><path d="M232 44 L290 102 L290 168 L199 77 Z" fill="#c9a227" opacity=".9"/><path d="M258 0 L290 0 L290 32 Z" fill="#c9a227"/><path d="M168 6 L186 6 L290 110 L290 128 Z" fill="none" stroke="#c9a227" stroke-width="2.5" opacity=".75"/></svg>
+  <h2>会社<span class="accent">概要</span></h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:20px">
+    <table style="border-spacing:0 6px;font-size:14px">
+      <tbody>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px;width:26%">商号</td><td style="text-align:left;background:#fff">TRUSTEP JAPAN株式会社</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">代表者</td><td style="text-align:left;background:#fff">代表取締役　飛田 昌邦</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">設立</td><td style="text-align:left;background:#fff">2020年</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">本社</td><td style="text-align:left;background:#fff">東京都千代田区九段南1-5-6 りそな九段ビル5F</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">茨城営業所</td><td style="text-align:left;background:#fff">茨城県龍ケ崎市下町4872-11 3F</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">従業員数</td><td style="text-align:left;background:#fff">32名（パート・業務委託含む）</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">認定</td><td style="text-align:left;background:#fff">認定経営革新等支援機関</td></tr>
+        <tr><td class="lbl" style="background:#e6edf7;border-radius:7px">事業内容</td><td style="text-align:left;background:#fff">AIシステム開発／経営コンサルティング／補助金活用支援／法人向けAI研修 ほか</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="grid g3" style="gap:10px;margin-bottom:16px">
+        <div class="card card--w" style="text-align:center;padding:16px 8px"><b style="font-size:26px;color:var(--navy)">400社+</b><p style="font-size:12px;margin-top:4px">経営の支援実績</p></div>
+        <div class="card card--w" style="text-align:center;padding:16px 8px"><b style="font-size:26px;color:var(--navy)">1,000件+</b><p style="font-size:12px;margin-top:4px">補助金申請の支援</p></div>
+        <div class="card card--w" style="text-align:center;padding:16px 8px"><b style="font-size:26px;color:var(--navy)">47都道府県</b><p style="font-size:12px;margin-top:4px">全国オンライン対応</p></div>
+      </div>
+      <div class="card card--w">
+        <h3>代表プロフィール　飛田 昌邦</h3>
+        <p style="font-size:13.5px">大手総合商社の営業職として12年間勤務。史上初「6年連続7回」の年間優秀社員賞を獲得。2020年に独立・創業し、経営改善・業務革新を現場で遂行。紹介ベースで支援実績400社以上。2024年からAIシステム開発・AI研修へ事業を拡大。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>TRUSTEP JAPAN株式会社</span><span>18</span></div>
+</section>
+
+<!-- ============ 19. 締め ============ -->
+<section class="slide slide--navy">
+  <div class="cover-mark"></div><div class="cover-mark2"></div>
+  <div style="position:relative;z-index:1">
+    <h1 style="font-size:44px">「やりたくても形にできていない」を、<br>一緒に前へ進めます。</h1>
+    <p class="eyebrow" style="margin-top:26px">まずは、一つの業務改善から。</p>
+    <ul class="checks" style="margin-top:30px;max-width:850px">
+      <li style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff"><i>✓</i><span>毎日の定型作業から解放され、付加価値の高い仕事に集中できる</span></li>
+      <li style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff"><i>✓</i><span>属人化していた業務やノウハウが、組織の資産として共有される</span></li>
+      <li style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff"><i>✓</i><span>人に依存しない仕組みができ、新規事業にも挑戦できる会社になる</span></li>
+    </ul>
+    <div style="background:#fff;border-radius:12px;padding:24px 30px;margin-top:28px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 style="color:var(--navy);font-size:20px">お問い合わせ・無料相談</h3>
+        <p style="font-size:14px;color:var(--muted);margin-top:7px">TRUSTEP JAPAN株式会社<br>〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F</p>
+      </div>
+      <div style="text-align:right;font-size:15px;line-height:2;color:var(--navy)">
+        <b style="color:var(--blue);display:inline-block;width:56px;text-align:left">TEL</b>03-6869-5250<br>
+        <b style="color:var(--blue);display:inline-block;width:56px;text-align:left">MAIL</b>info@trustep-japan.co.jp<br>
+        <b style="color:var(--blue);display:inline-block;width:56px;text-align:left">WEB</b>trustep-japan.co.jp/fde-lp.html
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span></span><span>19</span></div>
+</section>
+
+</body>
+</html>
