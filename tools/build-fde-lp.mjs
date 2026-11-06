@@ -1318,7 +1318,6 @@ ${secForm()}
         <a href="/contact.html">お問い合わせ</a>
         <a href="/privacy-policy.html">プライバシーポリシー</a>
       </nav>
-      <p class="tj-foot-up">最終更新日：${esc(meta.updated)}</p>
       <p class="tj-foot-c">© TRUSTEP JAPAN Co., Ltd. All Rights Reserved.</p>
     </div>
   </footer>
@@ -1696,7 +1695,6 @@ ${secForm()}
   .tj-foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:20px 0}
   .tj-foot-links a{color:rgba(234,240,248,.82);text-decoration:none;font-size:13px;display:inline-block;padding:10px 2px}
   .tj-foot-links a:hover{color:var(--gold-glow);text-decoration:underline}
-  .tj-foot-up{font-size:12px;color:rgba(234,240,248,.5);margin-top:14px}
   .tj-foot-c{font-size:12px;color:rgba(234,240,248,.62)}
 </style>
 </body>
