@@ -54,3 +54,6 @@ access-log/
 # 構築ツールの作業ログ（成果物ではないため記録しない）
 .first-boot-perfect/
 agent-evidence/
+
+# 別案件（予約システム）。このリポジトリには含めない
+bungelingbay-reservation/
