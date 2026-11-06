@@ -25,6 +25,9 @@ unset _v
 
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
 
+# 公開先のドメイン。.deploy-credentials で SITE_HOST を決めていればそちらを使う。
+SITE_HOST="${SITE_HOST:-trustep-japan.co.jp}"
+
 remote_size() {
     local rf="$1" subdir="${2:-}"
     lftp -c "
@@ -70,14 +73,72 @@ bye
 
 echo -e "${YELLOW}指定された ${#} 件を公開します${NC}"
 FAILED=0
+SENT=()   # サイズの一致まで確認できたファイルだけを入れる（通知の対象）
 for f in "$@"; do
     d="$(dirname "$f")"
     if [ "$d" = "." ]; then
-        vput "$f" || FAILED=$((FAILED+1))
+        if vput "$f"; then SENT+=("$f"); else FAILED=$((FAILED+1)); fi
     else
-        vput "$f" "/$d" "$(basename "$f")" || FAILED=$((FAILED+1))
+        if vput "$f" "/$d" "$(basename "$f")"; then SENT+=("$f"); else FAILED=$((FAILED+1)); fi
     fi
 done
+
+# ============================================
+# 検索エンジンへの更新通知（IndexNow）
+#
+# 送れたファイルのURLだけを通知する。indexnow-submit.sh は sitemap.xml の
+# 全URLを送るが、変えていないページまで毎回「変わりました」と伝えることになり、
+# 通知そのものが軽く扱われる。ここでは実際に送ったページだけを対象にする。
+#
+# 公開そのものは済んでいるので、通知が失敗しても終了コードには響かせない。
+# 送りたくないときは SKIP_INDEXNOW=1 を付けて実行する。
+# ============================================
+notify_indexnow() {
+    [ "${SKIP_INDEXNOW:-0}" = "1" ] && { echo "  更新通知: SKIP_INDEXNOW=1 のため送りません"; return 0; }
+    [ "${#SENT[@]}" -gt 0 ] || return 0
+
+    local key_file="$SCRIPT_DIR/.indexnow-key"
+    [ -f "$key_file" ] || { echo -e "${YELLOW}  更新通知: 鍵ファイルがないため送りません${NC}"; return 0; }
+    local key; key=$(tr -d '[:space:]' < "$key_file")
+    [ -n "$key" ] || { echo -e "${YELLOW}  更新通知: 鍵が空のため送りません${NC}"; return 0; }
+
+    # 鍵ファイルが本番で読めるかを先に確かめる。
+    # ここが 200 でないと、送信は成功して見えても検索エンジン側で無視され続け、
+    # 「通知しているのに反映されない」状態に気づけなくなる。
+    local keycode
+    keycode=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://${SITE_HOST}/${key}.txt")
+    if [ "$keycode" != "200" ]; then
+        echo -e "${RED}  警告: 鍵ファイル https://${SITE_HOST}/${key}.txt の応答が ${keycode} です${NC}"
+        echo -e "${RED}        このままでは通知は受理されても無視されます。鍵ファイルを本番に置いてください。${NC}"
+        return 0
+    fi
+
+    # 送れたファイルのうち、ページ（.html）だけをURLに直す
+    local urls=() u p
+    for p in "${SENT[@]}"; do
+        case "$p" in *.html) ;; *) continue ;; esac
+        p="${p#./}"
+        case "$p" in
+            index.html)   u="https://${SITE_HOST}/" ;;
+            */index.html) u="https://${SITE_HOST}/${p%index.html}" ;;
+            *)            u="https://${SITE_HOST}/${p}" ;;
+        esac
+        urls+=("\"$u\"")
+    done
+    [ "${#urls[@]}" -gt 0 ] || { echo "  更新通知: ページの更新がないため送りません"; return 0; }
+
+    local list; list=$(IFS=,; printf '%s' "${urls[*]}")
+    local code
+    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+        -X POST "https://api.indexnow.org/indexnow" \
+        -H "Content-Type: application/json; charset=utf-8" \
+        -d "{\"host\":\"${SITE_HOST}\",\"key\":\"${key}\",\"keyLocation\":\"https://${SITE_HOST}/${key}.txt\",\"urlList\":[${list}]}")
+    case "$code" in
+        200|202) echo -e "${GREEN}  ✓ 更新通知: ${#urls[@]} 件のURLを送りました (応答 $code)${NC}" ;;
+        *)       echo -e "${YELLOW}  更新通知: 応答 $code でした（公開そのものは完了しています）${NC}" ;;
+    esac
+    # Google はこの仕組みに参加していないため、別途クロール待ちになる。
+}
 
 echo ""
 if [ "$FAILED" -eq 0 ]; then
@@ -85,4 +146,7 @@ if [ "$FAILED" -eq 0 ]; then
 else
     echo -e "${RED}${FAILED} 件が確認できませんでした。${NC}"
 fi
+
+notify_indexnow
+
 exit "$FAILED"
