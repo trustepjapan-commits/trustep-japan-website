@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
-  pricing, flow, company, faq, form, industries, keywords
+  pricing, flow, company, faq, form, industries, keywords, quiz, doc
 } from './fde-lp-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -439,6 +439,75 @@ ${pricing.what.map((w) => `        <div class="what-row">
   </section>`;
 }
 
+/* ------------------------------------------------------------------ *
+ *  30秒診断
+ *  「何を作るべきか分からない」方の、最初の一歩にする。
+ *  選んだ内容はフォームへ自動で引き継ぐ（入力の手間を減らすため）。
+ * ------------------------------------------------------------------ */
+function secQuiz() {
+  return `
+  <!-- ============ 30秒診断 ============ -->
+  <section class="sec sec--dark" id="quiz">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow eyebrow--gold">Quick Check</p>
+      <h2 class="h2--w">${quiz.h2}</h2>
+      <p class="lead lead--w">${esc(quiz.lead)}</p>
+
+      <div class="qz" data-tj-quiz>
+${quiz.steps.map((st, i) => `        <div class="qz-step" data-qz-step="${i}"${i === 0 ? '' : ' hidden'}>
+          <p class="qz-n">質問 ${i + 1} / ${quiz.steps.length}</p>
+          <h3 class="qz-q">${esc(st.q)}</h3>
+          <div class="qz-opts">
+${st.opts.map((o) => `            <button type="button" data-qz-pick="${o.w}" data-qz-key="${st.key}" data-qz-val="${esc(o.v)}">${esc(o.v)}</button>`).join('\n')}
+          </div>
+        </div>`).join('\n')}
+
+        <div class="qz-result" data-qz-result hidden>
+          <p class="qz-n">御社の場合の目安</p>
+          <h3 class="qz-label" data-qz-label></h3>
+          <div class="qz-nums">
+            <div><span>開発期間</span><b data-qz-months></b></div>
+            <div><span>費用</span><b data-qz-price></b></div>
+            <div><span>規模</span><b data-qz-screens></b></div>
+          </div>
+          <p class="qz-body" data-qz-body></p>
+          <p class="qz-note">${esc(quiz.note)}</p>
+          <div class="qz-cta">
+            <a class="btn btn--gold" href="#${FORM_ID}" data-tj-jump data-qz-go>${esc(quiz.cta)}<span class="ar">→</span></a>
+            <button type="button" class="qz-again" data-qz-again>もう一度やる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  ご提案資料のお渡し
+ * ------------------------------------------------------------------ */
+function secDoc() {
+  return `
+  <!-- ============ ご提案資料 ============ -->
+  <section class="sec sec--light" id="doc">
+    <div class="wrap">
+      <div class="doc">
+        <div class="doc-b">
+          <p class="eyebrow">Document</p>
+          <h2>${esc(doc.h2)}</h2>
+          <p class="lead">${esc(doc.lead)}</p>
+          <ul class="doc-list">
+${doc.items.map((d) => `            <li>${esc(d)}</li>`).join('\n')}
+          </ul>
+          <a class="btn btn--navy" href="${doc.file}" target="_blank" rel="noopener">${esc(doc.btn)}<span class="ar">→</span></a>
+        </div>
+        <figure class="doc-shot">
+          ${shot('demo-kensetsu-dashboard', { frame: true, w: 680 })}
+        </figure>
+      </div>
+    </div>
+  </section>`;
+}
+
 function secFlow() {
   return `
   <!-- ============ 7. 無料相談から契約までの流れ ============ -->
@@ -760,7 +829,13 @@ const css = `
       color:#20170a;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
       border-radius:999px;padding:5px 16px;margin:0 0 14px;
     }
-    .hero-shot .shot{transform:perspective(1600px) rotateX(3.2deg);transform-origin:top center}
+    /* ★傾けない。
+       以前 rotateX で奥行きを付けていたが、画面によっては
+       画像が歪んで見え、不具合と受け取られた。
+       奥行きは影と光の縁取りだけで出す。 */
+    .hero-shot .shot{
+      box-shadow:0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(232,199,106,.22), 0 0 60px rgba(232,199,106,.12);
+    }
 
     /* 操作の様子（動画） */
     .vid{max-width:1120px;margin:0 auto 48px}
@@ -918,6 +993,114 @@ const css = `
     .faq-a{padding:0 22px 20px}
     .faq-a p{font-size:14.2px;color:var(--muted);margin:0}
 
+    /* ---- 30秒診断 ---- */
+    .qz{
+      background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.3);
+      border-radius:16px;padding:30px 28px;min-height:338px;
+    }
+    .qz-n{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-glow);margin:0 0 10px}
+    .qz-q{font-size:21px;color:#fff;margin:0 0 20px;line-height:1.5}
+    .qz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .qz-opts button{
+      text-align:left;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;
+      background:rgba(255,255,255,.07);border:1px solid rgba(234,240,248,.25);border-radius:12px;
+      padding:16px 18px;color:#eaf0f8;min-height:58px;transition:background .18s,border-color .18s,transform .18s;
+    }
+    .qz-opts button:hover{background:rgba(232,199,106,.16);border-color:var(--gold-glow);transform:translateY(-2px)}
+    .qz-label{font-size:25px;color:var(--gold-glow);margin:0 0 18px}
+    .qz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+    .qz-nums div{background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.24);border-radius:12px;padding:15px 12px;text-align:center}
+    .qz-nums span{display:block;font-size:12px;color:rgba(234,240,248,.72);margin-bottom:5px}
+    .qz-nums b{display:block;font-size:19px;font-weight:900;color:#fff;line-height:1.4}
+    .qz-body{font-size:14.5px;color:rgba(234,240,248,.86);margin:0 0 12px;line-height:1.75}
+    .qz-note{font-size:12.5px;color:rgba(234,240,248,.68);margin:0 0 20px;line-height:1.7}
+    .qz-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .qz-again{
+      background:none;border:1px solid rgba(234,240,248,.34);color:rgba(234,240,248,.85);
+      border-radius:10px;padding:13px 20px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:48px;
+    }
+    .qz-again:hover{border-color:var(--gold-glow);color:var(--gold-glow)}
+
+    /* ---- ご提案資料 ---- */
+    .doc{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+    .doc-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+    .doc-list li{font-size:14.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.7}
+    .doc-list li::before{content:'✓';position:absolute;left:0;color:var(--gold-ink);font-weight:900}
+    .doc-shot{margin:0}
+
+    /* ================================================================
+       きらめき
+       ★使うのは「光」だけで、位置や大きさは変えない。
+         位置が動く飾りを足すと、文字がずれて読みにくくなるため。
+       ================================================================ */
+
+    /* 見出しの金文字に、ゆっくり光が流れる */
+    .hero h1 em, .h2--w .accent-g, .price-v{
+      background:linear-gradient(100deg,
+        var(--gold) 0%, var(--gold-glow) 28%, #fff6d8 42%, var(--gold-glow) 56%, var(--gold) 80%);
+      background-size:260% 100%;
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+      animation:tjShine 6.5s linear infinite;
+    }
+    @keyframes tjShine{from{background-position:180% 0}to{background-position:-80% 0}}
+    /* ★金文字の中の小さな添え書き（「（税別）」など）は光を流さない。
+       光らせる指定は中の文字にも引き継がれるため、そのままでは
+       小さな文字が金色の流れに溶けて読みにくくなる。 */
+    .hero h1 em small,.h2--w .accent-g small,.price-v small{
+      background:none;-webkit-background-clip:border-box;background-clip:border-box;
+      -webkit-text-fill-color:currentColor;animation:none;
+    }
+
+    /* 濃い背景の上の小さな光の粒 */
+    .sec--dark, .hero{position:relative}
+    .sec--dark::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        radial-gradient(1.6px 1.6px at 14% 22%, rgba(255,245,214,.85), transparent 60%),
+        radial-gradient(1.3px 1.3px at 68% 12%, rgba(255,245,214,.7), transparent 60%),
+        radial-gradient(1.8px 1.8px at 86% 58%, rgba(255,245,214,.75), transparent 60%),
+        radial-gradient(1.2px 1.2px at 31% 74%, rgba(255,245,214,.6), transparent 60%),
+        radial-gradient(1.5px 1.5px at 54% 42%, rgba(255,245,214,.65), transparent 60%),
+        radial-gradient(1.2px 1.2px at 92% 28%, rgba(255,245,214,.6), transparent 60%),
+        radial-gradient(1.4px 1.4px at 8% 62%, rgba(255,245,214,.55), transparent 60%);
+      animation:tjTwinkle 4.2s ease-in-out infinite;
+    }
+    .sec--dark > .wrap{position:relative;z-index:1}
+    @keyframes tjTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+
+    /* 金のボタンに光が走る */
+    .btn--gold{position:relative;overflow:hidden}
+    .btn--gold::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform:skewX(-18deg);
+      animation:tjGlint 4.6s ease-in-out infinite;
+    }
+    @keyframes tjGlint{0%,62%{left:-60%}82%,100%{left:120%}}
+
+    /* 料金の枠と、無料デモの手順の枠が、ほのかに光る */
+    .pbox, .steps li{
+      box-shadow:0 0 0 0 rgba(232,199,106,0);
+      animation:tjGlow 5.2s ease-in-out infinite;
+    }
+    .steps li:nth-child(2),.pbox:nth-child(2){animation-delay:.5s}
+    .steps li:nth-child(3),.pbox:nth-child(3){animation-delay:1s}
+    .steps li:nth-child(4),.pbox:nth-child(4){animation-delay:1.5s}
+    @keyframes tjGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(232,199,106,0)}
+      50%{box-shadow:0 0 26px -6px rgba(232,199,106,.32)}
+    }
+
+    /* 白いカードは、触れたときに縁が金に光る */
+    .card:hover,.case:hover,.stat:hover{box-shadow:0 14px 34px rgba(13,31,60,.1), 0 0 0 1px rgba(184,150,62,.5)}
+
+    /* ★動きを減らす設定の方には、きらめきも止める */
+    @media (prefers-reduced-motion:reduce){
+      .hero h1 em,.h2--w .accent-g,.price-v{animation:none;background:none;-webkit-text-fill-color:var(--gold-glow);color:var(--gold-glow)}
+      .sec--dark::before,.btn--gold::after,.pbox,.steps li{animation:none}
+    }
+
     /* ================================================================
        動き
        ★ずれ（CLS）を起こさないこと。
@@ -931,6 +1114,13 @@ const css = `
       opacity:1;transform:none;
       transition:opacity .62s cubic-bezier(.22,1,.36,1), transform .62s cubic-bezier(.22,1,.36,1);
     }
+    /* ★いちばん外側の保険
+       「出す」指示を出したのに、ブラウザ側で動きが進まないまま
+       止まってしまうことがある（画面が描かれていないときなど）。
+       そのときは動きそのものをやめさせ、必ず中身を見せる。
+       下のJSが、実際に透明のままのものが残っていたときだけ rv-off を付ける。 */
+    .js-on.rv-off .tj-rv{opacity:1 !important;transform:none !important;transition:none !important}
+
     /* 並んだものは少しずつ遅らせる */
     .js-on .tj-rv.is-in:nth-child(2){transition-delay:.07s}
     .js-on .tj-rv.is-in:nth-child(3){transition-delay:.14s}
@@ -977,17 +1167,22 @@ const css = `
     /* ---- スマホ ---- */
     @media (max-width:980px){
       .gal{grid-template-columns:1fr;gap:22px}
-      .hero-shot .shot{transform:none}
       .grid-4{grid-template-columns:repeat(2,1fr)}
       .grid-3{grid-template-columns:repeat(2,1fr)}
       .steps{grid-template-columns:repeat(2,1fr)}
       .stats{grid-template-columns:repeat(2,1fr)}
       .ind-grid{grid-template-columns:repeat(3,1fr)}
       .hero-badges{grid-template-columns:repeat(2,1fr)}
+      .doc{grid-template-columns:1fr;gap:26px}
     }
     @media (max-width:640px){
       body{font-size:15.5px;line-height:1.8}
       .grid-3,.grid-4,.steps,.stats{grid-template-columns:1fr}
+      .qz-opts{grid-template-columns:1fr}
+      .qz-nums{grid-template-columns:1fr}
+      .doc{grid-template-columns:1fr;gap:26px}
+      .qz-cta .btn{width:100%}
+      .qz-again{width:100%}
       .ind-grid{grid-template-columns:repeat(2,1fr)}
       .know ul{grid-template-columns:1fr}
       .hero-cta .btn{width:100%}
@@ -1089,7 +1284,9 @@ ${secDemo()}
 ${secSystems()}
 ${secCases()}
 ${secPricing()}
+${secQuiz()}
 ${secFlow()}
+${secDoc()}
 ${secCompany()}
 ${secFaq()}
 ${secForm()}
@@ -1129,6 +1326,73 @@ ${secForm()}
 </div>
 <script src="/assets/js/lead-form.js" defer></script>
 <script>
+  /* ==================================================================
+     30秒診断
+     ・3つ選ぶと、合計点から目安を出す
+     ・選んだ内容は、相談フォームの本文へ自動で書き写す
+       （「何を作るべきか分からない」方の入力の手間をなくすため）
+     ・JSが動かない場合でも、質問と選択肢は読める（中身は隠していない）
+     ================================================================== */
+  (function () {
+    var box = document.querySelector('[data-tj-quiz]');
+    if (!box) return;
+    var RESULTS = ${JSON.stringify(quiz.results)};
+    var steps = [].slice.call(box.querySelectorAll('[data-qz-step]'));
+    var result = box.querySelector('[data-qz-result]');
+    var score = 0, picked = [], at = 0;
+
+    function show(i) {
+      steps.forEach(function (s, n) { s.hidden = n !== i; });
+      result.hidden = true;
+    }
+    function finish() {
+      var r = null;
+      for (var i = 0; i < RESULTS.length; i++) { if (score <= RESULTS[i].max) { r = RESULTS[i]; break; } }
+      if (!r) r = RESULTS[RESULTS.length - 1];
+      steps.forEach(function (s) { s.hidden = true; });
+      result.hidden = false;
+      box.querySelector('[data-qz-label]').textContent = r.label;
+      box.querySelector('[data-qz-months]').textContent = r.months;
+      box.querySelector('[data-qz-price]').textContent = r.price;
+      box.querySelector('[data-qz-screens]').textContent = r.screens;
+      box.querySelector('[data-qz-body]').textContent = r.body;
+    }
+
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-qz-pick]');
+      if (b) {
+        score += parseInt(b.getAttribute('data-qz-pick'), 10) || 0;
+        picked.push(b.getAttribute('data-qz-val'));
+        at += 1;
+        if (at >= steps.length) finish(); else show(at);
+        return;
+      }
+      if (ev.target.closest('[data-qz-again]')) {
+        score = 0; picked = []; at = 0; show(0);
+        return;
+      }
+      /* 結果からフォームへ進むとき、選んだ内容を本文へ書き写す */
+      if (ev.target.closest('[data-qz-go]')) {
+        var ta = document.querySelector('form[data-tj-form] textarea[name="message"]');
+        if (ta && !ta.value.trim() && picked.length) {
+          var lbl = (box.querySelector('[data-qz-label]') || {}).textContent || '';
+          var mo = (box.querySelector('[data-qz-months]') || {}).textContent || '';
+          /* ★改行は join で作る。
+             この部分はページを組み立てる側のテンプレートの中にあるため、
+             文字列に書いた改行の指定がそのまま実際の改行になり、
+             JavaScript が途中で切れて動かなくなっていた。 */
+          ta.value = [
+            '30秒診断の結果：' + lbl + '（目安 ' + mo + '）',
+            '・手間がかかっている業務：' + (picked[0] || ''),
+            '・使う人数：' + (picked[1] || ''),
+            '・いまの管理方法：' + (picked[2] || '')
+          ].join(String.fromCharCode(10));
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    });
+  })();
+
   /* ==================================================================
      動き（このページだけ）
      ・中身はJSが無くても見える。JSが動いたときだけ .js-on を付け、
@@ -1198,6 +1462,20 @@ ${secForm()}
       items.forEach(function (el) { el.classList.add('is-in'); });
       if (io) io.disconnect();
     }, 3000);
+    /* (5) それでも透明のまま残っていたら、動きをやめて必ず見せる。
+       「出す」指示は出ているのに、ブラウザ側で動きが進まず
+       透明のまま止まることが実際にあった（画面が描かれていないとき）。
+       ここは見え方の最後の砦なので、判定は実際の透明度を測って行う。 */
+    setTimeout(function () {
+      if (!window.getComputedStyle) return;
+      for (var i = 0; i < items.length; i++) {
+        var op = parseFloat(window.getComputedStyle(items[i]).opacity);
+        if (op === op && op < 0.9) {
+          document.documentElement.classList.add('rv-off');
+          return;
+        }
+      }
+    }, 4200);
 
     /* --- 2. 数字が増える動き --- */
     var counters = [].slice.call(document.querySelectorAll('[data-tj-count]'));

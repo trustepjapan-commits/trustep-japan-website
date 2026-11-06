@@ -50,3 +50,7 @@ _proposal-*/
 # アクセスの記録（訪問者の符号が入る。端末とサーバーの外へ出さない）
 # このフォルダには集計用の合言葉 .reportkey も入るため、まとめて除外します。
 access-log/
+
+# 構築ツールの作業ログ（成果物ではないため記録しない）
+.first-boot-perfect/
+agent-evidence/

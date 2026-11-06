@@ -13,6 +13,29 @@ ErrorDocument 404 /404.html
 #      書くとサイト全体が Internal Server Error になるため、URLで止める形にする。
 RedirectMatch 404 ^/access-log(/.*)?$
 
+# ------------------------------------------------------------------
+# 旧サイト(WordPress)URLの整理
+#   目的: 重複クロールを止め、古いURLに残った評価を現行ページへ引き継ぐ
+#   ・旧RSSフィード(/○○/feed/)は恒久削除(410 Gone)
+#   ・主要な旧スラッグは現行ページへ301転送
+#   ※末尾付加の事故を避けるため全体一致(^...(/.*)?$)で記述
+# ------------------------------------------------------------------
+RedirectMatch 410 ^/.+/feed/?$
+
+RedirectMatch 301 ^/management-advisor-outside-director-execution-support(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/management-advisor-ai-training-subsidy-system(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/ibaraki-sme-management-training-subsidy(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/ibaraki-management-advisor-ai-training(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/subsidies-guide(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/subsidies-apply-support(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/ninteisiennkikan(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/gunma-kaihatsu-hojokin-chusho-dx-shinsei-jitsumu(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/mitas-consult(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/consulting-zero-to-one-business-growth(/.*)?$ /service-subsidy-support-consulting.html
+RedirectMatch 301 ^/tokyo-market-development-subsidy-2026(/.*)?$ /blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html
+RedirectMatch 301 ^/chatgpt-sme-efficiency-subsidy(/.*)?$ /claude-training-lp.html
+RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
+
 <FilesMatch "(^contact-log\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
   <IfModule mod_authz_core.c>
     Require all denied

@@ -263,6 +263,17 @@
                 page: location.pathname
               });
             } catch (e) { /* 計測できなくても送信は成立している */ }
+            // GA4（gtag.js）へ「問い合わせ成約」イベントを送る（source/topic でサービス別に判別）
+            try {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'generate_lead', {
+                  form_id: form.id || 'tj-lead',
+                  lead_source: (form.elements['source'] || {}).value || '',
+                  lead_topic: (form.elements['topic'] || {}).value || '',
+                  page_path: location.pathname
+                });
+              }
+            } catch (e) { /* 計測できなくても送信は成立している */ }
             // 自社サーバー内の記録にも「問い合わせ1件」として残す
             try { window.dispatchEvent(new Event('tj:lead')); } catch (e) { /* noop */ }
           } else {
