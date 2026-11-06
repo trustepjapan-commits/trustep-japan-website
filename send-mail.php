@@ -150,12 +150,18 @@ if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
 // TRUSTEP GROW の加盟相談も同じ扱いにする。一人社長・個人事業主からの申し込みが中心で、
 // 会社名が空、お名前がローマ字、本文が短い（または空）という形になりやすい。
 // 捨てると本物の加盟検討者を黙って失うため、件名に【要確認】を付けて必ず届ける。
-$softTopics  = ['fde-academy', 'training-construction', 'training-real-estate', 'training', 'grow'];
+// 2026-11-06 変更：
+//   全フォームで会社名・ご相談内容を任意にした。そのため「お名前だけローマ字・
+//   会社名が空・本文が空」という正規の問い合わせが (1) の no-japanese-anywhere で
+//   4点に達するようになった。従来はこれを黙って捨てていたため、送信した方は
+//   届いたつもりのまま連絡が来ない状態になる。
+//   そこで、明らかな機械送信（キリル文字等・URL大量・ダミー社名・既知の迷惑IP）
+//   以外は、区分を問わず捨てずに件名へ【要確認】を付けて必ず届ける。
 $strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
 $flagForReview = false;
 
 if ($score >= 4) {
-    if (in_array($topic, $softTopics, true) && !$strongSpam) {
+    if (!$strongSpam) {
         // 捨てずに通す。担当者が目で見て判断できるよう印だけ付ける。
         $flagForReview = true;
         error_log('[SPAM-REVIEW score=' . $score . ' ' . implode(',', $why) . "] topic={$topic} ip={$clientIP} company={$company} name={$name}");
@@ -175,12 +181,11 @@ if ($score >= 4) {
 //                   会社名・本文を必須にすると、画面で送れた申し込みがここで落ちる。
 //                   この区分だけ、お名前とメールを必須とする。
 // ---------------------------------------------------------------------------
-if ($topic === 'grow') {
-    if ($name === '' || $email === '') {
-        echo json_encode(['success' => false, 'message' => 'Required fields missing']);
-        exit;
-    }
-} elseif ($company === '' || $name === '' || $message === '' || ($email === '' && $phone === '')) {
+// 2026-11-06 変更：
+//   会社名とご相談内容を、全フォームで任意にした（画面側も同じ）。
+//   相談の入口で手を止めさせないため。ここで必須のままにすると、
+//   画面では送れたのにサーバーで落ちる「送れたのに届かない」状態になる。
+if ($name === '' || ($email === '' && $phone === '')) {
     echo json_encode(['success' => false, 'message' => 'Required fields missing']);
     exit;
 }

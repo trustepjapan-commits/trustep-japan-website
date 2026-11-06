@@ -177,11 +177,11 @@
 
   function validate(form) {
     var ok = true, first = null;
+    // 必須はお名前とメールアドレスの2つだけ。
+    // 会社名・ご相談内容は任意にしている（相談の入口で手を止めさせないため）。
     var rules = [
-      ['company', 'legal', '会社名・屋号をご入力ください'],
       ['name', 'legal', 'お名前をご入力ください'],
-      ['email', 'email', 'メールアドレスをご確認ください'],
-      ['message', 'legal', 'ご相談内容をご入力ください']
+      ['email', 'email', 'メールアドレスをご確認ください']
     ];
     rules.forEach(function (r) {
       var el = form.elements[r[0]];
