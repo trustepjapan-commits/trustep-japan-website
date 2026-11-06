@@ -205,6 +205,18 @@ bye
 " 2>&1 | grep -iE 'error|transferred' | head
 echo -e "${GREEN}  ディレクトリ同期完了${NC}"
 
+# --- Step 3c: 公開用の資料（PDF）を検証付きで送り直す ---
+# mirror は送ったあとの大きさを見ないため、大きいファイルが
+# 途中で切れていても気づけない（過去に実際に起きている）。
+# 資料は「開いたら壊れていた」が一番まずいので、
+# 大きさが合うまで送り直す vput で最後にもう一度上書きする。
+if ls assets/docs/*.pdf >/dev/null 2>&1; then
+    echo -e "${GREEN}      公開用の資料を検証...${NC}"
+    for pf in assets/docs/*.pdf; do
+        vput "$pf" "/assets/docs" "$(basename "$pf")" || FAILED=$((FAILED+1))
+    done
+fi
+
 # --- Step 4: IndexNow 即時通知 ---
 echo -e "${GREEN}[4/4] IndexNowで検索エンジンに更新通知...${NC}"
 if [ -f "$SCRIPT_DIR/indexnow-submit.sh" ]; then

@@ -498,7 +498,12 @@ function secDoc() {
           <ul class="doc-list">
 ${doc.items.map((d) => `            <li>${esc(d)}</li>`).join('\n')}
           </ul>
-          <a class="btn btn--navy" href="${doc.file}" target="_blank" rel="noopener">${esc(doc.btn)}<span class="ar">→</span></a>
+          ${doc.file
+            ? `<div class="doc-btns">
+            <a class="btn btn--navy" href="${doc.file}" target="_blank" rel="noopener">${esc(doc.btn)}<span class="ar">→</span></a>
+            <a class="doc-sub" href="#${FORM_ID}" data-tj-jump data-tj-prefill="${esc(doc.prefill)}">${esc(doc.sub)}</a>
+          </div>`
+            : `<a class="btn btn--navy" href="#${FORM_ID}" data-tj-jump data-tj-prefill="${esc(doc.prefill)}">${esc(doc.btn)}<span class="ar">→</span></a>`}
         </div>
         <figure class="doc-shot">
           ${shot('demo-kensetsu-dashboard', { frame: true, w: 680 })}
@@ -1026,6 +1031,13 @@ const css = `
     .doc-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
     .doc-list li{font-size:14.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.7}
     .doc-list li::before{content:'✓';position:absolute;left:0;color:var(--gold-ink);font-weight:900}
+    /* 資料を開くボタンと、相談へ進む控えめな入口 */
+    .doc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+    .doc-sub{
+      font-size:14px;color:var(--gold-ink);font-weight:700;
+      text-decoration:underline;text-underline-offset:4px;
+    }
+    .doc-sub:hover{color:var(--navy-deep)}
     .doc-shot{margin:0}
 
     /* ================================================================
@@ -1327,6 +1339,31 @@ ${secForm()}
 <script src="/assets/js/lead-form.js" defer></script>
 <script>
   /* ==================================================================
+     「#apply」付きで来た方を、確実にフォームまで連れていく
+     ★実際に起きていたこと
+       ご案内メールや検索結果から fde-lp.html#apply で来ると、
+       フォームではなくページの先頭に着いてしまっていた。
+       ページが長いうえ、全体に「なめらかに動く」指定が入っているため、
+       読み込みの途中で移動が打ち切られていた。
+     ★直し方
+       読み込みが終わってから、動きなしで一気にその場所へ移す。
+       画像の読み込みで位置がずれることもあるので、少し後にもう一度合わせる。
+     ================================================================== */
+  (function () {
+    var h = window.location.hash;
+    if (!h || h.length < 2) return;
+    function go() {
+      var t = null;
+      try { t = document.getElementById(h.slice(1)); } catch (e) { return; }
+      if (!t) return;
+      var y = t.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+      try { window.scrollTo({ top: y, behavior: 'auto' }); }
+      catch (e) { window.scrollTo(0, y); }
+    }
+    window.addEventListener('load', function () { go(); setTimeout(go, 500); });
+  })();
+
+  /* ==================================================================
      30秒診断
      ・3つ選ぶと、合計点から目安を出す
      ・選んだ内容は、相談フォームの本文へ自動で書き写す
@@ -1390,6 +1427,24 @@ ${secForm()}
           ta.dispatchEvent(new Event('input', { bubbles: true }));
         }
       }
+    });
+  })();
+
+  /* ==================================================================
+     ご用件をあらかじめ入れておく
+     「提案資料を受け取る」など、何のためのお問い合わせかが
+     はっきりしているボタンから来た方には、本文に用件を入れておく。
+     打ち込む手間が減るほど、最後まで送っていただける。
+     ★すでに書かれている内容は上書きしない（診断の結果などを消さない）。
+     ================================================================== */
+  (function () {
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-tj-prefill]');
+      if (!b) return;
+      var ta = document.querySelector('form[data-tj-form] textarea[name="message"]');
+      if (!ta || ta.value.trim()) return;
+      ta.value = b.getAttribute('data-tj-prefill') || '';
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
     });
   })();
 
@@ -1465,7 +1520,11 @@ ${secForm()}
     /* (5) それでも透明のまま残っていたら、動きをやめて必ず見せる。
        「出す」指示は出ているのに、ブラウザ側で動きが進まず
        透明のまま止まることが実際にあった（画面が描かれていないとき）。
-       ここは見え方の最後の砦なので、判定は実際の透明度を測って行う。 */
+       ここは見え方の最後の砦なので、判定は実際の透明度を測って行う。
+       ★6秒で見る理由：3秒の保険が出す指示を出したあと、
+       いちばん遅いものでも 0.49秒待って 0.62秒かけて出終わる（4.2秒ごろ）。
+       そこに余裕を足した時刻でないと、正常に動いている最中に
+       「止まっている」と誤って判断し、動きを消してしまう。 */
     setTimeout(function () {
       if (!window.getComputedStyle) return;
       for (var i = 0; i < items.length; i++) {
@@ -1475,7 +1534,7 @@ ${secForm()}
           return;
         }
       }
-    }, 4200);
+    }, 6000);
 
     /* --- 2. 数字が増える動き --- */
     var counters = [].slice.call(document.querySelectorAll('[data-tj-count]'));

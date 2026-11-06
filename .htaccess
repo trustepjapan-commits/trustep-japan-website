@@ -74,4 +74,8 @@ RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType image/x-icon "access plus 1 year"
+  # 公開している資料（PDF）は中身が大きいので、一度見た方には
+  # 持っているものを使っていただく。通信量を増やさないため。
+  # 資料を差し替えたときは、ファイル名を変えて置き換える。
+  ExpiresByType application/pdf "access plus 1 month"
 </IfModule>
