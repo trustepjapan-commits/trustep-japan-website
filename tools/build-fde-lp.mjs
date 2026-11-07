@@ -1159,13 +1159,35 @@ const css = `
       50%{box-shadow:0 0 26px -6px rgba(232,199,106,.32)}
     }
 
+    /* ご紹介いただける方への帯を光らせる（2026-11-07 ご指示）
+       ・金のふちがゆっくり明るくなったり落ち着いたりする
+       ・ボタンの上を、たまに光がすっと走る
+       ★大きさも位置も変えない。文字がずれると読みにくくなるため。 */
+    .pt-band{position:relative;overflow:hidden;animation:tjBandGlow 5.6s ease-in-out infinite}
+    .pt-band::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(520px 200px at 12% 0%, rgba(232,199,106,.16), transparent 70%);
+    }
+    .pt-band > *{position:relative;z-index:1}
+    @keyframes tjBandGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(232,199,106,0), 0 10px 28px rgba(13,31,60,.06)}
+      50%{box-shadow:0 0 34px -4px rgba(232,199,106,.42), 0 10px 28px rgba(13,31,60,.08)}
+    }
+    .pt-band-cta .btn{position:relative;overflow:hidden}
+    .pt-band-cta .btn::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+      transform:skewX(-18deg);
+      animation:tjGlint 4.6s ease-in-out infinite .9s;
+    }
+
     /* 白いカードは、触れたときに縁が金に光る */
     .card:hover,.case:hover,.stat:hover{box-shadow:0 14px 34px rgba(13,31,60,.1), 0 0 0 1px rgba(184,150,62,.5)}
 
     /* ★動きを減らす設定の方には、きらめきも止める */
     @media (prefers-reduced-motion:reduce){
       .hero h1 em,.h2--w .accent-g,.price-v{animation:none;background:none;-webkit-text-fill-color:var(--gold-glow);color:var(--gold-glow)}
-      .sec--dark::before,.btn--gold::after,.pbox,.steps li{animation:none}
+      .sec--dark::before,.btn--gold::after,.pbox,.steps li,.pt-band,.pt-band-cta .btn::after{animation:none}
     }
 
     /* ================================================================
