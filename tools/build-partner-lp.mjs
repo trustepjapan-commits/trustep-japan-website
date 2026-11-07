@@ -344,7 +344,7 @@ ${form.chips.map((c) => `                <button type="button" data-tj-chip="${e
 
               <div class="tjf-sched">
                 <p class="tjf-sched-head">オンラインでのご説明の希望日時<span class="tjf-opt">任意</span></p>
-                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
                 <div class="tjf-row">
                   <div class="tjf-field" data-tj-field>
                     <label for="${id}-date1">第1希望日</label>

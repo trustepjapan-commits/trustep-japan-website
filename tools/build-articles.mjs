@@ -306,7 +306,7 @@ ${sectionsHtml}
 ${faqHtml}
 
 <div class="cta-card">
-  <div class="cta-card-kicker">30分の無料相談 受付中</div>
+  <div class="cta-card-kicker">${d.cta ? "45分の無料相談 受付中" : "30分の無料相談 受付中"}</div>
   <div class="cta-card-title">${ctaBottom ? esc(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは30分お話を伺います。'}</div>
   <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
   <a href="${ctaBottom ? ctaBottom.url : indUrl + '#contact'}" class="cta-card-btn">${esc(ctaBottom ? ctaBottom.btn : indLabel + 'の無料相談を申し込む')} <span>&rarr;</span></a>
