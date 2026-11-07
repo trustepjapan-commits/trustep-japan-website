@@ -573,6 +573,39 @@ ${industries.map(([slug, ic, name]) => `          <a href="/industries/${slug}.h
   </section>`;
 }
 
+/* ご紹介いただける方へのご案内（2026-11-07 追加）
+   ★このサービスを一緒に広めてくださる方への入口。
+     このページの本来の目的は「無料デモのご相談」なので、
+     目立たせすぎて本来のお申し込みを食わないよう、細い帯にしてある。
+     紹介料の率や金額は、ここにも代理店ページにも書かない。
+     お問い合わせのうえ、お打ち合わせの場でお伝えする（御社のご指示）。 */
+function secPartner() {
+  return `
+  <!-- ============ ご紹介いただける方へ ============ -->
+  <section class="sec sec--light" id="partner">
+    <div class="wrap">
+      <div class="pt-band">
+        <div class="pt-band-b">
+          <p class="eyebrow">For partners</p>
+          <h2 class="pt-band-h">このサービスを、<em>一緒に広めてくださる方</em>を募集しています。</h2>
+          <p class="pt-band-p">
+            お客様を引き合わせていただくだけの<b>紹介代理店</b>です。商談も、デモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。
+            初期費用はかからず、ノルマもありません。紹介料は、ご契約が続く間ずっと毎月お支払いします。
+          </p>
+          <ul class="pt-band-ul">
+            <li>士業・保険・広告・ITベンダー・コンサルタントの方に多くご相談いただいています</li>
+            <li>契約前に紹介先専用の無料デモをお見せするので、ご紹介いただきやすい形です</li>
+          </ul>
+        </div>
+        <div class="pt-band-cta">
+          <a class="btn btn--navy" href="/fde-partner-lp.html">紹介代理店のご案内を見る<span class="ar">→</span></a>
+          <p class="pt-band-note">条件のご説明は30分・オンライン。費用はかかりません。</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function secFaq() {
   return `
   <!-- ============ 9. よくある質問 ============ -->
@@ -1040,6 +1073,28 @@ const css = `
     .doc-sub:hover{color:var(--navy-deep)}
     .doc-shot{margin:0}
 
+    /* ご紹介いただける方への帯（細く、本来のお申し込みを食わないように） */
+    .pt-band{
+      display:grid;grid-template-columns:1fr 300px;gap:30px 40px;align-items:center;
+      background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold-ink);
+      border-radius:18px;padding:34px 36px;
+    }
+    .pt-band-h{font-size:26px;line-height:1.5;margin:6px 0 14px}
+    .pt-band-h em{font-style:normal;color:var(--gold-ink)}
+    .pt-band-p{font-size:14.5px;line-height:1.95;color:var(--ink);margin:0 0 14px}
+    .pt-band-ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .pt-band-ul li{
+      font-size:13.5px;line-height:1.8;color:var(--muted);padding-left:22px;position:relative;
+    }
+    .pt-band-ul li::before{content:'✓';position:absolute;left:0;color:var(--gold-ink);font-weight:900}
+    .pt-band-cta{text-align:center}
+    .pt-band-cta .btn{width:100%}
+    .pt-band-note{font-size:12px;line-height:1.75;color:var(--muted);margin:12px 0 0}
+    @media (max-width:860px){
+      .pt-band{grid-template-columns:1fr;padding:26px 22px;gap:22px}
+      .pt-band-h{font-size:21px}
+    }
+
     /* ================================================================
        きらめき
        ★使うのは「光」だけで、位置や大きさは変えない。
@@ -1300,6 +1355,7 @@ ${secQuiz()}
 ${secFlow()}
 ${secDoc()}
 ${secCompany()}
+${secPartner()}
 ${secFaq()}
 ${secForm()}
 
@@ -1314,6 +1370,7 @@ ${secForm()}
         <a href="/industries/index.html">業種から探す</a>
         <a href="/case-studies.html">導入事例</a>
         <a href="/claude-training-lp.html">Claude研修プログラム</a>
+        <a href="/fde-partner-lp.html">紹介代理店の募集</a>
         <a href="/about.html">会社概要</a>
         <a href="/contact.html">お問い合わせ</a>
         <a href="/privacy-policy.html">プライバシーポリシー</a>

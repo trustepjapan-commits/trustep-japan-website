@@ -162,7 +162,7 @@ for f in advisory-and-outside-director-consulting.html ai-talent-development-con
          early-management-improvement-lp.html early-management-improvement-contact.html \
          early-management-improvement-privacy.html mitasu-consul.html \
          top-seller-advance-lp.html top-seller-unlock-lp.html trust-forge-lp.html service-subsidy-support-consulting.html \
-         fde-lp.html fde-chat.php \
+         fde-lp.html fde-chat.php fde-partner-lp.html \
          fde-academy-lp.html fde-academy-chat.php; do
     vput "$f" || FAILED=$((FAILED+1))
 done

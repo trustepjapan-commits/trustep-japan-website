@@ -206,6 +206,8 @@ $topics = [
     'fde'              => '次世代型FDE（常駐型エンジニアチーム）',
     'fde-academy'      => '次世代型FDE養成講座（受講・無料説明会のお申し込み）',
     'training-construction' => '建設業（電気工事業）向け 生成AI研修（受講のお申し込み・ご相談）',
+    // 紹介代理店の募集ページ（fde-partner-lp.html）からのお申し込み。2026-11-07 追加
+    'partner'          => '紹介代理店のお申し込み・お問い合わせ',
     'training'         => '建設業向け 生成AI活用研修（受講のお申し込み・ご相談）',
     'training-real-estate' => '不動産仲介業向け Claude Code研修（受講のお申し込み・ご相談）',
     'system-dev'       => '業務システム開発のご相談',
