@@ -1,84 +1,21 @@
     <item>
-      <title>原価率と人件費率は、月末まで待たなくていい</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</guid>
-      <description>飲食店・宿泊施設の原価率と人件費率が月末の締めまで分からないのはなぜか。原価率の計算式と在庫の数え方から原因をほどき、主要食材だけの週次棚卸や勤怠の日次確定など、今のやり方のままで週単位に切り替える手順を解説します。限界が来る場面と、仕組みにするときの順番もまとめました。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+      <title>ITの知識がなくても、システム開発は紹介できる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-07-it-shirankute-mo-shokai-dekiru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-07-it-shirankute-mo-shokai-dekiru.html</guid>
+      <description>システム開発の代理店は技術の知識が要る、と思われがちです。実際に必要なのは、相手の業務の困りごとを聞ける力のほうです。紹介に必要な3つのことと、要らない知識、商談で聞かれて困る質問への備え方を、未経験の方向けに整理しました。</description>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>配車がホワイトボードと記憶で回っている</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</guid>
-      <description>配車をホワイトボードと担当者の記憶で回している運送会社に向けて、属人化が起きる原因と、今のやり方のままで今日からできる整理を解説します。拘束時間が月末までわからない状態を当日に変える手順、改善基準告示の拘束時間と休息期間の考え方、システム化の着手順までを実務目線でまとめました。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+      <title>顧問先を紹介して、継続収入をつくる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-07-shigyo-shokai-keizoku-shunyu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-07-shigyo-shokai-keizoku-shunyu.html</guid>
+      <description>税理士・社労士・行政書士が、顧問先の困りごとを他社へ紹介して収入にする方法を整理しました。一時金と継続型の違い、本業と競合しない線引き、紹介して信用を損なわないための確かめ方、紹介前に顧問先へ伝えておくべきことまで、実務の順番で解説します。</description>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>派遣の抵触日と稼働を、ひとつの画面に集める</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</guid>
-      <description>事業所単位と個人単位の抵触日、派遣元・派遣先管理台帳の記載事項を一つの画面に集める進め方をまとめました。記載漏れが起きる構造、契約前のチェック、意見聴取の逆算、勤怠から請求までのつなぎ方まで、派遣元の実務に沿って解説します。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>受発注のミスと在庫のズレをなくす進め方</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-juhatchu-miss-nakusu.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-juhatchu-miss-nakusu.html</guid>
-      <description>FAX・電話・メールが混在する受注は、受発注のミスと在庫のズレを生みやすい。原因は人の注意力ではなく、注文の入口が分かれ、在庫の数が台帳に戻らない業務の形にある。卸売・商社の現場で今日から使える受注の一本化手順と、在庫管理システムを入れる前に決めておくべき項目を順に整理する。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>手書きの介護記録を打ち直さない</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html</guid>
-      <description>手書きの介護記録を事務所でパソコンに打ち直す二重入力は、記録の形がそろっていないことから起きます。様式の統一、書く場所の一本化、加算の要件に対応した記録項目の整理という順番で、今の紙とExcelのままでも始められる進め方と、システム化する場合の最初の一歩を、施設長・管理者向けに整理しました。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>工事台帳がExcelのままだと</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</guid>
-      <description>建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>紙の問診票と電話予約を見直す</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</guid>
-      <description>紙の問診票と電話予約を見直し、受付の待ち時間と転記の手間を減らす手順を整理しました。項目の棚卸しなど紙のままできる改善、要配慮個人情報としての扱い、医療情報システムの安全管理に関するガイドラインを踏まえたWeb化の順番まで。院長と事務長が読む実務記事です。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>生産管理をExcelとホワイトボードから卒業する</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html</guid>
-      <description>生産管理をExcelとホワイトボードで回している製造業向けに、限界が来る場面と、今日からできる改善、システム化の順番を実務目線で整理しました。製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方をまとめています。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>士業の期限管理を、記憶と手帳から事務所の仕組みへ</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html</guid>
-      <description>申告・登記・申請の期限を担当者の記憶と手帳から事務所の仕組みへ移す手順を、士業・会計事務所の実務に沿ってまとめました。期限が抜ける原因の構造、今のやり方のままできる手当て、業務処理簿やインボイス、電子帳簿保存法との付き合い方、システムに移す順番まで解説します。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>点検報告書を、現場を出る前に終わらせる</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</guid>
-      <description>点検報告書の作成と法定点検の記録を、事務所に戻らず現場で終わらせる進め方をまとめました。消防法の点検と報告、建築基準法第12条の報告、フロン排出抑制法の記録簿、特定自主検査の記録を、点検表と同じ流れで残す考え方と、システム化する順番を整理しています。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>通帳とExcelの突き合わせで終わる家賃管理を</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html</guid>
-      <description>通帳とExcelの突き合わせで終わっていた家賃の入金消込と滞納督促を、仕組みに変える手順をまとめました。振込名義のゆらぎを吸収する照合の考え方、消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで、今日から手を付けられる形で整理します。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>在庫数がシステムと合わなくなる原因</title>
-      <link>https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html</guid>
-      <description>在庫数がシステムと現物で合わなくなるのには決まった原因がある。数え間違いや盗難だけではなく、記録されない物の動きと、実店舗とネット販売で在庫を別々に持つ構造が効いている。小売・ECの現場で原因を切り分ける手順と、在庫管理システムで店舗とネットの在庫を揃える順序を整理する。</description>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0900</pubDate>
+      <title>紹介料は、一時金と継続のどちらが得か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-07-shokaryo-ichijikin-keizoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-07-shokaryo-ichijikin-keizoku.html</guid>
+      <description>代理店の紹介料には一時金型と継続型があります。どちらが得かは、紹介する商材が売り切りか月額かで決まります。両者の違い、継続型で確かめるべき5つの条件、率だけで比べると見誤る理由を、紹介する側の立場から整理しました。</description>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 +0900</pubDate>
     </item>

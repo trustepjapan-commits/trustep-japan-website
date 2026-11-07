@@ -33,10 +33,23 @@ const OUT_DIR = join(ROOT, 'blog');
 const SNIP_DIR = join(__dirname, 'articles-snippets');
 const SITE = 'https://trustep-japan.co.jp';
 
-/** 公開日。全記事で同じ日付を使う（実際に公開する日を入れる） */
-const PUB_DATE = '2026-10-27';
+/** 公開日。全記事で同じ日付を使う（実際に公開する日を入れる）
+ *  ★2026-11-07 追加：実行するときに指定できるようにした。
+ *     node tools/build-articles.mjs --date 2026-11-07 --only slug1,slug2
+ *     日付を指定しないとこれまでどおり。--only を指定すると、
+ *     その記事だけを書き出す（ほかの記事に触れない）。
+ *     記事を足すたびに過去の12本まで書き直すと、
+ *     別の作業で直した内容を巻き戻してしまうため。 */
+const argOf = (name) => {
+  const i = process.argv.indexOf('--' + name);
+  return i >= 0 ? process.argv[i + 1] : null;
+};
+const PUB_DATE = argOf('date') || '2026-10-27';
 const PUB_DATE_DOT = PUB_DATE.replace(/-/g, '.');
-const PUB_RFC822 = 'Tue, 27 Oct 2026 09:00:00 +0900';
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(PUB_DATE + 'T09:00:00+09:00').getUTCDay()];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+PUB_DATE.slice(5, 7) - 1];
+const PUB_RFC822 = `${WEEKDAY}, ${PUB_DATE.slice(8)} ${MONTH} ${PUB_DATE.slice(0, 4)} 09:00:00 +0900`;
+const ONLY = (argOf('only') || '').split(',').map((x) => x.trim()).filter(Boolean);
 
 /** 業種ページの表示名（記事末尾の誘導に使う） */
 const INDUSTRY_LABEL = {
@@ -82,6 +95,14 @@ if (!files.length) {
   process.exit(1);
 }
 const all = files.map((f) => JSON.parse(readFileSync(join(DATA_DIR, f), 'utf8')));
+/* --only で指定されたものだけを書き出す。
+   関連記事の候補には全部を使うので、読み込み自体は全件行う。 */
+const targets = ONLY.length ? all.filter((d) => ONLY.includes(d.slug)) : all;
+if (ONLY.length && targets.length !== ONLY.length) {
+  console.error('  --only に指定した記事が見つかりません: ' +
+    ONLY.filter((x) => !all.some((d) => d.slug === x)).join(', '));
+  process.exit(1);
+}
 
 /* ------------------------------------------------------------------------- *
  *  記事1本のHTML
@@ -89,8 +110,13 @@ const all = files.map((f) => JSON.parse(readFileSync(join(DATA_DIR, f), 'utf8'))
 function buildArticle(d, others) {
   const fname = `${PUB_DATE}-${d.slug}.html`;
   const url = `${SITE}/blog/${fname}`;
-  const indLabel = INDUSTRY_LABEL[d.industry_slug] || d.industry_name;
-  const indUrl = `../industries/${d.industry_slug}.html`;
+  /* ★記事末尾の誘導先。
+     業種の記事は業種ページへ。それ以外（代理店の募集など）は
+     data の cta で行き先を指定する（2026-11-07 追加）。 */
+  const indLabel = d.cta ? d.cta.label : (INDUSTRY_LABEL[d.industry_slug] || d.industry_name);
+  const indUrl = d.cta ? d.cta.url : `../industries/${d.industry_slug}.html`;
+  const ctaTop = d.cta ? d.cta.top : null;
+  const ctaBottom = d.cta ? d.cta.bottom : null;
 
   /* 同じ業種以外から3本を関連記事にする（無ければ先頭から埋める） */
   const rel = [
@@ -153,10 +179,10 @@ function buildArticle(d, others) {
     const midCta = (i === midAt) ? `
 
 <div class="cta-card">
-  <div class="cta-card-kicker">${esc(indLabel)}の業務システム</div>
-  <div class="cta-card-title">${esc(indLabel)}向けに、<br>どんなものを作っているかをまとめました。</div>
+  <div class="cta-card-kicker">${esc(ctaTop ? ctaTop.kicker : indLabel + 'の業務システム')}</div>
+  <div class="cta-card-title">${ctaTop ? esc(ctaTop.title) : esc(indLabel) + '向けに、<br>どんなものを作っているかをまとめました。'}</div>
   <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
-  <a href="${indUrl}" class="cta-card-btn">${esc(indLabel)}の業務システム開発を見る <span>&rarr;</span></a>
+  <a href="${indUrl}" class="cta-card-btn">${esc(ctaTop ? ctaTop.btn : indLabel + 'の業務システム開発を見る')} <span>&rarr;</span></a>
 </div>` : '';
 
     return body + midCta;
@@ -281,9 +307,9 @@ ${faqHtml}
 
 <div class="cta-card">
   <div class="cta-card-kicker">30分の無料相談 受付中</div>
-  <div class="cta-card-title">${esc(indLabel)}の業務について、<br>まずは30分お話を伺います。</div>
+  <div class="cta-card-title">${ctaBottom ? esc(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは30分お話を伺います。'}</div>
   <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
-  <a href="${indUrl}#contact" class="cta-card-btn">${esc(indLabel)}の無料相談を申し込む <span>&rarr;</span></a>
+  <a href="${ctaBottom ? ctaBottom.url : indUrl + '#contact'}" class="cta-card-btn">${esc(ctaBottom ? ctaBottom.btn : indLabel + 'の無料相談を申し込む')} <span>&rarr;</span></a>
 </div>
 
 <div class="share-bar">
@@ -339,7 +365,7 @@ const cards = [];
 const items = [];
 const smLines = [];
 
-for (const d of all) {
+for (const d of targets) {
   const others = all.filter((o) => o.slug !== d.slug);
   const fname = `${PUB_DATE}-${d.slug}.html`;
   writeFileSync(join(OUT_DIR, fname), buildArticle(d, others), 'utf8');
@@ -374,7 +400,7 @@ writeFileSync(join(SNIP_DIR, 'blog-cards.html'), cards.join('\n') + '\n', 'utf8'
 writeFileSync(join(SNIP_DIR, 'feed-items.xml'), items.join('\n') + '\n', 'utf8');
 writeFileSync(join(SNIP_DIR, 'sitemap-lines.txt'), smLines.join('\n') + '\n', 'utf8');
 
-console.log(`\n  完了: 記事 ${all.length} 本`);
+console.log(`\n  完了: 記事 ${targets.length} 本を書き出しました（データは全${all.length}本）`);
 console.log(`  一覧用カード : tools/articles-snippets/blog-cards.html`);
 console.log(`  RSS用の項目  : tools/articles-snippets/feed-items.xml`);
 console.log(`  サイトマップ : tools/articles-snippets/sitemap-lines.txt`);
