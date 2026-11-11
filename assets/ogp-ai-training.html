@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- 法人向け生成AI研修LP の OGP 画像のもと。
+     assets/og-image.html と同じ意匠で、研修ページ用に文言と帯を差し替えたもの。
+     画像の作り直しは次の1行で行う（出力先は assets/images/ogp-ai-training.png）:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+       --screenshot=assets/images/ogp-ai-training.png --window-size=1200,630 --hide-scrollbars \
+       --virtual-time-budget=8000 file://$PWD/assets/ogp-ai-training.html -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1200px; height: 630px;
+  background: linear-gradient(135deg, #080e1c 0%, #0d1a35 30%, #142952 60%, #0a1428 100%);
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  position: relative; overflow: hidden;
+}
+/* Grid pattern */
+body::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+/* Gold accent line top */
+body::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #b8963e, #e8c76a, #d4a843, #b8963e);
+}
+.content { position: relative; z-index: 2; text-align: center; padding: 0 70px; }
+.logo-text {
+  font-size: 26px; font-weight: 700; letter-spacing: .2em;
+  color: #fff; margin-bottom: 26px;
+}
+.logo-text span { color: #e8c76a; }
+.eyebrow {
+  font-size: 15px; letter-spacing: .22em; color: rgba(232,199,106,.85);
+  font-weight: 500; margin-bottom: 18px;
+}
+.tagline {
+  font-size: 56px; font-weight: 900; color: #fff;
+  line-height: 1.34; margin-bottom: 22px;
+}
+.tagline em {
+  font-style: normal;
+  background: linear-gradient(135deg, #e8c76a, #b8963e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sub {
+  font-size: 19px; color: rgba(255,255,255,.62);
+  letter-spacing: .06em; line-height: 1.85;
+}
+.badges { display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+.badge {
+  padding: 9px 22px; border-radius: 50px;
+  background: rgba(232,199,106,.1); border: 1px solid rgba(232,199,106,.32);
+  color: #e8c76a; font-size: 14px; font-weight: 500; letter-spacing: .06em;
+}
+.url {
+  position: absolute; bottom: 30px; right: 40px;
+  font-size: 14px; color: rgba(255,255,255,.35); letter-spacing: .1em;
+}
+/* Decorative circles */
+.circle1 {
+  position: absolute; top: -60px; right: -60px;
+  width: 300px; height: 300px; border-radius: 50%;
+  border: 1px solid rgba(232,199,106,.12);
+}
+.circle2 {
+  position: absolute; bottom: -80px; left: -80px;
+  width: 400px; height: 400px; border-radius: 50%;
+  border: 1px solid rgba(75,156,251,.08);
+}
+</style>
+</head>
+<body>
+  <div class="circle1"></div>
+  <div class="circle2"></div>
+  <div class="content">
+    <div class="logo-text"><span>T</span>RUSTEP JAPAN</div>
+    <div class="eyebrow">法人向け 生成AI研修</div>
+    <div class="tagline">生成AIを<em>&ldquo;使える&rdquo;組織へ</em></div>
+    <div class="sub">基礎・実践・応用の全3回・各2日間<br>ご利用中のツールに合わせてカリキュラムを組みます</div>
+    <div class="badges">
+      <span class="badge">ChatGPT</span>
+      <span class="badge">Gemini</span>
+      <span class="badge">Claude / Claude Code</span>
+    </div>
+  </div>
+  <div class="url">trustep-japan.co.jp</div>
+</body>
+</html>
