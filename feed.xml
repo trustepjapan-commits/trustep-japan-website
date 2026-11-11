@@ -6,41 +6,41 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 27 Oct 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 11 Nov 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
     <item>
-      <title>AEOとは、答えに選ばれるための準備</title>
-      <link>https://trustep-japan.co.jp/blog/2026-11-11-aeo-answer-engine-toha.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-aeo-answer-engine-toha.html</guid>
-      <description>検索結果に直接「答え」が出るようになり、クリックされないまま終わる検索が増えています。AEO（アンサーエンジン最適化）とは何か、従来のSEOと何が違うのか、引用される側に回るために中小企業が実際にできることを、自社サイトでの実施例をもとに整理しました。</description>
+      <title>FDEの費用と期間を、実績の数字で</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-11-fde-hiyou-to-kikan.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-fde-hiyou-to-kikan.html</guid>
+      <description>FDE（常駐型の業務システム開発）にいくらかかり、どのくらいで使えるようになるのかを、実際に納めたものの画面数と期間で示しました。月額30万円・初期費用0円・最低契約期間1ヶ月という形の中身、総額ではなく月額で区切る理由、保守の費用、そして引き受けていない領域まで整理しています。</description>
       <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>AIによる概要に、どうすれば出るのか</title>
-      <link>https://trustep-japan.co.jp/blog/2026-11-11-aio-ai-gaiyou-taisaku.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-aio-ai-gaiyou-taisaku.html</guid>
-      <description>検索結果の一番上に出る「AIによる概要」。ここに引用されると社名が目に入り、出なければ埋もれます。AIO（AI最適化）とは何か、どんなページが引用されやすいのか、中小企業がページ側でできることを、自社サイトでの実施例をもとに整理しました。</description>
+      <title>いまの商材に、AI導入支援を一つ足す</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html</guid>
+      <description>保険代理店・広告代理店・OA機器販売・コンサルタント・士業が、既存のお客様にAI導入支援を足すときの考え方を整理しました。なぜいま商材として成立するのか、どのお客様から話すべきか、本業と競合しない線引き、そして始めるのに要らないものを、実務の順番で説明します。</description>
       <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>ChatGPTは、御社をどう説明しているか</title>
-      <link>https://trustep-japan.co.jp/blog/2026-11-11-llmo-chatgpt-ni-shoukai-saseru.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-llmo-chatgpt-ni-shoukai-saseru.html</guid>
-      <description>生成AIに社名を聞くと、古い情報や誤った説明が返ってくることがあります。LLMO（大規模言語モデル最適化）とは何か、llms.txtとは何を書くファイルなのか、中小企業が自社の情報をAIに正しく伝えるために何を置けばよいかを、自社サイトでの実施例をもとに説明します。</description>
+      <title>地域でAI導入支援の窓口になる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html</guid>
+      <description>地元の中小企業は、まず地元に相談します。「地域名＋AI導入」「地域名＋システム開発」で探されたときに出てくる側に回るための整え方、Googleビジネスプロフィールに何を書くか、開発を全国対応の会社に任せて窓口だけを担う形の成り立ちを、MEOの実務とあわせて整理しました。</description>
       <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>地図の3件に入るかどうか</title>
-      <link>https://trustep-japan.co.jp/blog/2026-11-11-meo-google-map-chusho.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-meo-google-map-chusho.html</guid>
-      <description>「地域名＋業種」で検索したとき、地図と3件の候補が先に出ます。MEO（マップ検索の対策）とは何か、Googleビジネスプロフィールで何を埋め、何を続ければよいのか。来店型でない会社にも効く理由と、口コミへの向き合い方を整理しました。</description>
+      <title>FDE代理店が、実際にやること</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-11-fde-dairiten-nani-wo-suru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-fde-dairiten-nani-wo-suru.html</guid>
+      <description>FDE代理店が実際にやることと、やらなくてよいことを分けて整理しました。お願いするのは引き合わせまで。商談・デモの作成・契約・開発・納品後の保守は当社が行います。技術の知識も在庫も事務所も要らず、加盟金もノルマもない理由と、紹介の流れを順番に説明します。</description>
       <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>似た言葉が増えたが、やることは重なる</title>
-      <link>https://trustep-japan.co.jp/blog/2026-11-11-seo-aeo-aio-llmo-meo-chigai.html</link>
-      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-seo-aeo-aio-llmo-meo-chigai.html</guid>
-      <description>AEO・AIO・LLMO・MEO。似た言葉が増えましたが、やることは重なっています。それぞれが何を指すのか、何が同じで何が違うのか、限られた時間と予算で中小企業がどの順番で手をつければよいのかを、優先順位をつけて整理しました。</description>
+      <title>FDEのフランチャイズを探している方へ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html</guid>
+      <description>「FDE フランチャイズ」で探している方へ。当社には、加盟して自分の事業として行うFDE支援フランチャイズ「TRUSTEP GROW」と、引き合わせだけをお願いするFDE代理店の2つがあります。加盟金・ロイヤリティ・顧客との契約を誰が結ぶかで何が変わるのか、どちらが自分に向くのかを整理しました。</description>
       <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>

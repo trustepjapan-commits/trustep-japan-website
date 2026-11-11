@@ -1,5 +1,1 @@
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-aeo-answer-engine-toha.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-aio-ai-gaiyou-taisaku.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-llmo-chatgpt-ni-shoukai-saseru.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-meo-google-map-chusho.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-seo-aeo-aio-llmo-meo-chigai.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

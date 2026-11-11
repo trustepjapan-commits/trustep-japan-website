@@ -98,6 +98,22 @@ const all = files.map((f) => JSON.parse(readFileSync(join(DATA_DIR, f), 'utf8'))
 /* --only で指定されたものだけを書き出す。
    関連記事の候補には全部を使うので、読み込み自体は全件行う。 */
 const targets = ONLY.length ? all.filter((d) => ONLY.includes(d.slug)) : all;
+
+/* ★2026-11-11 修正：関連記事のリンクを、実在するファイルに向ける。
+   以前は「今回の公開日 + slug」で決め打ちしていたため、
+   --only で一部だけ書き出すと、別の日に出した記事へのリンクが
+   すべて存在しないファイルを指していた（11/11 の5本で15本分が空振りしていた）。
+   いま blog/ に置いてある記事の日付を拾って、そちらへ向ける。 */
+const BUILT = existsSync(OUT_DIR)
+  ? readdirSync(OUT_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.html$/.test(f)).sort()
+  : [];
+const relFile = (slug) => {
+  /* 今回いっしょに書き出すものは、今回の公開日で出る */
+  if (targets.some((t) => t.slug === slug)) return `${PUB_DATE}-${slug}.html`;
+  const hit = BUILT.filter((f) => f.slice(11) === slug + '.html');
+  return hit.length ? hit[hit.length - 1] : null;
+};
+
 if (ONLY.length && targets.length !== ONLY.length) {
   console.error('  --only に指定した記事が見つかりません: ' +
     ONLY.filter((x) => !all.some((d) => d.slug === x)).join(', '));
@@ -122,7 +138,9 @@ function buildArticle(d, others) {
   const rel = [
     ...others.filter((o) => o.industry_slug !== d.industry_slug),
     ...others
-  ].filter((o, i, a) => a.findIndex((x) => x.slug === o.slug) === i).slice(0, 3);
+  ].filter((o, i, a) => a.findIndex((x) => x.slug === o.slug) === i)
+    .filter((o) => relFile(o.slug))  /* まだ出していない記事は関連に載せない */
+    .slice(0, 3);
 
   const ld = [
     {
@@ -135,7 +153,9 @@ function buildArticle(d, others) {
       dateModified: PUB_DATE,
       inLanguage: 'ja',
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      author: { '@type': 'Person', name: '飛田 昌邦' },
+      /* ★著者は個人ではなく会社にする（2026-11-11 御社のご指示）。
+         個人名が前に出ると、一人の会社だと受け取られるため。 */
+      author: { '@type': 'Organization', name: 'TRUSTEP JAPAN株式会社', url: SITE },
       publisher: {
         '@type': 'Organization',
         name: 'TRUSTEP JAPAN株式会社',
@@ -193,7 +213,7 @@ function buildArticle(d, others) {
   ).join('\n');
 
   const relHtml = rel.map((o) =>
-    `    <a href="${PUB_DATE}-${esc(o.slug)}.html" class="related-card">
+    `    <a href="${esc(relFile(o.slug))}" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
       <div class="related-title">${esc(o.title)}${o.title_sub ? '｜' + esc(o.title_sub) : ''}</div>
     </a>`
@@ -283,7 +303,7 @@ function buildArticle(d, others) {
     <span><span class="dot">●</span> ${PUB_DATE_DOT}</span>
     <span>カテゴリ：AI・DX</span>
     <span>読了目安：約${esc(d.read_min || 8)}分</span>
-    <span>筆者：飛田 昌邦</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
   </div>
 </section>
 
@@ -320,13 +340,6 @@ ${faqHtml}
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
-<div class="author-card">
-  <div class="author-avatar">飛</div>
-  <div>
-    <div class="author-name">飛田 昌邦（TRUSTEP JAPAN株式会社 代表取締役）</div>
-    <div class="author-bio">大手総合商社で12年間営業に従事し、年間優秀社員賞を7回受賞。2020年に創業し、経営・営業・人材育成の支援実績は400社以上。現在は経営・営業・人材育成のプロと社内のエンジニアによるチームで、中小企業の業務システムを一緒につくり、使いこなせるまで伴走している。認定経営革新等支援機関。</div>
-  </div>
-</div>
 
 </article>
 

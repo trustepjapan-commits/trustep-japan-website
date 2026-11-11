@@ -938,7 +938,9 @@
 
   /* Founder mini card — message section enhancement */
   .founder-card{
-    display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;
+    /* ★2026-11-11：代表の写真を外したため、1列にする。
+       96px 1fr のままだと、文字が写真用の96pxに押し込まれて縦に潰れる。 */
+    display:grid;grid-template-columns:1fr;gap:20px;align-items:center;
     padding:22px;margin-top:28px;border-radius:16px;
     background:linear-gradient(180deg,rgba(18,46,92,.4),rgba(12,26,50,.6));
     border:1px solid rgba(232,199,106,.18);
@@ -2516,7 +2518,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=20261107">
+<link rel="stylesheet" href="/assets/css/industry.css?v=20261111">
 </head>
 
 <body class="noise">
@@ -2823,12 +2825,9 @@
         「目標は達成して当然。夢は叶えるもの。」——その想いで、経営者の皆様の“右腕”として、戦略設計から現場の実行、定着までを本気で伴走します。会議体の整備、数値管理、営業改革、人材育成、そしてAIの現場実装まで。一時的なアドバイスではなく、"再現性のある経営" を、ご一緒に築いてまいります。
       </p>
       <div class="founder-card">
-        <div class="founder-photo">
-          <img src="assets/images/representative.webp" alt="飛田 昌邦" width="800" height="688" loading="lazy" decoding="async">
-        </div>
         <div class="founder-info">
-          <p class="role">TRUSTEP JAPAN株式会社 代表取締役</p>
-          <p class="name">飛田 昌邦 <span style="font-size:13px;color:var(--muted);font-weight:400;font-style:italic;margin-left:8px;">Masakuni Tobita</span></p>
+          <p class="role">TRUSTEP JAPAN株式会社</p>
+          <p class="name">経営・営業・人材育成のプロと、社内エンジニアのチーム</p>
           <div class="creds">
             <span>支援企業 400 社超</span>
             <span>補助金 1,000 社超</span>
@@ -3140,7 +3139,7 @@
       <!-- Row 1 -->
       <div class="voices-track row1">
         <div class="v-card">
-          <p class="v-quote">「正直、月 30 万円の顧問料は高いと思っていました。でも 半年で <em>営業会議のスピードが 3 倍</em>、<em>受注額が月 +400 万円</em>。投資対効果でいえば 完全に黒字。<em>飛田さんの "数字を読める右腕"</em> という存在は、もう手放せません。」</p>
+          <p class="v-quote">「正直、月 30 万円の顧問料は高いと思っていました。でも 半年で <em>営業会議のスピードが 3 倍</em>、<em>受注額が月 +400 万円</em>。投資対効果でいえば 完全に黒字。<em>"数字を読める右腕"</em> がいる心強さは、もう手放せません。」</p>
           <div class="v-meta"><div class="v-avatar">M</div><div><div class="v-name">製造業 / 代表取締役 (50代)</div><div class="v-role">従業員 50 名 ／ 顧問 + AI画像検査</div></div></div>
         </div>
         <div class="v-card">
@@ -3153,7 +3152,7 @@
         </div>
         <!-- duplicate for seamless loop -->
         <div class="v-card" aria-hidden="true">
-          <p class="v-quote">「正直、月 30 万円の顧問料は高いと思っていました。でも 半年で <em>営業会議のスピードが 3 倍</em>、<em>受注額が月 +400 万円</em>。投資対効果でいえば 完全に黒字。<em>飛田さんの "数字を読める右腕"</em> という存在は、もう手放せません。」</p>
+          <p class="v-quote">「正直、月 30 万円の顧問料は高いと思っていました。でも 半年で <em>営業会議のスピードが 3 倍</em>、<em>受注額が月 +400 万円</em>。投資対効果でいえば 完全に黒字。<em>"数字を読める右腕"</em> がいる心強さは、もう手放せません。」</p>
           <div class="v-meta"><div class="v-avatar">M</div><div><div class="v-name">製造業 / 代表取締役 (50代)</div><div class="v-role">従業員 50 名 ／ 顧問 + AI画像検査</div></div></div>
         </div>
         <div class="v-card" aria-hidden="true">
@@ -3793,12 +3792,7 @@
       <p class="section-kicker mt-4">会社概要</p>
       <h2 class="section-title mt-4">TRUSTEP JAPAN<br>株式会社。</h2>
       <p class="mt-6 text-muted leading-[1.9]">中小企業の "一歩先" を信じ、伴走する。</p>
-      <div class="mt-10 rep-photo-wrap">
-        <img src="assets/images/representative.webp" alt="TRUSTEP JAPAN株式会社 代表取締役 飛田 昌邦" class="rep-photo" width="800" height="688" loading="lazy" decoding="async">
-      </div>
-      <p class="mt-4 text-xs tracking-[.2em] uppercase text-muted">Representative</p>
-      <p class="font-serif text-lg mt-1">飛田 昌邦 <span class="text-sm text-muted ml-2">／ 代表取締役</span></p>
-    </div>
+          </div>
 
     <div class="md:col-span-8 reveal reveal-delay-1">
       <dl class="divide-y divide-white/10">
@@ -5412,6 +5406,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=20261107b" defer></script>
+<script src="/assets/js/lead-form.js?v=20261111b" defer></script>
 </body>
 </html>
