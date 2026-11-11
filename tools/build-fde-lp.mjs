@@ -40,8 +40,7 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
-  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie
-} from './fde-lp-data.mjs';
+  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde} from './fde-lp-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -273,6 +272,33 @@ function secMovie() {
       </div>
       <p class="movie-note">${esc(movie.note)}</p>
       <div class="sec-cta">${btn('gold')}</div>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  FDE支援とは
+ *  ★2026-11-11 追加。題名・見出しに「FDE」が無く、
+ *    検索から「FDEのページ」に見えていなかったため。
+ *    訪問者にとっても、言葉の説明として要る。
+ * ------------------------------------------------------------------ */
+function secWhatFde() {
+  return `
+  <!-- ============ 1.5 FDE支援とは ============ -->
+  <section class="sec sec--light" id="what-fde">
+    <div class="wrap">
+      <p class="eyebrow">${esc(whatfde.eyebrow)}</p>
+      <h2>${esc(whatfde.h2)}</h2>
+      <p class="lead">${esc(whatfde.lead)}</p>
+      <div class="grid grid-2">
+${whatfde.rows.map((r) => `        <div class="card">
+          <h3>${esc(r.t)}</h3>
+          <p>${esc(r.b)}</p>
+        </div>`).join('\n')}
+      </div>
+      <p class="lead" style="margin-top:26px;text-align:center;font-size:.95rem">${esc(whatfde.note)}<br>
+        <a href="${esc(whatfde.linkHref)}" style="color:var(--gold-a);text-decoration:underline;text-underline-offset:3px">${esc(whatfde.linkText)}</a>
+      </p>
     </div>
   </section>`;
 }
@@ -1437,6 +1463,7 @@ ${jsonLd()}
   </nav>
 ${secHero()}
 ${secMovie()}
+${secWhatFde()}
 ${secProblems()}
 ${secDemo()}
 ${secSystems()}
