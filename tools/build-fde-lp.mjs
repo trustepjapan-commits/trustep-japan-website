@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
-  pricing, flow, company, faq, form, industries, keywords, quiz, doc
+  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie
 } from './fde-lp-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -245,6 +245,34 @@ ${hero.badges.map((b) => `        <li><b>${esc(b.big)}</b><span>${esc(b.small)}<
     <div class="hero-shot">
       <p class="hero-shot-tag">契約前にお見せしている実際の画面</p>
       ${shot('demo-kensetsu-dashboard', { w: 1100, eager: true })}
+    </div>
+  </section>`;
+}
+
+/* ブランド動画（2026-11-11 追加）
+   ★自動で再生しない。音声が入っているため、勝手に鳴ると不快になる。
+   ★押されるまで1バイトも読み込まない。
+     src を最初から書かず、再生ボタンを押したときに入れている。
+     62秒で3.2MBあるので、見ない方に読ませると表示が重くなる。 */
+function secMovie() {
+  return `
+  <!-- ============ ブランド動画 ============ -->
+  <section class="sec sec--light" id="movie">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Movie</p>
+      <h2>${movie.h2}</h2>
+      <p class="lead">${esc(movie.lead)}</p>
+      <div class="movie tj-rv" data-tj-movie>
+        <video data-tj-src="${movie.file}" poster="${movie.poster}"
+          width="1280" height="720" playsinline preload="none"
+          aria-label="${esc(movie.alt)}"></video>
+        <button type="button" class="movie-play" data-tj-movie-play aria-label="動画を再生する（約${movie.sec}秒・音が出ます）">
+          <span class="tri" aria-hidden="true"></span>
+          <span class="txt">再生する<small>約${movie.sec}秒・音が出ます</small></span>
+        </button>
+      </div>
+      <p class="movie-note">${esc(movie.note)}</p>
+      <div class="sec-cta">${btn('gold')}</div>
     </div>
   </section>`;
 }
@@ -1073,6 +1101,39 @@ const css = `
     .doc-sub:hover{color:var(--navy-deep)}
     .doc-shot{margin:0}
 
+    /* ブランド動画（2026-11-11 追加） */
+    .movie{
+      position:relative;border-radius:18px;overflow:hidden;
+      box-shadow:0 26px 60px rgba(13,31,60,.18), 0 0 0 1px rgba(184,150,62,.3);
+      background:#0d1f3c;aspect-ratio:16/9;
+    }
+    .movie video{display:block;width:100%;height:100%;object-fit:cover}
+    /* 再生ボタン。押されるまで動画は読み込まない */
+    .movie-play{
+      position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      background:linear-gradient(180deg, rgba(13,31,60,.1), rgba(13,31,60,.55));
+      font:inherit;color:#fff;
+    }
+    .movie-play .tri{
+      width:84px;height:84px;border-radius:50%;
+      background:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);
+      display:grid;place-items:center;transition:transform .22s cubic-bezier(.22,1,.36,1);
+    }
+    .movie-play .tri::after{
+      content:'';border-style:solid;border-width:15px 0 15px 25px;
+      border-color:transparent transparent transparent #20170a;margin-left:6px;
+    }
+    .movie-play:hover .tri{transform:scale(1.07)}
+    .movie-play .txt{font-size:15px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.6);line-height:1.6}
+    .movie-play .txt small{display:block;font-size:12px;font-weight:700;opacity:.86;margin-top:2px}
+    .movie-play.is-gone{display:none}
+    .movie-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.8}
+    @media (max-width:860px){
+      .movie-play .tri{width:64px;height:64px}
+      .movie-play .tri::after{border-width:12px 0 12px 20px}
+    }
+
     /* ご紹介いただける方への帯（細く、本来のお申し込みを食わないように） */
     .pt-band{
       display:grid;grid-template-columns:1fr 300px;gap:30px 40px;align-items:center;
@@ -1368,6 +1429,7 @@ ${jsonLd()}
     </div>
   </nav>
 ${secHero()}
+${secMovie()}
 ${secProblems()}
 ${secDemo()}
 ${secSystems()}
@@ -1414,6 +1476,29 @@ ${secForm()}
     </div>
   </div>
 </div>
+<script>
+  /* ブランド動画
+     ★押されるまで読み込まない。62秒で3.2MBあるため、
+       見ない方にまで読ませると、ページの表示が重くなる。
+       src を最初から書かず、ここで初めて入れている。
+     ★自動では再生しない。音声が入っているので、勝手に鳴ると不快になる。 */
+  (function () {
+    var box = document.querySelector('[data-tj-movie]');
+    if (!box) return;
+    var v = box.querySelector('video');
+    var btn = box.querySelector('[data-tj-movie-play]');
+    if (!v || !btn) return;
+    btn.addEventListener('click', function () {
+      if (!v.src) v.src = v.getAttribute('data-tj-src');
+      /* 操作バーは、再生を始めてから出す。
+         最初から出すと、押しても何も起きないボタンが二重に並ぶ。 */
+      v.controls = true;
+      btn.classList.add('is-gone');
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* 再生できないときは操作ボタンを出したまま */ });
+    });
+  })();
+</script>
 <script src="/assets/js/lead-form.js" defer></script>
 <script>
   /* ==================================================================
