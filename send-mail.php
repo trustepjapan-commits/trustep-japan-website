@@ -126,7 +126,7 @@ if (in_array(mb_strtolower($company), $dummyNames, true)) {
 }
 
 // (7) 既知の迷惑IP
-$blockedIPs = ['80.94.95.202'];
+$blockedIPs = ['80.94.95.202', '45.77.177.141'];
 if (in_array($clientIP, $blockedIPs, true)) {
     $score += 4; $why[] = 'blocked-ip';
 }
@@ -157,7 +157,27 @@ if (file_exists($rlFile) && (time() - (int)@file_get_contents($rlFile)) < 10) {
 //   届いたつもりのまま連絡が来ない状態になる。
 //   そこで、明らかな機械送信（キリル文字等・URL大量・ダミー社名・既知の迷惑IP）
 //   以外は、区分を問わず捨てずに件名へ【要確認】を付けて必ず届ける。
-$strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip']);
+// (9) 日本語がどこにも無く、電話も日本の形式でない → 海外からの機械送信とみなす
+//     正規の受講希望者はローマ字名でも、電話は日本の形式(0始まり/+81)か空欄のことが多い。
+//     「日本語ゼロ」かつ「+1等の海外電話」は、ほぼ機械送信の英語スパム。
+if (in_array('no-japanese-anywhere', $why, true) && in_array('phone-not-jp', $why, true)) {
+    $why[] = 'foreign-contact';
+}
+
+// (10) 既知の迷惑メール定型文・宣伝ワードを含む → 捨てる
+$spamPhrases = [
+    'i saw one of these', 'i bought one', 'saw this', 'found this online',
+    'viagra', 'cialis', 'casino', 'bitcoin', 'crypto', 'forex',
+    'loan', 'seo service', 'seo services', 'backlink', 'rank your site', 'rank higher',
+    'make money', 'work from home', 'click here', 'congratulations you', 'you have won',
+    'telegram', 'whatsapp me', 'cheap price', 'best price', 'buy now',
+];
+$lowerAll = mb_strtolower($company . ' ' . $name . ' ' . $message);
+foreach ($spamPhrases as $p) {
+    if (strpos($lowerAll, $p) !== false) { $why[] = 'spam-phrase'; break; }
+}
+
+$strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip', 'foreign-contact', 'spam-phrase']);
 $flagForReview = false;
 
 if ($score >= 4) {
@@ -208,6 +228,8 @@ $topics = [
     'training-construction' => '建設業（電気工事業）向け 生成AI研修（受講のお申し込み・ご相談）',
     // 紹介代理店の募集ページ（fde-partner-lp.html）からのお申し込み。2026-11-07 追加
     'partner'          => '紹介代理店のお申し込み・お問い合わせ',
+    // AI顧問のご案内ページ（ai-komon.html）からのご相談。2026-11-11 追加
+    'ai-komon'         => 'AI顧問のご相談',
     'training'         => '建設業向け 生成AI活用研修（受講のお申し込み・ご相談）',
     'training-real-estate' => '不動産仲介業向け Claude Code研修（受講のお申し込み・ご相談）',
     'system-dev'       => '業務システム開発のご相談',

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--
+  ============================================================================
+   TRUSTEP JAPAN - AI顧問のご案内ページ
+   (ai-komon.html)
+  ----------------------------------------------------------------------------
+   ★このファイルは手で直さないこと。次の生成で消えます。
+     文章は tools/ai-komon-data.mjs を直し、
+     node tools/build-ai-komon.mjs を実行してください。
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   Generated with SoloptiLinkAI (c) SoloptiLink
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ============================================================================
+-->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI顧問｜相談だけで終わらず、実装までやるAI活用の伴走｜TRUSTEP JAPAN</title>
+<meta name="description" content="「AIを使えと言われるが、何から手をつけるか分からない」。そんな経営者のための顧問です。方針を決めて終わりではなく、実際に動く仕組みを作るところまで行います。全国オンライン対応。経営支援400社超・社内にシステム開発のエンジニアが在籍。" />
+<meta name="keywords" content="AI顧問,AI顧問 とは,AI顧問 中小企業,生成AI 顧問,AI活用 相談先,CAIO 代行,AIコンサル 顧問,AI 導入 伴走,経営顧問 AI,AI 実装まで,中小企業 AI 相談,AI 使い方 分からない" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://trustep-japan.co.jp/ai-komon.html" />
+<meta name="theme-color" content="#1a2f5e" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M20 14 L44 14 L44 22 L36 22 L36 50 L28 50 L28 22 L20 22 Z' fill='%23e8c76a'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
+<meta property="og:title" content="AI顧問｜相談だけで終わらず、実装までやるAI活用の伴走｜TRUSTEP JAPAN" />
+<meta property="og:description" content="「AIを使えと言われるが、何から手をつけるか分からない」。そんな経営者のための顧問です。方針を決めて終わりではなく、実際に動く仕組みを作るところまで行います。全国オンライン対応。経営支援400社超・社内にシステム開発のエンジニアが在籍。" />
+<meta property="og:url" content="https://trustep-japan.co.jp/ai-komon.html" />
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+<!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
+<link rel="stylesheet" href="/assets/css/industry.css" />
+<style>
+    /* 数字で見る条件（ファーストビューの右側） */
+    .pt-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .pt-fact{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;padding:18px 18px 16px;
+    }
+    .pt-fact .t{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#e8c76a}
+    .pt-fact b{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.3;margin:6px 0 7px}
+    .pt-fact .b{display:block;font-size:12.5px;line-height:1.75;color:rgba(234,240,248,.78)}
+
+    /* やること／当社がやること */
+    .pt-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+    .pt-mine,.pt-ours{border-radius:16px;padding:26px 26px 22px}
+    .pt-mine{background:#fff;border:2px solid var(--gold-ink,#8a6c14)}
+    .pt-ours{background:#f3f6fa;border:1px solid #dfe6ee}
+    .pt-mine h3,.pt-ours h3{font-size:17px;font-weight:900;margin:0 0 14px;color:#13233d}
+    .pt-mine ul,.pt-ours ul{list-style:none;margin:0;padding:0}
+    .pt-mine li,.pt-ours li{
+      font-size:14.5px;line-height:1.85;padding-left:26px;position:relative;margin-bottom:10px;color:#2c3a4d;
+    }
+    .pt-mine li::before{content:'✓';position:absolute;left:0;color:#8a6c14;font-weight:900}
+    .pt-ours li::before{content:'●';position:absolute;left:2px;top:-1px;font-size:10px;color:#9fb0c4}
+    .pt-note{margin-top:20px;font-size:13.5px;line-height:1.9;color:#5b6b7c}
+    .pt-link{margin-top:14px;font-size:14.5px;font-weight:700}
+    .pt-link a{color:#8a6c14;text-decoration:underline;text-underline-offset:4px}
+
+    /* 条件はお打ち合わせで、の箱 */
+    .pt-closed{
+      margin-top:28px;background:#13233d;color:#eaf0f8;border-radius:16px;
+      padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between;
+    }
+    .pt-closed p{margin:0;font-size:14.5px;line-height:1.9;max-width:640px}
+
+    /* 比べる表 */
+    .pt-tablewrap{overflow-x:auto;margin-top:24px}
+    .pt-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
+    .pt-table th,.pt-table td{
+      font-size:14px;line-height:1.75;text-align:left;padding:14px 16px;border-bottom:1px solid #e3e9f0;vertical-align:top;
+    }
+    .pt-table thead th{background:#f3f6fa;font-weight:900;color:#13233d;font-size:13.5px}
+    .pt-table thead th.us{background:#13233d;color:#fff}
+    .pt-table tbody th{width:22%;font-weight:700;color:#13233d;background:#f8fafc}
+    .pt-table td.us{background:#fdf9ee;font-weight:700;color:#13233d}
+
+    /* 流れの「いつ」 */
+    .pt-when{
+      display:inline-block;margin-left:10px;font-size:11.5px;font-weight:700;
+      color:#8a6c14;background:#fdf6e3;border-radius:999px;padding:3px 10px;vertical-align:middle;
+    }
+
+    @media (max-width:860px){
+      .pt-facts{grid-template-columns:1fr 1fr}
+      .pt-split{grid-template-columns:1fr}
+      .pt-closed{flex-direction:column;align-items:flex-start}
+      .pt-closed .tj-btn{width:100%}
+    }
+</style>
+<!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
+     動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
+<script>document.documentElement.className += ' js-rv';</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"AI顧問｜相談だけで終わらず、実装までやるAI活用の伴走｜TRUSTEP JAPAN","description":"「AIを使えと言われるが、何から手をつけるか分からない」。そんな経営者のための顧問です。方針を決めて終わりではなく、実際に動く仕組みを作るところまで行います。全国オンライン対応。経営支援400社超・社内にシステム開発のエンジニアが在籍。","url":"https://trustep-japan.co.jp/ai-komon.html","publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}}},{"@context":"https://schema.org","@type":"Service","name":"AI顧問","serviceType":"AI活用の顧問・伴走支援","description":"業務をうかがい、AIが効くところと効かないところを切り分け、手をつける順番を決めたうえで、実際に動く仕組みを作るところまで行う顧問サービス。社内にシステム開発のエンジニアが在籍し、外部へ再委託しない。","url":"https://trustep-japan.co.jp/ai-komon.html","areaServed":{"@type":"Country","name":"日本"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://trustep-japan.co.jp/ai-komon.html","availableLanguage":{"@type":"Language","name":"Japanese"}},"provider":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI顧問とは、何をしてくれるのですか。","acceptedAnswer":{"@type":"Answer","text":"業務をうかがい、AIが効くところと効かないところを切り分け、手をつける順番を決めます。そのうえで、小さな仕組みはその場で作って試します。社員の方が自分で使えるようになるところまでを範囲にしています。報告書と方針だけを置いて帰る形ではありません。"}},{"@type":"Question","name":"費用はいくらですか。","acceptedAnswer":{"@type":"Answer","text":"決まった料金表はご用意していません。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わるためです。お打ち合わせでうかがったうえでお出しします。ご相談そのものは無料です。"}},{"@type":"Question","name":"AIのことが全く分からなくても大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"大丈夫です。むしろ、社内に分かる方がいない会社を想定しています。必要なのは、いまお困りの業務を説明していただけることだけです。専門の言葉は使わずにお話しします。"}},{"@type":"Question","name":"AI研修とは何が違うのですか。","acceptedAnswer":{"@type":"Answer","text":"研修は「社員が使えるようになること」が中心で、回数で区切ります。AI顧問は「使いどころを決めて、実際に業務が変わること」が中心で、継続してご一緒します。研修を受けたが現場が変わらなかった、という状態からのご相談が多くなっています。"}},{"@type":"Question","name":"実装まで本当にやってもらえるのですか。","acceptedAnswer":{"@type":"Answer","text":"行います。社内にシステム開発のエンジニアが在籍しているためです。小さな仕組みは顧問の中で作ります。大きな仕組みが必要になった場合は、業務システム開発として別にお見積りします。顧問の中で無理に作り切ろうとはしません。"}},{"@type":"Question","name":"全国どこでも対応できますか。","acceptedAnswer":{"@type":"Answer","text":"できます。打ち合わせも画面の確認もオンラインで完結します。訪問は必要な場面のみです。これまで全国の中小企業をご支援してきました。"}},{"@type":"Question","name":"補助金は使えますか。","acceptedAnswer":{"@type":"Answer","text":"使える制度がある場合があります。当社は認定経営革新等支援機関で、補助金・助成金の申請支援を1,000社超で行っています。使える制度があれば、その前提でお見積りします。"}},{"@type":"Question","name":"社内で生成AIを使ってよい範囲を決めたいのですが。","acceptedAnswer":{"@type":"Answer","text":"ご相談いただけます。入れてはいけない情報、使ってよい業務、確認の手順を、御社の実態に合わせて文書にします。すでに社員の方が勝手に使い始めている、という状態からのご相談も多くあります。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"サービス","item":"https://trustep-japan.co.jp/services.html"},{"@type":"ListItem","position":3,"name":"AI顧問","item":"https://trustep-japan.co.jp/ai-komon.html"}]}]</script>
+</head>
+<body>
+
+<header class="tj-head">
+  <div class="tj-head-in">
+    <a class="tj-logo" href="/">
+      <span class="mk">T</span>
+      <span>TRUSTEP JAPAN<br /><small style="font-weight:500;font-size:10.5px;color:#61707f;">業務システム開発</small></span>
+    </a>
+    <nav class="tj-head-nav">
+      <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/grow/">フランチャイズ加盟</a>
+      <a href="/industries/">業種から探す</a>
+      <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
+      <a class="tj-head-cta" href="#apply" data-tj-jump>無料で相談する</a>
+    </nav>
+  </div>
+</header>
+
+<!-- パンくず -->
+<nav class="tj-crumb" aria-label="現在の位置">
+  <ol><li><a href="/">ホーム</a></li><li><a href="/services.html">サービス</a></li><li aria-current="page">AI顧問</li></ol>
+</nav>
+
+<main>
+
+    <section class="tj-hero">
+      <div class="tj-wrap tj-hero-in">
+        <div>
+          <p class="tj-hero-badge">🧭 AI顧問</p>
+          <h1>助言で終わらない、<br>AI顧問。</h1>
+          <p class="tj-hero-sub">「AIを使え」と言われても、何から手をつけるかは誰も教えてくれません。当社のAI顧問は、使いどころを一緒に決めたうえで、実際に動く仕組みを作るところまで行います。報告書を置いて帰ることはしません。</p>
+          <ul class="tj-hero-points">
+            <li>方針だけでなく、<b>動くもの</b>を作るところまで</li>
+            <li>社内に<b>開発のエンジニア</b>がいるため、外へ回しません</li>
+            <li>全国<b>オンライン</b>対応。訪問は必要な場面のみ</li>
+          </ul>
+          <div class="tj-hero-cta">
+            <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>AI顧問について相談する →</a>
+            <a class="tj-btn tj-btn--ghost" href="#work">やることを見る</a>
+          </div>
+          <p class="tj-hero-note">ご相談は無料です。その場でのご契約はお願いしません。</p>
+        </div>
+        <div>
+          <div class="pt-facts">
+            <div class="pt-fact">
+              <span class="t">ご費用</span>
+              <b>個別見積</b>
+              <span class="b">ご相談の範囲と、作るものの大きさによって変わります。お打ち合わせでお出しします。</span>
+            </div>
+            <div class="pt-fact">
+              <span class="t">やること</span>
+              <b>相談＋実装</b>
+              <span class="b">使いどころを決めるところから、動く仕組みを作るところまで。</span>
+            </div>
+            <div class="pt-fact">
+              <span class="t">対応</span>
+              <b>全国オンライン</b>
+              <span class="b">打ち合わせも画面の確認もオンラインで完結します。訪問は必要な場面のみ。</span>
+            </div>
+            <div class="pt-fact">
+              <span class="t">進め方</span>
+              <b>作って確かめる</b>
+              <span class="b">方針を決めて終わりではなく、実際に動かしてから続けるかを判断いただけます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec" id="who">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Who</p>
+        <h2 class="tj-h2">こんな会社に向いています</h2>
+        <p class="tj-lead">共通しているのは、<b>AIを使いたいが、社内に分かる人がいない</b>ことです。知識は要りません。困っている業務さえあれば始められます。</p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card tj-rv">
+            <h3>何から手をつけるか分からない</h3>
+            <p>「AIで何かできないか」と言われたが、自社のどの業務に効くのかが分からない。まずそこを一緒に決めます。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>研修を受けたが、変わらなかった</h3>
+            <p>社員にAIの研修を受けさせたが、現場の仕事は何も変わらなかった。学ぶことと、業務に入れることは別の作業です。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>情報システムの担当がいない</h3>
+            <p>総務や経理の方が片手間で見ている状態。判断を代わりに引き受ける相手が要ります。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>ツールを入れたが使われていない</h3>
+            <p>契約したサービスが、誰にも使われないまま毎月の費用だけ出ている。合わない仕組みは使われません。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>人が採れない</h3>
+            <p>募集しても集まらない。採用で埋めるのをあきらめ、仕組みで埋める方向に切り替えたい。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>社内の方針を決めたい</h3>
+            <p>生成AIを使ってよい範囲、入れてはいけない情報。社内の決まりを先に作っておきたい。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec tj-sec--soft" id="work">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Your part</p>
+        <h2 class="tj-h2">やること、やらないこと</h2>
+        <p class="tj-lead">助言だけでは業務は変わりません。作るところまで引き受けます。</p>
+        <div class="pt-split">
+          <div class="pt-mine">
+            <h3>AI顧問でやること</h3>
+            <ul>
+              <li>業務をうかがい、AIが効くところと効かないところを切り分ける</li>
+              <li>手をつける順番を決める（効果が出やすく、手間の少ないものから）</li>
+              <li>小さな仕組みは、その場で作って試す</li>
+              <li>社員の方が自分で使えるようにする（使い方の説明まで）</li>
+              <li>生成AIを使ってよい範囲の、社内の決まりを作る</li>
+              <li>補助金が使えるかどうかを見る（認定経営革新等支援機関です）</li>
+            </ul>
+          </div>
+          <div class="pt-ours">
+            <h3>やらないこと</h3>
+            <ul>
+              <li>報告書と方針だけを置いて帰ること</li>
+              <li>既製のサービスで足りる領域を、わざわざ作ること</li>
+              <li>設備や機械そのものの制御（人の安全にかかわるため、専門の会社の領域です）</li>
+              <li>記帳代行・税務相談（士業の先生の業務です）</li>
+              <li>結果を約束すること（手間が減る見込みはお出ししますが、保証はしません）</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pt-note">大きな仕組みが必要になった場合は、業務システム開発（次世代型FDE）として別にお見積りします。顧問の中で無理に作り切ろうとはしません。</p>
+      </div>
+    </section>
+
+    <section class="tj-sec" id="money">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Reward</p>
+        <h2 class="tj-h2">ご費用の考え方</h2>
+        <p class="tj-lead">ご相談の範囲と、作るものの大きさによって変わるため、<b>決まった料金表はご用意していません</b>。お打ち合わせでうかがったうえで、お出しします。</p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card tj-rv">
+            <h3>なぜ料金表がないのか</h3>
+            <p>会社によって、困っている業務も、社内に分かる方がいるかどうかも違います。同じ金額で同じことをする形にすると、要らない作業にお金を払っていただくことになります。うかがってから決めるほうが、結果として安く収まります。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>何で金額が変わるか</h3>
+            <p>ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うか。この4つで変わります。お打ち合わせのときに、どれがどれくらいかをお伝えします。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>補助金が使える場合があります</h3>
+            <p>当社は認定経営革新等支援機関です。補助金・助成金の支援は1,000社を超えており、使える制度があればその前提でお見積りします。</p>
+          </div>
+        </div>
+        <div class="pt-closed tj-rv">
+          <p>ご費用は、お打ち合わせの場でお出しします。ご相談は無料で、オンラインで承ります。その場でのご契約はお願いしませんので、金額だけ聞いて持ち帰っていただけます。</p>
+          <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>AI顧問について相談する →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec tj-sec--soft" id="easy">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Why easy</p>
+        <h2 class="tj-h2">ほかの相談先と、何が違うか</h2>
+        <p class="tj-lead">AIの相談先は増えましたが、「言うだけ」と「作るだけ」に分かれがちです。当社は、その間を埋めています。</p>
+        <div class="tj-grid tj-grid--2">
+          <div class="tj-card tj-rv">
+            <h3>社内にエンジニアがいます</h3>
+            <p>話を聞く人と作る人が同じ会社にいます。外へ回さないので、伝わるまでの時間も、間に乗る費用もかかりません。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>もともと経営の支援をしてきました</h3>
+            <p>経営・営業・人材育成の支援を400社超で行ってきた会社です。AIの話から入るのではなく、業務のどこが詰まっているかから入ります。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>動くものを見てから決められます</h3>
+            <p>作る話になった場合も、ご契約の前に御社専用のデモをお作りします。提案書だけで判断していただく形にはしていません。</p>
+          </div>
+          <div class="tj-card tj-rv">
+            <h3>補助金まで見られます</h3>
+            <p>認定経営革新等支援機関として、補助金・助成金の申請支援を1,000社超で行っています。費用の組み立てごとご相談いただけます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec" id="vs">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Compare</p>
+        <h2 class="tj-h2">AI研修・ITコンサル・開発との違い</h2>
+        <p class="tj-lead">似た言葉が並びますが、扱う範囲が違います。どれが要るかは、いまの状態で決まります。</p>
+        <div class="pt-tablewrap tj-rv">
+          <table class="pt-table">
+            <thead>
+              <tr><th></th><th class="us">AI顧問（このページ）</th><th>AI研修</th><th>業務システム開発（FDE）</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">中心になること</th><td class="us">使いどころを決め、作るところまで</td><td>社員が使えるようになること</td><td>自社専用の仕組みを作ること</td></tr>
+              <tr><th scope="row">向いている状態</th><td class="us">何から手をつけるか分からない</td><td>使う人を増やしたい</td><td>作るものが決まっている</td></tr>
+              <tr><th scope="row">終わったあとに残るもの</th><td class="us">方針と、動く仕組みと、使える人</td><td>使える人</td><td>動く仕組み</td></tr>
+              <tr><th scope="row">期間の考え方</th><td class="us">継続してご一緒します</td><td>回数で区切ります</td><td>作り終えるまで</td></tr>
+              <tr><th scope="row">ご費用</th><td class="us">個別見積</td><td>個別見積</td><td>月額制</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pt-note">「まずAI顧問で手をつける順番を決め、大きな仕組みが要ると分かったら開発に移る」という進み方が多くなっています。研修を組み合わせることもできます。</p>
+        <p class="pt-link"><a href="/fde-lp.html">業務システム開発（次世代型FDE）のご案内を見る →</a></p>
+      </div>
+    </section>
+
+    <section class="tj-sec tj-sec--soft" id="flow">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Process</p>
+        <h2 class="tj-h2">ご相談から、始まるまで</h2>
+        <div class="tj-step">
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">01</div>
+            <div>
+              <h3>このページからご相談<span class="pt-when">当日〜1営業日</span></h3>
+              <p>下のフォームから、30秒ほどでお申し込みいただけます。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">02</div>
+            <div>
+              <h3>無料のご相談（オンライン）<span class="pt-when">60分</span></h3>
+              <p>いまお困りの業務をうかがいます。AIが効かない業務であれば、その場でそうお伝えします。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">03</div>
+            <div>
+              <h3>手をつける順番のご提示<span class="pt-when">数日</span></h3>
+              <p>どこから手をつけるとよいか、何が要らないかを整理してお出しします。ご費用もこの段階でお出しします。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">04</div>
+            <div>
+              <h3>ご契約のご判断<span class="pt-when">ご検討の期間</span></h3>
+              <p>内容とご費用を見てからお決めいただけます。この時点でのお断りに費用はかかりません。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">05</div>
+            <div>
+              <h3>小さく作って、試す<span class="pt-when">随時</span></h3>
+              <p>いちばん効きそうなところから、実際に動く形にします。使ってみてから次を決めます。</p>
+            </div>
+          </div>
+          <div class="tj-step-row tj-rv">
+            <div class="tj-step-no">06</div>
+            <div>
+              <h3>続けながら広げる<span class="pt-when">継続</span></h3>
+              <p>使われている状態を確かめながら、次の業務へ広げます。大きな仕組みが要る場合は別にお見積りします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec" id="faq">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">FAQ</p>
+        <h2 class="tj-h2">よくあるご質問</h2>
+        <div class="tj-faq">
+          <details>
+            <summary>AI顧問とは、何をしてくれるのですか。</summary>
+            <div class="tj-faq-a">業務をうかがい、AIが効くところと効かないところを切り分け、手をつける順番を決めます。そのうえで、小さな仕組みはその場で作って試します。社員の方が自分で使えるようになるところまでを範囲にしています。報告書と方針だけを置いて帰る形ではありません。</div>
+          </details>
+          <details>
+            <summary>費用はいくらですか。</summary>
+            <div class="tj-faq-a">決まった料金表はご用意していません。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わるためです。お打ち合わせでうかがったうえでお出しします。ご相談そのものは無料です。</div>
+          </details>
+          <details>
+            <summary>AIのことが全く分からなくても大丈夫ですか。</summary>
+            <div class="tj-faq-a">大丈夫です。むしろ、社内に分かる方がいない会社を想定しています。必要なのは、いまお困りの業務を説明していただけることだけです。専門の言葉は使わずにお話しします。</div>
+          </details>
+          <details>
+            <summary>AI研修とは何が違うのですか。</summary>
+            <div class="tj-faq-a">研修は「社員が使えるようになること」が中心で、回数で区切ります。AI顧問は「使いどころを決めて、実際に業務が変わること」が中心で、継続してご一緒します。研修を受けたが現場が変わらなかった、という状態からのご相談が多くなっています。</div>
+          </details>
+          <details>
+            <summary>実装まで本当にやってもらえるのですか。</summary>
+            <div class="tj-faq-a">行います。社内にシステム開発のエンジニアが在籍しているためです。小さな仕組みは顧問の中で作ります。大きな仕組みが必要になった場合は、業務システム開発として別にお見積りします。顧問の中で無理に作り切ろうとはしません。</div>
+          </details>
+          <details>
+            <summary>全国どこでも対応できますか。</summary>
+            <div class="tj-faq-a">できます。打ち合わせも画面の確認もオンラインで完結します。訪問は必要な場面のみです。これまで全国の中小企業をご支援してきました。</div>
+          </details>
+          <details>
+            <summary>補助金は使えますか。</summary>
+            <div class="tj-faq-a">使える制度がある場合があります。当社は認定経営革新等支援機関で、補助金・助成金の申請支援を1,000社超で行っています。使える制度があれば、その前提でお見積りします。</div>
+          </details>
+          <details>
+            <summary>社内で生成AIを使ってよい範囲を決めたいのですが。</summary>
+            <div class="tj-faq-a">ご相談いただけます。入れてはいけない情報、使ってよい業務、確認の手順を、御社の実態に合わせて文書にします。すでに社員の方が勝手に使い始めている、という状態からのご相談も多くあります。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tj-sec tj-sec--soft" id="read">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">READ</p>
+        <h2 class="tj-h2">お決めになる前に、読んでおくと分かること</h2>
+        <p class="tj-lead">ご不明な点は、先に記事でご確認いただけます。</p>
+        <ul style="list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px">
+          <li><a href="/blog/2026-10-26-fde-towa.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
+            <span style="display:block;font-weight:700;line-height:1.5">FDE（フォワード・デプロイド・エンジニア）とは？</span>
+            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">現場に入って作るという進め方。受託開発・コンサル・AI研修との違いを整理しています。</span>
+          </a></li>
+          <li><a href="/blog/2026-10-26-ai-teichaku-shinai-riyu.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
+            <span style="display:block;font-weight:700;line-height:1.5">AI研修・AIコンサルで社内が変わらない理由</span>
+            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">学んだのに現場が変わらないのはなぜか。「学ぶより、まずつくる」という進め方。</span>
+          </a></li>
+          <li><a href="/blog/2026-11-11-fde-hiyou-to-kikan.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
+            <span style="display:block;font-weight:700;line-height:1.5">業務システムの費用と期間</span>
+            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">作る話になったときの目安。実際に納めたものの画面数と期間で書いています。</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tjf-sec" id="apply">
+      <div class="tjf-in">
+        <div class="tjf-pitch">
+          <p class="tj-eyebrow">Apply</p>
+          <h2>まずは、お困りの業務をお聞かせください</h2>
+          <p>AIが効かない業務であれば、その場でそうお伝えします。無理にお勧めすることはありません。</p>
+          <ul>
+            <li>ご相談は無料です</li>
+            <li>その場でのご契約はお願いしません</li>
+            <li>ご返信は原則1営業日以内</li>
+          </ul>
+          <div class="tjf-contact-alt">
+            <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+          </div>
+        </div>
+
+        <div data-tj-formbox>
+          <div class="tjf-box">
+            <h3 class="tjf-box-head">紹介代理店のお申し込み・お問い合わせ</h3>
+            <p class="tjf-box-sub">入力は<b>約30秒</b>。必須は4項目です。このままこの画面で送信いただけます。</p>
+
+            <form id="tjf_partner" data-tj-form action="/send-mail.php" method="POST" novalidate>
+              <input type="hidden" name="topic" value="ai-komon">
+              <input type="hidden" name="source" value="lp/ai-komon">
+              <input type="hidden" name="page" value="">
+              <input type="hidden" name="referrer" value="">
+              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご関心のあること<span class="tjf-opt">任意・複数選べます</span></p>
+              <div class="tjf-chips">
+                <button type="button" data-tj-chip="何から手をつけるか知りたい" aria-pressed="false">何から手をつけるか知りたい</button>
+                <button type="button" data-tj-chip="研修を受けたが変わらない" aria-pressed="false">研修を受けたが変わらない</button>
+                <button type="button" data-tj-chip="社内の決まりを作りたい" aria-pressed="false">社内の決まりを作りたい</button>
+                <button type="button" data-tj-chip="人が足りない" aria-pressed="false">人が足りない</button>
+                <button type="button" data-tj-chip="ツールが使われていない" aria-pressed="false">ツールが使われていない</button>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                  <input type="text" id="tjf_partner-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-name">ご担当者名<span class="tjf-req">必須</span></label>
+                  <input type="text" id="tjf_partner-name" name="name" autocomplete="name" placeholder="山田 太郎">
+                </div>
+              </div>
+
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-email">メールアドレス<span class="tjf-req">必須</span></label>
+                  <input type="email" id="tjf_partner-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-phone">電話番号<span class="tjf-opt">任意</span></label>
+                  <input type="tel" id="tjf_partner-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+                </div>
+              </div>
+
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-industry">ご本業<span class="tjf-opt">任意</span></label>
+                <select id="tjf_partner-industry" name="industry"><option value="">選択してください</option></select>
+              </div>
+
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-message">ご質問・ご状況<span class="tjf-req">必須</span></label>
+                <textarea id="tjf_partner-message" name="message" placeholder="例）請求書の作成に毎月3日かかっています。AIで何とかなるものか知りたいです。"></textarea>
+                <p class="tjf-hint">一行でも構いません。「まず条件を知りたい」だけでも送信いただけます。</p>
+              </div>
+
+              <div class="tjf-sched">
+                <p class="tjf-sched-head">オンラインでのご説明の希望日時<span class="tjf-opt">任意</span></p>
+                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+                <div class="tjf-row">
+                  <div class="tjf-field" data-tj-field>
+                    <label for="tjf_partner-date1">第1希望日</label>
+                    <input type="date" id="tjf_partner-date1" name="date1">
+                  </div>
+                  <div class="tjf-field" data-tj-field>
+                    <label for="tjf_partner-time1">時間帯</label>
+                    <select id="tjf_partner-time1" name="time1">
+                      <option value="">選択してください</option>
+                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
+                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
+                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
+                      <option value="18時以降">18時以降</option>
+                      <option value="いつでも可">いつでも可</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>AI顧問について相談する</button>
+              <p class="tjf-result" data-tj-result></p>
+              <p class="tjf-submit-note">
+                送信いただいた内容は、ご相談への対応のみに使用します。<br>
+                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer class="tj-foot">
+  <div class="tj-wrap">
+    <p class="tj-foot-name">TRUSTEP JAPAN株式会社</p>
+    <p>AIシステム開発・業務システム開発／経営コンサルティング／補助金申請支援／法人向け生成AI研修</p>
+    <p>〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F ／ TEL 03-6869-5250 ／ info@trustep-japan.co.jp</p>
+    <nav class="tj-foot-links" aria-label="フッターナビゲーション">
+      <a href="/index.html">ホーム</a>
+      <a href="/services.html">サービス</a>
+      <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/grow/">フランチャイズ加盟</a>
+      <a href="/industries/index.html">業種から探す</a>
+      <a href="/about.html">会社概要</a>
+      <a href="/contact.html">お問い合わせ</a>
+      <a href="/privacy-policy.html">プライバシーポリシー</a>
+    </nav>
+    <p class="tj-foot-c">© TRUSTEP JAPAN Co., Ltd. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- 画面下に常に出るボタン -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>助言で終わらない、AI顧問</b>
+      <span>ご相談無料／全国オンライン／ご返信は原則1営業日以内</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>AI顧問について相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js" defer></script>
+<script>
+  /* 画面に入った要素を少し持ち上げる（業種ページと同じ動き）
+     ★中身が見えなくなる事故を防ぐため、保険を重ねてある。
+       industry.css は .js-rv が付いているあいだ .tj-rv を透明にするので、
+       「出す」合図を取りこぼすと、その場所が白いまま残る。
+       (1) 読み込んだ直後に、すでに画面内にあるものを出す
+       (2) 画面に入った合図で出す
+       (3) スクロールのたびにも自分で確かめる
+       (4) それでも残ったものは3秒後にすべて出す
+       (5) 6秒たっても透明なものがあれば、動きそのものをやめて必ず見せる
+           （FDEのLPで、合図は出ているのに動きが進まず透明のまま
+             止まることが実際にあったため） */
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = [].slice.call(document.querySelectorAll('.tj-rv'));
+    if (!items.length) return;
+    var io = null;
+    function inView(el) {
+      var r = el.getBoundingClientRect();
+      return r.top < (window.innerHeight || 0) + 80 && r.bottom > -80;
+    }
+    function reveal(el) {
+      if (el.classList.contains('is-in')) return;
+      el.classList.add('is-in');
+      if (io) io.unobserve(el);
+    }
+    function sweep() {
+      for (var i = items.length - 1; i >= 0; i--) { if (inView(items[i])) reveal(items[i]); }
+    }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+    sweep();
+    var t = null;
+    window.addEventListener('scroll', function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; sweep(); }, 120);
+    }, { passive: true });
+    window.addEventListener('resize', sweep, { passive: true });
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      if (io) io.disconnect();
+    }, 3000);
+    setTimeout(function () {
+      if (!window.getComputedStyle) return;
+      for (var i = 0; i < items.length; i++) {
+        var op = parseFloat(window.getComputedStyle(items[i]).opacity);
+        if (op === op && op < 0.9) { document.documentElement.classList.remove('js-rv'); return; }
+      }
+    }, 6000);
+  })();
+</script>
+</body>
+</html>
