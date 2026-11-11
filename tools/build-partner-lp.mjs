@@ -28,7 +28,7 @@ import { writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
-import { meta, hero, facts, who, work, money, easy, vsgrow, flow, faq, form } from './partner-lp-data.mjs';
+import { meta, hero, facts, who, work, money, easy, vsgrow, flow, faq, form, read } from './partner-lp-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'fde-partner-lp.html');
@@ -270,6 +270,27 @@ ${faq
   )
   .join('\n')}
         </div>
+      </div>
+    </section>`;
+
+/* ★2026-11-11 追加：読んでおくと分かること（記事への行き来）。
+   共有の見た目ファイル(industry.css)は触らず、その場の指定だけで組む。 */
+const secRead = () => `
+    <section class="tj-sec tj-sec--soft" id="read">
+      <div class="tj-wrap tj-wrap--narrow">
+        <p class="tj-eyebrow">${esc(read.eyebrow)}</p>
+        <h2 class="tj-h2">${esc(read.h2)}</h2>
+        <p class="tj-lead">${esc(read.lead)}</p>
+        <ul style="list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px">
+${read.items
+  .map(
+    (x) => `          <li><a href="${esc(x.href)}" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
+            <span style="display:block;font-weight:700;line-height:1.5">${esc(x.t)}</span>
+            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">${esc(x.b)}</span>
+          </a></li>`
+  )
+  .join('\n')}
+        </ul>
       </div>
     </section>`;
 
@@ -522,6 +543,7 @@ ${secEasy()}
 ${secVs()}
 ${secFlow()}
 ${secFaq()}
+${secRead()}
 ${secForm()}
 </main>
 

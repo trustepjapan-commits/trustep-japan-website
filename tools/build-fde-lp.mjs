@@ -462,6 +462,13 @@ ${pricing.what.map((w) => `        <div class="what-row">
         <p>${esc(pricing.varies)}</p>
       </div>
 
+      <!-- ★2026-11-11 追加：費用の記事への行き先。
+           このページから記事への行き来が1本も無く、検索エンジンにもAIにも
+           「この記事が大事だ」と伝わっていなかったため。 -->
+      <p style="margin-top:22px;text-align:center;font-size:.95rem">
+        <a href="/blog/2026-11-11-fde-hiyou-to-kikan.html" style="color:var(--gold-a);text-decoration:underline;text-underline-offset:3px">費用と期間を、実際に納めたものの画面数と期間で詳しく読む</a>
+      </p>
+
       <div class="sec-cta">${btn('gold')}</div>
     </div>
   </section>`;

@@ -1,1 +1,5 @@
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-fde-dairiten-nani-wo-suru.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-fde-hiyou-to-kikan.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
