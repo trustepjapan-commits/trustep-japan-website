@@ -660,7 +660,7 @@ function secPartner() {
         </div>
         <div class="pt-band-cta">
           <a class="btn btn--navy" href="/fde-partner-lp.html">紹介代理店のご案内を見る<span class="ar">→</span></a>
-          <p class="pt-band-note">条件のご説明は30分・オンライン。費用はかかりません。</p>
+          <p class="pt-band-note">条件のご説明は45分・オンライン。費用はかかりません。</p>
         </div>
       </div>
     </div>
