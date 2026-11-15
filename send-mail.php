@@ -177,7 +177,31 @@ foreach ($spamPhrases as $p) {
     if (strpos($lowerAll, $p) !== false) { $why[] = 'spam-phrase'; break; }
 }
 
-$strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip', 'foreign-contact', 'spam-phrase']);
+// (11) JavaScript が動いていない送信（送信ページの欄が空）＋日本語がどこにも無い
+//      → 機械送信とみなして捨てる。
+//   このフォームは JavaScript で送る作りで、同じ JavaScript が
+//   「送信ページ」の欄を必ず埋める（assets/js/lead-form.js の initForm）。
+//   つまり人がブラウザから送れば、この欄は必ず入っている。
+//   空のまま届くのは、ページを読まずに直接送りつけている機械だけである。
+//   ★page が空なだけでは捨てない。日本語がどこにも無い場合に限る。
+//     （JavaScript が何かの理由で動かなかった日本の方を巻き込まないため）
+//   2026-11-15 追加の理由：
+//     11月9日の1日で、英語のダミー文が124件届いていた。
+//     いずれも送信ページが空で、日本語がどこにも無かった。
+//     本物の問い合わせ（3週間で5件）が、この山に埋もれていた。
+//   ★あわせて「当サイトのページから送られたか」も見る。
+//     送信ページの欄を埋める JavaScript は各ページから読み込まれており、
+//     番号を付け替えないと、すでに見た方のブラウザには1週間ほど古いものが残る。
+//     その間に欄が空のまま届く本物を巻き込まないよう、
+//     ブラウザが伝えてくる「直前のページ」が当サイトなら捨てない。
+//     ページを読まずに直接送りつけている機械は、これを伴わない。
+$httpReferer = isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '';
+$fromOurSite = (stripos($httpReferer, 'trustep-japan.co.jp') !== false);
+if ($page === '' && !$fromOurSite && in_array('no-japanese-anywhere', $why, true)) {
+    $score += 3; $why[] = 'no-js-marker';
+}
+
+$strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip', 'foreign-contact', 'spam-phrase', 'no-js-marker']);
 $flagForReview = false;
 
 if ($score >= 4) {
@@ -328,7 +352,13 @@ $headers .= "X-Mailer: TRUSTEP-JAPAN-ContactForm/2.0\r\n";
 // ---------------------------------------------------------------------------
 // 記録を残す（メールが届かなかった場合でも問い合わせを失わないための保険）
 // ---------------------------------------------------------------------------
-$logFile = __DIR__ . '/contact-log.csv';
+// ★2026-11-15：記録の列がずれていたため、書き出し先を変えた。
+//   古い contact-log.csv は見出しが13列のまま作られており、
+//   あとから希望日時2列が増えて中身が15列になっていた。
+//   見出しは新規作成のときにしか書かないため、ずれたまま181件たまっていた。
+//   （送信ページと参照元の欄が読めず、どこから来た問い合わせか分からなかった）
+//   古いファイルはそのまま残し、ここから新しいファイルに正しい見出しで書く。
+$logFile = __DIR__ . '/contact-log-v2.csv';
 $isNew   = !file_exists($logFile);
 if ($fh = @fopen($logFile, 'a')) {
     if ($isNew) {

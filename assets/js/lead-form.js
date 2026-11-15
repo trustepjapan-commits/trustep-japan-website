@@ -221,8 +221,20 @@
     restoreDraft(form);
 
     // 流入元を自動で埋める（どのページから来た問い合わせか分かるように）
+    // ★2026-11-15：欄が無いフォームには、ここで作る。
+    //   お問い合わせページ（contact.html）にはこの欄が無く、
+    //   どこから送られたのか記録が残っていなかった。
+    //   さらに送信側では「この欄が空＋日本語ゼロ＝機械送信」として捨てるため、
+    //   欄が無いままだと、ローマ字だけで書かれた本物の問い合わせを
+    //   黙って失うことになる。欄を必ず用意しておく。
     var pageField = form.elements['page'];
-    if (pageField && !pageField.value) {
+    if (!pageField) {
+      pageField = document.createElement('input');
+      pageField.type = 'hidden';
+      pageField.name = 'page';
+      form.appendChild(pageField);
+    }
+    if (!pageField.value) {
       pageField.value = location.pathname + (location.search || '');
     }
     var refField = form.elements['referrer'];
