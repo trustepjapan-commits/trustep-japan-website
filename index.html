@@ -256,6 +256,11 @@
     color:var(--text-main);
     background:none;-webkit-background-clip:unset;background-clip:unset;
   }
+  /* スマホでは最小42pxだと「中小企業の未来を」が2pxだけ入りきらず、
+     「を」が1文字だけ次の行に落ちていた。幅に合わせて少しだけ詰める。 */
+  @media (max-width:480px){
+    .hero-title{font-size:clamp(32px,10.4vw,40px);}
+  }
   .hero-em{
     color:var(--accent);
     background:none;-webkit-background-clip:unset;background-clip:unset;
@@ -291,12 +296,23 @@
   .btn-primary{
     position:relative;
     display:inline-flex;align-items:center;gap:.6rem;
+    /* ボタンの中の文字は折り返さない。
+       ヘッダーのCTAが「お問い合わせ」で改行し、3行に崩れていた。 */
+    white-space:nowrap;
     padding:16px 34px;border-radius:8px;font-weight:700;font-size:15px;letter-spacing:.04em;
     background:var(--accent);
     color:#fff;box-shadow:0 4px 18px -4px rgba(212,168,67,.35);
     transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
   }
   .btn-primary:hover{transform:translateY(-2px);background:var(--accent-light);box-shadow:0 8px 28px -6px rgba(212,168,67,.45);}
+  /* .btn-primary の display:inline-flex が、後から読まれるぶん Tailwind の .hidden を
+     打ち消してしまい、スマホで隠すはずのヘッダーCTAが出て3行に折り返していた。
+     スマホ幅のときだけ「隠す」を優先させる。
+     （画面全体に効かせると md:inline-flex まで打ち消し、パソコンでもボタンが
+     　消えてしまうため、必ず幅の条件を付ける。） */
+  @media (max-width:767.98px){
+    .hidden{display:none !important;}
+  }
   .btn-ghost{
     display:inline-flex;align-items:center;gap:.6rem;
     padding:16px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.04em;
@@ -2518,8 +2534,9 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=20261111">
-</head>
+<link rel="stylesheet" href="/assets/css/industry.css?v=20261115">
+    <script src="/assets/js/meta-pixel.js" defer></script>
+  </head>
 
 <body class="noise">
 
@@ -3827,7 +3844,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 py-5">
           <dt class="text-sm text-muted tracking-[.15em] uppercase">Business</dt>
-          <dd class="md:col-span-3">顧問・社外取締役コンサルティング／現場伴走型 AI実装パートナー（FDE）／AI研修・人材育成プログラム／TRUST FORGE（AIシステム開発）／Top Seller Advance（営業コンサル）／ミタス・コンサル（補助金活用支援）／自社サービス×補助金 0to1 Service／早期経営改善計画策定支援</dd>
+          <dd class="md:col-span-3"><a href="advisory-and-outside-director-consulting.html" class="hover:underline">顧問・社外取締役コンサルティング</a>／<a href="fde-lp.html" class="hover:underline">現場伴走型 AI実装パートナー（FDE）</a>／<a href="ai-talent-development-consulting.html" class="hover:underline">AI研修・人材育成プログラム</a>／<a href="trust-forge-lp.html" class="hover:underline">TRUST FORGE（AIシステム開発）</a>／<a href="top-seller-advance-lp.html" class="hover:underline">Top Seller Advance（営業コンサル）</a>／<a href="mitasu-consul.html" class="hover:underline">ミタス・コンサル（補助金活用支援）</a>／<a href="service-subsidy-support-consulting.html" class="hover:underline">自社サービス×補助金 0to1 Service</a>／<a href="early-management-improvement-lp.html" class="hover:underline">早期経営改善計画策定支援</a></dd>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 py-5">
           <dt class="text-sm text-muted tracking-[.15em] uppercase">Bank</dt>
@@ -5409,6 +5426,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=20261111b" defer></script>
+<script src="/assets/js/lead-form.js?v=20261115b" defer></script>
 </body>
 </html>
