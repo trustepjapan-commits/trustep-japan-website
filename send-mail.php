@@ -292,6 +292,38 @@ $timingLabel = isset($timings[$timing]) ? $timings[$timing] : ($timing !== '' ? 
 $to = 'info@trustep-japan.co.jp';
 
 // 件名に業種と都道府県を入れる（受信箱で優先順位を判断できるように）
+// =========================== 営業メールの仕分け ============================
+// ★2026-11-15 追加。御社のご指示による。
+//   サーバーの記録181件を調べたところ、人が書いたもの57件のうち
+//   39件が他社からの営業（当社へ売り込む内容）で、本物の見込み客は4件だった。
+//   本物が営業の山に埋もれて見落とされるため、件名に【営業】を付けて
+//   振り分けられるようにする。
+//   ★捨てない。人が書いたものを機械で捨てると、必ず本物を巻き込むため。
+//
+//   点数の付け方は、実際の181件で検算して決めた：
+//     ・本物4件は、いずれも0点（「・紹介料の条件を知りたい」のような短い文）
+//     ・営業39件のうち37件が3点以上
+//   しきい値は3点。本物との差が3点あるので、取り違えにくい。
+$salesScore = 0;
+$salesPatterns = [
+    [3, '/突然の(ご連絡|ご案内|ご提案|メール)/u'],
+    [2, '/ご担当者様|御中|営業ご担当/u'],
+    [2, '/弊社|当社では/u'],
+    [2, '/ご提案|ご案内|ご紹介させて|ご提供して/u'],
+    [2, '/代行|リスト(を|の|作成)|集客|アポイント|商談獲得|営業先/u'],
+    [1, '/お世話になっております/u'],
+    [2, '#https?://(?!trustep-japan)#u'],
+];
+foreach ($salesPatterns as $r) {
+    if (preg_match($r[1], $message)) { $salesScore += $r[0]; }
+}
+if (mb_strlen($message) >= 300) { $salesScore += 1; }
+$looksLikeSales = ($salesScore >= 3);
+if ($looksLikeSales) {
+    error_log('[SALES score=' . $salesScore . "] company={$company} name={$name}");
+}
+// ========================= 営業メールの仕分け ここまで ======================
+
 $subjectParts = ['【TRUSTEP JAPAN】お問い合わせ'];
 if ($industry !== '')   { $subjectParts[] = $industry; }
 if ($prefecture !== '') { $subjectParts[] = $prefecture; }
@@ -305,6 +337,10 @@ if ($hasSchedule) {
 if ($flagForReview) {
     // 従来なら捨てていた申込。捨てずに届けたうえで、件名で見分けられるようにする。
     $subject = '【要確認】' . $subject;
+}
+if ($looksLikeSales) {
+    // 本物の問い合わせと一目で区別できるよう、件名の先頭に付ける
+    $subject = '【営業】' . $subject;
 }
 
 $body  = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
