@@ -73,7 +73,7 @@
     />
 
     <!-- 共通スタイル（既存LPと同じ色・書体・フォーム部品） -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=20261107" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=20261117" />
 
     <style>
       /* =========================================================
@@ -198,6 +198,53 @@
       .ac-btn--outline:hover { background: var(--tj-bg); transform: translateY(-2px); }
       .ac-hero-note { margin: 22px 0 0; font-size: 12.4px; color: rgba(234, 240, 248, 0.6); line-height: 1.85; }
 
+      /* ---------- 講座ムービー ---------- */
+      .ac-movie-box {
+        position: relative; margin: 0 auto; max-width: 980px; aspect-ratio: 16 / 9;
+        border-radius: 16px; overflow: hidden; background: #050d1f;
+        border: 1px solid rgba(232, 199, 106, 0.22);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      }
+      .ac-movie-v { display: block; width: 100%; height: 100%; object-fit: cover; background: #050d1f; }
+      /* ★表紙の上に重ねるボタン。押されるまで動画本体は読み込まない（下の script 参照） */
+      .ac-movie-cover {
+        position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer;
+        display: grid; place-items: center; color: #fff; font-family: inherit;
+        background: linear-gradient(180deg, rgba(5, 13, 31, 0.1) 0%, rgba(5, 13, 31, 0.15) 58%, rgba(5, 13, 31, 0.6) 100%);
+        transition: background 0.3s var(--tj-ease);
+      }
+      .ac-movie-cover:hover { background: linear-gradient(180deg, rgba(5, 13, 31, 0.02) 0%, rgba(5, 13, 31, 0.06) 58%, rgba(5, 13, 31, 0.5) 100%); }
+      .ac-movie-cover[hidden] { display: none; }
+      .ac-movie-ico {
+        width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center;
+        background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+        transition: transform 0.3s var(--tj-ease);
+      }
+      .ac-movie-cover:hover .ac-movie-ico { transform: scale(1.08); }
+      .ac-movie-ico::before {
+        content: ''; width: 0; height: 0; margin-left: 5px; border-style: solid;
+        border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #140e02;
+      }
+      .ac-movie-label {
+        position: absolute; left: 0; right: 0; bottom: clamp(16px, 2.4vw, 26px);
+        font-size: 13.2px; font-weight: 700; letter-spacing: 0.06em;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      }
+      .ac-movie-note {
+        max-width: 980px; margin: 16px auto 0; text-align: center;
+        font-size: 12.4px; line-height: 1.9; color: rgba(234, 240, 248, 0.6);
+      }
+      @media (max-width: 640px) {
+        .ac-movie-ico { width: 62px; height: 62px; }
+        .ac-movie-ico::before { border-width: 11px 0 11px 17px; }
+        .ac-movie-label { font-size: 12.2px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ac-movie-cover, .ac-movie-ico { transition: none; }
+        .ac-movie-cover:hover .ac-movie-ico { transform: none; }
+      }
+
       /* ---------- 共通セクション ---------- */
       .ac-sec { padding: clamp(60px, 8vw, 110px) 0; }
       .ac-sec--soft { background: var(--tj-bg-soft); }
@@ -215,6 +262,9 @@
         font-size: clamp(23px, 3.7vw, 40px); line-height: 1.42; font-weight: 800;
         letter-spacing: -0.01em; margin: 0 0 16px; color: var(--tj-text);
       }
+      /* 濃紺セクションの見出し。.ac-head h2 の文字色（濃紺）が後に書かれていて勝ってしまい、
+         背景と同色で読めなくなっていたため、ここで上書きする */
+      .ac-sec--dark .ac-head h2 { color: #fff; }
       .ac-head p { font-size: 15px; line-height: 2; color: var(--tj-muted); margin: 0; }
       .ac-sec--dark .ac-head p { color: rgba(232, 238, 247, 0.78); }
 
@@ -248,6 +298,43 @@
       .ac-table td.hl { background: rgba(184, 150, 62, 0.07); font-weight: 600; color: var(--tj-text); }
       .ac-table tbody tr:last-child th, .ac-table tbody tr:last-child td { border-bottom: 0; }
       .ac-table-hint { font-size: 12px; color: var(--tj-muted); margin: 10px 0 0; }
+
+      /* スマホでは表を横スクロールさせず、観点ごとのカードに積み替える。
+         横スクロールのままだと、一番見せたい「次世代型FDE」の列が
+         初期表示で画面の外にあり、横に動かさない方には違いが伝わらないため。
+         td の data-label（受託開発／コンサル・研修／次世代型FDE）を見出しとして出す。 */
+      @media (max-width: 760px) {
+        .ac-table-wrap { overflow-x: visible; border: 0; background: transparent; border-radius: 0; }
+        .ac-table { min-width: 0; width: 100%; display: block; border-collapse: separate; }
+        .ac-table thead { display: none; }
+        .ac-table tbody, .ac-table tbody tr, .ac-table tbody th, .ac-table tbody td { display: block; width: auto; }
+        .ac-table tbody tr {
+          background: #fff; border: 1px solid var(--tj-line); border-radius: 14px;
+          padding: 4px 0 10px; margin-bottom: 14px; box-shadow: var(--tj-shadow);
+        }
+        .ac-table tbody tr:last-child { margin-bottom: 0; }
+        .ac-table tbody th {
+          background: transparent; border-bottom: 1px solid var(--tj-line);
+          font-size: 15px; font-weight: 800; color: var(--tj-navy);
+          padding: 13px 18px; white-space: normal;
+        }
+        .ac-table tbody td {
+          border-bottom: 0; padding: 11px 18px 0; font-size: 14px; line-height: 1.75;
+        }
+        .ac-table tbody td::before {
+          content: attr(data-label);
+          display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+          color: var(--tj-muted); margin-bottom: 3px;
+        }
+        /* 一番見せたい列は、カードの中でも目立たせる */
+        .ac-table tbody td.hl {
+          background: rgba(184, 150, 62, 0.08);
+          border-left: 3px solid var(--tj-gold);
+          margin: 11px 18px 0; padding: 11px 14px; border-radius: 10px;
+          font-weight: 600;
+        }
+        .ac-table tbody td.hl::before { color: var(--tj-gold); }
+      }
 
       /* ---------- 向いている / 向いていない ---------- */
       .ac-fit { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
@@ -415,6 +502,14 @@
       @media (max-width: 760px) {
         .ac-sticky { display: flex; }
         body.tj-ind { padding-bottom: 74px; }
+
+        /* スマホでは、申込フォームを説明文より先に出す。
+           「申し込む」を押した人が #contact に着いたとき、
+           そのままでは説明文が先に来てフォームが画面に入らない
+           （約1,000px下にあり、さらに2画面分スクロールが必要だった）。
+           押した人の目的はフォームなので、先に見せる。 */
+        .tjf-in [data-tj-formbox] { order: -1; }
+        .tjf-in .tjf-pitch { order: 0; }
       }
 
       /* ---------- フッター ---------- */
@@ -609,6 +704,22 @@
               "@type": "Answer",
               "text": "講師が一人ひとりを見る形式のため、各期の定員を限っています。直近の開講日と残席は無料説明会でご案内します。"
             }
+          },
+          {
+            "@type": "Question",
+            "name": "途中でやめたくなった場合はどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "解約の取り扱い（返金の範囲・条件）は、お申し込み前にお渡しする書面に明記しています。ご確認いただいてからお手続きください。ご不明な点は説明会でお尋ねください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "使うツールや、必要な環境はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "パソコン（Windows / Mac どちらでも可）とインターネット回線があれば始められます。開発に使うツールは講座のなかでご案内します。有料のツールが必要になる場合は、金額と必要性を事前にお伝えします。"
+            }
           }
         ]
       }
@@ -623,6 +734,25 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "次世代型FDE養成講座 TRUSTEP FDE ACADEMY 紹介映像",
+        "description": "中小企業の現場に入り、業務を聞き取り、AIを使って業務システムをつくり、定着まで伴走する「次世代型FDE」の仕事を1分で紹介する映像。経営支援400社以上・システム開発200件以上の実績と、無料の個別説明会のご案内を含む。",
+        "inLanguage": "ja",
+        "thumbnailUrl": "https://trustep-japan.co.jp/assets/images/demo/fde-academy-movie-poster.webp",
+        "contentUrl": "https://trustep-japan.co.jp/assets/videos/fde-academy-movie.mp4",
+        "uploadDate": "2026-11-08",
+        "duration": "PT1M",
+        "publisher": {
+          "@type": "Organization",
+          "name": "TRUSTEP JAPAN株式会社",
+          "url": "https://trustep-japan.co.jp/"
+        }
+      }
+    </script>
+      <script src="/assets/js/meta-pixel.js" defer></script>
   </head>
 
   <body class="tj-ind">
@@ -673,6 +803,43 @@
         <p class="ac-hero-note">
           受講料・定員・開講日は、無料の個別説明会でご案内します。説明会の場でご契約をお願いすることはありません。<br />
           全国オンライン対応／お電話でのご相談は <a href="tel:0368695250" style="color: var(--tj-gold-glow); font-weight: 700;">03-6869-5250</a>（平日 9:00〜18:00）
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 講座ムービー ===================== -->
+    <section class="ac-sec ac-sec--dark" id="movie">
+      <div class="tj-wrap">
+        <div class="ac-head center reveal">
+          <p class="ac-eyebrow">Movie</p>
+          <h2>この講座がお渡しする仕事を、<br />1分の映像にまとめました。</h2>
+          <p>
+            当社がいま実際にお請けしている仕事と、そこで足りていない「作れる人」の姿をご覧いただけます。
+            音声が入っていますので、お手元の音量をご確認のうえ再生してください。
+          </p>
+        </div>
+        <figure class="ac-movie-box reveal">
+          <!-- data-src の ?v= は、一度再生した方のブラウザに古い映像が残るのを防ぐため。
+               映像を差し替えたら、この日付も更新すること。 -->
+          <video
+            class="ac-movie-v"
+            id="acMovie"
+            poster="/assets/images/demo/fde-academy-movie-poster.webp"
+            width="1280"
+            height="720"
+            controls
+            playsinline
+            preload="none"
+            data-src="/assets/videos/fde-academy-movie.mp4?v=20261110b"
+            aria-label="次世代型FDE養成講座 TRUSTEP FDE ACADEMY の紹介映像。約1分。オフィスで業務システムの画面を確認している様子や、経営支援400社以上・システム開発200件以上という当社の実績を紹介し、最後に無料の個別説明会のご案内を表示します。"
+          ></video>
+          <button type="button" class="ac-movie-cover" id="acMovieCover" aria-label="紹介映像を再生する。約1分、音声あり">
+            <span class="ac-movie-ico" aria-hidden="true"></span>
+            <span class="ac-movie-label">1分の紹介映像を見る（音が出ます）</span>
+          </button>
+        </figure>
+        <p class="ac-movie-note">
+          映像の中でご紹介している実績・単価は、当社が実際にお請けしている案件のものです。受講料・定員・開講日は無料の個別説明会でご案内します。
         </p>
       </div>
     </section>
@@ -746,33 +913,33 @@
             <tbody>
               <tr>
                 <th scope="row">仕事の始まり</th>
-                <td>仕様書を受け取ってから</td>
-                <td>課題の整理と助言から</td>
-                <td class="hl">「何を作るべきか」を一緒に決めるところから</td>
+                <td data-label="受託開発">仕様書を受け取ってから</td>
+                <td data-label="コンサル・研修">課題の整理と助言から</td>
+                <td data-label="次世代型FDE" class="hl">「何を作るべきか」を一緒に決めるところから</td>
               </tr>
               <tr>
                 <th scope="row">実装</th>
-                <td>する（仕様の範囲で）</td>
-                <td>しない</td>
-                <td class="hl">する（現場を見ながら作り変えていく）</td>
+                <td data-label="受託開発">する（仕様の範囲で）</td>
+                <td data-label="コンサル・研修">しない</td>
+                <td data-label="次世代型FDE" class="hl">する（現場を見ながら作り変えていく）</td>
               </tr>
               <tr>
                 <th scope="row">納品後</th>
-                <td>保守契約の範囲で対応</td>
-                <td>報告書の提出で終了</td>
-                <td class="hl">社内で使われるまで伴走する</td>
+                <td data-label="受託開発">保守契約の範囲で対応</td>
+                <td data-label="コンサル・研修">報告書の提出で終了</td>
+                <td data-label="次世代型FDE" class="hl">社内で使われるまで伴走する</td>
               </tr>
               <tr>
                 <th scope="row">求められる力</th>
-                <td>設計・実装の技術</td>
-                <td>分析・提案・話す力</td>
-                <td class="hl">聞き出す力 ＋ 作る力 ＋ 現場を動かす力</td>
+                <td data-label="受託開発">設計・実装の技術</td>
+                <td data-label="コンサル・研修">分析・提案・話す力</td>
+                <td data-label="次世代型FDE" class="hl">聞き出す力 ＋ 作る力 ＋ 現場を動かす力</td>
               </tr>
               <tr>
                 <th scope="row">仕事の単位</th>
-                <td>1本いくらの請負</td>
-                <td>時間・回数での契約</td>
-                <td class="hl">月額で継続（当社は単月契約・月30万円）</td>
+                <td data-label="受託開発">1本いくらの請負</td>
+                <td data-label="コンサル・研修">時間・回数での契約</td>
+                <td data-label="次世代型FDE" class="hl">月額で継続（当社は単月契約・月30万円）</td>
               </tr>
             </tbody>
           </table>
@@ -1024,25 +1191,26 @@
           <p class="ac-eyebrow">Economics</p>
           <h2>この仕事の数字を、<br />当社の実際の単価で開示します。</h2>
           <p>
-            誇張した金額をお見せするつもりはありません。以下は、当社がお客様にご提示している
-            <b style="color: var(--tj-gold-glow);">単月契約・月30万円</b>という実際の単価をそのまま使った、単純な計算です。
+            誇張した金額をお見せするつもりはありません。当社がお客様にご提示している実際の単価は
+            <b style="color: var(--tj-gold-glow);">単月契約・月30万円</b>。1社あたり年360万円です。
+            これを担当する社数で掛けただけの、単純な計算です。
           </p>
         </div>
         <div class="ac-calc reveal">
           <div class="ac-calc-item">
-            <span>担当1社のとき<br />（月30万円 × 1社）</span>
-            <strong>月 30万円</strong>
-            <em>年 360万円</em>
+            <span>1社を担当</span>
+            <strong>年 360万円</strong>
+            <em>ひとりで始めたとき</em>
           </div>
           <div class="ac-calc-item">
-            <span>担当3社のとき<br />（月30万円 × 3社）</span>
-            <strong>月 90万円</strong>
-            <em>年 1,080万円</em>
+            <span>10社を担当</span>
+            <strong>年 3,600万円</strong>
+            <em>チームで受けたとき</em>
           </div>
           <div class="ac-calc-item">
-            <span>FDE10人の体制にしたとき<br />（年1,080万円 × 10人）</span>
-            <strong>年 1.08億円</strong>
-            <em>法人・新規事業としての規模感</em>
+            <span>30社を担当</span>
+            <strong>年 1億800万円</strong>
+            <em>法人の事業として</em>
           </div>
         </div>
         <p class="ac-disc reveal">
@@ -1427,22 +1595,9 @@
               <input type="hidden" name="page" value="" />
               <input type="hidden" name="referrer" value="" />
               <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
-
-              <p style="font-size: 12.8px; font-weight: 700; margin: 0 0 9px;">ご関心のある内容<span class="tjf-opt">任意・複数選べます</span></p>
-              <div class="tjf-chips">
-                <button type="button" data-tj-chip="基礎習得コースに関心がある" aria-pressed="false">基礎習得コース</button>
-                <button type="button" data-tj-chip="実践パートナーコースに関心がある" aria-pressed="false">実践パートナーコース</button>
-                <button type="button" data-tj-chip="法人導入コース（新規事業）に関心がある" aria-pressed="false">法人導入（新規事業）</button>
-                <button type="button" data-tj-chip="受講料と開講日を知りたい" aria-pressed="false">受講料と開講日を知りたい</button>
-                <button type="button" data-tj-chip="独立・副業を考えている" aria-pressed="false">独立・副業を考えている</button>
-                <button type="button" data-tj-chip="社内のDX担当として学びたい" aria-pressed="false">社内のDX担当として学びたい</button>
-                <button type="button" data-tj-chip="自分に向いているか相談したい" aria-pressed="false">向いているか相談したい</button>
-                <button type="button" data-tj-chip="補助金・助成金が使えるか知りたい" aria-pressed="false">補助金が使えるか</button>
-              </div>
-
               <div class="tjf-row">
                 <div class="tjf-field" data-tj-field>
-                  <label for="ac-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                  <label for="ac-company">会社名・屋号<span class="tjf-opt">任意</span></label>
                   <input type="text" id="ac-company" name="company" autocomplete="organization" placeholder="個人の方は「個人」とご記入ください" />
                 </div>
                 <div class="tjf-field" data-tj-field>
@@ -1473,8 +1628,20 @@
                 </div>
               </div>
 
+              <p style="font-size: 12.8px; font-weight: 700; margin: 0 0 9px;">ご関心のある内容<span class="tjf-opt">任意・複数選べます</span></p>
+              <div class="tjf-chips">
+                <button type="button" data-tj-chip="基礎習得コースに関心がある" aria-pressed="false">基礎習得コース</button>
+                <button type="button" data-tj-chip="実践パートナーコースに関心がある" aria-pressed="false">実践パートナーコース</button>
+                <button type="button" data-tj-chip="法人導入コース（新規事業）に関心がある" aria-pressed="false">法人導入（新規事業）</button>
+                <button type="button" data-tj-chip="受講料と開講日を知りたい" aria-pressed="false">受講料と開講日を知りたい</button>
+                <button type="button" data-tj-chip="独立・副業を考えている" aria-pressed="false">独立・副業を考えている</button>
+                <button type="button" data-tj-chip="社内のDX担当として学びたい" aria-pressed="false">社内のDX担当として学びたい</button>
+                <button type="button" data-tj-chip="自分に向いているか相談したい" aria-pressed="false">向いているか相談したい</button>
+                <button type="button" data-tj-chip="補助金・助成金が使えるか知りたい" aria-pressed="false">補助金が使えるか</button>
+              </div>
+
               <div class="tjf-field" data-tj-field>
-                <label for="ac-message">いまのご状況・ご質問<span class="tjf-req">必須</span></label>
+                <label for="ac-message">いまのご状況・ご質問<span class="tjf-opt">任意</span></label>
                 <textarea id="ac-message" name="message" placeholder="例）営業職として10年働いてきました。プログラミングの経験はありませんが、独立の手段を持ちたいと考えています。自分に向いているか相談したいです。"></textarea>
                 <p class="tjf-hint">一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
               </div>
@@ -1643,6 +1810,27 @@
         els.forEach(function (el) { io.observe(el); });
       })();
 
+      /* ---------- 講座ムービー（押されたときに初めて読み込む） ---------- */
+      (function () {
+        var v = document.getElementById('acMovie');
+        var cover = document.getElementById('acMovieCover');
+        if (!v || !cover) return;
+        // 表紙を出している間は、ブラウザ標準の操作バーを消しておく（表紙の上に二重に出さないため）。
+        // JavaScript が動かない環境では外さないので、標準の再生ボタンでそのまま再生できる。
+        v.removeAttribute('controls');
+        cover.addEventListener('click', function () {
+          // preload="none" にしてあるので、ここで初めて通信が走る（表紙だけなら 30KB で済む）
+          if (!v.src) v.src = v.getAttribute('data-src');
+          v.controls = true;
+          cover.hidden = true;
+          var p = v.play();
+          // 自動再生を止めている環境では、表紙を戻してブラウザ標準の再生ボタンを使ってもらう
+          if (p && p.catch) { p.catch(function () { cover.hidden = false; }); }
+        });
+        // 最後まで見終わったら、もう一度押せるように表紙を戻す
+        v.addEventListener('ended', function () { cover.hidden = false; });
+      })();
+
       /* ---------- FAQ の開閉 ---------- */
       (function () {
         document.querySelectorAll('.ac-faq-item').forEach(function (item) {
@@ -1772,6 +1960,6 @@
 
     <!-- ?v= は、共通JSがブラウザに1週間保存される設定（.htaccess）への対処。
          lead-form.js を変更したら、この日付を更新すること（古い完了画面が出続けるのを防ぐ）。-->
-    <script src="/assets/js/lead-form.js?v=20261107b" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261117" defer></script>
   </body>
 </html>

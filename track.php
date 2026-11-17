@@ -56,8 +56,20 @@ function tk($key, $max = 200) {
     return mb_substr(trim($v), 0, $max);
 }
 
-$type = tk('type', 10);              // view（表示） または lead（送信）
-if ($type !== 'view' && $type !== 'lead') { $type = 'view'; }
+// 種別。view（表示）と lead（送信）に加えて、
+// 2026-11-17 から「どこまで読まれたか」と「申込ボタンが押されたか」も受け取る。
+// 離脱している位置が分からないと、ページの直しどころが当てずっぽうになるため。
+$TYPE_LABELS = [
+    'view' => '表示',
+    'lead' => '問い合わせ',
+    'd25'  => '25%まで読了',
+    'd50'  => '50%まで読了',
+    'd75'  => '75%まで読了',
+    'd100' => '最後まで読了',
+    'cta'  => '申込ボタン押下',
+];
+$type = tk('type', 10);
+if (!isset($TYPE_LABELS[$type])) { $type = 'view'; }
 
 $path = tk('path', 200);
 if ($path === '' || $path[0] !== '/') { $path = '/' . ltrim($path, '/'); }
@@ -114,7 +126,7 @@ if ($fh = @fopen($file, 'a')) {
         }
         fputcsv($fh, [
             date('Y-m-d H:i:s'),
-            $type === 'lead' ? '問い合わせ' : '表示',
+            $TYPE_LABELS[$type],
             $path,
             $from !== '' ? $from : '直接',
             $device,

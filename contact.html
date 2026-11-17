@@ -253,6 +253,11 @@
       <div id="contact-form" class="contact-form-col">
         <div class="form-card reveal delay-1">
           <form id="contactForm" action="send-mail.php" method="POST" novalidate>
+            <!-- どこから来た方かの記録。値は /assets/js/lead-form.js?v=20261117 が入れる -->
+            <input type="hidden" name="source" value="contact-page" />
+            <input type="hidden" name="page" value="" />
+            <input type="hidden" name="referrer" value="" />
+            <input type="hidden" name="entry" value="" />
             <input type="text" name="_honey" style="display:none;">
 
             <h2 style="font-size:24px;margin-bottom:8px;color:#fff;font-weight:600;">お問い合わせフォーム</h2>
@@ -444,6 +449,38 @@
   const ok = document.getElementById('formSuccess');
   if (!f || !ok) return;
 
+  /* どこから来た方かを記録する。
+     このフォームは独自の送信処理を持っているため、
+     lead-form.js には任せず（任せると送信が二重になる）、ここで埋める。
+     控えておく名前は lead-form.js と同じ tjEntrySource にそろえてあり、
+     記事を読んでからこのページへ移って送った方も、元の記事が分かる。
+     個人情報は入れない。解析ツールへは送らず、管理者宛メールと記録にだけ残す。 */
+  (function fillSource(){
+    var pf = f.elements['page'];
+    if (pf && !pf.value) { pf.value = location.pathname + (location.search || ''); }
+    var rf = f.elements['referrer'];
+    if (rf && !rf.value) { rf.value = (document.referrer || '直接アクセス').slice(0, 300); }
+
+    var ef = f.elements['entry'];
+    if (!ef || ef.value) return;
+    var STORE = 'tjEntrySource', saved = null;
+    try { saved = sessionStorage.getItem(STORE); } catch (e) { saved = null; }
+    if (!saved) {
+      var qs = new URLSearchParams(location.search), parts = [];
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
+        var v = qs.get(k);
+        if (v) { parts.push(k.replace('utm_', '') + '=' + v.slice(0, 60)); }
+      });
+      if (qs.get('gclid')) { parts.push('gclid=あり'); }
+      if (qs.get('fbclid')) { parts.push('fbclid=あり'); }
+      parts.push('参照元=' + (document.referrer ? document.referrer.slice(0, 160) : '直接アクセス'));
+      parts.push('着地=' + location.pathname);
+      saved = parts.join(' / ').slice(0, 400);
+      try { sessionStorage.setItem(STORE, saved); } catch (e) {}
+    }
+    ef.value = saved;
+  })();
+
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!f.checkValidity()){ f.reportValidity(); return; }
@@ -476,6 +513,6 @@
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/chatbot.js" defer></script>
 <script defer src="assets/js/ai-assistant.js"></script>
-<script src="/assets/js/lead-form.js?v=20261115b" defer></script>
+<script src="/assets/js/lead-form.js?v=20261117" defer></script>
 </body>
 </html>

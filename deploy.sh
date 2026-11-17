@@ -126,8 +126,20 @@ bye
         if [ "$srv" = "$localsize" ]; then
             echo -e "${GREEN}  ✓ ${subdir}/${rf} (${localsize}B)${NC}"; return 0
         fi
-        # 2回目以降はレジューム継続でフルサイズを目指す
-        mode="put -c"
+        # 次の送り方を決める。
+        # ★重要（2026-11-10 修正）
+        #   `put -c`（途中から再開）は、サーバーに「送りかけの同じファイル」が
+        #   あるときだけ正しい。別のファイルが残っているところへ -c で送ると、
+        #   先頭に古い中身が残ったまま後半だけ新しくなり、
+        #   合計の大きさだけがそろって照合をすり抜ける。
+        #   （18MBの紹介映像で実際に起きた。先頭6MBが前の映像のままだった）
+        #   サーバーの大きさがローカルより小さいときだけ再開し、
+        #   それ以外（大きい・取得できない）は頭から送り直す。
+        if [ -n "$srv" ] && [ "$srv" -lt "$localsize" ] 2>/dev/null; then
+            mode="put -c"
+        else
+            mode="put"
+        fi
     done
     echo -e "${RED}  ✗ ${subdir}/${rf} 検証失敗 (server=$srv local=$localsize)${NC}"
     return 1
@@ -205,17 +217,70 @@ bye
 " 2>&1 | grep -iE 'error|transferred' | head
 echo -e "${GREEN}  ディレクトリ同期完了${NC}"
 
-# --- Step 3c: 公開用の資料（PDF）を検証付きで送り直す ---
-# mirror は送ったあとの大きさを見ないため、大きいファイルが
-# 途中で切れていても気づけない（過去に実際に起きている）。
-# 資料は「開いたら壊れていた」が一番まずいので、
-# 大きさが合うまで送り直す vput で最後にもう一度上書きする。
-if ls assets/docs/*.pdf >/dev/null 2>&1; then
-    echo -e "${GREEN}      公開用の資料を検証...${NC}"
-    for pf in assets/docs/*.pdf; do
-        vput "$pf" "/assets/docs" "$(basename "$pf")" || FAILED=$((FAILED+1))
-    done
-fi
+# --- Step 3c: assets/ 配下を一件ずつ照合して、合わないものだけ送り直す ---
+# mirror は送ったあとの大きさを見ない。
+#   2026-11-10: 18MB の紹介映像が古いまま残り、mirror は「同期完了」と出していた。
+#   お客様に「もう一度試して」と言われるまで、誰も気づけなかった。
+#   （以前は assets/docs の PDF だけ vput で送り直していたが、
+#     それだと画像・映像・CSS・JS は素通りだった。ここで assets/ 全体に広げる。）
+# サーバーの一覧を1回だけ取り、ローカルと大きさを突き合わせ、
+# 違うもの・無いものだけ vput（大きさが合うまで再送）で送り直す。
+echo -e "${GREEN}      assets/ を1件ずつ照合...${NC}"
+SRV_ASSETS="$(lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+set net:timeout 60
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}
+du -a --bytes assets/
+bye
+" 2>/dev/null)"
+
+ASSET_OK=0; ASSET_RESENT=0; ASSET_NG=0
+while IFS= read -r lf; do
+    # mirror の除外条件と揃える（送っていないものを「欠落」と誤判定しないため）
+    case "$lf" in
+        *.DS_Store|*.bak*|*-original.*|*/top-seller-unlock-logo*.png) continue ;;
+    esac
+    lsz=$(wc -c < "$lf" | tr -d ' ')
+    ssz=$(printf '%s\n' "$SRV_ASSETS" | awk -v p="$lf" '{sz=$1; $1=""; sub(/^[ \t]+/,""); if ($0==p) {print sz; exit}}')
+    if [ "$ssz" = "$lsz" ]; then
+        # 大きさが同じでも中身が違うことがある（2026-11-10に映像で実際に起きた）。
+        # 全ファイルを読み直すのは重いので、2MB超の大物だけ中身まで突き合わせる。
+        if [ "$lsz" -gt 2097152 ] 2>/dev/null; then
+            lhash=$(shasum -a 256 "$lf" | cut -d' ' -f1)
+            shash=$(curl -s --max-time 240 "https://trustep-japan.co.jp/${lf}?deploycheck=$(date +%s)" | shasum -a 256 | cut -d' ' -f1)
+            if [ "$lhash" = "$shash" ]; then
+                ASSET_OK=$((ASSET_OK+1))
+            else
+                echo -e "${YELLOW}  中身が違う（大きさは同じ）: $lf → 消してから送り直します${NC}"
+                lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}/$(dirname "$lf")
+rm -f $(basename "$lf")
+bye
+" >/dev/null 2>&1
+                if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
+                    ASSET_RESENT=$((ASSET_RESENT+1))
+                else
+                    ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
+                fi
+            fi
+        else
+            ASSET_OK=$((ASSET_OK+1))
+        fi
+    else
+        echo -e "${YELLOW}  再送: $lf (server=${ssz:-なし} local=$lsz)${NC}"
+        if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
+            ASSET_RESENT=$((ASSET_RESENT+1))
+        else
+            ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
+        fi
+    fi
+done < <(find assets -type f | sort)
+echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}件 / 失敗 ${ASSET_NG}件${NC}"
 
 # --- Step 4: IndexNow 即時通知 ---
 echo -e "${GREEN}[4/4] IndexNowで検索エンジンに更新通知...${NC}"

@@ -238,8 +238,46 @@
       pageField.value = location.pathname + (location.search || '');
     }
     var refField = form.elements['referrer'];
-    if (refField && !refField.value) {
+    if (!refField) {
+      refField = document.createElement('input');
+      refField.type = 'hidden';
+      refField.name = 'referrer';
+      form.appendChild(refField);
+    }
+    if (!refField.value) {
       refField.value = (document.referrer || '直接アクセス').slice(0, 300);
+    }
+
+    // ★2026-11-17：最初にサイトへ着いたときの流入元を記録する。
+    //   page は「送信したページ」なので、記事を読んでから
+    //   お問い合わせページへ移って送った方は、元の記事が分からなかった。
+    //   最初の着地の情報を控えておき、どのページから送っても一緒に届ける。
+    //   どの広告・どの記事から来た方かが分かると、何が効いているか判断できる。
+    //   個人情報は入れない。解析ツールへは送らず、管理者宛のメールと記録にだけ残す。
+    var entryField = form.elements['entry'];
+    if (!entryField) {
+      entryField = document.createElement('input');
+      entryField.type = 'hidden';
+      entryField.name = 'entry';
+      form.appendChild(entryField);
+    }
+    if (!entryField.value) {
+      var STORE = 'tjEntrySource', saved = null;
+      try { saved = sessionStorage.getItem(STORE); } catch (e) { saved = null; }
+      if (!saved) {
+        var qs = new URLSearchParams(location.search), parts = [];
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          var v = qs.get(k);
+          if (v) { parts.push(k.replace('utm_', '') + '=' + v.slice(0, 60)); }
+        });
+        if (qs.get('gclid')) { parts.push('gclid=あり'); }
+        if (qs.get('fbclid')) { parts.push('fbclid=あり'); }
+        parts.push('参照元=' + (document.referrer ? document.referrer.slice(0, 160) : '直接アクセス'));
+        parts.push('着地=' + location.pathname);
+        saved = parts.join(' / ').slice(0, 400);
+        try { sessionStorage.setItem(STORE, saved); } catch (e) {}
+      }
+      entryField.value = saved;
     }
 
     $$('input,textarea,select', form).forEach(function (el) {
@@ -434,6 +472,51 @@
   }
 
   /* ================================================================== *
+   *  8b. どこまで読まれたか／申込ボタンが押されたかを記録する
+   *      （2026-11-17 追加）
+   *      これまでは「開いた」「送信した」しか残らず、
+   *      途中で帰った人がページのどこで止まったのか分からなかった。
+   *      深さは一度だけ記録する。Cookieは使わない。
+   * ================================================================== */
+  function initDepthTracking() {
+    var marks = [
+      { at: 25, type: 'd25', done: false },
+      { at: 50, type: 'd50', done: false },
+      { at: 75, type: 'd75', done: false },
+      { at: 100, type: 'd100', done: false }
+    ];
+    var ticking = false;
+
+    function check() {
+      ticking = false;
+      var doc = document.documentElement;
+      var scrollable = (document.body.scrollHeight || doc.scrollHeight) - window.innerHeight;
+      if (scrollable <= 0) return;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var pct = Math.min(100, Math.round(((y + window.innerHeight) / (scrollable + window.innerHeight)) * 100));
+      for (var i = 0; i < marks.length; i++) {
+        if (!marks[i].done && pct >= marks[i].at) {
+          marks[i].done = true;
+          track(marks[i].type);
+        }
+      }
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(check); }
+    }, { passive: true });
+    check(); // 最初から最後まで見えている短いページも拾う
+  }
+
+  function initCtaTracking() {
+    // 申込・相談へ誘うボタンが押された回数（押したのに送信まで至らない人を見つけるため）
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href*="#contact"], [data-tj-jump], .ac-sticky a[href^="#"]') : null;
+      if (a) { track('cta'); }
+    }, true);
+  }
+
+  /* ================================================================== *
    *  起動
    * ================================================================== */
   function boot() {
@@ -441,6 +524,8 @@
     initStickyCta();
     initJumpLinks();
     track('view');
+    initDepthTracking();
+    initCtaTracking();
   }
 
   // 問い合わせが送信できたときにも記録する
