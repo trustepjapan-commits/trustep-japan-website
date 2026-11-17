@@ -536,6 +536,9 @@ const html = `<!DOCTYPE html>
      動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
 <script>document.documentElement.className += ' js-rv';</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<!-- 広告の計測（Meta Pixel）。他の作業でサイト全体に入れているもの。
+     ★このページは自動生成なので、ここに置かないと次の生成で消える。 -->
+<script src="/assets/js/meta-pixel.js" defer></script>
 </head>
 <body>
 

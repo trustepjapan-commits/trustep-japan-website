@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap">
 <!-- 読み込み指定の版番号（?v=…）は、公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css">
+<link rel="stylesheet" href="/assets/css/industry.css?v=20261117">
 
 <script type="application/ld+json">
 {
@@ -1001,6 +1001,9 @@
       body{padding-bottom:84px}
     }
 </style>
+<!-- 広告の計測（Meta Pixel）。他の作業でサイト全体に入れているもの。
+     ★このページは自動生成なので、ここに置かないと次の生成で消える。 -->
+<script src="/assets/js/meta-pixel.js" defer></script>
 </head>
 <body>
 
@@ -1562,6 +1565,16 @@
         <p>開発する範囲（画面数・扱うデータの量・外部サービスとの連携の有無）と、期間によって費用は変わります。規模の大きいご依頼は、月額ではなく一括の受託開発としてお見積りする場合があります。いずれの場合も、無料デモをご確認いただいたうえで、金額と期間をお示ししてからのご契約です。</p>
       </div>
 
+      <!-- ★2026-11-17 追加：もっと小さく始めたい方の受け皿。
+           このページから10万円台の入口への行き先が1本も無かった。 -->
+      <div class="varies" style="margin-top:16px">
+        <h3>もっと小さく始めたい場合</h3>
+        <p>作りたいものが1つに絞れていて、まず試してみたいという場合は、最短2週間・10万円台〜のスモールスタート（TRUST FORGE）もご用意しています。試して手応えがあれば、月額の開発に移ることもできます。</p>
+        <p style="margin-top:12px">
+          <a href="/trust-forge-lp.html" style="color:var(--gold-a);text-decoration:underline;text-underline-offset:3px;font-weight:700">TRUST FORGE（最短2週間・10万円台〜）を見る →</a>
+        </p>
+      </div>
+
       <!-- ★2026-11-11 追加：費用の記事への行き先。
            このページから記事への行き来が1本も無く、検索エンジンにもAIにも
            「この記事が大事だ」と伝わっていなかったため。 -->
@@ -2025,7 +2038,7 @@
     });
   })();
 </script>
-<script src="/assets/js/lead-form.js" defer></script>
+<script src="/assets/js/lead-form.js?v=20261117" defer></script>
 <script>
   /* ==================================================================
      「#apply」付きで来た方を、確実にフォームまで連れていく

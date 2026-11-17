@@ -488,6 +488,16 @@ ${pricing.what.map((w) => `        <div class="what-row">
         <p>${esc(pricing.varies)}</p>
       </div>
 
+      <!-- ★2026-11-17 追加：もっと小さく始めたい方の受け皿。
+           このページから10万円台の入口への行き先が1本も無かった。 -->
+      <div class="varies" style="margin-top:16px">
+        <h3>${esc(pricing.smallTitle)}</h3>
+        <p>${esc(pricing.small)}</p>
+        <p style="margin-top:12px">
+          <a href="${esc(pricing.smallLink.href)}" style="color:var(--gold-a);text-decoration:underline;text-underline-offset:3px;font-weight:700">${esc(pricing.smallLink.label)} →</a>
+        </p>
+      </div>
+
       <!-- ★2026-11-11 追加：費用の記事への行き先。
            このページから記事への行き来が1本も無く、検索エンジンにもAIにも
            「この記事が大事だ」と伝わっていなかったため。 -->
@@ -1446,6 +1456,9 @@ ${jsonLd()}
 </script>
 
 <style>${css}</style>
+<!-- 広告の計測（Meta Pixel）。他の作業でサイト全体に入れているもの。
+     ★このページは自動生成なので、ここに置かないと次の生成で消える。 -->
+<script src="/assets/js/meta-pixel.js" defer></script>
 </head>
 <body>
 
