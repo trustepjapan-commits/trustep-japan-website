@@ -1,4 +1,11 @@
 <?php
+/* ★2026-11-17 追加：日本時間で記録・通知する。
+   これまで時間帯の指定が無く、サーバーの既定（世界標準時）のまま
+   date() が動いていたため、通知メールにも記録にも
+   日本時間より9時間前の時刻が入っていた。
+   （例：11/16 18:12 に届いたお問い合わせが「09:12」と表示されていた）
+   いつ届いたのか分からず、返信の優先順位を誤る原因になる。 */
+date_default_timezone_set('Asia/Tokyo');
 // TRUSTEP JAPAN - Lightweight Lead Capture Handler
 // 診断レポート / 補助金シミュレーター等の軽量リード（業種＋メール中心）を受信
 header('Content-Type: application/json; charset=utf-8');
