@@ -178,6 +178,13 @@ $spamPhrases = [
     'loan', 'seo service', 'seo services', 'backlink', 'rank your site', 'rank higher',
     'make money', 'work from home', 'click here', 'congratulations you', 'you have won',
     'telegram', 'whatsapp me', 'cheap price', 'best price', 'buy now',
+    /* ★2026-11-19 追加：賭け事・クーポン系の海外スパム。
+       11/17に1件すり抜けた（本文は「The Approved BET9ja promotion code…」）。
+       下の (11) の例外（当サイトからの送信は捨てない）を通ってしまったため、
+       文面そのもので弾く。過去198件で検算し、
+       当てはまったのはそのスパム1件だけで、本物は1件も含まれない。 */
+    'promo code', 'promotion code', 'bonus code', 'bet9', 'betting', 'sportsbook',
+    'gambling', 'slot game',
 ];
 $lowerAll = mb_strtolower($company . ' ' . $name . ' ' . $message);
 foreach ($spamPhrases as $p) {
@@ -199,6 +206,10 @@ foreach ($spamPhrases as $p) {
 //   ★あわせて「当サイトのページから送られたか」も見る。
 //     送信ページの欄を埋める JavaScript は各ページから読み込まれており、
 //     番号を付け替えないと、すでに見た方のブラウザには1週間ほど古いものが残る。
+//     ★この例外は 2026-11-24 ごろまでの暫定措置。
+//       版番号は 11/17 に付け替え済みで、保存は1週間なので
+//       それ以降は全員が新しい JavaScript を持つ。
+//       その時点でこの「当サイトからの送信は捨てない」条件は外してよい。
 //     その間に欄が空のまま届く本物を巻き込まないよう、
 //     ブラウザが伝えてくる「直前のページ」が当サイトなら捨てない。
 //     ページを読まずに直接送りつけている機械は、これを伴わない。

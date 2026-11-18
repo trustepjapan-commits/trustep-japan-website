@@ -5,7 +5,11 @@ ErrorDocument 404 /404.html
 
 # ------------------------------------------------------------------
 # お客様の情報が外から読まれないようにする
-#   contact-log.csv : 問い合わせの記録（メールが届かなかった場合の保険）
+#   contact-log*.csv : 問い合わせの記録（メールが届かなかった場合の保険）
+#     ★2026-11-19：contact-log-v2.csv を作ったが、指定が古い名前だけで
+#       塞げていなかった。実際にはファイルの権限(0600)だけで守られていた状態。
+#       権限が変わると、お客様の連絡先がそのまま読めてしまう。
+#       名前の形で塞ぐように直した（contact-log で始まる .csv を全部）。
 #   *.bak / *.backup-* : 編集前の控え
 # ------------------------------------------------------------------
 # アクセス記録のフォルダは、外から一切読めないようにする
@@ -36,7 +40,7 @@ RedirectMatch 301 ^/tokyo-market-development-subsidy-2026(/.*)?$ /blog/2026-04-2
 RedirectMatch 301 ^/chatgpt-sme-efficiency-subsidy(/.*)?$ /claude-training-lp.html
 RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
 
-<FilesMatch "(^contact-log\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
+<FilesMatch "(^contact-log.*\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

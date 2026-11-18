@@ -9,6 +9,7 @@ Disallow: /trustep-backup-*
 Disallow: /sales-tools/
 Disallow: /tools/
 Disallow: /contact-log.csv
+Disallow: /contact-log-v2.csv
 Disallow: /*.bak$
 Disallow: /*.bak-*
 
