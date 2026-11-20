@@ -214,19 +214,25 @@ function jsonLd() {
  *  各セクション
  * ================================================================== */
 
+/* 何も映らない1ピクセルの画像。
+   画面が狭いときに背景の画面を読み込ませないために使う（picture の既定値）。 */
+const BLANK_PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 function secHero() {
   return `
   <!-- ============ 1. ファーストビュー ============ -->
   <section class="hero" id="top">
-    <!-- 背景は、実際に納めた画面を重ねて敷いている。
+    <!-- 背景は、実際に納めた画面を右側に置いている。
          ★図形だけの抽象的な背景は「どこかで見た自動生成の絵」に見えるため使わない。
-         　本物の画面を暗く敷くことで、見出しの「契約前に動くものを見せる」が背景でも伝わる。
+         ★薄くして全面に敷かないこと。濃紺の上に白が透けて灰色の面になる。
+         　灰色こそが「自動生成の絵」に見える原因だった（2026-11-20 ご指摘）。
          ★飾りなので読み上げには出さない（aria-hidden）。
-         ★文字の読みやすさは .hero-art::after の濃紺の覆いで担保している。
-           画像の不透明度だけを上げないこと（見出しが読めなくなる）。 -->
+         ★picture で幅981px以上のときだけ読み込む。
+         　スマホでは置き場所が無く隠しているので、読み込ませない（約77KBの節約）。
+         　loading="lazy" では隠していても読み込まれてしまうため、この書き方にしている。 -->
     <div class="hero-art" aria-hidden="true">
-      <div class="ha ha1"><span class="ha-bar"><i></i><i></i><i></i></span><img src="/assets/images/demo/demo-kensetsu-dashboard.webp" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></div>
-      <div class="ha ha2"><span class="ha-bar"><i></i><i></i><i></i></span><img src="/assets/images/demo/demo-zumen-takeoff.webp" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></div>
+      <div class="ha ha1"><span class="ha-bar"><i></i><i></i><i></i></span><picture><source media="(min-width:981px)" srcset="/assets/images/demo/demo-kensetsu-dashboard.webp"><img src="${BLANK_PX}" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></picture></div>
+      <div class="ha ha2"><span class="ha-bar"><i></i><i></i><i></i></span><picture><source media="(min-width:981px)" srcset="/assets/images/demo/demo-zumen-takeoff.webp"><img src="${BLANK_PX}" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></picture></div>
     </div>
     <!-- AIらしさを出す、つながりが動く図。
          ★中身は飾りなので、読み上げには出さない（aria-hidden）。
@@ -889,15 +895,17 @@ const css = `
       color:#eaf0f8; padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
       overflow:hidden;
     }
-    /* ---- ファーストビューの背景（実際に納めた画面を敷く） ----
-       以前は図形だけのSVGを敷いていたが、抽象的な灰色の背景は
-       「自動生成の絵」に見えるため、本物の画面に置き換えた。 */
+    /* ---- ファーストビューの背景（実際に納めた画面を右側に置く） ----
+       ★灰色のもやを作らないこと（2026-11-20 ご指摘）。
+       　画面を薄くして全面に敷くと、濃紺の上に白が透けて灰色の面になり、
+       　「自動生成の絵」に見えてしまう。
+       　そのため画面は薄くせず、はっきり見せる。
+       　代わりに左側には一切かけず、濃紺のまま残す（下の mask）。 */
     .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
     .hero-art .ha{
       position:absolute;border-radius:12px;overflow:hidden;
-      background:#16233c;border:1px solid rgba(232,199,106,.3);
+      background:#16233c;border:1px solid rgba(232,199,106,.38);
       box-shadow:0 34px 80px rgba(0,0,0,.6);
-      opacity:.52;
     }
     .hero-art .ha-bar{
       display:flex;gap:5px;align-items:center;
@@ -906,32 +914,18 @@ const css = `
     .hero-art .ha-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
     .hero-art .ha-bar i:first-child{background:#e8705f}
     .hero-art .ha-bar i:nth-child(2){background:#e8c76a}
-    .hero-art .ha img{display:block;width:100%;height:auto;filter:saturate(.8)}
-    /* 画面の置き方。右上に2枚だけ重ねる。
-       ★下へ広げないこと。すぐ下にある「契約前にお見せしている実際の画面」と
-       　ぶつかって、散らかって見える。 */
-    .hero-art .ha1{width:min(42vw,620px);right:-7%;top:2%;transform:rotate(-6deg);opacity:.6}
-    .hero-art .ha2{width:min(25vw,360px);right:3%;top:38%;transform:rotate(6deg);opacity:.46}
-    /* 濃紺の覆い。左ほど濃くして、見出しの読みやすさを守る。
-       ★ここを薄くしないこと。文字が読めなくなる。 */
-    .hero-art::after{
-      content:'';position:absolute;inset:0;
-      background:
-        linear-gradient(90deg,
-          var(--navy-deep) 0%,
-          rgba(10,20,36,.95) 38%,
-          rgba(10,20,36,.7) 64%,
-          rgba(10,20,36,.56) 100%),
-        linear-gradient(to bottom, rgba(10,20,36,.3) 0%, rgba(10,20,36,0) 22%, rgba(10,20,36,.72) 58%, var(--navy-night) 82%);
-    }
-    /* 画面が狭いときは、見出しと重なるので1枚だけに減らす */
+    .hero-art .ha img{display:block;width:100%;height:auto}
+    /* 画面の置き方。文字の右の空いているところだけに置く。
+       ★横位置は中央からの距離で決めている（右端からではない）。
+       　本文は幅1120pxの枠の中に収まるので、中央+280pxより右は必ず空く。
+       　画面の幅に関わらず文字と重ならないのは、このため。
+       ★上は420pxより上げないこと（見出しと重なる）。
+       ★下は740pxより下げないこと（「契約前にお見せしている実際の画面」とぶつかる）。 */
+    .hero-art .ha1{width:min(36vw,500px);left:calc(50% + 322px);top:400px;transform:rotate(-5deg);z-index:1}
+    .hero-art .ha2{width:min(22vw,300px);left:calc(50% + 352px);top:318px;transform:rotate(6deg)}
+    /* 画面が狭いときは置き場所が無い。濃紺のままにする（灰色を作らない） */
     @media (max-width:980px){
-      .hero-art .ha2{display:none}
-      .hero-art .ha1{width:92vw;right:-30%;top:1%;opacity:.22;transform:rotate(-5deg)}
-      .hero-art::after{
-        background:
-          linear-gradient(to bottom, rgba(10,20,36,.6) 0%, rgba(10,20,36,.82) 48%, var(--navy-night) 90%);
-      }
+      .hero-art{display:none}
     }
     /* つながりが動く図（AIらしさ）。文字の下に敷く */
     .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
