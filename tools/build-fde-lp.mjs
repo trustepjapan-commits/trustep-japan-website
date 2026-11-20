@@ -218,7 +218,16 @@ function secHero() {
   return `
   <!-- ============ 1. ファーストビュー ============ -->
   <section class="hero" id="top">
-    <div class="hero-art" aria-hidden="true"></div>
+    <!-- 背景は、実際に納めた画面を重ねて敷いている。
+         ★図形だけの抽象的な背景は「どこかで見た自動生成の絵」に見えるため使わない。
+         　本物の画面を暗く敷くことで、見出しの「契約前に動くものを見せる」が背景でも伝わる。
+         ★飾りなので読み上げには出さない（aria-hidden）。
+         ★文字の読みやすさは .hero-art::after の濃紺の覆いで担保している。
+           画像の不透明度だけを上げないこと（見出しが読めなくなる）。 -->
+    <div class="hero-art" aria-hidden="true">
+      <div class="ha ha1"><span class="ha-bar"><i></i><i></i><i></i></span><img src="/assets/images/demo/demo-kensetsu-dashboard.webp" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></div>
+      <div class="ha ha2"><span class="ha-bar"><i></i><i></i><i></i></span><img src="/assets/images/demo/demo-zumen-takeoff.webp" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></div>
+    </div>
     <!-- AIらしさを出す、つながりが動く図。
          ★中身は飾りなので、読み上げには出さない（aria-hidden）。
          　動きを減らす設定の方には、後ろのJSが描かずに止める。 -->
@@ -880,10 +889,49 @@ const css = `
       color:#eaf0f8; padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
       overflow:hidden;
     }
-    .hero-art{
-      position:absolute;inset:0;
-      background:url('/assets/images/fde-hero-bg.svg') center/cover no-repeat;
-      opacity:.38;pointer-events:none;
+    /* ---- ファーストビューの背景（実際に納めた画面を敷く） ----
+       以前は図形だけのSVGを敷いていたが、抽象的な灰色の背景は
+       「自動生成の絵」に見えるため、本物の画面に置き換えた。 */
+    .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .hero-art .ha{
+      position:absolute;border-radius:12px;overflow:hidden;
+      background:#16233c;border:1px solid rgba(232,199,106,.3);
+      box-shadow:0 34px 80px rgba(0,0,0,.6);
+      opacity:.52;
+    }
+    .hero-art .ha-bar{
+      display:flex;gap:5px;align-items:center;
+      padding:7px 10px;background:#16233c;border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .hero-art .ha-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+    .hero-art .ha-bar i:first-child{background:#e8705f}
+    .hero-art .ha-bar i:nth-child(2){background:#e8c76a}
+    .hero-art .ha img{display:block;width:100%;height:auto;filter:saturate(.8)}
+    /* 画面の置き方。右上に2枚だけ重ねる。
+       ★下へ広げないこと。すぐ下にある「契約前にお見せしている実際の画面」と
+       　ぶつかって、散らかって見える。 */
+    .hero-art .ha1{width:min(42vw,620px);right:-7%;top:2%;transform:rotate(-6deg);opacity:.6}
+    .hero-art .ha2{width:min(25vw,360px);right:3%;top:38%;transform:rotate(6deg);opacity:.46}
+    /* 濃紺の覆い。左ほど濃くして、見出しの読みやすさを守る。
+       ★ここを薄くしないこと。文字が読めなくなる。 */
+    .hero-art::after{
+      content:'';position:absolute;inset:0;
+      background:
+        linear-gradient(90deg,
+          var(--navy-deep) 0%,
+          rgba(10,20,36,.95) 38%,
+          rgba(10,20,36,.7) 64%,
+          rgba(10,20,36,.56) 100%),
+        linear-gradient(to bottom, rgba(10,20,36,.3) 0%, rgba(10,20,36,0) 22%, rgba(10,20,36,.72) 58%, var(--navy-night) 82%);
+    }
+    /* 画面が狭いときは、見出しと重なるので1枚だけに減らす */
+    @media (max-width:980px){
+      .hero-art .ha2{display:none}
+      .hero-art .ha1{width:92vw;right:-30%;top:1%;opacity:.22;transform:rotate(-5deg)}
+      .hero-art::after{
+        background:
+          linear-gradient(to bottom, rgba(10,20,36,.6) 0%, rgba(10,20,36,.82) 48%, var(--navy-night) 90%);
+      }
     }
     /* つながりが動く図（AIらしさ）。文字の下に敷く */
     .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
@@ -1948,9 +1996,11 @@ if (!desc) problemsFound.push('説明文がありません');
 if (!/property="og:image"/.test(html)) problemsFound.push('共有されたときの画像(og:image)がありません');
 
 /* 画像の確認：説明文（alt）と、縦横の指定が入っているか。
-   縦横の指定が無いと、画像が届いた瞬間に文字が下へずれる。 */
+   縦横の指定が無いと、画像が届いた瞬間に文字が下へずれる。
+   ★data-deco が付いた画像は飾り（aria-hidden の中）なので、説明文の確認から外す。
+     飾りに説明文を付けると、読み上げで意味のない文が読まれてしまう。 */
 const imgs = [...html.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
-const noAlt = imgs.filter((i) => !/alt="[^"]+"/.test(i)).length;
+const noAlt = imgs.filter((i) => !/data-deco/.test(i) && !/alt="[^"]+"/.test(i)).length;
 const noSize = imgs.filter((i) => !/width="\d+"/.test(i) || !/height="\d+"/.test(i)).length;
 if (noAlt) problemsFound.push(`説明文(alt)の無い画像が ${noAlt} 件`);
 if (noSize) problemsFound.push(`縦横の指定が無い画像が ${noSize} 件`);
