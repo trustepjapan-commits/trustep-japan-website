@@ -449,8 +449,8 @@
       text-transform:uppercase; color:var(--gold-ink); font-weight:700; margin:0 0 10px;
     }
     .eyebrow--gold{color:var(--gold-glow)}
-    /* 濃い背景の上の小見出しは明るい金で（濃い金だと 3.91 で足りない） */
-    .hero .eyebrow{color:var(--gold-glow)}
+    /* ★ファーストビューは白地なので、ここは濃い金のまま（既定の .eyebrow）。
+       明るい金（--gold-glow）にすると白地で読めない。 */
     h2{
       font-size:clamp(23px,3.4vw,34px); line-height:1.5; font-weight:900;
       margin:0 0 18px; letter-spacing:.01em;
@@ -487,26 +487,36 @@
     .btn--ghost{background:transparent;color:#eaf0f8;border:1px solid rgba(234,240,248,.4)}
     .btn--ghost:hover{background:rgba(234,240,248,.08)}
 
-    /* ---- 1. ファーストビュー ---- */
+    /* ---- 1. ファーストビュー（白地） ----
+       ★2026-11-20 に濃紺をやめ、白地に変えた。
+       　濃い地の上に明るい画面を置くと、どうしても灰色のもやが出る。
+       　白地なら、実際の画面（白い画面）をそのまま明るく置ける。
+       ★ここを濃い色に戻すときは、下の文字色・バッジ・パンくずも一緒に戻すこと。
+       　地の色だけ戻すと、白い文字が白地に乗って読めなくなる。 */
     .hero{
       position:relative;
       background:
-        radial-gradient(1000px 520px at 78% 8%, rgba(184,150,62,.18), transparent 60%),
-        linear-gradient(158deg, var(--navy-deep) 0%, var(--navy-night) 100%);
-      color:#eaf0f8; padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
+        radial-gradient(1000px 540px at 80% 6%, rgba(184,150,62,.14), transparent 62%),
+        linear-gradient(168deg, #ffffff 0%, #f7f4ec 100%);
+      color:var(--txt); padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
       overflow:hidden;
+      /* 次のセクションも明るいので、境目に細い線を入れる */
+      border-bottom:1px solid var(--line);
+      /* ★この中だけ金を濃くしている。
+         既定の #8a6c14 は、地の色が淡い方の端（#f7f4ec）で 4.49 となり、
+         小さな文字（FDE支援…の行）の基準 4.5 をわずかに下回るため。
+         この値なら 5.48 で、どこに置いても足りる。 */
+      --gold-ink:#7a6011;
     }
     /* ---- ファーストビューの背景（実際に納めた画面を右側に置く） ----
-       ★灰色のもやを作らないこと（2026-11-20 ご指摘）。
-       　画面を薄くして全面に敷くと、濃紺の上に白が透けて灰色の面になり、
-       　「自動生成の絵」に見えてしまう。
-       　そのため画面は薄くせず、はっきり見せる。
-       　代わりに左側には一切かけず、濃紺のまま残す（下の mask）。 */
+       ★薄くして全面に敷かないこと（2026-11-20 ご指摘）。
+       　地の色の上に画面が透けて、灰色のもやになる。
+       　画面ははっきり見せ、置き場所は文字の右だけにする。 */
     .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
     .hero-art .ha{
       position:absolute;border-radius:12px;overflow:hidden;
-      background:#16233c;border:1px solid rgba(232,199,106,.38);
-      box-shadow:0 34px 80px rgba(0,0,0,.6);
+      background:#eef1f6;border:1px solid rgba(26,47,94,.16);
+      box-shadow:0 30px 70px rgba(26,47,94,.22), 0 4px 14px rgba(26,47,94,.1);
     }
     .hero-art .ha-bar{
       display:flex;gap:5px;align-items:center;
@@ -524,42 +534,38 @@
        ★下は740pxより下げないこと（「契約前にお見せしている実際の画面」とぶつかる）。 */
     .hero-art .ha1{width:min(36vw,500px);left:calc(50% + 322px);top:400px;transform:rotate(-5deg);z-index:1}
     .hero-art .ha2{width:min(22vw,300px);left:calc(50% + 352px);top:318px;transform:rotate(6deg)}
-    /* 画面が狭いときは置き場所が無い。濃紺のままにする（灰色を作らない） */
+    /* 画面が狭いときは置き場所が無い。地の色だけにする */
     @media (max-width:980px){
       .hero-art{display:none}
     }
-    /* つながりが動く図（AIらしさ）。文字の下に敷く */
-    .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
-    /* 流れる光の筋 */
-    .hero::after{
-      content:'';position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(104deg,transparent 44%,rgba(232,199,106,.09) 48%,transparent 52%);
-      background-size:260% 100%;
-      animation:tjSweep 9s linear infinite;
-    }
-    @keyframes tjSweep{from{background-position:140% 0}to{background-position:-40% 0}}
     /* ★ hero-in に position:relative を付けないこと。
        以前これを付けて、見出しが画面の外へ押し出された。 */
     .hero-in{position:relative;z-index:1}
     .hero h1{
       font-size:clamp(28px,5.4vw,52px);line-height:1.38;font-weight:900;
-      margin:0 0 16px;color:#fff;letter-spacing:.005em;
+      margin:0 0 16px;color:var(--navy-deep);letter-spacing:.005em;
     }
-    .hero h1 em{font-style:normal;color:var(--gold-glow)}
-    .hero-sub{font-size:clamp(16px,2.3vw,21px);font-weight:700;color:var(--gold-glow);margin:0 0 20px;line-height:1.6}
-    .hero-lead{font-size:15px;color:rgba(234,240,248,.82);margin:0 0 30px;max-width:64ch}
+    /* 白地の上の金は、明るい金だと読めない。濃い金を使う（白地に対して約5.3:1）。
+       ★--gold-glow に戻さないこと。白地では 1.6:1 しかなく、文字が消える。 */
+    .hero h1 em{font-style:normal;color:var(--gold-ink)}
+    .hero-sub{font-size:clamp(16px,2.3vw,21px);font-weight:700;color:var(--gold-ink);margin:0 0 20px;line-height:1.6}
+    .hero-lead{font-size:15px;color:var(--muted);margin:0 0 30px;max-width:64ch}
     .hero-badges{
       list-style:none;padding:0;margin:0 0 32px;
       display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:820px;
     }
     .hero-badges li{
-      background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.3);
+      background:#fff;border:1px solid var(--line);
       border-radius:12px;padding:16px 12px;text-align:center;
+      box-shadow:0 6px 18px rgba(26,47,94,.07);
     }
-    .hero-badges b{display:block;font-size:clamp(15px,2vw,19px);font-weight:900;color:var(--gold-glow);line-height:1.4}
-    .hero-badges span{display:block;font-size:11.5px;color:rgba(234,240,248,.7);margin-top:4px}
+    .hero-badges b{display:block;font-size:clamp(15px,2vw,19px);font-weight:900;color:var(--gold-ink);line-height:1.4}
+    .hero-badges span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
     .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px}
-    .hero-note{font-size:12.5px;color:rgba(234,240,248,.62);margin:0}
+    .hero-note{font-size:12.5px;color:var(--muted);margin:0}
+    /* 白地なので、枠線のボタンは濃い色にする */
+    .hero .btn--ghost{color:var(--navy-deep);border-color:rgba(26,47,94,.28);background:#fff}
+    .hero .btn--ghost:hover{background:rgba(26,47,94,.05)}
 
     /* ---- デモ画面の見せ方 ----
        実際の画面であることが伝わるよう、ブラウザの枠で囲む。 */
@@ -585,8 +591,10 @@
        以前 rotateX で奥行きを付けていたが、画面によっては
        画像が歪んで見え、不具合と受け取られた。
        奥行きは影と光の縁取りだけで出す。 */
+    /* 白地なので、影は黒ではなく紺で落とす。黒い影は白地だと汚れて見える */
     .hero-shot .shot{
-      box-shadow:0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(232,199,106,.22), 0 0 60px rgba(232,199,106,.12);
+      border-color:rgba(26,47,94,.16);
+      box-shadow:0 30px 70px rgba(26,47,94,.22), 0 6px 18px rgba(26,47,94,.1);
     }
 
     /* 操作の様子（動画） */
@@ -849,7 +857,7 @@
        ================================================================ */
 
     /* 見出しの金文字に、ゆっくり光が流れる */
-    .hero h1 em, .h2--w .accent-g, .price-v{
+    .h2--w .accent-g, .price-v{
       background:linear-gradient(100deg,
         var(--gold) 0%, var(--gold-glow) 28%, #fff6d8 42%, var(--gold-glow) 56%, var(--gold) 80%);
       background-size:260% 100%;
@@ -861,7 +869,7 @@
     /* ★金文字の中の小さな添え書き（「（税別）」など）は光を流さない。
        光らせる指定は中の文字にも引き継がれるため、そのままでは
        小さな文字が金色の流れに溶けて読みにくくなる。 */
-    .hero h1 em small,.h2--w .accent-g small,.price-v small{
+    .h2--w .accent-g small,.price-v small{
       background:none;-webkit-background-clip:border-box;background-clip:border-box;
       -webkit-text-fill-color:currentColor;animation:none;
     }
@@ -933,7 +941,7 @@
 
     /* ★動きを減らす設定の方には、きらめきも止める */
     @media (prefers-reduced-motion:reduce){
-      .hero h1 em,.h2--w .accent-g,.price-v{animation:none;background:none;-webkit-text-fill-color:var(--gold-glow);color:var(--gold-glow)}
+      .h2--w .accent-g,.price-v{animation:none;background:none;-webkit-text-fill-color:var(--gold-glow);color:var(--gold-glow)}
       .sec--dark::before,.btn--gold::after,.pbox,.steps li,.pt-band,.pt-band-cta .btn::after{animation:none}
     }
 
@@ -996,7 +1004,7 @@
     /* ★動きを減らす設定の方には、いっさい動かさない */
     @media (prefers-reduced-motion:reduce){
       .js-on .tj-rv{opacity:1;transform:none;transition:none}
-      .hero::after,.js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
+      .js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
 
@@ -1061,10 +1069,6 @@
       <div class="ha ha1"><span class="ha-bar"><i></i><i></i><i></i></span><picture><source media="(min-width:981px)" srcset="/assets/images/demo/demo-kensetsu-dashboard.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></picture></div>
       <div class="ha ha2"><span class="ha-bar"><i></i><i></i><i></i></span><picture><source media="(min-width:981px)" srcset="/assets/images/demo/demo-zumen-takeoff.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" data-deco width="1280" height="800" decoding="async" fetchpriority="low"></picture></div>
     </div>
-    <!-- AIらしさを出す、つながりが動く図。
-         ★中身は飾りなので、読み上げには出さない（aria-hidden）。
-         　動きを減らす設定の方には、後ろのJSが描かずに止める。 -->
-    <canvas class="hero-net" data-tj-net aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <p class="eyebrow">FDE支援 ／ Forward Deployed Engineer</p>
       <h1>契約前に、御社専用のAIシステムを<em>無料で体験</em>。</h1>
@@ -2298,63 +2302,6 @@
     }
     window.__tjCount = sweepCount;
     sweepCount();
-
-    /* --- 3. ファーストビューの「つながり」の図 --- */
-    var cv = document.querySelector('[data-tj-net]');
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var pts = [], raf = null, visible = true;
-
-    function size() {
-      var r = cv.getBoundingClientRect();
-      w = r.width; h = r.height;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      /* 点の数は画面の広さに合わせる。スマホでは減らして電池を使わない */
-      var n = w < 700 ? 22 : (w < 1100 ? 36 : 52);
-      pts = [];
-      for (var i = 0; i < n; i++) {
-        pts.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-          r: Math.random() * 1.5 + .9
-        });
-      }
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      var link = w < 700 ? 110 : 150;
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        for (var j = i + 1; j < pts.length; j++) {
-          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
-          if (d > link) continue;
-          ctx.strokeStyle = 'rgba(232,199,106,' + (0.17 * (1 - d / link)).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-        ctx.fillStyle = 'rgba(232,199,106,.52)';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-      raf = requestAnimationFrame(draw);
-    }
-
-    function start() { if (!raf) raf = requestAnimationFrame(draw); }
-    function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-
-    size(); start();
-    var rs; window.addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { size(); }, 200); }, { passive: true });
-    /* ファーストビューが画面から外れたら止める（通信・電池のため） */
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { visible = e.isIntersecting; visible ? start() : stop(); });
-    }, { threshold: 0 }).observe(cv);
-    document.addEventListener('visibilitychange', function () {
-      document.hidden ? stop() : (visible && start());
-    });
   })();
 </script>
 <script>
@@ -2424,12 +2371,14 @@
 
 <style>
   /* パンくずとフッター（このページだけの指定） */
-  .tj-crumbs{background:var(--navy-night);padding:10px 0;font-size:12.5px}
+  /* ★ファーストビューが白地なので、この帯も明るくしている。
+     濃紺のままだと、すぐ下の白地との間に黒い線が入ったように見える。 */
+  .tj-crumbs{background:var(--bg-lt);border-bottom:1px solid var(--line);padding:10px 0;font-size:12.5px}
   .tj-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-  .tj-crumbs a{color:rgba(234,240,248,.82);text-decoration:none;display:inline-block;padding:6px 2px}
-  .tj-crumbs a:hover{color:var(--gold-glow);text-decoration:underline}
-  .tj-crumbs li[aria-hidden]{color:rgba(234,240,248,.6)}
-  .tj-crumbs span{color:var(--gold-glow)}
+  .tj-crumbs a{color:var(--muted);text-decoration:none;display:inline-block;padding:6px 2px}
+  .tj-crumbs a:hover{color:var(--gold-ink);text-decoration:underline}
+  .tj-crumbs li[aria-hidden]{color:rgba(91,107,124,.6)}
+  .tj-crumbs span{color:var(--txt);font-weight:700}
   .tj-foot{background:var(--navy-night);color:rgba(234,240,248,.72);padding:48px 0 36px;font-size:13px;text-align:center}
   .tj-foot p{margin:0 0 6px}
   .tj-foot-name{font-size:17px;font-weight:900;color:#fff;margin-bottom:10px}
