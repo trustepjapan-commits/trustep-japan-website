@@ -23,7 +23,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>次世代型FDE養成講座｜経営×営業×AI開発で「作れる人」になる12週間｜TRUSTEP JAPAN</title>
+    <title>次世代型FDE養成講座｜プログラミング未経験から12週間で「作れる人」に｜TRUSTEP JAPAN</title>
     <meta
       name="description"
       content="中小企業の業務システムを、経営と営業がわかるエンジニアがつくる。その仕事（次世代型FDE）を当社の実案件で学ぶ12週間の養成講座。プログラミング未経験から受講可、修了後は当社の案件をご紹介。全国オンライン対応。受講料・定員・開講日は無料説明会でご案内します。"
@@ -46,7 +46,7 @@
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="次世代型FDE養成講座｜経営×営業×AI開発で「作れる人」になる12週間" />
+    <meta property="og:title" content="次世代型FDE養成講座｜プログラミング未経験から12週間で「作れる人」に" />
     <meta
       property="og:description"
       content="AIを使って中小企業の業務システムをつくり、現場に定着させる仕事。当社の実案件で学び、修了後は案件のご紹介まで。プログラミング未経験から受講可・全国オンライン対応。"
@@ -57,7 +57,7 @@
     <meta property="og:site_name" content="TRUSTEP JAPAN" />
     <link rel="canonical" href="https://trustep-japan.co.jp/fde-academy-lp.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="次世代型FDE養成講座｜「作れる人」になる12週間" />
+    <meta name="twitter:title" content="次世代型FDE養成講座｜未経験から12週間で「作れる人」に" />
     <meta
       name="twitter:description"
       content="経営×営業×AI開発。中小企業の業務システムをつくる仕事を、当社の実案件で学ぶ。修了後は案件のご紹介まで。"
@@ -73,7 +73,7 @@
     />
 
     <!-- 共通スタイル（既存LPと同じ色・書体・フォーム部品） -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=20261117" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=20261122" />
 
     <style>
       /* =========================================================
@@ -402,6 +402,26 @@
         font-weight: 900; color: var(--tj-gold-glow); line-height: 1.2;
       }
       .ac-calc-item em { display: block; font-style: normal; font-size: 12.4px; color: rgba(232, 238, 247, 0.62); margin-top: 8px; }
+      /* 育てる（講座）と、仕組みごと使う（GROW）の分岐 */
+      .ac-branch {
+        margin-top: 34px; padding: 26px 28px; border-radius: 16px;
+        background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
+      }
+      .ac-branch-lead { font-size: 15px; color: rgba(255,255,255,.78); margin: 0 0 10px; line-height: 1.9; }
+      .ac-branch-body { font-size: 15px; color: rgba(255,255,255,.9); margin: 0 0 18px; line-height: 2; }
+      .ac-branch-table { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+      @media (max-width: 680px) { .ac-branch-table { grid-template-columns: 1fr; } }
+      .ac-branch-table > div {
+        background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.12);
+        border-radius: 12px; padding: 16px 18px;
+      }
+      .ac-branch-tag {
+        display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: .04em;
+        color: var(--gold-a, #d9b85c); margin-bottom: 8px;
+      }
+      .ac-branch-table p { font-size: 13.5px; color: rgba(255,255,255,.82); margin: 0; line-height: 1.9; }
+      .ac-branch-note { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.8; }
+
       .ac-disc {
         margin: 24px 0 0; font-size: 12.4px; line-height: 1.95; color: rgba(232, 238, 247, 0.6);
         border-left: 2px solid rgba(232, 199, 106, 0.4); padding-left: 16px;
@@ -782,7 +802,7 @@
         <p class="ac-hero-badge">TRUSTEP FDE ACADEMY ／ 受講者募集</p>
         <h1>
           AIで、<span class="gold">"作れる人"</span>になる。
-          <span class="small">経営 × 営業 × システム開発。中小企業の現場に入る、次世代型FDEの養成講座。</span>
+          <span class="small">経営 × 営業 × システム開発。プログラミング未経験から、中小企業の現場に入る次世代型FDE（Forward Deployed Engineer）になる養成講座。</span>
         </h1>
         <p class="ac-hero-lead">
           いま当社に届くご相談は、「AIを教えてほしい」から「業務システムそのものを作ってほしい」へ変わりました。
@@ -892,7 +912,7 @@
       <div class="tj-wrap">
         <div class="ac-head reveal">
           <p class="ac-eyebrow">What is FDE</p>
-          <h2>「次世代型FDE」とは、<br />一緒に考え、一緒につくり、使えるまで伴走する人です。</h2>
+          <h2>「次世代型FDE（Forward Deployed Engineer）」とは、<br />一緒に考え、一緒につくり、使えるまで伴走する人です。</h2>
           <p>
             作って納品したら終わりの受託開発でも、助言だけして実装しないコンサルでもありません。
             お客様の現場に入り、何を作るべきかを一緒に決め、動くものを出し、社内で使われるようになるまで見届ける。
@@ -960,7 +980,7 @@
       <div class="tj-wrap">
         <div class="ac-head reveal">
           <p class="ac-eyebrow">For Whom</p>
-          <h2>こんな方に受けていただきたい講座です。</h2>
+          <h2>プログラミング未経験から受けられます。<br />独立・副業・社内のDX担当、どの入口でも。</h2>
           <p>向いていない方もはっきりお伝えします。合わないまま受けていただくことは、お互いにとって良くありません。</p>
         </div>
         <div class="ac-fit">
@@ -1376,6 +1396,35 @@
           事業規模に関する記述は、当社の現行の契約単価を前提とした計算例です。御社の売上・利益を保証するものではありません。
           参入にあたっての要員計画・原価・リスクは、個別のご相談のなかで一緒に試算します。
         </p>
+
+        <!-- 育てるのではなく、仕組みごと使いたい方への分岐（TRUSTEP GROW） -->
+        <div class="ac-branch reveal">
+          <p class="ac-branch-lead">
+            ここまでは、<strong>御社の中に「作れる人」を育てる</strong>進め方です。
+          </p>
+          <p class="ac-branch-body">
+            育成に12週間をかけず、<strong>営業の導線・システムをつくるAI・案件管理の仕組みごと使って始めたい</strong>場合は、
+            もう一つの形があります。当社が本部として運営する
+            <strong>FDE支援フランチャイズ「TRUSTEP GROW」</strong>です。
+            加盟後6ヶ月は本部が伴走し、初回の商談には同席、初案件は納品まで一緒に進めます。
+          </p>
+          <div class="ac-branch-table">
+            <div>
+              <span class="ac-branch-tag">養成講座</span>
+              <p>自分（自社の社員）が手を動かして身につける。受講して力をつける形。</p>
+            </div>
+            <div>
+              <span class="ac-branch-tag">TRUSTEP GROW</span>
+              <p>本部の仕組みを使って事業として始める。加盟して立ち上げる形。</p>
+            </div>
+          </div>
+          <a class="ac-btn ac-btn--ghost" href="/grow/">
+            FDE支援フランチャイズ（TRUSTEP GROW）を見る →
+          </a>
+          <p class="ac-branch-note">
+            現在は本募集の前の事前予約（先着5社）の段階です。加盟金以外の費用・利用条件があります。
+          </p>
+        </div>
       </div>
     </section>
 
@@ -1666,6 +1715,11 @@
           <h2 style="font-size: clamp(20px, 2.8vw, 28px);">この仕事について、もっと知る</h2>
         </div>
         <div class="ac-rel reveal">
+          <a href="/grow/">
+            <span class="cat">もう一つの形</span>
+            <h3>FDE支援フランチャイズ「TRUSTEP GROW」｜育てるのではなく、本部の仕組みごと使って始める</h3>
+            <span class="more">ご案内を見る →</span>
+          </a>
           <a href="blog/2026-10-26-fde-towa.html">
             <span class="cat">FDEとは</span>
             <h3>FDE（フォワード・デプロイド・エンジニア）とは？中小企業が「次世代型FDE」でシステムをつくる方法</h3>
@@ -1960,6 +2014,6 @@
 
     <!-- ?v= は、共通JSがブラウザに1週間保存される設定（.htaccess）への対処。
          lead-form.js を変更したら、この日付を更新すること（古い完了画面が出続けるのを防ぐ）。-->
-    <script src="/assets/js/lead-form.js?v=20261117" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261122" defer></script>
   </body>
 </html>
