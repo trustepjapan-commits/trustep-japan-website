@@ -71,6 +71,29 @@ bye
 
 [ $# -gt 0 ] || { echo "使い方: bash deploy-selected.sh <ファイル> [<ファイル> ...]"; exit 1; }
 
+# --- 読み直しの印がずれていないか先に見る ---
+# ★2026-11-22 追加
+#   動きを決めるファイル(JavaScript)と見た目を決めるファイル(CSS)は
+#   1週間ブラウザに保存される（.htaccess）。
+#   ページ側の読み込み先に付けた印が古いままだと、新しいファイルを送っても
+#   一度サイトを見たことがある方には届かない。
+#   このスクリプトは指定したファイルだけを送るので、印を付け直す処理は
+#   行わない（関係ないページまで書き換わってしまうため）。
+#   代わりに、ずれていたら知らせて、まとめて公開するほうへ案内する。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/bust-asset-cache.mjs" ]; then
+    if ! node "$SCRIPT_DIR/tools/bust-asset-cache.mjs" --check >/dev/null 2>&1; then
+        echo -e "${YELLOW}────────────────────────────────────────${NC}"
+        echo -e "${YELLOW}  注意: 読み直しの印がずれています。${NC}"
+        echo -e "${YELLOW}  このまま送ると、一度サイトを見たことがある方には${NC}"
+        echo -e "${YELLOW}  最大1週間、古い動き・古い見た目が残ります。${NC}"
+        echo -e "${YELLOW}  直したいときは、まとめて公開してください:${NC}"
+        echo -e "${YELLOW}      bash deploy.sh${NC}"
+        echo -e "${YELLOW}  （ずれの中身を見る: node tools/bust-asset-cache.mjs --check）${NC}"
+        echo -e "${YELLOW}────────────────────────────────────────${NC}"
+        echo ""
+    fi
+fi
+
 echo -e "${YELLOW}指定された ${#} 件を公開します${NC}"
 FAILED=0
 SENT=()   # サイズの一致まで確認できたファイルだけを入れる（通知の対象）

@@ -220,6 +220,27 @@
     initChips(form);
     restoreDraft(form);
 
+    // 申込ボタンを押したのに送信まで至らない方が多いため、
+    // 「フォームに手をつけたかどうか」を1回だけ記録する（2026-11-22 追加）。
+    // 押しただけで入力しない＝迷って手が止まっている、
+    // 入力してからやめた＝フォーム側に手間がある、の切り分けに使う。
+    //   ※ 最初はフォーム全体でまとめて拾う書き方にしたが、本番で記録が残らなかった。
+    //     各入力欄に直接つける方式に変更（このファイルの下書き保存と同じ、実績のある付け方）。
+    var startSent = false;
+    function markStart() {
+      if (startSent) return;
+      startSent = true;
+      track('start');
+    }
+    $$('input, textarea, select', form).forEach(function (el) {
+      if (!el.name || el.name === '_honey' || el.type === 'hidden') return;
+      el.addEventListener('input', markStart);
+      el.addEventListener('change', markStart);
+    });
+    $$('[data-tj-chip]', form).forEach(function (chip) {
+      chip.addEventListener('click', markStart);
+    });
+
     // 流入元を自動で埋める（どのページから来た問い合わせか分かるように）
     // ★2026-11-15：欄が無いフォームには、ここで作る。
     //   お問い合わせページ（contact.html）にはこの欄が無く、

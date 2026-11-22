@@ -67,6 +67,7 @@ $TYPE_LABELS = [
     'd75'  => '75%まで読了',
     'd100' => '最後まで読了',
     'cta'  => '申込ボタン押下',
+    'start'=> 'フォーム入力開始',
 ];
 $type = tk('type', 10);
 if (!isset($TYPE_LABELS[$type])) { $type = 'view'; }

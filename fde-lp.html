@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap">
 <!-- 読み込み指定の版番号（?v=…）は、公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
 
 <script type="application/ld+json">
 {
@@ -845,6 +845,8 @@
     .pt-band-cta{text-align:center}
     .pt-band-cta .btn{width:100%}
     .pt-band-note{font-size:12px;line-height:1.75;color:var(--muted);margin:12px 0 0}
+    /* 2つ目の帯（OEM）。1つ目との間を空ける */
+    .pt-band--oem{margin-top:20px}
     @media (max-width:860px){
       .pt-band{grid-template-columns:1fr;padding:26px 22px;gap:22px}
       .pt-band-h{font-size:21px}
@@ -1038,7 +1040,7 @@
 </style>
 <!-- 広告の計測（Meta Pixel）。他の作業でサイト全体に入れているもの。
      ★このページは自動生成なので、ここに置かないと次の生成で消える。 -->
-<script src="/assets/js/meta-pixel.js" defer></script>
+<script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
 </head>
 <body>
 
@@ -1845,6 +1847,29 @@
           <p class="pt-band-note">条件のご説明は45分・オンライン。費用はかかりません。</p>
         </div>
       </div>
+
+      <!-- ★2026-11-20 追加：OEM（御社の名前でお出しいただく形）への導線。
+           紹介代理店は「表に出るのが当社」、OEMは「表に出るのが御社」で別物。
+           どちらも募集しているので、同じ節に並べて置く。 -->
+      <div class="pt-band pt-band--oem">
+        <div class="pt-band-b">
+          <p class="eyebrow">For OEM</p>
+          <h2 class="pt-band-h">御社の名前で、<em>このサービスをお売りになる</em>形もあります。</h2>
+          <p class="pt-band-p">
+            当社の名前はお客様の前に出さず、<b>御社のブランドのまま</b>ご提供いただくOEMです。
+            お客様とのご契約もご請求も御社の名前で。設計・開発・納品後の保守は当社が裏側で担当します。
+            初期費用はかからず、最低件数もありません。
+          </p>
+          <ul class="pt-band-ul">
+            <li>ITベンダー・Web制作・業務機器の販売店・コンサルティング会社の方に向いています</li>
+            <li>社内に技術者を置いていただく必要はありません</li>
+          </ul>
+        </div>
+        <div class="pt-band-cta">
+          <a class="btn btn--navy" href="/fde-oem-lp.html">OEM提供のご案内を見る<span class="ar">→</span></a>
+          <p class="pt-band-note">条件のご説明は45分・オンライン。費用はかかりません。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2080,7 +2105,7 @@
     });
   })();
 </script>
-<script src="/assets/js/lead-form.js" defer></script>
+<script src="/assets/js/lead-form.js?v=c593a7c6c0" defer></script>
 <script>
   /* ==================================================================
      「#apply」付きで来た方を、確実にフォームまで連れていく

@@ -146,7 +146,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/css/tailwind.min.css">
+<link rel="stylesheet" href="assets/css/tailwind.min.css?v=2ee5664c2f">
 
 <style>
   :root{
@@ -997,6 +997,24 @@
   }
   @keyframes urgPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
   @keyframes urgDot{0%,100%{box-shadow:0 0 0 0 rgba(248,79,101,.7);}70%{box-shadow:0 0 0 6px rgba(248,79,101,0);}}
+
+  /* 申込み直前の安心材料（CTA直下）*/
+  .hero-reassure{
+    display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center;
+    max-width:40em;margin-top:18px;
+  }
+  .hero-reassure span{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:13px;font-weight:600;letter-spacing:.01em;
+    color:rgba(255,255,255,.78);white-space:nowrap;
+  }
+  .hero-reassure .ck{
+    color:#e8c76a;font-weight:800;font-size:12px;
+  }
+  @media(max-width:600px){
+    .hero-reassure{gap:6px 14px;}
+    .hero-reassure span{font-size:12px;}
+  }
 
   /* 公的認定バッジ（経済産業省 認定経営革新等支援機関）*/
   .cert-badge{
@@ -2534,8 +2552,8 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=20261117">
-    <script src="/assets/js/meta-pixel.js" defer></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+    <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   </head>
 
 <body class="noise">
@@ -2566,6 +2584,7 @@
       <a class="nav-link" href="fde-lp.html">FDE</a>
       <a class="nav-link" href="fde-academy-lp.html">Academy</a>
       <a class="nav-link" href="/grow/">GROW</a>
+      <a class="nav-link" href="fde-oem-lp.html">OEM</a>
       <a class="nav-link" href="case-studies.html">Cases</a>
       <a class="nav-link" href="news.html">News</a>
       <a class="nav-link" href="blog.html">Blog</a>
@@ -2605,6 +2624,7 @@
       <a href="services.html" class="py-2">Services</a>
       <a href="fde-academy-lp.html" class="py-2">Academy</a>
       <a href="/grow/" class="py-2">GROW（加盟募集）</a>
+      <a href="fde-oem-lp.html" class="py-2">OEM提供（御社ブランド）</a>
       <a href="case-studies.html" class="py-2">Cases</a>
       <a href="news.html" class="py-2">News</a>
       <a href="blog.html" class="py-2">Blog</a>
@@ -2679,6 +2699,15 @@
         <span>今月の無料相談枠 残り 5 社</span>
       </span>
     </div>
+
+    <!-- 申込み直前の不安を消す一言（CTA直下・申込み率対策） -->
+    <p class="mt-5 reveal reveal-delay-3 hero-reassure" aria-label="無料相談について">
+      <span><span class="ck" aria-hidden="true">✓</span>費用無料</span>
+      <span><span class="ck" aria-hidden="true">✓</span>最短30分・オンライン可</span>
+      <span><span class="ck" aria-hidden="true">✓</span>売り込みなし</span>
+      <span><span class="ck" aria-hidden="true">✓</span>その場でのご契約なし</span>
+      <span><span class="ck" aria-hidden="true">✓</span>ご返信は原則1営業日以内</span>
+    </p>
 
     <!-- AI Assistant promo bar -->
     <div class="ai-promo reveal reveal-delay-4" id="aiPromo">
@@ -3265,6 +3294,10 @@
       <!-- ★2026-11-17 追加：代理店の募集ページへの行き先が
            トップから1本も無く、辿り着けなかった。 -->
       <a href="fde-partner-lp.html" class="ikk-svc reveal"><span class="ikk-sn">S/10 — Partner</span><h3>FDE代理店の募集</h3><p>お客様を引き合わせていただくだけ。商談・開発・保守はすべて当社が行います。</p></a>
+      <!-- ★2026-11-20 追加：OEM提供の募集ページ。
+           代理店は「表に出るのが当社」、OEMは「表に出るのが御社」で別物。
+           トップから両方へ行けるようにする。 -->
+      <a href="fde-oem-lp.html" class="ikk-svc reveal"><span class="ikk-sn">S/12 — OEM</span><h3>OEM提供（御社ブランド）</h3><p>当社の名前は出しません。御社の名前でお売りいただき、開発と保守は当社が裏側で担当します。</p></a>
       <a href="ai-komon.html" class="ikk-svc reveal"><span class="ikk-sn">S/09 — AI Advisor</span><h3>AI顧問</h3><p>使いどころを決めるところから、実際に動く仕組みを作るところまで。助言だけで終わらせません。</p></a>
       <a href="early-management-improvement-lp.html" class="ikk-svc reveal reveal-delay-1"><span class="ikk-sn">S/07 — Early Management</span><h3>早期経営改善計画 策定支援</h3><p>資金繰りの不安を早期にキャッチ。認定支援機関として金融機関調整まで一貫対応。</p></a>
     </div>
@@ -3602,6 +3635,43 @@
         </div>
       </div>
     </article>
+
+    <!-- ★2026-11-20 追加：OEM提供（御社ブランドでのご提供）。
+         加盟（GROW）は当社の看板も使う形、OEMは当社の名前を一切出さない形。
+         並べて置き、ご覧になった方が自分に合うほうを選べるようにする。 -->
+    <article class="card reveal !p-10 relative overflow-hidden mt-8"
+             style="border-color:rgba(184,150,62,.34);background:linear-gradient(135deg,rgba(184,150,62,.1),rgba(13,31,60,.06));">
+      <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full" aria-hidden="true"
+           style="background:radial-gradient(circle,rgba(184,150,62,.28),transparent 70%);"></div>
+
+      <div class="relative grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4">
+          <div style="background:#fff;border-radius:12px;padding:22px 20px;display:inline-block;text-align:center;min-width:220px;">
+            <p style="margin:0;font-size:11px;letter-spacing:.24em;font-weight:700;color:#8a6c14;">OEM SUPPLY</p>
+            <p style="margin:6px 0 0;font-size:25px;font-weight:900;color:#0d1f3c;line-height:1.3;">御社の名前で</p>
+            <p style="margin:2px 0 0;font-size:13px;font-weight:700;color:#5b6b7c;">当社の名前は出しません</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="text-xs tracking-[.3em] uppercase" style="color:#e8c76a;">OEM Supply — 御社ブランドでのご提供</p>
+          <h3 class="font-serif text-3xl md:text-4xl mt-4 leading-[1.2]">看板は御社のまま、開発部門だけを持つ。</h3>
+          <p class="mt-2 text-muted">当社はお客様の前に出ず、設計・開発・納品後の保守だけを裏側で担います。</p>
+          <p class="mt-6 text-sm text-muted leading-[1.9]">
+            お客様とのご契約もご請求も御社の名前で行っていただきます。システムの画面・ご提案資料・マニュアルまで御社のロゴでお出しできます。
+            技術者を採用していただく必要はありません。
+            <strong class="text-white">初期費用0円・最低件数なし・1案件から。</strong>
+          </p>
+          <a href="fde-oem-lp.html" class="mt-8 inline-flex items-center gap-2 text-[13px] font-bold"
+             style="background:#b8963e;color:#20170a;border-radius:999px;padding:12px 26px;">
+            OEM提供の詳細を見る <span class="arrow-icon">→</span>
+          </a>
+          <p class="mt-4 text-xs text-muted leading-[1.8]">
+            ※ ご紹介いただくだけの<a href="fde-partner-lp.html" style="color:#e8c76a;text-decoration:underline;">紹介代理店</a>もご用意しています。表に出るのが御社か当社かで、お選びいただけます。
+          </p>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -3885,6 +3955,42 @@
 </section>
 
 
+<!-- テーマソング（クリックで再生・歌詞つき動画） -->
+<section class="ts-theme" id="theme-song" aria-label="TRUSTEP JAPAN テーマソング">
+  <div class="ts-theme-in">
+    <p class="ts-eyebrow">Theme Song</p>
+    <h2 class="ts-title">TRUSTEP JAPAN ―「One Step Ahead」</h2>
+    <p class="ts-lead">私たちの想いをのせた、会社のテーマソングです。下の画面を押すと、歌詞つきで再生されます（約3分）。</p>
+    <div class="ts-player">
+      <video class="ts-video" controls playsinline preload="none"
+        poster="/assets/videos/trustep-theme-song-poster.jpg"
+        aria-label="TRUSTEP JAPAN テーマソング One Step Ahead">
+        <source src="/assets/videos/trustep-theme-song.mp4" type="video/mp4">
+        お使いの環境では動画を再生できません。
+      </video>
+    </div>
+  </div>
+</section>
+<style>
+  .ts-theme{position:relative;padding:5.5rem 1.25rem;background:
+    radial-gradient(60% 80% at 50% 0%, rgba(184,150,62,.10), transparent 70%),
+    linear-gradient(180deg,#0a1428 0%,#070d1c 100%);
+    border-top:1px solid rgba(255,255,255,.05);text-align:center;}
+  .ts-theme-in{max-width:860px;margin:0 auto;}
+  .ts-theme .ts-eyebrow{color:#e8c76a;font-size:.8rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin:0 0 .9rem;}
+  .ts-theme .ts-title{color:#fff;font-size:clamp(1.35rem,3.4vw,2rem);font-weight:800;
+    line-height:1.4;margin:0 0 .85rem;}
+  .ts-theme .ts-lead{color:rgba(255,255,255,.72);font-size:.98rem;line-height:1.9;
+    max-width:40em;margin:0 auto 2rem;}
+  .ts-player{position:relative;max-width:720px;margin:0 auto;border-radius:14px;
+    overflow:hidden;border:1px solid rgba(232,199,106,.35);
+    box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.03) inset;}
+  .ts-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}
+  @media(max-width:600px){.ts-theme{padding:4rem 1rem;}}
+</style>
+
+
 <!-- 相談フォーム（トップページ内で直接送信できる） -->
 <section class="tjf-sec" id="contact">
   <div class="tjf-in">
@@ -4000,6 +4106,8 @@
         <li><a href="fde-lp.html" target="_blank" rel="noopener">現場伴走型 AI実装パートナー（FDE）</a></li>
         <li><a href="fde-academy-lp.html" target="_blank" rel="noopener">次世代型FDE養成講座（受講者募集）</a></li>
         <li><a href="/grow/">TRUSTEP GROW（新FDE支援FC・加盟募集）</a></li>
+        <li><a href="fde-oem-lp.html">OEM提供（御社ブランドでのご提供）</a></li>
+        <li><a href="fde-partner-lp.html">紹介代理店の募集</a></li>
         <li><a href="claude-training-lp.html">AI研修・人材育成プログラム</a></li>
         <li><a href="aix-program.html">AIX PROGRAM（生成AI研修）</a></li>
         <li><a href="trust-forge-lp.html">TRUST FORGE</a></li>
@@ -5429,6 +5537,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=20261117" defer></script>
+<script src="/assets/js/lead-form.js?v=c593a7c6c0" defer></script>
 </body>
 </html>

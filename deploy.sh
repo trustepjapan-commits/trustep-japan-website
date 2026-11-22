@@ -63,18 +63,28 @@ echo ""
 #   「直したはずなのに直らない」状態が実際に起きた。
 #   公開のたびに必ず走らせることで、実行忘れをなくす。
 #
-# 失敗しても公開は止めない（番号が付かなくてもページ自体は正しく表示される）。
+# ★2026-11-22 変更：印の作り方を「日付」から「中身から計算した番号」に変えた
+#   日付方式では、同じ日に2回直して公開すると印が変わらず、朝の古いファイルが
+#   ブラウザに残り続けた。11-10（紹介映像）と 11-22（申込フォームの入力開始の
+#   記録）で実際に起きている。中身から作る番号なら、同じ日に何度直しても
+#   必ず切り替わる。対象も手書きの一覧をやめ、ページを読んで自動で見つける。
+#
+# 失敗しても公開そのものは止めない（印が付かなくてもページは表示される）が、
+# 「直したのに届かない」が起きる状態なので、最後の結果に必ず出す。
+STAMP_NG=0
 if command -v node >/dev/null 2>&1 && [ -f tools/bust-asset-cache.mjs ]; then
-    echo -e "${YELLOW}[0/4] 読み直し用の番号を付け直し...${NC}"
+    echo -e "${YELLOW}[0/5] 読み直し用の印を付け直し...${NC}"
     if node tools/bust-asset-cache.mjs; then
         :
     else
-        echo -e "${RED}  注意: 番号の付け直しに失敗しました。公開はこのまま続けます。${NC}"
+        STAMP_NG=1
+        echo -e "${RED}  注意: 印の付け直しに失敗しました。公開はこのまま続けます。${NC}"
         echo -e "${RED}        再訪問の方に古い動きが残る可能性があります。${NC}"
     fi
     echo ""
 else
-    echo -e "${RED}[0/4] node または tools/bust-asset-cache.mjs が見つかりません。番号の付け直しを飛ばします。${NC}"
+    STAMP_NG=1
+    echo -e "${RED}[0/5] node または tools/bust-asset-cache.mjs が見つかりません。印の付け直しを飛ばします。${NC}"
     echo ""
 fi
 
@@ -148,7 +158,7 @@ bye
 FAILED=0
 
 # --- Step 1: コアHTML + ルートファイル ---
-echo -e "${GREEN}[1/3] コアHTML/ルートファイル...${NC}"
+echo -e "${GREEN}[1/5] コアHTML/ルートファイル...${NC}"
 for f in index.html about.html services.html news.html blog.html contact.html \
          faq.html recruit.html case-studies.html privacy-policy.html terms.html \
          admin.html .htaccess .user.ini sitemap.xml robots.txt feed.xml \
@@ -167,14 +177,14 @@ for f in google*.html BingSiteAuth.xml; do
 done
 
 # --- Step 2: サービス/LPページ ---
-echo -e "${GREEN}[2/3] サービス/LPページ...${NC}"
+echo -e "${GREEN}[2/5] サービス/LPページ...${NC}"
 for f in advisory-and-outside-director-consulting.html ai-talent-development-consulting.html \
          corporate-custom-ai-training.html claude-training-lp.html aix-program.html \
          aix-program-construction.html aix-program-real-estate.html \
          early-management-improvement-lp.html early-management-improvement-contact.html \
          early-management-improvement-privacy.html mitasu-consul.html \
          top-seller-advance-lp.html top-seller-unlock-lp.html trust-forge-lp.html service-subsidy-support-consulting.html \
-         fde-lp.html fde-chat.php fde-partner-lp.html \
+         fde-lp.html fde-chat.php fde-partner-lp.html fde-oem-lp.html \
          fde-academy-lp.html fde-academy-chat.php; do
     vput "$f" || FAILED=$((FAILED+1))
 done
@@ -196,8 +206,32 @@ for inf in industries/*.html; do
     vput "$inf" "/industries" "$(basename "$inf")" || FAILED=$((FAILED+1))
 done
 
+# --- Step 2c: grow/ GROWのページ（検証付き）---
+# ★2026-11-22 追加
+#   grow/ は本番に公開されている（grow/ ・grow/faq/ ・grow/blog/ とも応答あり）のに、
+#   この一括公開の対象から漏れていた。別途 deploy-selected.sh で手で送られていた。
+#   読み直し用の印を自動で付ける仕組みを入れても、送られなければ本番に届かないため、
+#   ここで一緒に送るようにする。
+echo -e "${GREEN}[2c] grow/ のページ...${NC}"
+for gdir in grow grow/faq grow/blog; do
+    [ -d "$gdir" ] || continue
+    lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+set net:timeout 30
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}
+mkdir -p $gdir
+bye
+" >/dev/null 2>&1
+    for gf in "$gdir"/*.html; do
+        [ -e "$gf" ] || continue
+        vput "$gf" "/$gdir" "$(basename "$gf")" || FAILED=$((FAILED+1))
+    done
+done
+
 # --- Step 3a: blog/ HTMLを検証付きで個別アップロード（mirrorは無検証で破損するため）---
-echo -e "${GREEN}[3/4] blog/ 記事を検証付きアップロード...${NC}"
+echo -e "${GREEN}[3/5] blog/ 記事を検証付きアップロード...${NC}"
 for bf in blog/*.html; do
     [ -e "$bf" ] || continue
     vput "$bf" "/blog" "$(basename "$bf")" || FAILED=$((FAILED+1))
@@ -283,21 +317,72 @@ done < <(find assets -type f | sort)
 echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}件 / 失敗 ${ASSET_NG}件${NC}"
 
 # --- Step 4: IndexNow 即時通知 ---
-echo -e "${GREEN}[4/4] IndexNowで検索エンジンに更新通知...${NC}"
+echo -e "${GREEN}[4/5] IndexNowで検索エンジンに更新通知...${NC}"
 if [ -f "$SCRIPT_DIR/indexnow-submit.sh" ]; then
     bash "$SCRIPT_DIR/indexnow-submit.sh" || echo -e "${YELLOW}  IndexNow通知スキップ${NC}"
 fi
 
+# --- Step 5: 読み直しの印が本番に届いたかを確かめる ---
+# ★2026-11-22 追加
+#   印を自動で付けるようにしても、それが本番のページに入っていなければ
+#   「直したのに直らない」は起き続ける。送ったあとに外から見て確かめる。
+#   2つのことを確かめる:
+#     (1) 本番のページに、いまの中身から計算した印が入っているか
+#     (2) その印で取り出したファイルの中身が、手元のものと同じか
+#   どちらも、ブラウザではなく通信で直接確かめるので、
+#   「自分の画面では直っている」という見間違いが起きない。
+STAMP_SRC="$SCRIPT_DIR/access-log/.asset-stamps"
+SITE="https://trustep-japan.co.jp"
+VERIFY_NG=0
+if [ -f "$STAMP_SRC" ]; then
+    echo -e "${GREEN}[5/5] 読み直しの印が本番に届いたかを照合...${NC}"
+    while read -r stamp apath page; do
+        [ -n "$stamp" ] || continue
+        [ -f "$apath" ] || continue
+
+        # (1) ページ側に印が入っているか
+        if [ "$page" != "-" ] && [ -n "$page" ]; then
+            if curl -s --max-time 60 "${SITE}/${page}?stampcheck=$(date +%s)" \
+                 | grep -q "?v=${stamp}"; then
+                :
+            else
+                echo -e "${RED}  ✗ ページに今の印が入っていません: /${page} （期待する印 ?v=${stamp} / ${apath}）${NC}"
+                VERIFY_NG=$((VERIFY_NG+1))
+            fi
+        fi
+
+        # (2) その印で取り出した中身が手元と同じか
+        #     大きいファイル（2MB超）は Step 3c で中身まで照合しているので省く
+        lsz=$(wc -c < "$apath" | tr -d ' ')
+        if [ "$lsz" -le 2097152 ] 2>/dev/null; then
+            lhash=$(shasum -a 256 "$apath" | cut -d' ' -f1)
+            shash=$(curl -s --max-time 60 "${SITE}/${apath}?v=${stamp}" | shasum -a 256 | cut -d' ' -f1)
+            if [ "$lhash" != "$shash" ]; then
+                echo -e "${RED}  ✗ 本番のファイルの中身が手元と違います: /${apath}?v=${stamp}${NC}"
+                VERIFY_NG=$((VERIFY_NG+1))
+            fi
+        fi
+    done < "$STAMP_SRC"
+    if [ "$VERIFY_NG" -eq 0 ]; then
+        echo -e "${GREEN}  照合OK: 本番のページの印と、取り出したファイルの中身が一致${NC}"
+    fi
+else
+    echo -e "${YELLOW}[5/5] 印の一覧が無いため、本番の照合を飛ばします。${NC}"
+fi
+
 echo ""
-if [ "$FAILED" -eq 0 ]; then
+if [ "$FAILED" -eq 0 ] && [ "$VERIFY_NG" -eq 0 ] && [ "$STAMP_NG" -eq 0 ]; then
     echo -e "${GREEN}========================================${NC}"
     echo -e "${GREEN}  Deploy Complete! (全ファイル検証OK)   ${NC}"
+    echo -e "${GREEN}  読み直しの印も本番で照合OK            ${NC}"
     echo -e "${GREEN}  https://trustep-japan.co.jp/          ${NC}"
     echo -e "${GREEN}========================================${NC}"
 else
     echo -e "${RED}========================================${NC}"
-    echo -e "${RED}  Deploy 完了 ただし ${FAILED}件 検証失敗     ${NC}"
-    echo -e "${RED}  もう一度 bash deploy.sh を実行してください ${NC}"
+    echo -e "${RED}  Deploy 完了 ただし確認が必要です        ${NC}"
+    [ "$FAILED" -ne 0 ]    && echo -e "${RED}  ・転送の検証失敗: ${FAILED}件 → もう一度 bash deploy.sh${NC}"
+    [ "$STAMP_NG" -ne 0 ]  && echo -e "${RED}  ・印の付け直しが出来ていません（直しても届きません）${NC}"
+    [ "$VERIFY_NG" -ne 0 ] && echo -e "${RED}  ・本番の印の照合で不一致: ${VERIFY_NG}件${NC}"
     echo -e "${RED}========================================${NC}"
 fi
 

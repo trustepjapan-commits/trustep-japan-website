@@ -6,8 +6,50 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 11 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 27 Oct 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>技術者を採用せずに、システムを自社商品にする</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-20-gijutsusha-nashi-de-system-uru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-20-gijutsusha-nashi-de-system-uru.html</guid>
+      <description>お客様からシステムの相談は来るのに、社内に技術者がいないため断っている。その状態を、採用せずに売上へ変える進め方を整理しました。開発部門を外に持つ形、断られない見せ方、最初の1件の選び方、価格の決め方まで。</description>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>OEMと紹介代理店、どちらを選ぶか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-20-oem-to-dairiten-dochira.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-20-oem-to-dairiten-dochira.html</guid>
+      <description>システム開発を扱い始めるとき、OEM（自社ブランド）と紹介代理店のどちらを選ぶかを、判断の材料だけで整理しました。表に出る名前、契約の当事者、必要な手間、負う責任、始めてから変えられるか。迷っている方向けの比較です。</description>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発のOEMとは、何をどこまで任せる形か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-20-system-kaihatsu-oem-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-20-system-kaihatsu-oem-toha.html</guid>
+      <description>システム開発のOEM（ホワイトラベル）とは何かを、受託開発・代理店・再委託と並べて整理しました。誰が契約の当事者になるか、ロゴと資料はどう扱うか、権利はどこで決めるか。技術者を採用せずに自社商品としてシステムを持つための要点をまとめています。</description>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>経営顧問とは？中小企業が頼めること・月次の進め方・成果が出る使い方【2026年版】</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-19-keiei-komon-towa-katsuyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-19-keiei-komon-towa-katsuyou.html</guid>
+      <description>経営顧問とは何をしてくれる人なのかを、認定経営革新等支援機関が整理しました。中小企業が経営顧問に頼めること、つけるべきタイミング、月次の定例の回し方、成果が出る会社と出ない会社の違い、始めるまでの流れまでを、実務の順番で解説します。</description>
+      <pubDate>Thu, 19 Nov 2026 11:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>茨城県の事業承継・経営改善の相談先の選び方【2026年版】</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-19-ibaraki-jigyo-shokei-keiei-kaizen.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-19-ibaraki-jigyo-shokei-keiei-kaizen.html</guid>
+      <description>茨城県の中小企業が、事業承継や経営改善をどこに相談すればいいかを認定経営革新等支援機関が整理しました。公的窓口と民間の違い、相談先を選ぶ4つの基準、承継の進め方、経営改善の始め方、龍ケ崎・つくば・土浦など県南での相談までを、実務の順番で解説します。</description>
+      <pubDate>Thu, 19 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>龍ケ崎・取手・牛久の中小企業のAI・DX導入の始め方【2026年版】</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-19-ryugasaki-toride-ushiku-ai-dx.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-19-ryugasaki-toride-ushiku-ai-dx.html</guid>
+      <description>龍ケ崎・取手・牛久など茨城県南の中小企業が、AI・DXを無理なく始めるための進め方を認定経営革新等支援機関が整理しました。何から始めるか、失敗しない5ステップ、補助金での導入、現場に根づかせるコツ、地元で相談できる相手の選び方までを、実務の順番で解説します。</description>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>FDEの費用と期間を、実績の数字で</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-11-fde-hiyou-to-kikan.html</link>
