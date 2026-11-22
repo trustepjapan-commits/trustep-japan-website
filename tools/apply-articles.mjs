@@ -31,7 +31,14 @@ const BLOG = join(ROOT, 'blog.html');
 const FEED = join(ROOT, 'feed.xml');
 const SITEMAP = join(ROOT, 'sitemap.xml');
 
-const PUB_RFC822 = 'Tue, 27 Oct 2026 09:00:00 +0900';
+/** RSSの「最後に更新した日時」。
+ *  ★2026-11-22 修正：ここが 10月27日 に固定で書かれていた。
+ *    そのため11月に記事を足してこれを実行すると、
+ *    RSSの更新日時が10月27日に巻き戻っていた
+ *    （読み取る側に「更新が止まっている」と見える）。
+ *    いまは、これから足す記事の公開日時のうち一番新しいものを使う。
+ *    拾えなかったときだけ、もとの日付に戻す。 */
+const FALLBACK_RFC822 = 'Tue, 27 Oct 2026 09:00:00 +0900';
 
 function need(p, label) {
   if (!existsSync(p)) {
@@ -50,6 +57,15 @@ const smLines = readFileSync(join(SNIP, 'sitemap-lines.txt'), 'utf8').trimEnd();
 
 /** 追加する記事のファイル名を拾う（二重追加の判定に使う） */
 const fnames = [...smLines.matchAll(/\/blog\/([^<]+\.html)/g)].map((m) => m[1]);
+
+/** これから足す記事の公開日時のうち、一番新しいものを RSS の更新日時にする */
+const PUB_RFC822 = (() => {
+  const dates = [...items.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)]
+    .map((m) => m[1].trim())
+    .filter((d) => !Number.isNaN(Date.parse(d)))
+    .sort((a, b) => Date.parse(b) - Date.parse(a));
+  return dates[0] || FALLBACK_RFC822;
+})();
 
 function backup(p) {
   const b = p + '.bak-apply';

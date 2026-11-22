@@ -6,8 +6,15 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 27 Oct 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>茨城県のシステム開発会社8社と、選ぶ前に確かめる5つのこと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</guid>
+      <description>茨城県に本社・拠点があるシステム開発会社8社を、各社の公式サイトに書いてあることだけで並べました。水戸市・つくば市・土浦・龍ケ崎の地域別で、順位はつけていません。あわせて、発注する前に確かめておくと後悔しにくい5つのことと、見積りを取る前に聞く質問をまとめています。当社（TRUSTEP JAPAN）も含めて掲載しています。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>技術者を採用せずに、システムを自社商品にする</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-20-gijutsusha-nashi-de-system-uru.html</link>

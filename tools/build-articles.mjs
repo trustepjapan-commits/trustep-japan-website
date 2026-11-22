@@ -95,6 +95,18 @@ const esc = (s) => String(s ?? '')
 /** 本文用：エスケープしたうえで **強調** だけ <strong> に変える */
 const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
+/** 相談ボックスの見出し用：改行の指定（<br>）だけは、そのまま改行として出す。
+ *  ★2026-11-22 修正：
+ *    ここを esc() だけで通していたため、データに書いた <br> が
+ *    画面に「&lt;br&gt;」という文字のまま出ていた。
+ *    代理店の記事など、cta を持つ記事11本で実際に出ていた
+ *    （例：「紹介のかたちと条件について、<br>まずは45分お話しします。」）。
+ *    行き先が決まっていない記事（cta が無い側）では、
+ *    もともと <br> をそのまま書いていたため、同じ扱いに揃えた。
+ *    ★公開済みの記事は作り直すとフォームと追従ボタンが消えるため、
+ *    　tools/fix-cta-br.mjs で、その箇所だけを直してある。 */
+const escBr = (s) => esc(s).replace(/&lt;br\s*\/?&gt;/g, '<br>');
+
 const jsonld = (obj) => JSON.stringify(obj, null, 0).replace(/</g, '\\u003c');
 
 /* ------------------------------------------------------------------------- *
@@ -215,7 +227,7 @@ function buildArticle(d, others) {
 
 <div class="cta-card">
   <div class="cta-card-kicker">${esc(ctaTop ? ctaTop.kicker : indLabel + 'の業務システム')}</div>
-  <div class="cta-card-title">${ctaTop ? esc(ctaTop.title) : esc(indLabel) + '向けに、<br>どんなものを作っているかをまとめました。'}</div>
+  <div class="cta-card-title">${ctaTop ? escBr(ctaTop.title) : esc(indLabel) + '向けに、<br>どんなものを作っているかをまとめました。'}</div>
   <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
   <a href="${indUrl}" class="cta-card-btn">${esc(ctaTop ? ctaTop.btn : indLabel + 'の業務システム開発を見る')} <span>&rarr;</span></a>
 </div>` : '';
@@ -354,7 +366,7 @@ ${faqHtml}
 
 <div class="cta-card">
   <div class="cta-card-kicker">${d.cta ? "45分の無料相談 受付中" : "30分の無料相談 受付中"}</div>
-  <div class="cta-card-title">${ctaBottom ? esc(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは30分お話を伺います。'}</div>
+  <div class="cta-card-title">${ctaBottom ? escBr(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは30分お話を伺います。'}</div>
   <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
   <a href="${ctaBottom ? ctaBottom.url : indUrl + '#contact'}" class="cta-card-btn">${esc(ctaBottom ? ctaBottom.btn : indLabel + 'の無料相談を申し込む')} <span>&rarr;</span></a>
 </div>
