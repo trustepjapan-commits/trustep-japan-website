@@ -81,7 +81,39 @@ function pickFormId(pageHtml) {
   return 'apply-' + Date.now();
 }
 
-function stickyBar(formId) {
+/* ------------------------------------------------------------------ *
+ *  すでに入っている相談フォームの目印を、そのまま使い回す
+ * ----------------------------------------------------------------------
+ *  ★なぜ必要か（2026-11-22）:
+ *    フォームは入っているが追従ボタンだけ無いページが20ページあった。
+ *    その場合、上の pickFormId は「まだ使われていない名前」を返すため
+ *    apply になる。しかしページにあるフォームの名前は contact なので、
+ *    追従ボタンの飛び先が、どこにも無い場所を指すことになる。
+ *    （動作ファイル側に逃げ道があるため画面は動くが、
+ *    　その逃げ道が効かない状況では、押しても何も起きない。）
+ *    すでにフォームがあるときは、その名前をそのまま使う。
+ * ------------------------------------------------------------------ */
+function existingFormId(pageHtml) {
+  const m = pageHtml.match(/<section[^>]*class="tjf-sec"[^>]*id="([^"]+)"/)
+    || pageHtml.match(/<section[^>]*id="([^"]+)"[^>]*class="tjf-sec"/);
+  return m ? m[1] : null;
+}
+
+/* ------------------------------------------------------------------ *
+ *  追従CTA（画面下に常に出る相談ボタン）
+ * ----------------------------------------------------------------------
+ *  ★withScript（動作ファイルを一緒に読み込むか）について（2026-11-22）:
+ *    フォームは入っているが追従ボタンだけ無いページでは、
+ *    動作ファイル(lead-form.js)はすでに読み込まれている。
+ *    ここで無条件に読み込みの行を足すと、同じものが2回動くことになり、
+ *    都道府県の選択肢が2組並ぶなどの不具合が出る。
+ *    （送信の重複だけは動作ファイル側に歯止めがあるため起きない。）
+ *    すでに読み込まれているページでは、足さない。
+ * ------------------------------------------------------------------ */
+function stickyBar(formId, withScript) {
+  const tag = withScript
+    ? `<script src="/assets/js/lead-form.js" defer></script>\n`
+    : '';
   return `
 <!-- 追従CTA（画面下に常に出る相談ボタン） -->
 <div class="tj-sticky" data-tj-sticky>
@@ -96,8 +128,7 @@ function stickyBar(formId) {
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js" defer></script>
-`;
+${tag}`;
 }
 
 function industryLinks() {
@@ -234,8 +265,10 @@ function injectInto(path, kind) {
   const source = (kind === 'blog' ? 'blog/' : 'lp/') + name.replace(/\.html$/, '');
 
   /* このページで使う目印を、先に1つだけ決める。
-     フォームと固定ボタンで必ず同じ名前を使うため、ここで確定させる。 */
-  const formId = pickFormId(s);
+     フォームと固定ボタンで必ず同じ名前を使うため、ここで確定させる。
+     すでにフォームがあるページでは、その名前をそのまま引き継ぐ
+     （新しい名前を付けると、追従ボタンの飛び先が無くなる）。 */
+  const formId = existingFormId(s) || pickFormId(s);
 
   /* (1) スタイルの読み込み */
   if (!s.includes('assets/css/industry.css')) {
@@ -255,10 +288,11 @@ function injectInto(path, kind) {
     }
   }
 
-  /* (3) 追従CTA + 動作ファイル */
+  /* (3) 追従CTA + 動作ファイル（まだ読み込まれていないときだけ足す） */
   if (!s.includes('data-tj-sticky')) {
     if (!s.includes('</body>')) return { name, status: 'skipped', reason: '差し込み位置が見つかりません(body)' };
-    s = s.replace('</body>', `${stickyBar(formId)}</body>`);
+    const needScript = !s.includes('assets/js/lead-form.js');
+    s = s.replace('</body>', `${stickyBar(formId, needScript)}</body>`);
   }
 
   if (s === before) return { name, status: 'skip', reason: '変更なし' };
@@ -276,9 +310,14 @@ function injectInto(path, kind) {
  * ------------------------------------------------------------------ */
 const targets = [];
 
-/* 既存ブログ記事（今回作った業種記事は対象外：すでに導線がある） */
+/* 既存ブログ記事（すべて対象にする）
+   ★2026-11-22 まで、10月27日の業種記事12本を対象から外していた。
+     「すでに導線がある」と見ていたが、実際にあったのは
+     記事の下の相談フォームだけで、画面下の追従ボタンは入っていなかった。
+     スマホで読む方は記事の途中で離れることが多く、
+     下まで読まないと相談の入口に出会えない状態だった。
+     この行を戻すと、また12本が外れる。戻さないこと。 */
 for (const f of readdirSync(join(ROOT, 'blog')).filter((x) => x.endsWith('.html'))) {
-  if (f.startsWith('2026-10-27-')) continue;
   targets.push([join(ROOT, 'blog', f), 'blog']);
 }
 
@@ -303,6 +342,7 @@ const already = res.filter((r) => r.status === 'skip');
 
 console.log(DRY ? '  【確認のみ・書き換えていません】\n' : '');
 console.log(`  追加した       : ${added.length} ページ`);
+added.forEach((r) => console.log(`    ・${r.name}`));
 console.log(`  すでに入っていた : ${already.length} ページ`);
 if (skipped.length) {
   console.log(`  飛ばした       : ${skipped.length} ページ`);
