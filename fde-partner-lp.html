@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Googleアナリティクス(GA4)。このページを何人が見たかを数えるために入れている。
+     ★消さないこと。消すと、このページの訪問者が1人も数えられなくなる。
+     　2026-11-22 に、ここが抜けていて数えられていなかったことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
 <!--
   ============================================================================
    TRUSTEP JAPAN - 紹介代理店の募集ページ
@@ -38,8 +49,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
 <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css?v=20261117" />
+<link rel="stylesheet" href="/assets/css/industry.css?v=20261122" />
 <style>
+    /* ★2026-11-20：ファーストビューの箇条書きは、1行をひとまとまりにする。
+       共通の見た目ファイルで li が横並び（flex）になっているため、
+       文中に太字を入れると、その太字だけが別の列として切り出され、
+       「ずっと　毎月　お支払い」のように行が割れていた。
+       文章を span で包み、その span を1つのまとまりとして扱わせる。 */
+    .tj-hero-points li > span{flex:1 1 auto;min-width:0}
+
     /* 数字で見る条件（ファーストビューの右側） */
     .pt-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .pt-fact{
@@ -115,6 +133,7 @@
     </a>
     <nav class="tj-head-nav">
       <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/fde-oem-lp.html">OEM提供</a>
       <a href="/grow/">フランチャイズ加盟</a>
       <a href="/industries/">業種から探す</a>
       <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
@@ -137,9 +156,9 @@
           <h1>紹介するだけ。<br>あとは、すべて当社が。</h1>
           <p class="tj-hero-sub">お客様を引き合わせていただくところまでが、代理店様のお仕事です。商談も、デモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。</p>
           <ul class="tj-hero-points">
-            <li>紹介料は、ご契約が続く間ずっと <b>毎月</b>お支払い</li>
-            <li>初期費用・加盟金は <b>0円</b>。ノルマもありません</li>
-            <li>契約前に、紹介先専用の<b>無料デモ</b>をお見せします</li>
+            <li><span>紹介料は、ご契約が続く間ずっと <b>毎月</b>お支払い</span></li>
+            <li><span>初期費用・加盟金は <b>0円</b>。ノルマもありません</span></li>
+            <li><span>契約前に、紹介先専用の<b>無料デモ</b>をお見せします</span></li>
           </ul>
           <div class="tj-hero-cta">
             <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>代理店の資料を受け取る →</a>
@@ -310,6 +329,7 @@
         </div>
         <p class="pt-note">まずは紹介代理店から始めて、手ごたえがあれば加盟へ、という進み方もできます。どちらが向いているかは、ご相談のうえでお決めいただけます。</p>
         <p class="pt-link"><a href="/grow/">TRUSTEP GROW（フランチャイズ加盟）のご案内を見る →</a></p>
+        <p class="pt-link"><a href="/fde-oem-lp.html">OEM提供（御社の名前でお出しいただく形）のご案内を見る →</a></p>
       </div>
     </section>
 
@@ -551,6 +571,7 @@
       <a href="/index.html">ホーム</a>
       <a href="/services.html">サービス</a>
       <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/fde-oem-lp.html">OEM提供のご案内</a>
       <a href="/grow/">フランチャイズ加盟</a>
       <a href="/industries/index.html">業種から探す</a>
       <a href="/about.html">会社概要</a>
@@ -574,7 +595,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=20261117" defer></script>
+<script src="/assets/js/lead-form.js?v=20261122b" defer></script>
 <script>
   /* 画面に入った要素を少し持ち上げる（業種ページと同じ動き）
      ★中身が見えなくなる事故を防ぐため、保険を重ねてある。

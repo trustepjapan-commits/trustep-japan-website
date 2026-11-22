@@ -96,7 +96,7 @@ const secHero = () => `
           <h1>${raw(hero.h1)}</h1>
           <p class="tj-hero-sub">${esc(hero.sub)}</p>
           <ul class="tj-hero-points">
-${hero.points.map((p) => `            <li>${raw(p)}</li>`).join('\n')}
+${hero.points.map((p) => `            <li><span>${raw(p)}</span></li>`).join('\n')}
           </ul>
           <div class="tj-hero-cta">
             <a class="tj-btn tj-btn--gold" href="#${FORM_ID}" data-tj-jump>${esc(hero.cta)} →</a>
@@ -230,7 +230,7 @@ ${vsgrow.rows
           </table>
         </div>
         <p class="pt-note">${esc(vsgrow.note)}</p>
-        <p class="pt-link"><a href="${vsgrow.link.href}">${esc(vsgrow.link.label)} →</a></p>
+${vsgrow.links.map((l) => `        <p class="pt-link"><a href="${esc(l.href)}">${esc(l.label)} →</a></p>`).join('\n')}
       </div>
     </section>`;
 
@@ -403,6 +403,13 @@ ${form.chips.map((c) => `                <button type="button" data-tj-chip="${e
  *  （土台は assets/css/industry.css。ここは足りない分だけ）
  * ------------------------------------------------------------------ */
 const css = `
+    /* ★2026-11-20：ファーストビューの箇条書きは、1行をひとまとまりにする。
+       共通の見た目ファイルで li が横並び（flex）になっているため、
+       文中に太字を入れると、その太字だけが別の列として切り出され、
+       「ずっと　毎月　お支払い」のように行が割れていた。
+       文章を span で包み、その span を1つのまとまりとして扱わせる。 */
+    .tj-hero-points li > span{flex:1 1 auto;min-width:0}
+
     /* 数字で見る条件（ファーストビューの右側） */
     .pt-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
     .pt-fact{
@@ -466,6 +473,17 @@ const css = `
 const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Googleアナリティクス(GA4)。このページを何人が見たかを数えるために入れている。
+     ★消さないこと。消すと、このページの訪問者が1人も数えられなくなる。
+     　2026-11-22 に、ここが抜けていて数えられていなかったことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
 <!--
   ============================================================================
    TRUSTEP JAPAN - 紹介代理店の募集ページ
@@ -524,6 +542,7 @@ const html = `<!DOCTYPE html>
     </a>
     <nav class="tj-head-nav">
       <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/fde-oem-lp.html">OEM提供</a>
       <a href="/grow/">フランチャイズ加盟</a>
       <a href="/industries/">業種から探す</a>
       <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
@@ -559,6 +578,7 @@ ${secForm()}
       <a href="/index.html">ホーム</a>
       <a href="/services.html">サービス</a>
       <a href="/fde-lp.html">AIシステム開発</a>
+      <a href="/fde-oem-lp.html">OEM提供のご案内</a>
       <a href="/grow/">フランチャイズ加盟</a>
       <a href="/industries/index.html">業種から探す</a>
       <a href="/about.html">会社概要</a>

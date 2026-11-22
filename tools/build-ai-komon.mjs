@@ -492,6 +492,17 @@ const css = `
 const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Googleアナリティクス(GA4)。このページを何人が見たかを数えるために入れている。
+     ★消さないこと。消すと、このページの訪問者が1人も数えられなくなる。
+     　2026-11-22 に、ここが抜けていて半年以上数えられていなかったことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
 <!--
   ============================================================================
    TRUSTEP JAPAN - AI顧問のご案内ページ

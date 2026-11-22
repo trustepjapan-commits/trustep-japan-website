@@ -19,6 +19,21 @@
  *
  *  記事を増やしたいとき:
  *    tools/article-data/ に同じ形の JSON を足して、もう一度実行する。
+ *
+ *  ★★ すでに公開した記事を作り直さないこと（2026-11-22 に実際に壊した） ★★
+ *    このスクリプトは、記事の下にある「相談フォーム」と
+ *    画面下に出る「追従ボタン」を作らない。
+ *    あれらは別の道具（tools/inject-cta.mjs）が、作ったあとに入れている。
+ *    そのため公開済みの記事をもう一度作り直すと、
+ *    問い合わせの入口が丸ごと消える。
+ *    実際に 2026-11-22、11月20日の3記事でフォームと追従ボタンが消え、
+ *    控えから戻した。
+ *
+ *    ・新しく書いた記事だけを出すこと（--only で指定する）
+ *    ・出したあとに tools/inject-cta.mjs を必ず実行すること
+ *    ・公開済みの記事に何かを足したいときは、
+ *      作り直すのではなく、足す道具を作ること
+ *      （例: tools/add-ga4.mjs は計測の行だけを足す）
  * ============================================================================
  */
 
@@ -222,6 +237,18 @@ function buildArticle(d, others) {
   return `<!doctype html>
 <html lang="ja">
 <head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(d.seo_title)}</title>

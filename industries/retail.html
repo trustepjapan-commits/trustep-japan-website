@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
+    <!-- Googleアナリティクス(GA4)。業種別ページを何人が見たかを数えるために入れている。
+         ★消さないこと。消すと、13業種ページの訪問者が1人も数えられなくなる。
+         　2026-11-22 に、13ページ全部でここが抜けていたことが分かり、入れた。
+         　検索から一番よく拾われているページ群なのに、数字が取れていなかった。
+         ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EX5Q21DV8S');
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>小売・ECの業務システム開発｜受注管理・在庫同期・POS連携 | TRUSTEP JAPAN</title>
@@ -26,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
     <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=20261117" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=20261122" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -748,7 +761,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=20261117" defer></script>
+    <script src="/assets/js/lead-form.js?v=20261122b" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {

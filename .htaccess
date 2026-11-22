@@ -18,6 +18,27 @@ ErrorDocument 404 /404.html
 RedirectMatch 404 ^/access-log(/.*)?$
 
 # ------------------------------------------------------------------
+# www 付きのURLを、www 無しに寄せる
+#   なぜ必要か（2026-11-22）:
+#     www.trustep-japan.co.jp でも同じページが開ける状態になっていた。
+#     Googleは www 付きと www 無しを別のページとして数えるため、
+#     同じ内容が2つあると見なされ、評価が2つに割れる。
+#     実際に AI顧問のページが www 付きで検索に載っていた
+#     （www.trustep-japan.co.jp/ai-komon.html）。
+#   ★canonical（ページ内の「正しいURLはこちら」の指定）だけでは足りない。
+#     あれはお願いであって、Googleが従わないことがある。
+#     サーバー側で寄せれば、確実に1つになる。
+#   ★mod_rewrite が無いサーバーでも止まらないよう IfModule で囲んでいる。
+#     囲まずに書くと、使えない環境ではサイト全体が開かなくなる。
+#   ★この指定を消すと、また2つに割れる。消さないこと。
+# ------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.trustep-japan\.co\.jp$ [NC]
+  RewriteRule ^(.*)$ https://trustep-japan.co.jp/$1 [R=301,L]
+</IfModule>
+
+# ------------------------------------------------------------------
 # 旧サイト(WordPress)URLの整理
 #   目的: 重複クロールを止め、古いURLに残った評価を現行ページへ引き継ぐ
 #   ・旧RSSフィード(/○○/feed/)は恒久削除(410 Gone)

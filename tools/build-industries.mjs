@@ -90,6 +90,19 @@ const ordered = [
 const head = ({ title, desc, canonical, keywords, ldJson }) => `<!DOCTYPE html>
 <html lang="ja">
   <head>
+    <!-- Googleアナリティクス(GA4)。業種別ページを何人が見たかを数えるために入れている。
+         ★消さないこと。消すと、13業種ページの訪問者が1人も数えられなくなる。
+         　2026-11-22 に、13ページ全部でここが抜けていたことが分かり、入れた。
+         　検索から一番よく拾われているページ群なのに、数字が取れていなかった。
+         ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EX5Q21DV8S');
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
@@ -964,7 +977,7 @@ ${trustBlock}
         <p class="tj-eyebrow">Industries</p>
         <h2 class="tj-h2">業種から選んでください</h2>
         <p class="tj-lead">
-          それぞれのページに、その業種でよく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問をまとめています。
+          それぞれのページに、その業種でよく伺う困りごと、ご支援の例、関わる制度、よくあるご質問をまとめています。
           一覧に無い業種でも対応しています。
         </p>
         <div class="tj-grid tj-grid--3">
