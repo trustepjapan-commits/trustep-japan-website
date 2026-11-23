@@ -6,13 +6,132 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 22 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
     <item>
-      <title>茨城県のシステム開発会社8社と、選ぶ前に確かめる5つのこと</title>
+      <title>ノーコードで行き詰まったら、全部を作り直す前に</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-nocode-genkai-tsukuri-naoshi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-nocode-genkai-tsukuri-naoshi.html</guid>
+      <description>kintoneなどのノーコードで業務システムを作ったものの、行き詰まってしまった。そんなときに、全部を作り直す前に確かめておくことをまとめました。限界が来る5つの場所、ツールの制限か業務の問題かの見分け方、データを取り出せるかの確認、そして「ノーコードで作った画面は、外注するときの仕様書になる」という使い道まで整理しています。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEの求人は、「FDE」では出てこない</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-fde-kyujin-tenshoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-fde-kyujin-tenshoku.html</guid>
+      <description>FDE（Forward Deployed Engineer）の求人を探しても、ほとんど見つかりません。日本ではまだ呼び名が定まっておらず、同じ仕事が別の名前で募集されているためです。この記事では、どんな言葉で探せば見つかるのか、日本でこの役割を募集しているのはどんな会社か、未経験向けの求人はあるのか、転職のときに職務経歴書へ何を書けばよいのかを整理しました。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEの年収は、求人票ではなく単価から考える</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-fde-nenshu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-fde-nenshu.html</guid>
+      <description>FDE（Forward Deployed Engineer／フォワード・デプロイド・エンジニア）の年収を調べても、日本の相場表は出てきません。まだ求人の数が足りず、統計が作れないためです。この記事では、求人票の数字ではなく「1社からいくら受け取るか」という単価から収入を組み立てる考え方を、当社が実際にいただいている月額をもとに書きます。会社に勤める場合との違い、未経験から始めた最初の1年に何が起きるかもまとめました。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEになるには、何が要るのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-fde-ni-naru-niwa.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-fde-ni-naru-niwa.html</guid>
+      <description>FDE（Forward Deployed Engineer）になるには何が要るのかを、資格の有無から書きます。FDEに国家資格や公的な認定はありません。代わりに要るのは、業務を聞き取る力・作る力・現場に入って使ってもらう力の3つです。未経験や文系から始める場合にどこまで技術が要るのか、独学でどこまで行けるのか、FDEのスクールや講座にはどんな種類があるのか、そして始めるときの順番をまとめました。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内FDEを置くか、外に頼むか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html</guid>
+      <description>社内FDEとは、顧客ではなく自社の各部署を相手に、業務を聞き取ってシステムを作り、現場に定着させる役割です。情報システム部門との違い、社内に置いたときにうまくいく条件とつまずくところ、外に頼む場合との分かれ目を、中小企業の規模に合わせて整理しました。一人目をどう決めるか、何から始めるかまで書いています。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI OEMの始め方。技術者を採用せずに自社ブランドで売る</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-toha.html</guid>
+      <description>AI OEMとは何か、ふつうのOEMやホワイトラベルと何が違うのかを整理しました。FDE OEMという進め方、売る側と作る側の役割分担、最初の1件の選び方、始める前に決めておく3つのこと。技術者の採用は要りません。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内SEがいない会社が、業務システムを作る方法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html</guid>
+      <description>社内SEも情シスもいない中小企業が、業務システムを作るときの進め方をまとめました。止まるのは技術ではなく「決めごと」です。丸投げしてよいことと、どうしても社内で決めるしかないことの線引き、社内に必要なたった1人の役割、情シス代行との違い、相談前にA4一枚で用意しておくものまで整理しています。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>エクセル管理が限界になる5つのサインと、システムにする順番</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-excel-kanri-genkai-sign.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-excel-kanri-genkai-sign.html</guid>
+      <description>エクセルでの管理をいつシステムにするのか。限界が来ているときに出る5つのサインと、エクセルのままでよい場合の見分け方、手をつける順番をまとめました。工事台帳・在庫・介護記録・生産管理・受発注・家賃の入金消込など、業種ごとの具体的な進め方へもご案内します。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI伴走支援とは、何をする支援か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-ai-bansou-shien-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-ai-bansou-shien-toha.html</guid>
+      <description>AI伴走支援とは何をする支援なのかを、研修（教える）と受託開発（作って渡す）と並べて整理しました。現場に入って聞き取り、使いながら直し、使われる状態まで持っていく形です。向く会社・向かない会社、費用のかかり方、依頼する前に確かめる4点まで書いています。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI業務効率化は、どこから手をつけるか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-ai-gyomu-kouritsuka-doko-kara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-ai-gyomu-kouritsuka-doko-kara.html</guid>
+      <description>AIで業務効率化を進めたいが、何から手をつければよいか分からない方へ。効果が出る業務を見分ける4つの条件、手をつける順番、よくある失敗4つ、そして費用の考え方を、中小企業の実務に合わせて整理しました。ツールを入れる前に読んでいただきたい内容です。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI支援とは、何を指す言葉か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-ai-shien-4shurui.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-ai-shien-4shurui.html</guid>
+      <description>「AI支援」という言葉は、中身がまったく違う4つのサービスをまとめて指しています。研修、コンサルティング、ツール導入、開発伴走。それぞれ何が納品され、何が残り、どんな会社に向くのかを表で整理し、選ぶときに必ず聞くべき5つの質問をまとめました。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発を月額で頼むという選び方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-system-kaihatsu-gekkagaku-erabikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-system-kaihatsu-gekkagaku-erabikata.html</guid>
+      <description>業務システムを一括払いではなく月額で頼む形（サブスク型・月額定額制）が増えています。一括払いと何が違うのか、月額で頼むときに必ず確かめる6つのこと、やめたいときにデータとソースコードがどうなるか、一括払いのほうがよい場合まで整理しました。当社の形（月額30万円・初期費用0円・1ヶ月単位）も中に書いています。</description>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業省力化投資補助金【2026年版】対象・申請の進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-shoryokuka-hojokin-2026.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-shoryokuka-hojokin-2026.html</guid>
+      <description>中小企業省力化投資補助金とは何か、対象・カタログ注文型と一般型の違い・申請の5ステップ・採択のコツを認定経営革新等支援機関が解説。人手不足の解消や自動化に使える制度です。金額・要件は公募回で変わるため最新は公募要領でご確認ください。</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>IT導入補助金【2026年版】中小企業が使えるツールと申請の流れ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-it-dounyu-hojokin-2026.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-it-dounyu-hojokin-2026.html</guid>
+      <description>IT導入補助金の対象ツール・枠の考え方・IT導入支援事業者との関係・申請の流れを認定経営革新等支援機関がわかりやすく解説。市販ソフトで合わない場合の選択肢も中立にご案内します。補助率・上限は公募回で変わるため最新は公式でご確認ください。</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>補助金が不採択になる理由と対策｜再申請で通すためのチェック</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-hojokin-fusaitaku-taisaku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-hojokin-fusaitaku-taisaku.html</guid>
+      <description>補助金が不採択になる主な理由（効果が数字で示せていない・審査項目に答えていない・要件の取りこぼし・加点不足）と、再申請で採択を目指す対策を認定経営革新等支援機関が解説。不採択通知の読み解き方から通る計画書の作り方までまとめました。</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html</guid>
+      <description>ChatGPT・Claudeなどの生成AIを社内で安全に使うルールと情報漏洩対策を中小企業向けに解説。入力してよい情報の線引き、最低限のガイドライン、学習に使わせない設定、現場に根づかせるコツまで、AIを現場で実装してきた開発会社の視点でまとめました。</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の人手不足を解決する方法【2026年版】省人化・自動化・AI活用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-22-hitodebusoku-kaiketsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-hitodebusoku-kaiketsu.html</guid>
+      <description>中小企業の人手不足を解決する方法を、採用に頼る前にできる省人化・自動化・AI活用の観点から解説。やめる・まとめる・自動化するの順で業務を見直し、省力化補助金も使いながら少ない人数で回る会社をつくる進め方を整理しました。</description>
+      <pubDate>Sun, 22 Nov 2026 10:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>茨城県のシステム開発会社17社と、選ぶ前に確かめる5つのこと</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</guid>
-      <description>茨城県に本社・拠点があるシステム開発会社8社を、各社の公式サイトに書いてあることだけで並べました。水戸市・つくば市・土浦・龍ケ崎の地域別で、順位はつけていません。あわせて、発注する前に確かめておくと後悔しにくい5つのことと、見積りを取る前に聞く質問をまとめています。当社（TRUSTEP JAPAN）も含めて掲載しています。</description>
+      <description>茨城県に本社・拠点があるシステム開発会社17社を、各社の公式サイトに書いてあることだけで並べました。水戸・県央／県北（日立・ひたちなか）／つくば・土浦／県南（龍ケ崎）の地域別で、順位はつけていません。あわせて、発注する前に確かめておくと後悔しにくい5つのことと、見積りを取る前に聞く質問をまとめています。当社（TRUSTEP JAPAN）も含めて掲載しています。</description>
       <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>

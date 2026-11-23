@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社内FDEとは｜自社に置く進め方と、外に頼む場合との分かれ目｜TRUSTEP JAPAN</title>
+<meta name="description" content="社内FDEとは、顧客ではなく自社の各部署を相手に、業務を聞き取ってシステムを作り、現場に定着させる役割です。情報システム部門との違い、社内に置いたときにうまくいく条件とつまずくところ、外に頼む場合との分かれ目を、中小企業の規模に合わせて整理しました。一人目をどう決めるか、何から始めるかまで書いています。">
+<meta name="keywords" content="社内FDE,FDE 進め方,FDE 内製,情シス FDE,FDE 導入,FDE 日本企業,社内SE FDE 違い,情報システム部門 役割 変化,業務システム 内製 外注 どちら,DX推進室 進め方,中小企業 システム 内製化,FDE 組織">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="社内FDEを置くか、外に頼むか｜中小企業の規模で見た、分かれ目の条件">
+<meta property="og:description" content="社内FDEとは、顧客ではなく自社の各部署を相手に、業務を聞き取ってシステムを作り、現場に定着させる役割です。情報システム部門との違い、社内に置いたときにうまくいく条件とつまずくところ、外に頼む場合との分かれ目を、中小企業の規模に合わせて整理しました。一人目をどう決めるか、何から始めるかまで書いています。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-11-23T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"社内FDEを置くか、外に頼むか｜中小企業の規模で見た、分かれ目の条件","description":"社内FDEとは、顧客ではなく自社の各部署を相手に、業務を聞き取ってシステムを作り、現場に定着させる役割です。情報システム部門との違い、社内に置いたときにうまくいく条件とつまずくところ、外に頼む場合との分かれ目を、中小企業の規模に合わせて整理しました。一人目をどう決めるか、何から始めるかまで書いています。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-11-23","dateModified":"2026-11-23","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"社内FDE,FDE 進め方,FDE 内製,情シス FDE,FDE 導入,FDE 日本企業,社内SE FDE 違い,情報システム部門 役割 変化,業務システム 内製 外注 どちら,DX推進室 進め方,中小企業 システム 内製化,FDE 組織"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"社内FDEとは何ですか。","acceptedAnswer":{"@type":"Answer","text":"自社の各部署を顧客とみなして、業務を聞き取り、システムを作り、現場に定着させる役割です。外向けのFDEと、やることは変わりません。相手が社外の顧客ではなく、自社の営業部・製造部・経理部といった部署になる点だけが違います。役割自体は昔からありましたが、作る速さが上がったことで「一人置いておけば現場の困りごとが次々片付く」という期待が成り立つようになり、名前が付きました。"}},{"@type":"Question","name":"情報システム部門があれば、社内FDEは要りませんか。","acceptedAnswer":{"@type":"Answer","text":"仕事の始まり方が違います。情報システム部門は「頼まれること」から始まり、依頼が来るまで動きません。社内FDEは依頼が来る前に現場へ行き、何を作るかを自分で決めます。現場の方は毎日やっていることを手間だと認識していないことが多く、見に行かないと出てこないためです。いまの担当者にこの役割を足すことはできますが、その場合は依頼対応の時間を減らさないと両立しません。"}},{"@type":"Question","name":"社内FDEの一人目は、どう選べばよいですか。","acceptedAnswer":{"@type":"Answer","text":"技術ができる人ではなく、社内で話を通せる人から選んでください。この仕事で時間がかかるのは作るところではなく、現場の方に今までのやり方を変えてもらうところです。それを通せるのは、あの人が言うならやってみるか、と思ってもらえる人です。技術は後から足せますが、社内の信用は後から作れません。現場に顔が利く方に作る力を足すほうが、順番として早くなります。"}},{"@type":"Question","name":"社内に置くのと、外に頼むのと、どちらがよいですか。","acceptedAnswer":{"@type":"Answer","text":"業務の変わり方が速く、作りたいものが途切れずに出てくる会社は、社内に置くほうが有利です。外に頼むたびに背景の説明が要り、その手間が作業より大きくなるためです。一方、作る山が一度きりで、その後は保守が中心になる会社は、外に頼むほうが安くなります。また、社内で誰かの時間を半分空けられない場合は、兼務では進まないため外に出したほうが結果が出ます。"}},{"@type":"Question","name":"社内FDEを置くとき、最初に何から始めればよいですか。","acceptedAnswer":{"@type":"Answer","text":"2週間で出せる小さいものを一つ作って、現場に使ってもらってください。最初から基幹システムの作り替えを狙うと、半年経っても何も出てきません。小さい一つを通すと、現場の方が本当に使ってくれるかどうかが分かります。使われたなら同じ進め方で数を増やし、使われなかったならその理由を聞くところから始め直せます。判断の前に一つ通しておくほうが、誤りません。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"社内FDEを置くか、外に頼むか","item":"https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+    <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">社内FDEを置くか、外に頼むか<br><em>中小企業の規模で見た、分かれ目の条件</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.11.23</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">置く前に、<br><span class="em">条件を確かめる。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・社内FDEとは、自社の各部署を顧客とみなして、業務を聞き取り、システムを作り、現場に定着させる役割です。<br>・情報システム部門との違いは、頼まれたものを作るのではなく、何を作るかを自分で決めるところにあります。<br>・社内に置くのが向くのは、業務の変更が頻繁で、外部に説明する手間のほうが大きい会社です。<br>・外に頼むのが向くのは、作る山が一度きりで、その後は保守が中心になる会社です。<br>・一番多い失敗は、一人目を「技術ができる人」から選んでしまうことです。選ぶべきは、社内で話を通せる人です。</p>
+</div>
+
+<h2>1. 社内FDEとは何か</h2>
+<p>FDEは本来、顧客の現場に入って、業務を聞き取り、システムを作り、使われる状態まで持っていく役割を指します。これを社外ではなく、自社の中でやるのが社内FDEです。</p>
+<p>顧客にあたるのは、自社の営業部、製造部、経理部といった各部署です。各部署の仕事を聞き取って、必要なものを作り、現場で使ってもらう。やることは外向けのFDEと変わりません。</p>
+<p>呼び方としては新しいものですが、やっていること自体は昔からありました。情報システム部門の中に、現場に入り込んで細かい仕組みを作ってしまう人がいる会社は珍しくありません。その役割に名前が付いた、と考えるとつかみやすいと思います。</p>
+<p>違いがあるとすれば、作る速さです。以前は一つの仕組みを作るのに数ヶ月かかりましたが、いまは同じものが数週間で形になります。そのため「一人置いておけば、現場の困りごとが次々片付く」という期待が成り立つようになりました。社内FDEという言葉が出てきた背景はここにあります。</p>
+<ul>
+  <li>社内FDE＝自社の各部署を顧客とみなして同じことをする役割</li>
+  <li>聞き取り・設計・開発・定着まで。やることは外向けと変わらない</li>
+  <li>役割自体は昔からあった。名前が付いたのが新しい</li>
+  <li>作る速さが変わったことで、一人置く価値が成り立つようになった</li>
+</ul>
+
+<h2>2. 情報システム部門と、どこが違うのか</h2>
+<p>多くの会社には、すでに情報システムの担当者がいます。社内FDEとの違いは、仕事の始まり方にあります。</p>
+<p>情報システム部門の仕事は、多くの場合「頼まれること」から始まります。この画面を直してほしい、このソフトを入れてほしい、という依頼が来て、それに応えます。依頼が来るまでは動きません。</p>
+<p>社内FDEは、依頼が来る前に現場へ行きます。そして「何を作るか」を自分で決めます。現場の方は、自分の手間を言葉にできないことが多いためです。毎日やっているので、それが手間だと気づいていない。見に行かないと出てきません。</p>
+<p>もう一つの違いは、作った後です。情報システム部門の仕事は、動くものを渡したところで一区切りになりがちです。社内FDEは、現場の方が今までのやり方を変えるまでを仕事に含めます。ここが一番時間のかかるところで、ここを外すと「入れたのに誰も使っていない」が起きます。</p>
+<p>ですので、いまの担当者にこの役割を足す場合は、依頼対応の時間を減らしてあげないと両立しません。</p>
+<ul>
+  <li>情報システム部門は「頼まれること」から始まる</li>
+  <li>社内FDEは依頼が来る前に現場へ行き、何を作るかを自分で決める</li>
+  <li>現場は自分の手間を言葉にできない。見に行かないと出てこない</li>
+  <li>作った後、やり方が変わるまでが仕事。ここを外すと誰も使わない</li>
+  <li>いまの担当者に足す場合、依頼対応の時間を減らさないと両立しない</li>
+</ul>
+
+<h2>3. 社内に置くのが向く会社</h2>
+<p>社内に置くほうが有利になるのは、次のような会社です。</p>
+<p>まず、業務の変わり方が速い会社です。取扱商品が増える、取引先ごとに手順が違う、繁忙期と閑散期で流れが変わる。こういう会社では、外に頼むたびに背景から説明することになり、その説明の手間が作業そのものより大きくなります。中にいる人なら説明が要りません。</p>
+<p>次に、現場に入り込まないと本当の手順が分からない会社です。手順書と実際のやり方が違う、という状態はよくあります。外部の人間が短期間で見抜くのは難しく、中にいる人のほうが早いです。</p>
+<p>それから、作りたいものが途切れずに出てくる会社です。一つ片付けると次が出てくる状態なら、常時いる人がいたほうが効率が良くなります。逆に、年に一度しか出てこないなら、人を置いておく時間がもったいないことになります。</p>
+<p>最後に、社内で話を通せる人がいる会社です。これが実は一番効きます。次の章で書きます。</p>
+<ul>
+  <li>業務の変わり方が速い（説明の手間が作業より大きくなる会社）</li>
+  <li>手順書と実際のやり方が違い、中にいないと分からない</li>
+  <li>作りたいものが途切れずに出てくる</li>
+  <li>社内で話を通せる人がいる</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">契約前の無料デモ</div>
+  <div class="cta-card-title">社内に置く前に、<br>動く画面で確かめてください。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../fde-lp.html" class="cta-card-btn">無料デモのご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 一番多い失敗は、一人目の選び方</h2>
+<p>社内FDEを置くとき、一人目を「技術ができる人」から選ぶ会社が多いのですが、これが一番つまずきます。</p>
+<p>この仕事で時間がかかるのは、作るところではありません。現場の方に、今までのやり方を変えてもらうところです。長くその手順でやってきた方に「明日からこの画面に入れてください」と言って、すんなり通ることはまずありません。</p>
+<p>ここを通せるのは、社内で信用のある人です。あの人が言うならやってみるか、と思ってもらえる人。技術は後から身につきますが、社内の信用は後から作れません。</p>
+<p>ですので、一人目は現場に顔が利く人から選んでください。製造の現場をよく知っている人、営業部で頼られている人。その方に、作る力を足すほうが順番として早いです。</p>
+<p>作る力の部分は、以前ほど高い壁ではなくなりました。AIが書いたものを読んで直せればよい範囲が増えたためです。一方で、社内の信用はAIでは代われません。</p>
+<ul>
+  <li>一人目を「技術ができる人」から選ぶのが最も多い失敗</li>
+  <li>時間がかかるのは作るところではなく、やり方を変えてもらうところ</li>
+  <li>それを通せるのは、社内で信用のある人</li>
+  <li>技術は後から足せるが、社内の信用は後から作れない</li>
+  <li>現場に顔が利く人に、作る力を足すほうが早い</li>
+</ul>
+
+<h2>5. 社内に置いたときに、つまずくところ</h2>
+<p>向いている会社でも、置き方を誤ると止まります。実際に起きやすいことを挙げます。</p>
+<p>ひとつめは、兼務のまま始めることです。今の仕事を抱えたまま「空いた時間でやって」とすると、ほぼ進みません。現場に行く時間が取れないためです。社内FDEの仕事の半分は現場にいる時間なので、ここが取れないと成り立ちません。</p>
+<p>ふたつめは、一人にすることです。社内で一人だけがこの役割だと、その人が辞めたときに全部が止まります。作ったものの中身も、その人しか分からない状態になります。せめて、作ったものの置き場所と作り方を文書に残す決まりを最初に作ってください。</p>
+<p>みっつめは、評価の置き場所がないことです。この役割は、売上にも生産数にも直接は出ません。「何時間減らしたか」を数える仕組みを先に決めておかないと、半年後に「何をやっているのか分からない」と言われます。</p>
+<p>よっつめは、小さいものから始めないことです。最初に基幹システムの作り替えを狙うと、半年経っても何も出てきません。最初の一つは、2週間で出せる範囲にしてください。</p>
+<ul>
+  <li>兼務のまま始める → 現場に行く時間が取れず、ほぼ進まない</li>
+  <li>一人にする → 辞めたら全部止まる。置き場所と作り方を文書に残す</li>
+  <li>評価の置き場所がない → 「何時間減らしたか」を数える仕組みを先に決める</li>
+  <li>最初に大きいものを狙う → 最初の一つは2週間で出せる範囲に</li>
+</ul>
+
+<h2>6. 外に頼むのが向く会社</h2>
+<p>一方で、外に頼んだほうが早い場合もあります。</p>
+<p>まず、作る山が一度きりの会社です。いま困っていることを片付ければ、あとは大きな変更が当分ない。こういう場合、人を雇って置いておくより、必要な期間だけ外に頼むほうが安くなります。</p>
+<p>次に、社内に出せる時間がない会社です。先ほど書いたとおり、兼務では進みません。誰かの時間を半分空けることがどうしてもできないなら、外に出したほうが結果が出ます。</p>
+<p>それから、判断の基準を外から入れたい場合です。社内の人だけで決めると、今までのやり方を前提にしたものになりがちです。他社の事例を見てきた人が入ると、そもそもその手順が要るのか、という話ができます。</p>
+<p>費用の見え方も違います。人を雇うと、給与のほかに社会保険や教育の時間がかかり、合わないと分かっても簡単には戻せません。外に頼む場合は期間で区切れます。当社の場合は月額30万円（税別）・初期費用0円・最低契約期間1ヶ月でお引き受けしているので、合わなければ1ヶ月で見直せます。</p>
+<ul>
+  <li>作る山が一度きりで、あとは保守が中心</li>
+  <li>社内で誰かの時間を半分空けることができない</li>
+  <li>今までのやり方を前提にしない判断を、外から入れたい</li>
+  <li>人を雇うと戻しにくい。外注は期間で区切れる</li>
+</ul>
+
+<h2>7. 併用という形と、始め方</h2>
+<p>実際に多いのは、どちらか一方ではなく併用です。</p>
+<p>外の人が入って最初の数件を作り、そのやり方を社内の方が隣で見る。何件か通ったところで、社内の方が主担当になり、外の人は難しいところだけを見る。この順番だと、社内FDEを立ち上げる期間を短くできます。</p>
+<p>この形が成り立つのは、一人目に選んだ方が現場に顔が利く人である場合です。外の人は業務の背景を知りませんが、社内の方は知っています。外の人は作り方を知っていますが、社内の方は知りません。お互いの足りない部分がちょうど噛み合います。</p>
+<p>始め方としては、まず小さいものを一つ、2週間で出してみることをおすすめします。そこで、現場の方が本当に使ってくれるかどうかが分かります。使ってもらえたなら、同じ進め方で数を増やせばよい。使ってもらえなかったなら、その理由を聞くところから始め直せばよい。いずれにしても、一つ通してからのほうが判断を誤りません。</p>
+<p>当社では、ご契約の前に御社の業務に合わせた画面を無料でお作りしています。社内に置くかどうかを決める前の材料としてもお使いいただけます。</p>
+<ul>
+  <li>外の人が最初の数件を作り、社内の方が隣で見る → 主担当を交代</li>
+  <li>外は作り方を知り、社内は業務の背景を知る。噛み合う組み合わせ</li>
+  <li>まず2週間で出せるものを一つ。使われるかどうかがそこで分かる</li>
+  <li>判断の前に、一つ通してみるほうが誤らない</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>社内FDEとは何ですか。</summary><p>自社の各部署を顧客とみなして、業務を聞き取り、システムを作り、現場に定着させる役割です。外向けのFDEと、やることは変わりません。相手が社外の顧客ではなく、自社の営業部・製造部・経理部といった部署になる点だけが違います。役割自体は昔からありましたが、作る速さが上がったことで「一人置いておけば現場の困りごとが次々片付く」という期待が成り立つようになり、名前が付きました。</p></details>
+<details class="qa"><summary>情報システム部門があれば、社内FDEは要りませんか。</summary><p>仕事の始まり方が違います。情報システム部門は「頼まれること」から始まり、依頼が来るまで動きません。社内FDEは依頼が来る前に現場へ行き、何を作るかを自分で決めます。現場の方は毎日やっていることを手間だと認識していないことが多く、見に行かないと出てこないためです。いまの担当者にこの役割を足すことはできますが、その場合は依頼対応の時間を減らさないと両立しません。</p></details>
+<details class="qa"><summary>社内FDEの一人目は、どう選べばよいですか。</summary><p>技術ができる人ではなく、社内で話を通せる人から選んでください。この仕事で時間がかかるのは作るところではなく、現場の方に今までのやり方を変えてもらうところです。それを通せるのは、あの人が言うならやってみるか、と思ってもらえる人です。技術は後から足せますが、社内の信用は後から作れません。現場に顔が利く方に作る力を足すほうが、順番として早くなります。</p></details>
+<details class="qa"><summary>社内に置くのと、外に頼むのと、どちらがよいですか。</summary><p>業務の変わり方が速く、作りたいものが途切れずに出てくる会社は、社内に置くほうが有利です。外に頼むたびに背景の説明が要り、その手間が作業より大きくなるためです。一方、作る山が一度きりで、その後は保守が中心になる会社は、外に頼むほうが安くなります。また、社内で誰かの時間を半分空けられない場合は、兼務では進まないため外に出したほうが結果が出ます。</p></details>
+<details class="qa"><summary>社内FDEを置くとき、最初に何から始めればよいですか。</summary><p>2週間で出せる小さいものを一つ作って、現場に使ってもらってください。最初から基幹システムの作り替えを狙うと、半年経っても何も出てきません。小さい一つを通すと、現場の方が本当に使ってくれるかどうかが分かります。使われたなら同じ進め方で数を増やし、使われなかったならその理由を聞くところから始め直せます。判断の前に一つ通しておくほうが、誤りません。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">御社専用のデモを、<br>費用をいただかずにお作りします。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../fde-lp.html#apply" class="cta-card-btn">無料デモを申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-fde.html&text=%E7%A4%BE%E5%86%85FDE%E3%82%92%E7%BD%AE%E3%81%8F%E3%81%8B%E3%80%81%E5%A4%96%E3%81%AB%E9%A0%BC%E3%82%80%E3%81%8B" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-fde.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-fde.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_23_shanai_fde" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-23-shanai-fde">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_shanai_fde-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_shanai_fde-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_23_shanai_fde-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_23_shanai_fde-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_shanai_fde-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_fde-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_shanai_fde-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_23_shanai_fde-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_23_shanai_fde-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
+    </a>
+    <a href="2026-11-23-ai-oem-toha.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの始め方。技術者を採用せずに自社ブランドで売る｜AI OEMとは何か、最初の1件の選び方まで</div>
+    </a>
+    <a href="2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">地域でAI導入支援の窓口になる｜地元の会社は、まず地元に相談する</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=c593a7c6c0" defer></script>
+</body>
+</html>
