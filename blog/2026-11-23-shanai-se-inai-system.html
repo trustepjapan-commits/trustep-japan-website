@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社内SEがいない会社が、業務システムを作る方法｜丸投げしてよいこと・できないことの線引き｜TRUSTEP JAPAN</title>
+<meta name="description" content="社内SEも情シスもいない中小企業が、業務システムを作るときの進め方をまとめました。止まるのは技術ではなく「決めごと」です。丸投げしてよいことと、どうしても社内で決めるしかないことの線引き、社内に必要なたった1人の役割、情シス代行との違い、相談前にA4一枚で用意しておくものまで整理しています。">
+<meta name="keywords" content="社内SE いない,情シス いない 中小企業,社内SE いない システム導入,IT担当 いない 中小企業,システム開発 丸投げ,要件定義 できない 発注,仕様書 書けない システム開発,ひとり情シス 限界,社内SE 採用 外注 どちら,業務システム 作りたい 知識がない,情シス代行 違い,中小企業 システム 相談 何を用意">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="社内SEがいない会社が、業務システムを作る方法｜丸投げしてよいことと、できないことの線引き">
+<meta property="og:description" content="社内SEも情シスもいない中小企業が、業務システムを作るときの進め方をまとめました。止まるのは技術ではなく「決めごと」です。丸投げしてよいことと、どうしても社内で決めるしかないことの線引き、社内に必要なたった1人の役割、情シス代行との違い、相談前にA4一枚で用意しておくものまで整理しています。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-11-23T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"社内SEがいない会社が、業務システムを作る方法｜丸投げしてよいことと、できないことの線引き","description":"社内SEも情シスもいない中小企業が、業務システムを作るときの進め方をまとめました。止まるのは技術ではなく「決めごと」です。丸投げしてよいことと、どうしても社内で決めるしかないことの線引き、社内に必要なたった1人の役割、情シス代行との違い、相談前にA4一枚で用意しておくものまで整理しています。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-11-23","dateModified":"2026-11-23","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"社内SE いない,情シス いない 中小企業,社内SE いない システム導入,IT担当 いない 中小企業,システム開発 丸投げ,要件定義 できない 発注,仕様書 書けない システム開発,ひとり情シス 限界,社内SE 採用 外注 どちら,業務システム 作りたい 知識がない,情シス代行 違い,中小企業 システム 相談 何を用意"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"社内にシステムの分かる人が1人もいません。相談しても大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"はい。技術の知識は必要ありません。必要なのは、いまの業務を説明できて、決められる方が1人いることだけです。専門用語は使いませんし、こちらからお聞きするのは「いまどうやっているか」「例外のときはどうするか」といった業務のことだけです。「何を作るべきか分からない」段階でのご相談で構いません。"}},{"@type":"Question","name":"仕様書や要件定義書が書けません。それでも頼めますか。","acceptedAnswer":{"@type":"Answer","text":"頼めます。当社は、何を作るかを文章で固める前に、動く画面を作ってお見せする進め方をとっています。画面を見ていただいて「この項目は要らない」「ここに日付が欲しい」と言っていただければ、それが要件になります。文章で合意するのではなく、画面で合意する形です。"}},{"@type":"Question","name":"全部おまかせしてしまって構いませんか。","acceptedAnswer":{"@type":"Answer","text":"技術のことは、おまかせいただいて構いません。どう作るか、どの道具を使うか、サーバーをどこに置くか、安全をどう守るか。これは頼まれた会社の仕事です。ただし業務の決めごと（いまの業務の順番、例外のときのやり方、どちらの数字を正とするか）は、御社にしか分かりません。ここだけは、お答えいただく必要があります。"}},{"@type":"Question","name":"社内SEを1人採用したほうが、安く済みませんか。","acceptedAnswer":{"@type":"Answer","text":"作るものが次から次に出てくる、社内に常に相談役が必要、情報を外に出したくない。こうした場合は、採用のほうが合います。一方で、採用は動き出すまでに数ヶ月かかること、1人に「作る・守る・見る」を全部期待すると中途半端になりやすいこと、辞めたときに全部が止まることは、金額とは別に見ておく必要があります。金額そのものは、求人を1つご覧いただければ分かります。"}},{"@type":"Question","name":"パソコンやネットワークの管理もお願いできますか。","acceptedAnswer":{"@type":"Answer","text":"いいえ。当社が引き受けているのは、業務システムを作ることです。パソコンの設定、社内ネットワーク、アカウント管理、ウイルス対策といった社内IT全般のお守りは、情シス代行を専門にしている会社の領域です。そちらで困っている場合は、専門の会社をお探しいただくほうが確実です。"}},{"@type":"Question","name":"相談するとき、何を用意すればよいですか。","acceptedAnswer":{"@type":"Answer","text":"A4一枚で構いません。手書きで結構です。いま一番困っている業務を1つ、その業務をいまどういう順番でやっているか、例外のときはどうしているか、関わっている人の数、いま使っているもの（エクセル・紙・既製のサービス）、いつまでに何とかしたいか。これだけあれば1回目の打ち合わせで話が進みます。無くてもご相談いただけます。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"社内SEがいない会社が、業務システムを作る方法","item":"https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">社内SEがいない会社が、業務システムを作る方法<br><em>丸投げしてよいことと、できないことの線引き</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.11.23</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約11分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">止まるのは技術ではなく、<br><span class="em">決めごと。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>社内SEがいなくても、業務システムは作れます。</strong>止まるのは技術ではなく、決めごとのほうです。<br>・<strong>技術は丸投げして構いません。</strong>どうしても社内で決めるしかないのは、業務のルールだけです。<br>・必要なのは<strong>たった1人</strong>。技術者でなくて構いません。業務を説明できて、決められる方が1人いれば進みます。<br>・<strong>「情シス代行」と「業務システムを作る」は別の話です。</strong>パソコンやネットワークの困りごとは、別の会社の仕事です。<br>・<strong>仕様書が書けないことは、頼めない理由になりません。</strong>文章で固めずに、動く画面で決めていく進め方があります。</p>
+</div>
+
+<h2>1. 「社内SEがいない」で止まるのは、技術ではありません</h2>
+<p>ご相談をいただくとき、「うちには詳しい人間がいないので」と前置きされる方がとても多いです。<strong>ただ、実際に話を伺っていくと、止まっているのは技術のところではありません。</strong></p>
+<p>止まるのは、こういうところです。「この帳票、まだ使ってますか」と聞かれて、答えられる人がいない。「この単価は誰が決めてるんですか」と聞かれて、部署によって違うことが初めて分かる。「どっちを正とします？」と聞かれて、決める人がいない。</p>
+<p><strong>これは全部、技術の話ではありません。業務の決めごとです。</strong>プログラムが書けるかどうかとは関係がありません。</p>
+<p>逆に言えば、<strong>技術のほうは外に出せます。</strong>設計も、作ることも、サーバーの用意も、動かなくなったときの対応も、引き受ける会社があります。社内に技術者がいる必要はありません。</p>
+<p><strong>社内SEがいないことは、業務システムを作れない理由にはなりません。</strong>止まる場所が違うからです。</p>
+<ul>
+  <li>止まるのは技術ではなく、業務の決めごと</li>
+  <li>「この帳票はまだ使うのか」「この単価は誰が決めるのか」「どちらを正とするか」</li>
+  <li>これらはプログラムが書けるかどうかとは関係がない</li>
+  <li>技術（設計・開発・サーバー・障害対応）は外に出せる</li>
+  <li>社内SEがいないことは、作れない理由にならない</li>
+</ul>
+
+<h2>2. よくある3つの進め方と、その結果</h2>
+<p>社内に詳しい人がいないとき、だいたい次の3つのどれかになります。どれも間違いではありませんが、<strong>行き詰まる場所がそれぞれ違います。</strong></p>
+<p><strong>1. 社内でいちばん詳しい人に、兼務でお願いする。</strong>パソコンに強い営業の方や、関数が書ける経理の方に頼む形です。<strong>いちばん多い形で、いちばん多く壊れます。</strong>本業がある方なので、本業が忙しくなると止まります。そしてその方が辞めたり異動したりすると、誰も引き継げません。<strong>「あの人しか分からない」が、新しくもう1つ増えるだけ</strong>になりがちです。</p>
+<p><strong>2. 開発会社に全部まかせる。</strong>「詳しくないので、お任せします」という頼み方です。技術は任せて構いませんが、<strong>業務の決めごとまで任せると、自社に合わないものができます。</strong>開発会社は御社の業務を知りません。決めごとを投げ返されたまま進むと、できあがってから「うちのやり方と違う」になります。</p>
+<p><strong>3. ノーコードのサービスで自分たちで作る。</strong>最初は安く早く進みます。問題は、<strong>作った人しか直せないものが、また1つ増える</strong>ことです。そして規模が大きくなると、できることの限界にぶつかります。エクセルで起きていたことが、場所を変えて起きます。</p>
+<p>この3つに共通しているのは、<strong>「決める人」と「作る人」の役割を分けないまま進んでいる</strong>ことです。次の節で、そこを分けます。</p>
+<ul>
+  <li>① 詳しい人に兼務 → 本業が忙しくなると止まる。その人が抜けると引き継げない</li>
+  <li>② 全部まかせる → 技術は任せてよいが、業務の決めごとまで任せると合わないものができる</li>
+  <li>③ ノーコードで自作 → 作った人しか直せないものが、また1つ増える</li>
+  <li>★共通点：「決める人」と「作る人」を分けないまま進んでいる</li>
+</ul>
+
+<h2>3. 丸投げしてよいことと、できないこと</h2>
+<p>「丸投げはよくない」とよく言われます。<strong>ただ、何を丸投げしてよくて、何はできないのかを分けて書いてある記事は、あまり見かけません。</strong>ここを分けておくと、頼み方が決まります。</p>
+<p><strong>丸投げしてよいこと（技術のこと）</strong>は、こちらです。どう作るか、どの道具を使うか、サーバーをどこに置くか、安全をどう守るか、動かなくなったときにどう直すか。<strong>これは全部、頼んだ会社の仕事です。</strong>御社が勉強する必要はありません。「よく分からないので、おまかせします」で構いません。</p>
+<p><strong>丸投げできないこと（業務のこと）</strong>は、こちらです。いまこの業務をどういう順番でやっているか。例外のときはどうしているか。この数字は誰が決めているか。どちらを正とするか。使わなくなった項目はどれか。<strong>これは御社にしか分かりません。</strong>開発会社がいくら優秀でも、ここは代わりに決められません。</p>
+<p>言い方を変えると、<strong>「どう作るか」は丸投げしてよくて、「何が正しいか」は丸投げできません。</strong></p>
+<p>この線引きができていれば、詳しい人がいなくても困りません。<strong>聞かれたことに答えて、決めるだけだからです。</strong></p>
+<ul>
+  <li>【丸投げしてよい】どう作るか・どの道具を使うか・サーバーをどこに置くか</li>
+  <li>【丸投げしてよい】安全をどう守るか・動かなくなったときにどう直すか</li>
+  <li>【丸投げできない】いまの業務の順番／例外のときのやり方</li>
+  <li>【丸投げできない】この数字は誰が決めるか／どちらを正とするか</li>
+  <li>【丸投げできない】使わなくなった項目はどれか</li>
+  <li>★「どう作るか」は丸投げしてよい。「何が正しいか」は丸投げできない</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">契約前の無料デモ</div>
+  <div class="cta-card-title">仕様書が書けなくて構いません。<br>動く画面を見てからお決めください。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../fde-lp.html" class="cta-card-btn">無料デモのご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 社内に必要なのは、1人だけです</h2>
+<p>上の線引きができれば、<strong>社内に必要なのは1人</strong>です。部署も、チームも要りません。</p>
+<p>その1人に要るのは、次の3つです。</p>
+<p><strong>ひとつ、業務を説明できること。</strong>「いまはこうやっています」「この場合は例外で、こうします」と言えればそれで十分です。きれいにまとまっていなくて構いません。<strong>専門用語は要りません。</strong></p>
+<p><strong>ふたつ、決められること。</strong>あるいは、決められる人にすぐ聞ける立場であること。<strong>ここが一番大事です。</strong>「確認して折り返します」が毎回2週間かかると、そのぶんだけ期間が延びます。実際、期間が延びる原因のほとんどはこれです。</p>
+<p><strong>みっつ、週に30分、時間を取れること。</strong>毎日ではありません。週に1回、30分、画面を見て「ここが違う」と言っていただく時間です。</p>
+<p><strong>技術の知識は、1つも要りません。</strong>プログラムも、データベースも、クラウドも、知らなくて構いません。知っている必要があるのは、御社の業務のほうです。</p>
+<p>逆に言うと、<strong>この1人が用意できないと、どんなに良い会社に頼んでも進みません。</strong>社長ご自身がその1人になるケースも、珍しくありません。</p>
+<ul>
+  <li>必要なのは1人だけ。部署もチームも要らない</li>
+  <li>① 業務を説明できる（専門用語は要らない。きれいでなくてよい）</li>
+  <li>② 決められる、または決められる人にすぐ聞ける ←★ここが一番大事</li>
+  <li>③ 週に30分、画面を見る時間が取れる</li>
+  <li>技術の知識は1つも要らない</li>
+  <li>この1人が用意できないと、どこに頼んでも進まない</li>
+</ul>
+
+<h2>5. 「情シス代行」と「業務システムを作る」は、別の話です</h2>
+<p>ここは混ざりやすいので、分けておきます。<strong>「社内SEがいない」で検索すると、出てくる記事の多くは情シス代行の話</strong>です。</p>
+<p><strong>情シス代行</strong>が扱うのは、パソコンの設定、社内のネットワーク、メールやアカウントの管理、ウイルス対策、「動かなくなった」ときの問い合わせ窓口。<strong>社内のIT全般のお守り</strong>です。月額で契約する形が多く、専任を雇うより安く済みます。</p>
+<p><strong>業務システムを作る</strong>のは、別の仕事です。工事の台帳、在庫の管理、受発注、介護の記録。<strong>御社だけの業務の流れを、形にすること</strong>です。</p>
+<p><strong>どちらも必要になることはありますが、頼む先は違います。</strong>情シス代行の会社に業務システムを作ってもらうことは、普通はできません。逆も同じです。</p>
+<p>いま困っているのが「パソコンが動かない」「誰もネットワークを分からない」なら、<strong>この記事ではなく情シス代行をお探しください。</strong>当社は、その領域は引き受けていません。</p>
+<p>困っているのが「エクセルが限界」「紙の台帳をやめたい」「同じ数字を何度も打っている」なら、こちらの話です。業務ごとの進め方は<a href="2026-11-22-excel-kanri-genkai-sign.html">エクセル管理が限界になる5つのサインと、システムにする順番</a>にまとめてあります。</p>
+<ul>
+  <li>【情シス代行】パソコン・ネットワーク・アカウント・ウイルス対策・問い合わせ窓口</li>
+  <li>【業務システムを作る】工事台帳・在庫・受発注・介護記録など、自社だけの業務の流れ</li>
+  <li>どちらも必要になることはあるが、頼む先は違う</li>
+  <li>「パソコンが動かない」で困っているなら、情シス代行をお探しください（当社の領域外）</li>
+  <li>「エクセルが限界」で困っているなら、こちらの話</li>
+</ul>
+
+<h2>6. 社内SEを採るのと、外に頼むのを比べるとき</h2>
+<p>「結局、1人採ったほうが安いのでは」というご質問をいただきます。<strong>金額だけなら、求人を1つ見ればすぐ分かります。</strong>ここでは、金額以外で見落としやすい点を書いておきます。</p>
+<p><strong>ひとつ、採用はすぐには決まりません。</strong>募集を出して、選んで、入っていただいて、業務を覚えていただく。<strong>動き出すまでに数ヶ月はかかります。</strong>その間、いまの困りごとは止まったままです。</p>
+<p><strong>ふたつ、1人だと守備範囲が足りないことがあります。</strong>業務システムを作る人、サーバーを守る人、パソコンを見る人は、本来は別の技能です。<strong>1人に全部を期待すると、どれも中途半端になりやすい</strong>です。</p>
+<p><strong>みっつ、辞めたときに全部が止まります。</strong>いわゆる「ひとり情シス」の状態です。社内にその人しか分からないものが積み上がり、辞めた瞬間に誰も触れなくなります。<strong>エクセルで起きていたことが、システムで起きます。</strong></p>
+<p><strong>よっつ、外に頼む場合は、やめられます。</strong>合わなければ契約を見直せます。採用はそうはいきません。</p>
+<p><strong>逆に、採用のほうがよい場合もあります。</strong>作るものが次から次に出てくる、社内の相談役が常に必要、情報を外に出したくない。こういう場合は、社内に置くほうが合います。</p>
+<p>費用の形の比べ方は、<a href="2026-11-22-system-kaihatsu-gekkagaku-erabikata.html">システム開発を月額で頼むという選び方</a>にまとめてあります。</p>
+<ul>
+  <li>採用は動き出すまでに数ヶ月かかる。その間、困りごとは止まったまま</li>
+  <li>1人に「作る・守る・見る」を全部期待すると、どれも中途半端になりやすい</li>
+  <li>辞めたときに全部が止まる（ひとり情シス）</li>
+  <li>外に頼む場合はやめられる。採用はそうはいかない</li>
+  <li>★作るものが次々に出る／常に相談役が要る／情報を外に出したくない → 採用のほうが合う</li>
+</ul>
+
+<h2>7. 仕様書が書けないことは、頼めない理由になりません</h2>
+<p>ここが、当社が一番お伝えしたいところです。</p>
+<p>普通の受託開発は、<strong>何を作るかを文章で決めてから</strong>始まります。だから「仕様書を書ける人がいない」と、入口で止まります。実際、「要件定義ができないので、まだ相談できません」とおっしゃる方がいます。</p>
+<p><strong>順番を逆にすれば、この壁はなくなります。</strong>業務を見て、動く画面を先に作って、見ていただく。違っていたら直す。<strong>文章で合意するのではなく、画面で合意します。</strong></p>
+<p>「この項目要らないです」「ここに日付が欲しい」。画面を見れば、どなたでも言えます。<strong>紙に書かれた機能の一覧を読んで、使っている自分の姿を思い浮かべられる方は、そう多くありません。</strong></p>
+<p>当社はこの進め方をとっています。<strong>ご契約の前に、御社専用のデモを無料でお作りします。</strong>いまお使いのエクセルや、紙の帳票をお見せいただければ、それを元にした画面をお作りします。この段階でお断りいただいても、費用は一切かかりません。</p>
+<p>条件は、月額30万円（税別）、初期費用と着手金は0円、最低契約期間は1ヶ月です。納品後の保守は月額5万円〜（税別）。<strong>打ち合わせの窓口と、実際に作る人は同じです。</strong>間に営業担当は入りません。伝えたことが、そのまま作る人に届きます。</p>
+<ul>
+  <li>普通の受託開発は、文章で決めてから始まる → 書ける人がいないと入口で止まる</li>
+  <li>当社は順番が逆。動く画面を先に作って見ていただき、違っていたら直す</li>
+  <li>画面を見れば「これ要らない」「ここに日付が欲しい」は、どなたでも言える</li>
+  <li>契約前に御社専用のデモを無料でお作りする（断っても費用は発生しない）</li>
+  <li>月額30万円（税別）・初期費用0円・最低契約期間1ヶ月。保守は月額5万円〜（税別）</li>
+  <li>窓口の人と作る人が同じ。間に営業担当は入らない</li>
+</ul>
+
+<h2>8. 相談する前に、A4一枚だけ用意していただければ</h2>
+<p>詳しい人がいなくても、これだけあれば話が進みます。<strong>きれいにまとめる必要はありません。手書きで構いません。</strong></p>
+<p>当社に限らず、どの会社に相談する場合でも同じものが使えます。</p>
+<p>逆に、<strong>これが無くても相談はできます。</strong>「何を作るべきか分からない」段階で構いません。ただ、あったほうが1回目の打ち合わせで話が進みます。</p>
+<ul>
+  <li>① いま一番困っている業務を1つ（「工事の原価が締めてからしか分からない」など）</li>
+  <li>② その業務を、いまどういう順番でやっているか（箇条書きで5行くらい）</li>
+  <li>③ 例外のとき、どうしているか（「この取引先だけ単価が違う」など）</li>
+  <li>④ 関わっている人の数と、それぞれが何をしているか</li>
+  <li>⑤ いま使っているもの（エクセル・紙・既製のサービスの名前）</li>
+  <li>⑥ いつまでに何とかしたいか／だいたいの予算（決まっていなければ「未定」で可）</li>
+</ul>
+
+<h2>9. まとめ</h2>
+<p><strong>社内SEがいないことは、業務システムを作れない理由にはなりません。</strong>止まるのは技術ではなく、業務の決めごとのほうだからです。</p>
+<p><strong>「どう作るか」は丸投げして構いません。「何が正しいか」だけは、御社にしか決められません。</strong>この線引きができていれば、詳しい人がいなくても進みます。</p>
+<p>必要なのは<strong>1人</strong>です。業務を説明できて、決められて、週に30分時間が取れる方。<strong>技術の知識は1つも要りません。</strong></p>
+<p>そして、<strong>仕様書が書けないことは、頼めない理由になりません。</strong>文章で固める前に、動く画面を見て決めていく進め方があります。</p>
+<p>当社でよければ、<strong>いまお使いのエクセルや紙の帳票をお見せいただくだけで構いません。</strong>それを元にした動く画面を、費用をいただかずにお作りします。全国47都道府県、オンラインで対応しています。見ていただいてお断りいただいても、費用は一切かかりません。</p>
+<ul>
+  <li>社内SEがいなくても、業務システムは作れる</li>
+  <li>「どう作るか」は丸投げしてよい。「何が正しいか」は丸投げできない</li>
+  <li>必要なのは1人（説明できる・決められる・週30分）。技術の知識は要らない</li>
+  <li>情シス代行と業務システムを作るのは、別の話。頼む先が違う</li>
+  <li>仕様書が書けなくても相談できる。当社は動く画面を無料でお作りする</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>社内にシステムの分かる人が1人もいません。相談しても大丈夫ですか。</summary><p>はい。技術の知識は必要ありません。必要なのは、いまの業務を説明できて、決められる方が1人いることだけです。専門用語は使いませんし、こちらからお聞きするのは「いまどうやっているか」「例外のときはどうするか」といった業務のことだけです。「何を作るべきか分からない」段階でのご相談で構いません。</p></details>
+<details class="qa"><summary>仕様書や要件定義書が書けません。それでも頼めますか。</summary><p>頼めます。当社は、何を作るかを文章で固める前に、動く画面を作ってお見せする進め方をとっています。画面を見ていただいて「この項目は要らない」「ここに日付が欲しい」と言っていただければ、それが要件になります。文章で合意するのではなく、画面で合意する形です。</p></details>
+<details class="qa"><summary>全部おまかせしてしまって構いませんか。</summary><p>技術のことは、おまかせいただいて構いません。どう作るか、どの道具を使うか、サーバーをどこに置くか、安全をどう守るか。これは頼まれた会社の仕事です。ただし業務の決めごと（いまの業務の順番、例外のときのやり方、どちらの数字を正とするか）は、御社にしか分かりません。ここだけは、お答えいただく必要があります。</p></details>
+<details class="qa"><summary>社内SEを1人採用したほうが、安く済みませんか。</summary><p>作るものが次から次に出てくる、社内に常に相談役が必要、情報を外に出したくない。こうした場合は、採用のほうが合います。一方で、採用は動き出すまでに数ヶ月かかること、1人に「作る・守る・見る」を全部期待すると中途半端になりやすいこと、辞めたときに全部が止まることは、金額とは別に見ておく必要があります。金額そのものは、求人を1つご覧いただければ分かります。</p></details>
+<details class="qa"><summary>パソコンやネットワークの管理もお願いできますか。</summary><p>いいえ。当社が引き受けているのは、業務システムを作ることです。パソコンの設定、社内ネットワーク、アカウント管理、ウイルス対策といった社内IT全般のお守りは、情シス代行を専門にしている会社の領域です。そちらで困っている場合は、専門の会社をお探しいただくほうが確実です。</p></details>
+<details class="qa"><summary>相談するとき、何を用意すればよいですか。</summary><p>A4一枚で構いません。手書きで結構です。いま一番困っている業務を1つ、その業務をいまどういう順番でやっているか、例外のときはどうしているか、関わっている人の数、いま使っているもの（エクセル・紙・既製のサービス）、いつまでに何とかしたいか。これだけあれば1回目の打ち合わせで話が進みます。無くてもご相談いただけます。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">社内に詳しい方がいない状態から、<br>一緒に進めます。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../fde-lp.html#apply" class="cta-card-btn">無料デモを申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-se-inai-system.html&text=%E7%A4%BE%E5%86%85SE%E3%81%8C%E3%81%84%E3%81%AA%E3%81%84%E4%BC%9A%E7%A4%BE%E3%81%8C%E3%80%81%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%92%E4%BD%9C%E3%82%8B%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-se-inai-system.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-23-shanai-se-inai-system.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_23_shanai_se_inai_system" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-23-shanai-se-inai-system">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_shanai_se_inai_system-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_shanai_se_inai_system-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_23_shanai_se_inai_system-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_23_shanai_se_inai_system-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_shanai_se_inai_system-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_shanai_se_inai_system-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_shanai_se_inai_system-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_23_shanai_se_inai_system-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_23_shanai_se_inai_system-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
+    </a>
+    <a href="2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">地域でAI導入支援の窓口になる｜地元の会社は、まず地元に相談する</div>
+    </a>
+    <a href="2026-11-11-fde-dairiten-nani-wo-suru.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">FDE代理店が、実際にやること｜やらなくてよいことから先に書きます</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、30分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=c593a7c6c0" defer></script>
+</body>
+</html>
