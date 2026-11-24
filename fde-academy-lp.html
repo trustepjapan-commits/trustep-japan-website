@@ -86,6 +86,55 @@
         --tj-bg: #eef5fe;        /* 元: #f0f4fa（うすい面はここを使う） */
         --tj-bg-soft: #f7faff;   /* 元: #f6f8fb */
       }
+      /* ★2026-11-24：最初の画面も、他のページと同じ明るい青にそろえます。
+           ★地を明るくすると、白い文字のままでは読めなくなります。
+             そのため、文字・小さな札・3つの箱の色もまとめて変えています。
+             （この節だけに効く指定です。他の節は触っていません）
+           ★戻すときは、この body.tj-ind .ac-hero… の一連を消せば元の濃紺に戻ります。
+           ★指定の先頭に body.tj-ind を付けているのは、元の .ac-hero の指定が
+             このあとに書かれていて、同じ強さでは負けるためです
+             （2026-11-24 実機で確認）。 */
+      body.tj-ind .ac-hero{
+        background:
+          radial-gradient(1000px 540px at 80% 6%, rgba(75,156,251,.22), transparent 62%),
+          linear-gradient(168deg, #ffffff 0%, #dfeaff 100%);
+        color:#0d1f3c;
+      }
+      /* 方眼の線も、明るい地に合わせて濃紺のうすい線にする */
+      body.tj-ind .ac-hero::after{
+        opacity:.5;
+        background-image:
+          linear-gradient(rgba(26,47,94,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,47,94,.07) 1px, transparent 1px);
+      }
+      body.tj-ind .ac-hero-badge{
+        color:#8a6c14; border-color:rgba(138,108,20,.4); background:rgba(232,199,106,.18);
+      }
+      body.tj-ind .ac-hero-badge::before{
+        background:#8a6c14; box-shadow:0 0 0 4px rgba(138,108,20,.18);
+      }
+      body.tj-ind .ac-hero h1{ color:#0d1f3c; }
+      /* 金の文字は、明るい地では薄くて読めないため、濃い金の一色にする */
+      body.tj-ind .ac-hero h1 .gold{
+        background:none; -webkit-background-clip:border-box; background-clip:border-box;
+        -webkit-text-fill-color:currentColor; color:#8a6c14;
+      }
+      body.tj-ind .ac-hero h1 .small{ color:#0d1f3c; }
+      body.tj-ind .ac-hero-lead{ color:#3d4a5c; }
+      body.tj-ind .ac-hero-pts li{
+        background:#ffffff; border-color:rgba(26,47,94,.12); color:#2a3647;
+        box-shadow:0 8px 22px rgba(26,47,94,.06);
+      }
+      body.tj-ind .ac-hero-pts b{ color:#8a6c14; }
+      body.tj-ind .ac-hero-note{ color:#5b6b7c; }
+      /* 線だけのボタンは、白い文字・白い枠のままだと明るい地で見えない */
+      body.tj-ind .ac-hero .ac-btn--ghost{
+        color:#0d1f3c; background:#ffffff; border-color:rgba(26,47,94,.28);
+      }
+      body.tj-ind .ac-hero .ac-btn--ghost:hover{
+        background:#eef5fe; border-color:rgba(26,47,94,.45);
+      }
+
       /* ページ全体の地。
          ★body には class="tj-ind" が付いており、共通CSS側の
            .tj-ind が白を塗っている。要素名だけの body では負けるので、
@@ -845,7 +894,7 @@
         </div>
         <p class="ac-hero-note">
           受講料・定員・開講日は、無料の個別説明会でご案内します。説明会の場でご契約をお願いすることはありません。<br />
-          全国オンライン対応／お電話でのご相談は <a href="tel:0368695250" style="color: var(--tj-gold-glow); font-weight: 700;">03-6869-5250</a>（平日 9:00〜18:00）
+          全国オンライン対応／お電話でのご相談は <a href="tel:0368695250" style="color: #8a6c14; font-weight: 700;">03-6869-5250</a>（平日 9:00〜18:00）
         </p>
       </div>
     </section>
