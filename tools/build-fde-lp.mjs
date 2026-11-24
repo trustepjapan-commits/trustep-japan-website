@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
-  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde} from './fde-lp-data.mjs';
+  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde, roi} from './fde-lp-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -452,6 +452,9 @@ ${cases.items.map((c) => `        <article class="case">
           <h3>${esc(c.name)}</h3>
           <p class="case-client">${esc(c.client)}</p>
           <p class="case-b">${esc(c.b)}</p>
+${(c.detail || []).length ? `          <ul class="case-d">
+${c.detail.map((d) => `            <li>${esc(d)}</li>`).join('\n')}
+          </ul>` : ''}
           <dl class="case-n">
             <div><dt>画面数</dt><dd>${esc(c.screens)}</dd></div>
             <div><dt>一般的な開発なら</dt><dd>${esc(c.typical)}</dd></div>
@@ -460,6 +463,23 @@ ${cases.items.map((c) => `        <article class="case">
         </article>`).join('\n')}
       </div>
       <p class="note">${esc(cases.note)}</p>
+
+      <!-- ★2026-11-24 追加：作れるものの幅。
+           納品実績は3件しか書けないため、「この程度のものしか作れない」
+           と見えていた。実際に動くデモ10種類を、実績とは分けて並べる。
+           ★ここは納品実績ではない。見出しでもはっきり分けること。 -->
+      <div class="more-w">
+        <h3 class="more-h">${esc(cases.moreTitle)}</h3>
+        <p class="more-lead">${esc(cases.moreLead)}</p>
+        <div class="more-g">
+${cases.more.map((m) => `          <a class="more-c" href="${esc(m.href)}">
+            <span class="more-ind">${esc(m.industry)}</span>
+            <span class="more-n">${esc(m.name)}</span>
+            <span class="more-f">${esc(m.flow)}</span>
+          </a>`).join('\n')}
+        </div>
+        <p class="note">${esc(cases.moreNote)}</p>
+      </div>
     </div>
   </section>`;
 }
@@ -517,6 +537,79 @@ ${pricing.what.map((w) => `        <div class="what-row">
       </p>
 
       <div class="sec-cta">${btn('gold')}</div>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  費用対効果（★2026-11-24 追加・飛田様のご指示）
+ *  「契約の前に、いくら減るのかを数字で出して、納得してから契約」を
+ *  このページの上で実際にできるようにする。
+ *
+ *  ★守ること（景品表示法）:
+ *    ・画面に出る数字は、すべてお客様が入れた前提での計算結果。
+ *      当社が約束する成果ではない。そう画面にも必ず書く。
+ *    ・受託開発の「相場」は書かない。出どころが無いため。
+ *  ★JSが動かなくても、入れる欄と説明は読める形にしてある。
+ * ------------------------------------------------------------------ */
+function secRoi() {
+  return `
+  <!-- ============ 7. 費用対効果（契約前に数字で出す） ============ -->
+  <section class="sec" id="roi">
+    <div class="wrap">
+      <p class="eyebrow">Return on Investment</p>
+      <h2>${esc(roi.h2)}</h2>
+      <p class="lead">${esc(roi.lead)}</p>
+
+      <div class="roi-box" data-tj-roi>
+        <h3 class="roi-h">${esc(roi.calcTitle)}</h3>
+
+        <div class="roi-in">
+${roi.fields.map((f) => `          <label class="roi-f">
+            <span class="roi-l">${esc(f.label)}</span>
+            <span class="roi-w">
+              <input type="number" data-roi="${esc(f.k)}" value="${f.v}" min="${f.min}" max="${f.max}" step="${f.step}" inputmode="numeric">
+              <span class="roi-u">${esc(f.unit)}</span>
+            </span>
+          </label>`).join('\n')}
+        </div>
+        <p class="roi-help">${esc(roi.wageHelp)}</p>
+
+        <div class="roi-out">
+${roi.outs.map((o) => `          <div class="roi-o">
+            <p class="roi-ol">${esc(o.label)}</p>
+            <p class="roi-ov"><span data-roi-out="${esc(o.k)}">—</span><small>${esc(o.unit)}</small></p>
+          </div>`).join('\n')}
+        </div>
+        <p class="roi-pb">${esc(roi.payback)}：<strong data-roi-out="payback">—</strong></p>
+
+        <p class="roi-note">${esc(roi.calcNote)}</p>
+        <p class="roi-note">${esc(roi.costNote)}</p>
+
+        <div class="sec-cta">
+          <a class="btn btn--gold" href="#${FORM_ID}" data-roi-go>この試算を添えて相談する<span class="ar">→</span></a>
+        </div>
+      </div>
+
+      <div class="varies" style="margin-top:22px">
+        <h3>${esc(roi.compareTitle)}</h3>
+        <p>${esc(roi.compare)}</p>
+      </div>
+
+      <h3 class="cmp-h">${esc(roi.deliverTitle)}</h3>
+      <div class="grid grid-4">
+${roi.deliver.map((d) => `        <div class="ppt">
+          <p class="ppt-t">${esc(d.t)}</p>
+          <p class="ppt-b">${esc(d.b)}</p>
+        </div>`).join('\n')}
+      </div>
+
+      <div class="varies" style="margin-top:22px">
+        <h3>${esc(roi.neverTitle)}</h3>
+        <ul class="roi-never">
+${roi.never.map((n) => `          <li>${esc(n)}</li>`).join('\n')}
+        </ul>
+      </div>
     </div>
   </section>`;
 }
@@ -703,10 +796,22 @@ function secPartner() {
           </ul>
         </div>
         <div class="pt-band-cta">
-          <a class="btn btn--navy" href="/fde-oem-lp.html">OEM提供のご案内を見る<span class="ar">→</span></a>
+          <!-- ★リンクの文字に「AI OEM」「FDE OEM」を入れてあります（2026-11-23）。
+                 このページは当社サイトの中で FDE の中心のページです。ここから
+                 その言葉でリンクしておくことが、OEMのページの順位にいちばん効きます。
+                 短く戻すと tools/check-seo.mjs が公開を止めます。 -->
+          <a class="btn btn--navy" href="/fde-oem-lp.html">AI OEM・FDE OEM提供のご案内を見る<span class="ar">→</span></a>
           <p class="pt-band-note">条件のご説明は45分・オンライン。費用はかかりません。</p>
         </div>
       </div>
+
+      <!-- ★2026-11-22 追加：3つの形を比べるページへの導線。
+           加盟・OEM・紹介代理店の比較表が3ページに散らばっていて、
+           「自分はどれか」を決めたい方がページを行き来していた。
+           決めきるための1枚をここから見ていただく。 -->
+      <p class="pt-band-pick">
+        <a href="/fde-compare.html">加盟・OEM・紹介代理店の3つを1枚で比べる（30秒の診断つき） →</a>
+      </p>
     </div>
   </section>`;
 }
@@ -1265,6 +1370,15 @@ const css = `
     .pt-band-note{font-size:12px;line-height:1.75;color:var(--muted);margin:12px 0 0}
     /* 2つ目の帯（OEM）。1つ目との間を空ける */
     .pt-band--oem{margin-top:20px}
+    /* 3つの形を比べるページへの一行（2026-11-22 追加） */
+    /* ★この節は明るい地（sec--light）なので、金は濃い金（--gold-ink）を使うこと。
+         明るい金にすると、白地の上で文字が読めなくなる。 */
+    .pt-band-pick{margin:20px 0 0;text-align:center}
+    .pt-band-pick a{
+      font-size:14.5px;font-weight:800;color:var(--gold-ink);
+      text-decoration:underline;text-underline-offset:5px;
+    }
+    .pt-band-pick a:hover{color:var(--navy-deep)}
     @media (max-width:860px){
       .pt-band{grid-template-columns:1fr;padding:26px 22px;gap:22px}
       .pt-band-h{font-size:21px}
@@ -1428,8 +1542,74 @@ const css = `
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
 
+    /* 開発実績の「中でやっていること」（2026-11-24 追加） */
+    .case-d{margin:12px 0 0;padding:0 0 0 18px;list-style:none}
+    .case-d li{
+      position:relative;font-size:13.5px;line-height:1.85;color:var(--ink-sub);
+      padding:3px 0;
+    }
+    .case-d li::before{
+      content:"";position:absolute;left:-14px;top:13px;
+      width:6px;height:6px;border-radius:50%;background:var(--gold-ink);
+    }
+
+    /* 作れるものの幅（デモ10種類・2026-11-24 追加）
+       ★ここは納品実績ではないので、見た目も実績カードと変える。 */
+    .more-w{margin-top:46px;padding-top:34px;border-top:1px solid rgba(26,47,94,.14)}
+    .more-h{font-size:19px;font-weight:800;color:var(--navy-deep);margin:0 0 8px}
+    .more-lead{font-size:14.5px;line-height:1.95;color:var(--ink-sub);margin:0 0 20px}
+    .more-g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .more-c{
+      display:block;padding:15px 17px;border-radius:12px;
+      background:#fff;border:1px solid rgba(26,47,94,.12);
+      transition:border-color .2s, transform .2s;
+    }
+    .more-c:hover{border-color:var(--gold-ink);transform:translateY(-2px)}
+    .more-ind{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-ink)}
+    .more-n{display:block;font-size:15px;font-weight:800;color:var(--navy-deep);margin:4px 0 6px}
+    .more-f{display:block;font-size:12.5px;line-height:1.75;color:var(--ink-sub)}
+
+    /* 費用対効果の試算（2026-11-24 追加） */
+    .roi-box{
+      margin-top:26px;padding:28px 26px;border-radius:16px;
+      background:#fff;border:1px solid rgba(26,47,94,.14);
+      box-shadow:0 18px 44px rgba(26,47,94,.07);
+    }
+    .roi-h{font-size:18px;font-weight:800;color:var(--navy-deep);margin:0 0 18px}
+    .roi-in{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px}
+    .roi-f{display:block}
+    .roi-l{display:block;font-size:13px;font-weight:700;color:var(--ink-sub);margin-bottom:6px}
+    .roi-w{display:flex;align-items:center;gap:8px}
+    .roi-w input{
+      flex:1;min-width:0;padding:11px 12px;font-size:16px;font-weight:700;
+      color:var(--navy-deep);background:#fbfcfe;
+      border:1px solid rgba(26,47,94,.2);border-radius:9px;
+      font-variant-numeric:tabular-nums;
+    }
+    .roi-w input:focus{outline:none;border-color:var(--gold-ink);background:#fff}
+    .roi-u{font-size:13px;font-weight:700;color:var(--ink-sub);white-space:nowrap}
+    .roi-help{margin:12px 0 0;font-size:12.5px;line-height:1.85;color:var(--ink-sub)}
+    .roi-out{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+      margin-top:22px;padding-top:22px;border-top:1px dashed rgba(26,47,94,.18);
+    }
+    .roi-o{text-align:center;padding:14px 8px;border-radius:12px;background:#f6f8fc}
+    .roi-ol{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink-sub);line-height:1.5}
+    .roi-ov{margin:0;font-size:24px;font-weight:900;color:var(--navy-deep);font-variant-numeric:tabular-nums;line-height:1.2}
+    .roi-ov small{font-size:12px;font-weight:700;margin-left:3px;color:var(--ink-sub)}
+    /* 差引がマイナスのときは、赤にして分かるようにする（隠さない） */
+    .roi-o.is-minus .roi-ov{color:#c0392b}
+    .roi-pb{margin:16px 0 0;text-align:center;font-size:14px;color:var(--ink-sub)}
+    .roi-pb strong{color:var(--navy-deep);font-size:17px;font-weight:900}
+    .roi-note{margin:14px 0 0;font-size:12px;line-height:1.85;color:var(--ink-sub)}
+    .roi-never{margin:10px 0 0;padding-left:20px}
+    .roi-never li{font-size:14px;line-height:2;color:var(--ink-sub)}
+
     /* ---- スマホ ---- */
     @media (max-width:980px){
+      .more-g{grid-template-columns:1fr}
+      .roi-in{grid-template-columns:1fr}
+      .roi-out{grid-template-columns:repeat(2,1fr)}
       .gal{grid-template-columns:1fr;gap:22px}
       .grid-4{grid-template-columns:repeat(2,1fr)}
       .grid-3{grid-template-columns:repeat(2,1fr)}
@@ -1553,6 +1733,7 @@ ${secDemo()}
 ${secSystems()}
 ${secCases()}
 ${secPricing()}
+${secRoi()}
 ${secQuiz()}
 ${secFlow()}
 ${secDoc()}
@@ -1708,6 +1889,117 @@ ${secForm()}
           ta.dispatchEvent(new Event('input', { bubbles: true }));
         }
       }
+    });
+  })();
+
+  /* ==================================================================
+     費用対効果の試算（★2026-11-24 追加）
+     ・入れた数字から、年間の削減時間・削減額・当社の費用・差引を出す
+     ・何ヶ月で費用を上回るかは、月ごとに積み上げて最初に超える月を探す
+       （開発中は月額30万円、終わったら保守5万円と、額が変わるため
+         「年間の平均」で割ると実態とずれる）
+     ・減らない前提を入れたときは、ごまかさず「減りません」と出す
+     ・結果は相談フォームの本文へ書き写す（お客様の前提のまま届く）
+     ★画面に出るのは、すべてお客様が入れた前提での計算結果。
+       当社が約束する成果ではない旨を、画面にも書いてある。
+     ================================================================== */
+  (function () {
+    var box = document.querySelector('[data-tj-roi]');
+    if (!box) return;
+
+    var MONTHLY = 300000;   /* 開発中の月額（税別） */
+    var UPKEEP  = 50000;    /* 納品後の保守（税別・月） */
+    var LIMIT   = 48;       /* 何ヶ月先まで探すか */
+
+    function num(k) {
+      var el = box.querySelector('[data-roi="' + k + '"]');
+      var v = el ? parseFloat(el.value) : NaN;
+      return isFinite(v) ? v : 0;
+    }
+    function put(k, text) {
+      var el = box.querySelector('[data-roi-out="' + k + '"]');
+      if (el) el.textContent = text;
+    }
+    function yen(n) { return Math.round(n).toLocaleString('ja-JP'); }
+
+    var last = null;
+
+    function calc() {
+      var people = Math.max(0, num('people'));
+      var before = Math.max(0, num('before'));
+      var after  = Math.max(0, num('after'));
+      var days   = Math.max(0, num('days'));
+      var wage   = Math.max(0, num('wage'));
+      var months = Math.min(12, Math.max(1, Math.round(num('months')) || 1));
+
+      var cutMin = Math.max(0, before - after);                  /* 1人1日で減る分 */
+      var hoursM = people * cutMin / 60 * days;                  /* 1ヶ月で減る時間 */
+      var hoursY = hoursM * 12;
+      var moneyM = hoursM * wage;
+      var moneyY = moneyM * 12;
+      var costY  = MONTHLY * months + UPKEEP * Math.max(0, 12 - months);
+      var diff   = moneyY - costY;
+
+      put('hours', hoursY ? yen(hoursY) : '0');
+      put('money', yen(moneyY));
+      put('cost',  yen(costY));
+      put('diff',  (diff >= 0 ? '' : '−') + yen(Math.abs(diff)));
+
+      /* 差引がマイナスのときは色を変える（良く見せない） */
+      var diffBox = box.querySelector('[data-roi-out="diff"]');
+      if (diffBox && diffBox.closest('.roi-o')) {
+        diffBox.closest('.roi-o').classList.toggle('is-minus', diff < 0);
+      }
+
+      /* 何ヶ月で上回るか：月ごとに積み上げて最初に超える月を探す */
+      var pb = '—';
+      if (moneyM <= 0) {
+        pb = '減る時間が0のため、計算できません';
+      } else {
+        var cum = 0, paid = 0, found = 0;
+        for (var m = 1; m <= LIMIT; m++) {
+          cum += moneyM;
+          paid += (m <= months) ? MONTHLY : UPKEEP;
+          if (cum >= paid) { found = m; break; }
+        }
+        pb = found ? (found + 'ヶ月目') : (LIMIT + 'ヶ月以内には上回りません');
+      }
+      put('payback', pb);
+
+      last = {
+        people: people, before: before, after: after, days: days,
+        wage: wage, months: months,
+        hoursY: hoursY, moneyY: moneyY, costY: costY, diff: diff, pb: pb
+      };
+    }
+
+    box.addEventListener('input', calc);
+    box.addEventListener('change', calc);
+    calc();
+
+    /* 試算を相談フォームの本文へ書き写す。
+       ★すでに書かれている内容は消さない（診断の結果などを残す）。 */
+    box.addEventListener('click', function (ev) {
+      if (!ev.target.closest('[data-roi-go]')) return;
+      var ta = document.querySelector('form[data-tj-form] textarea[name="message"]');
+      if (!ta || ta.value.trim() || !last) return;
+      var NL = String.fromCharCode(10);
+      ta.value = [
+        ${JSON.stringify(roi.prefillHead)},
+        '・この作業をしている人数：' + last.people + '人',
+        '・1人あたり1日：' + last.before + '分 → ' + last.after + '分',
+        '・月の稼働日数：' + last.days + '日／1時間あたりの人件費：' + yen(last.wage) + '円',
+        '・開発にかける月数の見込み：' + last.months + 'ヶ月',
+        '',
+        '・減る時間（年間）：約' + yen(last.hoursY) + '時間',
+        '・減る人件費（年間）：約' + yen(last.moneyY) + '円',
+        '・当社費用（初年度）：' + yen(last.costY) + '円',
+        '・差引（年間）：' + (last.diff >= 0 ? '' : '−') + yen(Math.abs(last.diff)) + '円',
+        '・費用を上回るまで：' + last.pb,
+        '',
+        '※サイトの計算欄に入力した前提での試算です。'
+      ].join(NL);
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
     });
   })();
 
