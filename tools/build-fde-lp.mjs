@@ -41,6 +41,8 @@ import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
   pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde, roi} from './fde-lp-data.mjs';
+/* 操作動画の並び順の元。動画の出し順をここにそろえる（2026-11-24） */
+import { targets as TARGETS } from './demo-video-targets.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -70,6 +72,25 @@ let VIDEOS = [];
 const vidFile = join(__dirname, 'demo-videos.json');
 if (existsSync(vidFile)) VIDEOS = JSON.parse(readFileSync(vidFile, 'utf8'));
 else console.log('  注意: tools/demo-videos.json がありません。動画なしで組み立てます。\n');
+
+/* ★2026-11-24 追加（飛田様のご指示「デモを上流のシステムに」）
+   画面に出す順番を tools/demo-video-targets.mjs の並びにそろえる。
+   なぜ必要か：
+     これまでは撮った順（demo-videos.json の並び）で出していたため、
+     在庫や請求書といった分かりやすいものが先に並び、
+     いちばん見せたい「経営や判断に近い仕組み」が後ろに回っていた。
+   並び替えは targets の1か所だけで決まる。
+   撮り直しても順番が崩れないよう、ここで必ずそろえ直す。
+   ★順番を変えたいときは demo-video-targets.mjs の並びを入れ替えること。
+     demo-videos.json は撮影が作るファイルなので、手で並べ替えない。 */
+{
+  const order = new Map(TARGETS.map((t, i) => [t.id, i]));
+  VIDEOS = VIDEOS.slice().sort((a, b) => {
+    const ia = order.has(a.id) ? order.get(a.id) : 9999;
+    const ib = order.has(b.id) ? order.get(b.id) : 9999;
+    return ia - ib;
+  });
+}
 
 let SHOTS = {};
 const shotsFile = join(__dirname, 'demo-shots.json');
@@ -378,6 +399,10 @@ ${demo.know.map((k) => `          <li>${esc(k)}</li>`).join('\n')}
            業種の違う動画を、ボタンで切り替えて見せる。 -->
 ${VIDEOS.length ? `<div class="vid" data-tj-videos>
         <p class="vid-tag">実際のデモを操作している画面（音は出ません）</p>
+        <!-- ★2026-11-24 追加：並びの意味を一言で伝える。
+             順番は tools/demo-video-targets.mjs で決まる。
+             前のほうほど、経営の判断やAIに近い仕組みを置いている。 -->
+        <p class="vid-order">前にあるものほど、<b>経営の判断に近い仕組み・AIを使った仕組み</b>です。うしろへ行くほど、入力と集計が中心のものになります。</p>
         <div class="vid-tabs" role="tablist" aria-label="見たいデモを選ぶ">
 ${VIDEOS.map((v, i) => `          <button type="button" role="tab" id="vt-${v.id}" aria-controls="vp-${v.id}" aria-selected="${i === 0}" data-tj-vtab="${v.id}">${esc(v.industry)}<span>${esc(v.label)}</span></button>`).join('\n')}
         </div>
@@ -1578,6 +1603,14 @@ const css = `
       .js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
+
+    /* デモ動画の並びの説明（2026-11-24 追加）
+       ★この節は濃い地（sec--dark）なので、明るい金（--gold-a）を使うこと。 */
+    .vid-order{
+      margin:10px 0 16px;font-size:13.5px;line-height:1.85;
+      color:rgba(255,255,255,.72);text-align:center;
+    }
+    .vid-order b{color:var(--gold-a);font-weight:800}
 
     /* 最初の画面から費用対効果へ（2026-11-24 追加）
        ★ここは明るい地なので、金は濃い金（--gold-ink）を使うこと。

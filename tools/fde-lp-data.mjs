@@ -378,15 +378,15 @@ export const cases = {
   moreLead:
     '下は納品実績ではなく、当社が作って公開しているデモです。10種類あり、どれも実際に動きます。画面の流れをそのまま書いています。「こんなものまで作れるのか」の確認に使ってください。',
   more: [
-    { industry: '建設業', name: '予実管理システム', flow: '案件一覧 → 予実管理 → アラート → 請求・入金', href: '/industries/construction.html' },
     { industry: '卸売・商社', name: '営業支援AIシステム', flow: '案件 → 顧客 → 見積 → 分析', href: '/industries/wholesale.html' },
-    { industry: '製造・加工業', name: '在庫・発注管理システム', flow: '商品・在庫 → 発注 → 入出庫 → 在庫分析', href: '/industries/manufacturing.html' },
+    { industry: '建設業', name: '予実管理システム', flow: '案件一覧 → 予実管理 → アラート → 請求・入金', href: '/industries/construction.html' },
+    { industry: '設備・保守点検業', name: '技能者・資格・現場配置の管理システム', flow: '技能者 → 資格・免許 → 現場配置 → 育成分析', href: '/industries/maintenance.html' },
     { industry: '運送・物流業', name: '配車・運行管理システム', flow: '配送・配車 → 車両 → 点呼記録 → 運行分析', href: '/industries/logistics.html' },
-    { industry: '医療・クリニック', name: '予約・受付システム', flow: '予約・受付 → 患者 → 来院分析', href: '/industries/medical.html' },
     { industry: '士業・会計事務所', name: '経費精算・稟議システム', flow: '経費申請 → 承認 → 経理処理 → 経費分析', href: '/industries/professional.html' },
     { industry: '人材・派遣・SES', name: '勤怠・シフト・給与管理システム', flow: '従業員 → 勤怠打刻 → シフト → 労務分析', href: '/industries/staffing.html' },
     { industry: '小売・EC', name: '多店舗の売上・分析システム', flow: '店舗 → 日次売上 → 売上分析', href: '/industries/retail.html' },
-    { industry: '設備・保守点検業', name: '技能者・資格・現場配置の管理システム', flow: '技能者 → 資格・免許 → 現場配置 → 育成分析', href: '/industries/maintenance.html' },
+    { industry: '医療・クリニック', name: '予約・受付システム', flow: '予約・受付 → 患者 → 来院分析', href: '/industries/medical.html' },
+    { industry: '製造・加工業', name: '在庫・発注管理システム', flow: '商品・在庫 → 発注 → 入出庫 → 在庫分析', href: '/industries/manufacturing.html' },
     { industry: '全業種', name: '請求書の自動発行システム', flow: '請求書一覧 → 請求登録 → 請求・入金分析', href: '/industries/' }
   ],
   moreNote:

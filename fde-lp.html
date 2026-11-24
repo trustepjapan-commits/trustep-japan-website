@@ -1019,6 +1019,14 @@
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
 
+    /* デモ動画の並びの説明（2026-11-24 追加）
+       ★この節は濃い地（sec--dark）なので、明るい金（--gold-a）を使うこと。 */
+    .vid-order{
+      margin:10px 0 16px;font-size:13.5px;line-height:1.85;
+      color:rgba(255,255,255,.72);text-align:center;
+    }
+    .vid-order b{color:var(--gold-a);font-weight:800}
+
     /* 最初の画面から費用対効果へ（2026-11-24 追加）
        ★ここは明るい地なので、金は濃い金（--gold-ink）を使うこと。
          明るい金にすると白地の上で読めなくなる。 */
@@ -1355,65 +1363,57 @@
            業種の違う動画を、ボタンで切り替えて見せる。 -->
 <div class="vid" data-tj-videos>
         <p class="vid-tag">実際のデモを操作している画面（音は出ません）</p>
+        <!-- ★2026-11-24 追加：並びの意味を一言で伝える。
+             順番は tools/demo-video-targets.mjs で決まる。
+             前のほうほど、経営の判断やAIに近い仕組みを置いている。 -->
+        <p class="vid-order">前にあるものほど、<b>経営の判断に近い仕組み・AIを使った仕組み</b>です。うしろへ行くほど、入力と集計が中心のものになります。</p>
         <div class="vid-tabs" role="tablist" aria-label="見たいデモを選ぶ">
-          <button type="button" role="tab" id="vt-demo-kensetsu" aria-controls="vp-demo-kensetsu" aria-selected="true" data-tj-vtab="demo-kensetsu">建設業<span>建設会社の予実管理システム</span></button>
-          <button type="button" role="tab" id="vt-demo-promox" aria-controls="vp-demo-promox" aria-selected="false" data-tj-vtab="demo-promox">卸売・商社<span>販促品商社の営業支援AIシステム</span></button>
-          <button type="button" role="tab" id="vt-demo-invoice" aria-controls="vp-demo-invoice" aria-selected="false" data-tj-vtab="demo-invoice">全業種<span>請求書の自動発行システム</span></button>
-          <button type="button" role="tab" id="vt-demo-zaiko" aria-controls="vp-demo-zaiko" aria-selected="false" data-tj-vtab="demo-zaiko">製造・加工業<span>在庫・発注管理システム</span></button>
+          <button type="button" role="tab" id="vt-demo-promox" aria-controls="vp-demo-promox" aria-selected="true" data-tj-vtab="demo-promox">卸売・商社<span>販促品商社の営業支援AIシステム</span></button>
+          <button type="button" role="tab" id="vt-demo-kensetsu" aria-controls="vp-demo-kensetsu" aria-selected="false" data-tj-vtab="demo-kensetsu">建設業<span>建設会社の予実管理システム</span></button>
+          <button type="button" role="tab" id="vt-demo-shokunin" aria-controls="vp-demo-shokunin" aria-selected="false" data-tj-vtab="demo-shokunin">設備・保守点検業<span>技能者・資格・現場配置の管理システム</span></button>
           <button type="button" role="tab" id="vt-demo-haisha" aria-controls="vp-demo-haisha" aria-selected="false" data-tj-vtab="demo-haisha">運送・物流業<span>配車・運行管理システム</span></button>
-          <button type="button" role="tab" id="vt-demo-clinic" aria-controls="vp-demo-clinic" aria-selected="false" data-tj-vtab="demo-clinic">医療・クリニック<span>クリニックの予約・受付システム</span></button>
           <button type="button" role="tab" id="vt-demo-keihi" aria-controls="vp-demo-keihi" aria-selected="false" data-tj-vtab="demo-keihi">士業・会計事務所<span>経費精算・稟議システム</span></button>
           <button type="button" role="tab" id="vt-demo-kintai" aria-controls="vp-demo-kintai" aria-selected="false" data-tj-vtab="demo-kintai">人材・派遣・SES<span>勤怠・シフト・給与管理システム</span></button>
           <button type="button" role="tab" id="vt-demo-tenpo" aria-controls="vp-demo-tenpo" aria-selected="false" data-tj-vtab="demo-tenpo">小売・EC<span>多店舗の売上・分析システム</span></button>
-          <button type="button" role="tab" id="vt-demo-shokunin" aria-controls="vp-demo-shokunin" aria-selected="false" data-tj-vtab="demo-shokunin">設備・保守点検業<span>技能者・資格・現場配置の管理システム</span></button>
+          <button type="button" role="tab" id="vt-demo-clinic" aria-controls="vp-demo-clinic" aria-selected="false" data-tj-vtab="demo-clinic">医療・クリニック<span>クリニックの予約・受付システム</span></button>
+          <button type="button" role="tab" id="vt-demo-zaiko" aria-controls="vp-demo-zaiko" aria-selected="false" data-tj-vtab="demo-zaiko">製造・加工業<span>在庫・発注管理システム</span></button>
+          <button type="button" role="tab" id="vt-demo-invoice" aria-controls="vp-demo-invoice" aria-selected="false" data-tj-vtab="demo-invoice">全業種<span>請求書の自動発行システム</span></button>
         </div>
-        <div class="vid-panel" id="vp-demo-kensetsu" role="tabpanel" aria-labelledby="vt-demo-kensetsu">
+        <div class="vid-panel" id="vp-demo-promox" role="tabpanel" aria-labelledby="vt-demo-promox">
           <figure class="shot">
             <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
             <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
                  全部に入れると、ブラウザが隠れている分まで先に読み込み、
                  表紙だけで350KBほど余計に通信していた（実測）。
                  残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-kensetsu.mp4" poster="/assets/images/demo/demo-kensetsu-poster.webp" width="1120" height="700"
-              muted loop playsinline preload="none" aria-label="建設会社向け予実管理システムのデモを操作している様子。ログインしてダッシュボードを開き、案件一覧・予実管理・アラート・請求と入金の各画面を順に表示している。予実管理では対象の月を切り替えると、売上・粗利・受注の予算と実績が表示される"></video>
-          </figure>
-          <p class="vid-note">ログインから、ダッシュボード・案件一覧・予実管理・アラート・請求と入金まで。月を切り替えると、予算と実績の数字が入れ替わります。<span class="vid-sec">25.1秒</span></p>
-        </div>
-        <div class="vid-panel" id="vp-demo-promox" role="tabpanel" aria-labelledby="vt-demo-promox" hidden>
-          <figure class="shot">
-            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
-                 全部に入れると、ブラウザが隠れている分まで先に読み込み、
-                 表紙だけで350KBほど余計に通信していた（実測）。
-                 残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-promox.mp4" data-tj-poster="/assets/images/demo/demo-promox-poster.webp" width="1120" height="700"
+            <video data-tj-video="/assets/videos/demo-promox.mp4" poster="/assets/images/demo/demo-promox-poster.webp" width="1120" height="700"
               muted loop playsinline preload="none" aria-label="販促品・ノベルティ商社向け営業支援AIシステムのデモを操作している様子。ログインして案件・顧客・見積・分析の各画面を順に表示し、問い合わせから提案見積までの対応状況が一覧で確認できる"></video>
           </figure>
           <p class="vid-note">実際に納品した50画面規模のシステムです。問い合わせの受付から、通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しています。<span class="vid-sec">23.5秒</span></p>
         </div>
-        <div class="vid-panel" id="vp-demo-invoice" role="tabpanel" aria-labelledby="vt-demo-invoice" hidden>
+        <div class="vid-panel" id="vp-demo-kensetsu" role="tabpanel" aria-labelledby="vt-demo-kensetsu" hidden>
           <figure class="shot">
             <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
             <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
                  全部に入れると、ブラウザが隠れている分まで先に読み込み、
                  表紙だけで350KBほど余計に通信していた（実測）。
                  残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-invoice.mp4" data-tj-poster="/assets/images/demo/demo-invoice-poster.webp" width="1120" height="700"
-              muted loop playsinline preload="none" aria-label="請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる"></video>
+            <video data-tj-video="/assets/videos/demo-kensetsu.mp4" data-tj-poster="/assets/images/demo/demo-kensetsu-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="建設会社向け予実管理システムのデモを操作している様子。ログインしてダッシュボードを開き、案件一覧・予実管理・アラート・請求と入金の各画面を順に表示している。予実管理では対象の月を切り替えると、売上・粗利・受注の予算と実績が表示される"></video>
           </figure>
-          <p class="vid-note">案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。<span class="vid-sec">21秒</span></p>
+          <p class="vid-note">ログインから、ダッシュボード・案件一覧・予実管理・アラート・請求と入金まで。月を切り替えると、予算と実績の数字が入れ替わります。<span class="vid-sec">25.1秒</span></p>
         </div>
-        <div class="vid-panel" id="vp-demo-zaiko" role="tabpanel" aria-labelledby="vt-demo-zaiko" hidden>
+        <div class="vid-panel" id="vp-demo-shokunin" role="tabpanel" aria-labelledby="vt-demo-shokunin" hidden>
           <figure class="shot">
             <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
             <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
                  全部に入れると、ブラウザが隠れている分まで先に読み込み、
                  表紙だけで350KBほど余計に通信していた（実測）。
                  残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-zaiko.mp4" data-tj-poster="/assets/images/demo/demo-zaiko-poster.webp" width="1120" height="700"
-              muted loop playsinline preload="none" aria-label="在庫・発注管理システムのデモを操作している様子。商品・在庫、発注、入出庫、在庫分析の各画面を順に表示し、商品ごとの在庫数と発注状況が一覧で確認できる"></video>
+            <video data-tj-video="/assets/videos/demo-shokunin.mp4" data-tj-poster="/assets/images/demo/demo-shokunin-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="技能者の育成・資格・配置管理システムのデモを操作している様子。技能者、資格と免許、現場配置、育成分析の各画面を順に表示し、技能者ごとの資格の期限と配置状況が確認できる"></video>
           </figure>
-          <p class="vid-note">商品ごとの在庫数と発注点を管理し、入出庫の記録と在庫の分析までを一元化します。欠品と過剰在庫の両方を減らします。<span class="vid-sec">24.7秒</span></p>
+          <p class="vid-note">技能者ごとの資格と免許の期限を管理し、現場への配置と育成状況まで追えるようにします。資格切れのまま現場へ出す事故を防ぎます。<span class="vid-sec">24.9秒</span></p>
         </div>
         <div class="vid-panel" id="vp-demo-haisha" role="tabpanel" aria-labelledby="vt-demo-haisha" hidden>
           <figure class="shot">
@@ -1426,18 +1426,6 @@
               muted loop playsinline preload="none" aria-label="運送業向け配車・運行管理システムのデモを操作している様子。配送と配車、車両、点呼記録、運行分析の各画面を順に表示し、配送案件と乗務員の点呼状況が一覧で確認できる"></video>
           </figure>
           <p class="vid-note">配送案件の配車から、乗務前後の点呼記録、車検と免許の期限管理までを一元化します。車検切れ・免許失効を事前に知らせます。<span class="vid-sec">25.4秒</span></p>
-        </div>
-        <div class="vid-panel" id="vp-demo-clinic" role="tabpanel" aria-labelledby="vt-demo-clinic" hidden>
-          <figure class="shot">
-            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
-                 全部に入れると、ブラウザが隠れている分まで先に読み込み、
-                 表紙だけで350KBほど余計に通信していた（実測）。
-                 残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-clinic.mp4" data-tj-poster="/assets/images/demo/demo-clinic-poster.webp" width="1120" height="700"
-              muted loop playsinline preload="none" aria-label="クリニック向け予約・受付システムのデモを操作している様子。予約と受付、患者、来院分析の各画面を順に表示し、当日の予約状況と患者情報が一覧で確認できる"></video>
-          </figure>
-          <p class="vid-note">予約の受付から当日の受付、患者情報の管理、来院状況の分析までをまとめます。電話対応と受付の待ち時間を減らします。<span class="vid-sec">21.5秒</span></p>
         </div>
         <div class="vid-panel" id="vp-demo-keihi" role="tabpanel" aria-labelledby="vt-demo-keihi" hidden>
           <figure class="shot">
@@ -1475,17 +1463,41 @@
           </figure>
           <p class="vid-note">店舗ごとの日次売上を集め、横並びで比較できるようにします。各店からの報告を待たずに、その日の状況が分かります。<span class="vid-sec">21.2秒</span></p>
         </div>
-        <div class="vid-panel" id="vp-demo-shokunin" role="tabpanel" aria-labelledby="vt-demo-shokunin" hidden>
+        <div class="vid-panel" id="vp-demo-clinic" role="tabpanel" aria-labelledby="vt-demo-clinic" hidden>
           <figure class="shot">
             <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
             <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
                  全部に入れると、ブラウザが隠れている分まで先に読み込み、
                  表紙だけで350KBほど余計に通信していた（実測）。
                  残りは切り替えたときに入れる。 -->
-            <video data-tj-video="/assets/videos/demo-shokunin.mp4" data-tj-poster="/assets/images/demo/demo-shokunin-poster.webp" width="1120" height="700"
-              muted loop playsinline preload="none" aria-label="技能者の育成・資格・配置管理システムのデモを操作している様子。技能者、資格と免許、現場配置、育成分析の各画面を順に表示し、技能者ごとの資格の期限と配置状況が確認できる"></video>
+            <video data-tj-video="/assets/videos/demo-clinic.mp4" data-tj-poster="/assets/images/demo/demo-clinic-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="クリニック向け予約・受付システムのデモを操作している様子。予約と受付、患者、来院分析の各画面を順に表示し、当日の予約状況と患者情報が一覧で確認できる"></video>
           </figure>
-          <p class="vid-note">技能者ごとの資格と免許の期限を管理し、現場への配置と育成状況まで追えるようにします。資格切れのまま現場へ出す事故を防ぎます。<span class="vid-sec">24.9秒</span></p>
+          <p class="vid-note">予約の受付から当日の受付、患者情報の管理、来院状況の分析までをまとめます。電話対応と受付の待ち時間を減らします。<span class="vid-sec">21.5秒</span></p>
+        </div>
+        <div class="vid-panel" id="vp-demo-zaiko" role="tabpanel" aria-labelledby="vt-demo-zaiko" hidden>
+          <figure class="shot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
+                 全部に入れると、ブラウザが隠れている分まで先に読み込み、
+                 表紙だけで350KBほど余計に通信していた（実測）。
+                 残りは切り替えたときに入れる。 -->
+            <video data-tj-video="/assets/videos/demo-zaiko.mp4" data-tj-poster="/assets/images/demo/demo-zaiko-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="在庫・発注管理システムのデモを操作している様子。商品・在庫、発注、入出庫、在庫分析の各画面を順に表示し、商品ごとの在庫数と発注状況が一覧で確認できる"></video>
+          </figure>
+          <p class="vid-note">商品ごとの在庫数と発注点を管理し、入出庫の記録と在庫の分析までを一元化します。欠品と過剰在庫の両方を減らします。<span class="vid-sec">24.7秒</span></p>
+        </div>
+        <div class="vid-panel" id="vp-demo-invoice" role="tabpanel" aria-labelledby="vt-demo-invoice" hidden>
+          <figure class="shot">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <!-- ★表紙(poster)は、最初に見えている1本だけに入れる。
+                 全部に入れると、ブラウザが隠れている分まで先に読み込み、
+                 表紙だけで350KBほど余計に通信していた（実測）。
+                 残りは切り替えたときに入れる。 -->
+            <video data-tj-video="/assets/videos/demo-invoice.mp4" data-tj-poster="/assets/images/demo/demo-invoice-poster.webp" width="1120" height="700"
+              muted loop playsinline preload="none" aria-label="請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる"></video>
+          </figure>
+          <p class="vid-note">案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。<span class="vid-sec">21秒</span></p>
         </div>
       </div>
 
@@ -1702,30 +1714,25 @@
         <h3 class="more-h">ほかに、こういうものも作っています（実際に触れます）</h3>
         <p class="more-lead">下は納品実績ではなく、当社が作って公開しているデモです。10種類あり、どれも実際に動きます。画面の流れをそのまま書いています。「こんなものまで作れるのか」の確認に使ってください。</p>
         <div class="more-g">
-          <a class="more-c" href="/industries/construction.html">
-            <span class="more-ind">建設業</span>
-            <span class="more-n">予実管理システム</span>
-            <span class="more-f">案件一覧 → 予実管理 → アラート → 請求・入金</span>
-          </a>
           <a class="more-c" href="/industries/wholesale.html">
             <span class="more-ind">卸売・商社</span>
             <span class="more-n">営業支援AIシステム</span>
             <span class="more-f">案件 → 顧客 → 見積 → 分析</span>
           </a>
-          <a class="more-c" href="/industries/manufacturing.html">
-            <span class="more-ind">製造・加工業</span>
-            <span class="more-n">在庫・発注管理システム</span>
-            <span class="more-f">商品・在庫 → 発注 → 入出庫 → 在庫分析</span>
+          <a class="more-c" href="/industries/construction.html">
+            <span class="more-ind">建設業</span>
+            <span class="more-n">予実管理システム</span>
+            <span class="more-f">案件一覧 → 予実管理 → アラート → 請求・入金</span>
+          </a>
+          <a class="more-c" href="/industries/maintenance.html">
+            <span class="more-ind">設備・保守点検業</span>
+            <span class="more-n">技能者・資格・現場配置の管理システム</span>
+            <span class="more-f">技能者 → 資格・免許 → 現場配置 → 育成分析</span>
           </a>
           <a class="more-c" href="/industries/logistics.html">
             <span class="more-ind">運送・物流業</span>
             <span class="more-n">配車・運行管理システム</span>
             <span class="more-f">配送・配車 → 車両 → 点呼記録 → 運行分析</span>
-          </a>
-          <a class="more-c" href="/industries/medical.html">
-            <span class="more-ind">医療・クリニック</span>
-            <span class="more-n">予約・受付システム</span>
-            <span class="more-f">予約・受付 → 患者 → 来院分析</span>
           </a>
           <a class="more-c" href="/industries/professional.html">
             <span class="more-ind">士業・会計事務所</span>
@@ -1742,10 +1749,15 @@
             <span class="more-n">多店舗の売上・分析システム</span>
             <span class="more-f">店舗 → 日次売上 → 売上分析</span>
           </a>
-          <a class="more-c" href="/industries/maintenance.html">
-            <span class="more-ind">設備・保守点検業</span>
-            <span class="more-n">技能者・資格・現場配置の管理システム</span>
-            <span class="more-f">技能者 → 資格・免許 → 現場配置 → 育成分析</span>
+          <a class="more-c" href="/industries/medical.html">
+            <span class="more-ind">医療・クリニック</span>
+            <span class="more-n">予約・受付システム</span>
+            <span class="more-f">予約・受付 → 患者 → 来院分析</span>
+          </a>
+          <a class="more-c" href="/industries/manufacturing.html">
+            <span class="more-ind">製造・加工業</span>
+            <span class="more-n">在庫・発注管理システム</span>
+            <span class="more-f">商品・在庫 → 発注 → 入出庫 → 在庫分析</span>
           </a>
           <a class="more-c" href="/industries/">
             <span class="more-ind">全業種</span>
