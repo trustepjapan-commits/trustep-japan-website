@@ -244,6 +244,13 @@ function secHero() {
 ${hero.badges.map((b) => `        <li><b>${esc(b.big)}</b><span>${esc(b.small)}</span></li>`).join('\n')}
       </ul>
 
+      <!-- ★2026-11-24 追加：最初の画面から費用対効果へ。
+           箱を5つにすると2×2の並びが崩れるため、1行のリンクにしてある。 -->
+      <p class="hero-roi">
+        <span class="hero-roi-l">${esc(hero.roiLink.lead)}</span>
+        <a class="hero-roi-a" href="${esc(hero.roiLink.href)}">${esc(hero.roiLink.label)}<span class="ar">→</span></a>
+      </p>
+
       <div class="hero-cta">
         ${btn('gold')}
         <a class="btn btn--ghost" href="tel:0368695250">☎ 03-6869-5250</a>
@@ -1541,6 +1548,24 @@ const css = `
       .js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
+
+    /* 最初の画面から費用対効果へ（2026-11-24 追加）
+       ★ここは明るい地なので、金は濃い金（--gold-ink）を使うこと。
+         明るい金にすると白地の上で読めなくなる。 */
+    .hero-roi{
+      /* ★下の余白は必ず残すこと。0にすると、下線が金のボタンに
+           くっついて読めなくなる（2026-11-24 実機で確認）。 */
+      margin:20px 0 22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+    }
+    .hero-roi-l{font-size:14px;font-weight:700;color:var(--ink-sub)}
+    .hero-roi-a{
+      display:inline-flex;align-items:center;gap:7px;
+      font-size:14.5px;font-weight:800;color:var(--gold-ink);
+      text-decoration:underline;text-underline-offset:5px;
+    }
+    .hero-roi-a:hover{color:var(--navy-deep)}
+    .hero-roi-a .ar{transition:transform .2s}
+    .hero-roi-a:hover .ar{transform:translateX(3px)}
 
     /* 開発実績の「中でやっていること」（2026-11-24 追加） */
     .case-d{margin:12px 0 0;padding:0 0 0 18px;list-style:none}
