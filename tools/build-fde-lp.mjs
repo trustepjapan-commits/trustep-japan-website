@@ -941,7 +941,9 @@ ${form.chips.map((c) => `              <button type="button" data-tj-chip="${esc
 
             <div class="tjf-sched">
               <p class="tjf-sched-head">オンライン相談のご希望日時<span class="tjf-opt">任意</span></p>
-              <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+              <!-- ★2026-11-24：30分 → 45分（飛田様のご指示）。
+                   このページの他の箇所（工程・無料相談の欄）とそろえること。 -->
+              <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
               <div class="tjf-row">
                 <div class="tjf-field" data-tj-field>
                   <label for="${id}-date1">第1希望日</label>
