@@ -246,10 +246,10 @@ ${hero.badges.map((b) => `        <li><b>${esc(b.big)}</b><span>${esc(b.small)}<
 
       <!-- ★2026-11-24 追加：最初の画面から費用対効果へ。
            箱を5つにすると2×2の並びが崩れるため、1行のリンクにしてある。 -->
-      <p class="hero-roi">
-        <span class="hero-roi-l">${esc(hero.roiLink.lead)}</span>
+      <div class="hero-roi">
+        <p class="hero-roi-l">${hero.roiLink.leadHtml}</p>
         <a class="hero-roi-a" href="${esc(hero.roiLink.href)}">${esc(hero.roiLink.label)}<span class="ar">→</span></a>
-      </p>
+      </div>
 
       <div class="hero-cta">
         ${btn('gold')}
@@ -1555,9 +1555,24 @@ const css = `
     .hero-roi{
       /* ★下の余白は必ず残すこと。0にすると、下線が金のボタンに
            くっついて読めなくなる（2026-11-24 実機で確認）。 */
-      margin:20px 0 22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+      margin:22px 0 24px;
+      /* ★2026-11-24：この一文を強く見せたいとのご指示で、横並びをやめて
+           縦積みにし、左に金の線を引いた。1行目を大きく見せるため。 */
+      padding:14px 0 14px 16px;
+      border-left:4px solid var(--gold-ink);
+      background:linear-gradient(90deg,rgba(232,199,106,.14),rgba(232,199,106,0) 72%);
+      border-radius:0 10px 10px 0;
     }
-    .hero-roi-l{font-size:14px;font-weight:700;color:var(--ink-sub)}
+    .hero-roi-l{
+      margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.65;
+      color:var(--navy-deep);letter-spacing:.01em;
+    }
+    /* 金の下線で、数字の話であることを目立たせる */
+    .hero-roi-l em{
+      font-style:normal;font-weight:900;color:var(--navy-deep);
+      background:linear-gradient(transparent 62%, rgba(232,199,106,.55) 62%);
+      padding:0 2px;
+    }
     .hero-roi-a{
       display:inline-flex;align-items:center;gap:7px;
       font-size:14.5px;font-weight:800;color:var(--gold-ink);
