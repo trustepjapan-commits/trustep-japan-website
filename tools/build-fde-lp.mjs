@@ -598,9 +598,37 @@ ${roi.outs.map((o) => `          <div class="roi-o">
         </div>
       </div>
 
-      <div class="varies" style="margin-top:22px">
-        <h3>${esc(roi.compareTitle)}</h3>
-        <p>${esc(roi.compare)}</p>
+      <!-- ★2026-11-24 追加：通常の開発（一括）と当社（月額）を並べる。
+           ★相場の数字は使わない。お客様の見積り額を入れていただく形。
+             空のままなら、比較の結果は出さない（0円の他社と比べない）。 -->
+      <div class="roi-box roi-cmp" data-tj-cmp>
+        <h3 class="roi-h">${esc(roi.cmpTitle)}</h3>
+        <p class="roi-help" style="margin-top:0">${esc(roi.cmpLead)}</p>
+
+        <div class="roi-in" style="margin-top:14px">
+${roi.cmpFields.map((f) => `          <label class="roi-f">
+            <span class="roi-l">${esc(f.label)}</span>
+            <span class="roi-w">
+              <input type="number" data-cmp="${esc(f.k)}" value="" placeholder="0" min="${f.min}" max="${f.max}" step="${f.step}" inputmode="numeric">
+              <span class="roi-u">${esc(f.unit)}</span>
+            </span>
+          </label>`).join('\n')}
+        </div>
+
+        <div class="cmp-empty" data-cmp-empty>お見積りの金額を入れると、ここに比較が出ます。</div>
+
+        <div class="cmp-res" data-cmp-res hidden>
+          <div class="roi-out" style="border-top:none;padding-top:0">
+${roi.cmpOuts.map((o) => `            <div class="roi-o${o.k.startsWith('u') ? ' is-ours' : ''}">
+              <p class="roi-ol">${esc(o.label)}</p>
+              <p class="roi-ov"><span data-cmp-out="${esc(o.k)}">—</span><small>円</small></p>
+            </div>`).join('\n')}
+          </div>
+          <p class="roi-pb">初年度の差：<strong data-cmp-out="d1">—</strong>　／　3年間の差：<strong data-cmp-out="d3">—</strong></p>
+        </div>
+
+        <p class="roi-note">${esc(roi.cmpNote)}</p>
+        <p class="roi-note">${esc(roi.compare)}</p>
       </div>
 
       <h3 class="cmp-h">${esc(roi.deliverTitle)}</h3>
@@ -1642,6 +1670,15 @@ const css = `
     .roi-pb{margin:16px 0 0;text-align:center;font-size:14px;color:var(--ink-sub)}
     .roi-pb strong{color:var(--navy-deep);font-size:17px;font-weight:900}
     .roi-note{margin:14px 0 0;font-size:12px;line-height:1.85;color:var(--ink-sub)}
+    /* 通常の開発と並べる欄（2026-11-24 追加） */
+    .roi-cmp{margin-top:22px}
+    .roi-cmp .roi-o.is-ours{background:rgba(232,199,106,.16)}
+    .cmp-empty{
+      margin:18px 0 0;padding:16px;border-radius:10px;text-align:center;
+      background:#f6f8fc;font-size:13px;color:var(--ink-sub);
+    }
+    .cmp-res{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(26,47,94,.18)}
+    .cmp-res .roi-pb strong{font-size:15px}
     .roi-never{margin:10px 0 0;padding-left:20px}
     .roi-never li{font-size:14px;line-height:2;color:var(--ink-sub)}
 
@@ -2013,9 +2050,65 @@ ${secForm()}
       };
     }
 
-    box.addEventListener('input', calc);
-    box.addEventListener('change', calc);
-    calc();
+    /* ------------------------------------------------------------
+       通常の開発（一括）と、当社（月額）を並べる
+       ★相場は使わない。お客様が入れた見積り額だけで計算する。
+       ★金額が入っていないときは、何も出さない（0円の他社と比べない）。
+       ★開発にかける月数は、上の試算の欄と同じ値を使う。
+       ------------------------------------------------------------ */
+    var cmp = document.querySelector('[data-tj-cmp]');
+
+    function compare() {
+      if (!cmp) return;
+      var res   = cmp.querySelector('[data-cmp-res]');
+      var empty = cmp.querySelector('[data-cmp-empty]');
+      var qEl = cmp.querySelector('[data-cmp="quote"]');
+      var uEl = cmp.querySelector('[data-cmp="upkeep"]');
+      var quote  = qEl ? parseFloat(qEl.value) : NaN;
+      var upkeep = uEl ? parseFloat(uEl.value) : NaN;
+      quote  = isFinite(quote)  ? Math.max(0, quote)  : 0;
+      upkeep = isFinite(upkeep) ? Math.max(0, upkeep) : 0;
+
+      if (quote <= 0) {
+        if (res) res.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (res) res.hidden = false;
+      if (empty) empty.hidden = true;
+
+      var months = Math.min(12, Math.max(1, Math.round(num('months')) || 1));
+      var o1 = quote + upkeep * 12;
+      var o3 = quote + upkeep * 36;
+      var u1 = MONTHLY * months + UPKEEP * Math.max(0, 12 - months);
+      var u3 = MONTHLY * months + UPKEEP * Math.max(0, 36 - months);
+
+      function set(k, v) {
+        var el = cmp.querySelector('[data-cmp-out="' + k + '"]');
+        if (el) el.textContent = yen(v);
+      }
+      set('o1', o1); set('u1', u1); set('o3', o3); set('u3', u3);
+
+      function diff(k, a, b) {
+        var el = cmp.querySelector('[data-cmp-out="' + k + '"]');
+        if (!el) return;
+        var d = a - b;   /* プラス = 当社のほうが少ない */
+        el.textContent = (d >= 0 ? '当社が ' : '当社が ') + yen(Math.abs(d)) + '円 ' + (d >= 0 ? '少ない' : '多い');
+        el.style.color = (d >= 0) ? '' : '#c0392b';
+      }
+      diff('d1', o1, u1);
+      diff('d3', o3, u3);
+    }
+
+    function all() { calc(); compare(); }
+
+    box.addEventListener('input', all);
+    box.addEventListener('change', all);
+    if (cmp) {
+      cmp.addEventListener('input', compare);
+      cmp.addEventListener('change', compare);
+    }
+    all();
 
     /* 試算を相談フォームの本文へ書き写す。
        ★すでに書かれている内容は消さない（診断の結果などを残す）。 */

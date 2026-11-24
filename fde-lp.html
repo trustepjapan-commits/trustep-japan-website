@@ -1112,6 +1112,15 @@
     .roi-pb{margin:16px 0 0;text-align:center;font-size:14px;color:var(--ink-sub)}
     .roi-pb strong{color:var(--navy-deep);font-size:17px;font-weight:900}
     .roi-note{margin:14px 0 0;font-size:12px;line-height:1.85;color:var(--ink-sub)}
+    /* 通常の開発と並べる欄（2026-11-24 追加） */
+    .roi-cmp{margin-top:22px}
+    .roi-cmp .roi-o.is-ours{background:rgba(232,199,106,.16)}
+    .cmp-empty{
+      margin:18px 0 0;padding:16px;border-radius:10px;text-align:center;
+      background:#f6f8fc;font-size:13px;color:var(--ink-sub);
+    }
+    .cmp-res{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(26,47,94,.18)}
+    .cmp-res .roi-pb strong{font-size:15px}
     .roi-never{margin:10px 0 0;padding-left:20px}
     .roi-never li{font-size:14px;line-height:2;color:var(--ink-sub)}
 
@@ -1910,9 +1919,56 @@
         </div>
       </div>
 
-      <div class="varies" style="margin-top:22px">
-        <h3>他社のお見積りと並べたいとき</h3>
-        <p>一般的な受託開発の「相場」として出回っている数字は、何が含まれているか書かれていないため、この計算には使っていません。他社のお見積りをお持ちでしたら、その金額をそのまま並べてお出しします。遠慮なくお見せください。</p>
+      <!-- ★2026-11-24 追加：通常の開発（一括）と当社（月額）を並べる。
+           ★相場の数字は使わない。お客様の見積り額を入れていただく形。
+             空のままなら、比較の結果は出さない（0円の他社と比べない）。 -->
+      <div class="roi-box roi-cmp" data-tj-cmp>
+        <h3 class="roi-h">通常のシステム開発（一括）と、当社（月額）で並べる</h3>
+        <p class="roi-help" style="margin-top:0">お手元の他社お見積りの金額を入れてください。空のままなら、この比較は出しません。相場の数字は使いません。</p>
+
+        <div class="roi-in" style="margin-top:14px">
+          <label class="roi-f">
+            <span class="roi-l">他社のお見積り（開発費・一括／税別）</span>
+            <span class="roi-w">
+              <input type="number" data-cmp="quote" value="" placeholder="0" min="0" max="500000000" step="100000" inputmode="numeric">
+              <span class="roi-u">円</span>
+            </span>
+          </label>
+          <label class="roi-f">
+            <span class="roi-l">他社の保守（月額／税別・分かれば）</span>
+            <span class="roi-w">
+              <input type="number" data-cmp="upkeep" value="" placeholder="0" min="0" max="5000000" step="10000" inputmode="numeric">
+              <span class="roi-u">円</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="cmp-empty" data-cmp-empty>お見積りの金額を入れると、ここに比較が出ます。</div>
+
+        <div class="cmp-res" data-cmp-res hidden>
+          <div class="roi-out" style="border-top:none;padding-top:0">
+            <div class="roi-o">
+              <p class="roi-ol">通常の開発：初年度</p>
+              <p class="roi-ov"><span data-cmp-out="o1">—</span><small>円</small></p>
+            </div>
+            <div class="roi-o is-ours">
+              <p class="roi-ol">当社：初年度</p>
+              <p class="roi-ov"><span data-cmp-out="u1">—</span><small>円</small></p>
+            </div>
+            <div class="roi-o">
+              <p class="roi-ol">通常の開発：3年間</p>
+              <p class="roi-ov"><span data-cmp-out="o3">—</span><small>円</small></p>
+            </div>
+            <div class="roi-o is-ours">
+              <p class="roi-ol">当社：3年間</p>
+              <p class="roi-ov"><span data-cmp-out="u3">—</span><small>円</small></p>
+            </div>
+          </div>
+          <p class="roi-pb">初年度の差：<strong data-cmp-out="d1">—</strong>　／　3年間の差：<strong data-cmp-out="d3">—</strong></p>
+        </div>
+
+        <p class="roi-note">通常の開発は「お見積り額（一括）＋ 保守 月額×12ヶ月（3年間は36ヶ月）」、当社は「月額30万円×開発にかける月数 ＋ 保守 月額5万円×残りの月数」で計算しています。いずれも税別で、サーバー等の実費は含みません。他社のお見積りに何が含まれているかは、お見積り元にご確認ください。</p>
+        <p class="roi-note">一般的な受託開発の「相場」として出回っている数字は、何が含まれているか書かれていないため、この計算には使っていません。お手元に他社のお見積りがあれば、下の欄にその金額を入れてください。当社の月額と並べて、初年度と3年間でいくら違うかを出します。</p>
       </div>
 
       <h3 class="cmp-h">ご契約の前に、この4つをお出しします</h3>
@@ -2609,9 +2665,65 @@
       };
     }
 
-    box.addEventListener('input', calc);
-    box.addEventListener('change', calc);
-    calc();
+    /* ------------------------------------------------------------
+       通常の開発（一括）と、当社（月額）を並べる
+       ★相場は使わない。お客様が入れた見積り額だけで計算する。
+       ★金額が入っていないときは、何も出さない（0円の他社と比べない）。
+       ★開発にかける月数は、上の試算の欄と同じ値を使う。
+       ------------------------------------------------------------ */
+    var cmp = document.querySelector('[data-tj-cmp]');
+
+    function compare() {
+      if (!cmp) return;
+      var res   = cmp.querySelector('[data-cmp-res]');
+      var empty = cmp.querySelector('[data-cmp-empty]');
+      var qEl = cmp.querySelector('[data-cmp="quote"]');
+      var uEl = cmp.querySelector('[data-cmp="upkeep"]');
+      var quote  = qEl ? parseFloat(qEl.value) : NaN;
+      var upkeep = uEl ? parseFloat(uEl.value) : NaN;
+      quote  = isFinite(quote)  ? Math.max(0, quote)  : 0;
+      upkeep = isFinite(upkeep) ? Math.max(0, upkeep) : 0;
+
+      if (quote <= 0) {
+        if (res) res.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      if (res) res.hidden = false;
+      if (empty) empty.hidden = true;
+
+      var months = Math.min(12, Math.max(1, Math.round(num('months')) || 1));
+      var o1 = quote + upkeep * 12;
+      var o3 = quote + upkeep * 36;
+      var u1 = MONTHLY * months + UPKEEP * Math.max(0, 12 - months);
+      var u3 = MONTHLY * months + UPKEEP * Math.max(0, 36 - months);
+
+      function set(k, v) {
+        var el = cmp.querySelector('[data-cmp-out="' + k + '"]');
+        if (el) el.textContent = yen(v);
+      }
+      set('o1', o1); set('u1', u1); set('o3', o3); set('u3', u3);
+
+      function diff(k, a, b) {
+        var el = cmp.querySelector('[data-cmp-out="' + k + '"]');
+        if (!el) return;
+        var d = a - b;   /* プラス = 当社のほうが少ない */
+        el.textContent = (d >= 0 ? '当社が ' : '当社が ') + yen(Math.abs(d)) + '円 ' + (d >= 0 ? '少ない' : '多い');
+        el.style.color = (d >= 0) ? '' : '#c0392b';
+      }
+      diff('d1', o1, u1);
+      diff('d3', o3, u3);
+    }
+
+    function all() { calc(); compare(); }
+
+    box.addEventListener('input', all);
+    box.addEventListener('change', all);
+    if (cmp) {
+      cmp.addEventListener('input', compare);
+      cmp.addEventListener('change', compare);
+    }
+    all();
 
     /* 試算を相談フォームの本文へ書き写す。
        ★すでに書かれている内容は消さない（診断の結果などを残す）。 */
