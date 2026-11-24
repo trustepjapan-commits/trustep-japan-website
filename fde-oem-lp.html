@@ -61,6 +61,14 @@
        ★ここを手で直しても、次の作り直しで消えます。
        ================================================================ */
 
+    /* ★2026-11-24：ページの地を青寄りにしました（飛田様のご指示）。
+         変えたのは「地」と「にじみ」だけで、文字と金のボタンは触っていません。
+           --bg      #ffffff → #f7faff（ほんのり青い白）
+           --bg-lt   #f3f6fb → #eef5fe（明るい面を、はっきり青寄りに）
+           最初の画面  白→ベージュ(#f7f4ec) を 白→青(#dfeaff) に
+           にじみ     金 → 青（rgba(75,156,251,…)）
+         ★戻すときは、この5か所を元の値に戻せば元どおりになります。
+         ★文字の読みやすさは、変更後に測って確かめています。 */
     :root{
       --navy:#1a2f5e; --navy-deep:#0d1f3c; --navy-night:#050d1f;
       --gold:#b8963e; --gold-lt:#d4af50; --gold-glow:#e8c76a;
@@ -69,7 +77,7 @@
          濃い背景の上では従来どおり --gold-glow を使う。 */
       --gold-ink:#8a6c14;
       --txt:#16202e; --muted:#5b6b7c;
-      --bg:#ffffff; --bg-lt:#f3f6fb; --line:rgba(26,47,94,.12);
+      --bg:#f7faff; --bg-lt:#eef5fe; --line:rgba(26,47,94,.12);
       --fs:'Playfair Display',serif;
     }
     *{box-sizing:border-box}
@@ -106,7 +114,7 @@
     .sec--light{background:var(--bg-lt)}
     .sec--dark{
       background:
-        radial-gradient(900px 440px at 85% 0%, rgba(184,150,62,.16), transparent 62%),
+        radial-gradient(900px 440px at 85% 0%, rgba(75,156,251,.20), transparent 62%),
         linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-night) 100%);
       color:#eaf0f8;
     }
@@ -137,8 +145,8 @@
     .hero{
       position:relative;
       background:
-        radial-gradient(1000px 540px at 80% 6%, rgba(184,150,62,.14), transparent 62%),
-        linear-gradient(168deg, #ffffff 0%, #f7f4ec 100%);
+        radial-gradient(1000px 540px at 80% 6%, rgba(75,156,251,.22), transparent 62%),
+        linear-gradient(168deg, #ffffff 0%, #dfeaff 100%);
       color:var(--txt); padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
       overflow:hidden;
       /* 次のセクションも明るいので、境目に細い線を入れる */
@@ -660,8 +668,141 @@
       .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
     }
 
+    /* デモ動画の並びの説明（2026-11-24 追加）
+       ★この節は濃い地（sec--dark）なので、明るい金（--gold-a）を使うこと。 */
+    .vid-order{
+      margin:10px 0 16px;font-size:13.5px;line-height:1.85;
+      color:rgba(255,255,255,.72);text-align:center;
+    }
+    .vid-order b{color:var(--gold-a);font-weight:800}
+
+    /* 最初の画面から費用対効果へ（2026-11-24 追加）
+       ★ここは明るい地なので、金は濃い金（--gold-ink）を使うこと。
+         明るい金にすると白地の上で読めなくなる。 */
+    .hero-roi{
+      /* ★下の余白は必ず残すこと。0にすると、下線が金のボタンに
+           くっついて読めなくなる（2026-11-24 実機で確認）。 */
+      margin:22px 0 24px;
+      /* ★2026-11-24：この一文を強く見せたいとのご指示で、横並びをやめて
+           縦積みにし、左に金の線を引いた。1行目を大きく見せるため。 */
+      padding:14px 0 14px 16px;
+      border-left:4px solid var(--gold-ink);
+      background:linear-gradient(90deg,rgba(232,199,106,.14),rgba(232,199,106,0) 72%);
+      border-radius:0 10px 10px 0;
+    }
+    .hero-roi-l{
+      margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.65;
+      color:var(--navy-deep);letter-spacing:.01em;
+    }
+    /* 金の下線で、数字の話であることを目立たせる */
+    .hero-roi-l em{
+      font-style:normal;font-weight:900;color:var(--navy-deep);
+      background:linear-gradient(transparent 62%, rgba(232,199,106,.55) 62%);
+      padding:0 2px;
+    }
+    .hero-roi-a{
+      display:inline-flex;align-items:center;gap:7px;
+      font-size:14.5px;font-weight:800;color:var(--gold-ink);
+      text-decoration:underline;text-underline-offset:5px;
+    }
+    .hero-roi-a:hover{color:var(--navy-deep)}
+    .hero-roi-a .ar{transition:transform .2s}
+    .hero-roi-a:hover .ar{transform:translateX(3px)}
+
+    /* 開発実績の「中でやっていること」（2026-11-24 追加） */
+    .case-d{margin:12px 0 0;padding:0 0 0 18px;list-style:none}
+    .case-d li{
+      position:relative;font-size:13.5px;line-height:1.85;color:var(--muted);
+      padding:3px 0;
+    }
+    .case-d li::before{
+      content:"";position:absolute;left:-14px;top:13px;
+      width:6px;height:6px;border-radius:50%;background:var(--gold-ink);
+    }
+
+    /* 作れるものの幅（デモ10種類・2026-11-24 追加）
+       ★ここは納品実績ではないので、見た目も実績カードと変える。 */
+    .more-w{margin-top:46px;padding-top:34px;border-top:1px solid rgba(26,47,94,.14)}
+    .more-h{font-size:19px;font-weight:800;color:var(--navy-deep);margin:0 0 8px}
+    .more-lead{font-size:14.5px;line-height:1.95;color:var(--muted);margin:0 0 20px}
+    .more-g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .more-c{
+      display:block;padding:15px 17px;border-radius:12px;
+      background:#fff;border:1px solid rgba(26,47,94,.12);
+      transition:border-color .2s, transform .2s;
+    }
+    .more-c:hover{border-color:var(--gold-ink);transform:translateY(-2px)}
+    .more-ind{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-ink)}
+    .more-n{display:block;font-size:15px;font-weight:800;color:var(--navy-deep);margin:4px 0 6px}
+    .more-f{display:block;font-size:12.5px;line-height:1.75;color:var(--muted)}
+
+    /* 費用対効果の試算（2026-11-24 追加） */
+    .roi-box{
+      margin-top:26px;padding:28px 26px;border-radius:16px;
+      background:#fff;border:1px solid rgba(26,47,94,.14);
+      box-shadow:0 18px 44px rgba(26,47,94,.07);
+    }
+    .roi-h{font-size:18px;font-weight:800;color:var(--navy-deep);margin:0 0 18px}
+    .roi-in{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px}
+    .roi-f{display:block}
+    .roi-l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+    .roi-w{display:flex;align-items:center;gap:8px}
+    .roi-w input{
+      flex:1;min-width:0;padding:11px 12px;font-size:16px;font-weight:700;
+      color:var(--navy-deep);background:#fbfcfe;
+      border:1px solid rgba(26,47,94,.2);border-radius:9px;
+      font-variant-numeric:tabular-nums;
+    }
+    .roi-w input:focus{outline:none;border-color:var(--gold-ink);background:#fff}
+    .roi-u{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+    .roi-help{margin:12px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted)}
+    .roi-out{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+      margin-top:22px;padding-top:22px;border-top:1px dashed rgba(26,47,94,.18);
+    }
+    .roi-o{text-align:center;padding:14px 8px;border-radius:12px;background:#f6f8fc}
+    .roi-ol{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+    .roi-ov{margin:0;font-size:24px;font-weight:900;color:var(--navy-deep);font-variant-numeric:tabular-nums;line-height:1.2}
+    .roi-ov small{font-size:12px;font-weight:700;margin-left:3px;color:var(--muted)}
+    /* 差引がマイナスのときは、赤にして分かるようにする（隠さない） */
+    .roi-o.is-minus .roi-ov{color:#c0392b}
+    .roi-pb{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+    .roi-pb strong{color:var(--navy-deep);font-size:17px;font-weight:900}
+    .roi-note{margin:14px 0 0;font-size:12px;line-height:1.85;color:var(--muted)}
+    /* ★2026-11-24 修正：費用対効果の節は明るい地なのに、
+         濃い地用の部品（.cmp-h / .ppt / .varies）をそのまま使っていたため、
+         白い文字が白に近い地に乗って読めなくなっていた。
+         （公開後に実機で測って気づいた。見出し2つとカード4枚が見えていなかった）
+         この節の中だけ、明るい地用の色に上書きする。 */
+    #roi .cmp-h{color:var(--navy-deep)}
+    #roi .varies{
+      background:#fff;border:1px solid rgba(26,47,94,.12);border-radius:14px;padding:20px 22px;
+    }
+    #roi .varies h3{color:var(--navy-deep)}
+    #roi .varies p{color:var(--muted)}
+    #roi .ppt{
+      background:#fff;border:1px solid rgba(26,47,94,.12);border-radius:14px;padding:18px 18px;
+    }
+    #roi .ppt-t{color:var(--navy-deep);font-weight:800}
+    #roi .ppt-b{color:var(--muted)}
+
+    /* 通常の開発と並べる欄（2026-11-24 追加） */
+    .roi-cmp{margin-top:22px}
+    .roi-cmp .roi-o.is-ours{background:rgba(232,199,106,.16)}
+    .cmp-empty{
+      margin:18px 0 0;padding:16px;border-radius:10px;text-align:center;
+      background:#f6f8fc;font-size:13px;color:var(--muted);
+    }
+    .cmp-res{margin-top:18px;padding-top:18px;border-top:1px dashed rgba(26,47,94,.18)}
+    .cmp-res .roi-pb strong{font-size:15px}
+    .roi-never{margin:10px 0 0;padding-left:20px}
+    .roi-never li{font-size:14px;line-height:2;color:var(--muted)}
+
     /* ---- スマホ ---- */
     @media (max-width:980px){
+      .more-g{grid-template-columns:1fr}
+      .roi-in{grid-template-columns:1fr}
+      .roi-out{grid-template-columns:repeat(2,1fr)}
       .gal{grid-template-columns:1fr;gap:22px}
       .grid-4{grid-template-columns:repeat(2,1fr)}
       .grid-3{grid-template-columns:repeat(2,1fr)}

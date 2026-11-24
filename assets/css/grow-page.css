@@ -21,9 +21,14 @@
   --turquoise-light: #19c7ba;
   --text: #16202e;
   --text-muted: #5a6b7d;
-  --bg: #ffffff;
-  --bg-soft: #f4f7fb;
-  --bg-tint: #eef4fb;
+  /* ★2026-11-24：地を青寄りにしました（飛田様のご指示）。
+     AIシステム開発のご案内ページ（fde-lp.html）と同じ色にそろえています。
+     　--bg #ffffff → #f7faff ／ --bg-soft #f4f7fb → #eef5fe
+     　--bg-tint #eef4fb → #dfeaff
+     ★このCSSは grow/ の9ページすべてで使っています。 */
+  --bg: #f7faff;
+  --bg-soft: #eef5fe;
+  --bg-tint: #dfeaff;
   --line: rgba(7, 26, 53, 0.1);
   --radius: 14px;
   --shadow-sm: 0 2px 10px rgba(7, 26, 53, 0.06);
