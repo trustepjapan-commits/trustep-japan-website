@@ -336,7 +336,9 @@ ${whatfde.rows.map((r) => `        <div class="card">
         </div>`).join('\n')}
       </div>
       <p class="lead" style="margin-top:26px;text-align:center;font-size:.95rem">${esc(whatfde.note)}<br>
-        <a href="${esc(whatfde.linkHref)}" style="color:var(--gold-a);text-decoration:underline;text-underline-offset:3px">${esc(whatfde.linkText)}</a>
+        <a href="${esc(whatfde.linkHref)}" style="color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px">${esc(whatfde.linkText)}</a>
+        <br>
+        <a href="${esc(whatfde.link2Href)}" style="color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px">${esc(whatfde.link2Text)}</a>
       </p>
     </div>
   </section>`;
