@@ -1005,6 +1005,14 @@ ${form.chips.map((c) => `              <button type="button" data-tj-chip="${esc
  *  見た目（このページだけで使う指定）
  * ================================================================== */
 const css = `
+    /* ★2026-11-24：ページの地を青寄りにしました（飛田様のご指示）。
+         変えたのは「地」と「にじみ」だけで、文字と金のボタンは触っていません。
+           --bg      #ffffff → #f7faff（ほんのり青い白）
+           --bg-lt   #f3f6fb → #e9f1fd（明るい面を、はっきり青寄りに）
+           最初の画面  白→ベージュ(#f7f4ec) を 白→青(#dfeaff) に
+           にじみ     金 → 青（rgba(75,156,251,…)）
+         ★戻すときは、この5か所を元の値に戻せば元どおりになります。
+         ★文字の読みやすさは、変更後に測って確かめています。 */
     :root{
       --navy:#1a2f5e; --navy-deep:#0d1f3c; --navy-night:#050d1f;
       --gold:#b8963e; --gold-lt:#d4af50; --gold-glow:#e8c76a;
@@ -1013,7 +1021,7 @@ const css = `
          濃い背景の上では従来どおり --gold-glow を使う。 */
       --gold-ink:#8a6c14;
       --txt:#16202e; --muted:#5b6b7c;
-      --bg:#ffffff; --bg-lt:#f3f6fb; --line:rgba(26,47,94,.12);
+      --bg:#f7faff; --bg-lt:#e9f1fd; --line:rgba(26,47,94,.12);
       --fs:'Playfair Display',serif;
     }
     *{box-sizing:border-box}
@@ -1050,7 +1058,7 @@ const css = `
     .sec--light{background:var(--bg-lt)}
     .sec--dark{
       background:
-        radial-gradient(900px 440px at 85% 0%, rgba(184,150,62,.16), transparent 62%),
+        radial-gradient(900px 440px at 85% 0%, rgba(75,156,251,.20), transparent 62%),
         linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-night) 100%);
       color:#eaf0f8;
     }
@@ -1081,8 +1089,8 @@ const css = `
     .hero{
       position:relative;
       background:
-        radial-gradient(1000px 540px at 80% 6%, rgba(184,150,62,.14), transparent 62%),
-        linear-gradient(168deg, #ffffff 0%, #f7f4ec 100%);
+        radial-gradient(1000px 540px at 80% 6%, rgba(75,156,251,.22), transparent 62%),
+        linear-gradient(168deg, #ffffff 0%, #dfeaff 100%);
       color:var(--txt); padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
       overflow:hidden;
       /* 次のセクションも明るいので、境目に細い線を入れる */
