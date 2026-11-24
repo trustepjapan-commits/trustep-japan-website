@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】｜TRUSTEP JAPAN</title>
+<meta name="description" content="ChatGPTやClaudeなどの生成AIを社内で安全に使うためのルールづくりと情報漏洩対策を、中小企業向けにわかりやすく解説します。入力してよい情報・ダメな情報の線引き、最低限のガイドライン、学習への利用を防ぐ設定、現場に根づかせるコツまで。認定経営革新等支援機関・AI開発会社の視点でまとめました。">
+<meta name="theme-color" content="#0a1428">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】">
+<meta property="og:description" content="ChatGPT・Claudeなどの生成AIを社内で安全に使うルールと情報漏洩対策を中小企業向けに解説。入力してよい情報の線引き、最低限のガイドライン、現場に根づかせるコツまで。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】">
+<meta name="twitter:description" content="生成AIを社内で安全に使うルールと情報漏洩対策を中小企業向けに解説。入力してよい情報の線引きと最低限のガイドラインまで。">
+<meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】",
+  "description": "ChatGPTやClaudeなどの生成AIを社内で安全に使うためのルールづくりと情報漏洩対策を、中小企業向けにわかりやすく解説します。入力してよい情報・ダメな情報の線引き、最低限のガイドライン、学習への利用を防ぐ設定、現場に根づかせるコツまで。認定経営革新等支援機関・AI開発会社の視点でまとめました。",
+  "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+  "datePublished": "2026-11-22",
+  "dateModified": "2026-11-22",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "keywords": "生成AI 社内ルール, 生成AI 情報漏洩, ChatGPT 業務利用, Claude 社内利用, AIガイドライン, セキュリティ, 中小企業 AI",
+  "author": {
+    "@type": "Organization",
+    "name": "TRUSTEP JAPAN株式会社",
+    "url": "https://trustep-japan.co.jp/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TRUSTEP JAPAN株式会社",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://trustep-japan.co.jp/assets/trustep-logo-white.png"
+    }
+  },
+  "mainEntityOfPage": "https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html",
+  "articleSection": "AI・DX・システム開発"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://trustep-japan.co.jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://trustep-japan.co.jp/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】",
+      "item": "https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "生成AIは社内で禁止したほうが安全ですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全面禁止はおすすめしません。禁止しても便利さを知った社員が私用アカウントで隠れて使い始め、会社の目が届かないところで機密情報が入力される温床になり、かえって危険です。正しいのは『どう使えば安全か』をルールにして堂々と使える状態にすることです。リスクを正しく抑えれば、少ない人手を大きく助けてくれます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生成AIで一番気をつけるべきリスクは何ですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "機密情報・個人情報をそのまま入力してしまうことです。サービスやプランによっては入力内容がAIの改善（学習）に使われる場合があり、意図せず情報が外に出るおそれがあります。顧客の個人情報、取引先との契約・価格、未公開の経営情報、ID・パスワードなどは入力を避け、迷ったら入れない、を合言葉にするのが安全です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "中小企業はまず何からルールを作ればいいですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まず2つだけ決めれば十分です。1つは『入力してよい情報／ダメな情報の線引き』、もう1つは『最終確認は必ず人がする』です。これをA4一枚のガイドラインにまとめて全社員に配るところから始めます。完璧な規程を作ろうとして動けなくなるより、一枚配って安全に使い始めるほうが現実的で、守りも早く立ち上がります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "入力した情報が学習に使われないようにできますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できる場合があります。入力内容をAIの学習に使わない設定・プラン（法人向けプランなど）を選ぶのが基本です。無料版と法人版で扱いが違うことがあるため、使うサービスの設定を確認してください。あわせて、私用アカウントの業務利用を避けて会社管理のアカウントに集約し、使える人と退職時のアクセス停止を管理すると、より安全になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ルールづくりや社員研修まで相談できますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。TRUSTEPはAIを現場で実装してきた開発会社として、御社に合うAI利用ガイドラインのたたき台づくり、情報漏洩を防ぐ設定、社員研修、さらに機密性の高い情報を扱うための自社専用AIの構築までを一社で支援します。『使わせたいが情報漏洩が怖い』という段階からで構いません。ご返信は原則1営業日以内です。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+    <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  </head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../fde-lp.html">FDE</a>
+      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../fde-lp.html">FDE <span class="arr">→</span></a>
+  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX・システム開発
+  </div>
+  <span class="article-cat-pill cat-ai">AI・情報セキュリティ</span>
+  <h1 class="article-title">生成AIを社内で安全に使う<br><em>ルールと情報漏洩対策【中小企業向け】</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.11.22</span>
+    <span>カテゴリ：AI・DX・システム開発</span>
+    <span>読了目安：約10分</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">禁止ではなく、<br><span class="em">安全に使いこなす。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<p>「社員が勝手にChatGPTを使い始めた。情報漏洩が心配だ」「生成AIを業務に使わせたいが、どんなルールを作ればいいか分からない」——こうしたご相談が急増しています。本記事は「生成AI 社内ルール」「ChatGPT 業務利用 情報漏洩」「AI ガイドライン 中小企業」で調べている経営者・情シス担当に向けて、<strong>入力してよい情報とダメな情報の線引き、最低限のルール、情報漏洩を防ぐ設定、現場に根づかせるコツ</strong>を、AIを現場で使ってきた開発会社の立場から整理します。</p>
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・生成AIは<strong>「禁止」ではなく「安全に使える形を整える」</strong>のが正解。全面禁止は、隠れて使う温床になりかえって危険<br>・最大のリスクは<strong>機密情報・個人情報をそのまま入力してしまうこと</strong><br>・まず作るべきは<strong>「入力してよい情報／ダメな情報」の線引き</strong>と、<strong>最終確認は人がする</strong>という2つのルール<br>・<strong>入力内容をAIの学習に使わせない設定</strong>があるサービス・プランを選ぶ<br>・ルールは<strong>A4一枚から始め、現場で使いながら育てる</strong>のが定着のコツ<br>・TRUSTEPは<strong>AIを現場で実装してきた開発会社</strong>。ルールづくり・研修・自社専用AIまで一社で支援</p>
+</div>
+
+<h2>1. まず前提：禁止より「安全に使える形」を</h2>
+<p>生成AIへの一番まずい対応は、<strong>「よく分からないから全面禁止」</strong>です。禁止しても、便利さを知った社員は個人のスマホや私用アカウントで隠れて使い始めます。すると会社の目が届かないところで機密情報が入力され、かえって危険な状態になります。</p>
+<p>正しいのは、<strong>「どう使えば安全か」をルールにして、堂々と使える状態にする</strong>ことです。生成AIは、文章づくり・要約・下書き・調べ物・アイデア出しなどで、中小企業の少ない人手を大きく助けます。リスクを正しく抑えれば、禁止する理由はありません。</p>
+
+<h2>2. 最大のリスクは「機密情報の入力」</h2>
+<p>生成AIで最も注意すべきリスクは、<strong>機密情報・個人情報をそのまま入力してしまうこと</strong>です。サービスやプランによっては、入力した内容がAIの改善（学習）に使われる場合があり、意図せず社外に情報が出ていくおそれがあります。</p>
+<p>具体的に、<strong>入力を避けるべき情報</strong>は次のようなものです。</p>
+<ul>
+  <li><strong>顧客の個人情報</strong>：氏名・住所・電話番号・メール・マイナンバーなど。</li>
+  <li><strong>取引先との契約・見積・価格</strong>：秘密保持の対象になる情報。</li>
+  <li><strong>未公開の経営情報</strong>：売上・原価・人事・新製品など。</li>
+  <li><strong>ID・パスワード・鍵情報</strong>：認証にかかわるもの。</li>
+</ul>
+
+<h2>3. 最低限つくるべき2つのルール</h2>
+<p>難しく考える必要はありません。<strong>まずはこの2つ</strong>を決めるだけで、リスクの大半は抑えられます。</p>
+<div class="fact-box">
+  <div class="fact-box-item"><div class="fact-box-num">①</div><div class="fact-box-label">入れてよい情報／<br>ダメな情報を線引き</div></div>
+  <div class="fact-box-item"><div class="fact-box-num">②</div><div class="fact-box-label">最終確認は<br>必ず人がする</div></div>
+</div>
+<ul>
+  <li><strong>① 入力してよい情報／ダメな情報の線引き</strong>：前章の「避けるべき情報」は入れない。一般的な文章の清書やたたき台づくりはOK、といった線を明文化する。迷ったら入れない、を合言葉に。</li>
+  <li><strong>② 最終確認は必ず人がする</strong>：AIの答えは間違い（もっともらしい嘘）を含むことがある。そのまま送信・公開せず、人が事実と体裁を確認してから使う。</li>
+</ul>
+<p>この2つを<strong>A4一枚のガイドライン</strong>にまとめ、全社員に配るところから始めれば十分です。完璧な規程を作ろうとして動けなくなるより、まず一枚配って使い始めるほうが、はるかに安全です。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">無料相談 受付中</div>
+  <div class="cta-card-title">御社に合う「AI利用ガイドライン」の<br>たたき台をご用意します。</div>
+  <a href="../contact.html" class="cta-card-btn">無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<h2>4. 情報漏洩を防ぐ設定・サービスの選び方</h2>
+<p>ルールに加えて、<strong>技術的な設定</strong>でも守りを固めます。ポイントは次のとおりです。</p>
+<ul>
+  <li><strong>学習に使わせない設定を選ぶ</strong>：入力内容をAIの学習に使わない設定・プラン（法人向けプランなど）を選ぶ。無料版と法人版で扱いが違うことがある。</li>
+  <li><strong>会社アカウントで一元管理する</strong>：私用アカウントの業務利用を避け、会社が管理するアカウントに集約する。</li>
+  <li><strong>アクセスできる人を決める</strong>：誰がどのツールを使えるかを管理し、退職時にアクセスを止められるようにする。</li>
+</ul>
+<p>どのサービスのどのプランが自社に合うかは、使い方によって変わります。ChatGPTとClaudeの向き不向きは<a href="2026-08-21-chatgpt-claude-tsukaiwake.html" style="color:var(--gold-a);text-decoration:underline;">ChatGPTとClaudeの使い分け</a>にまとめています。</p>
+
+<h2>5. 現場に根づかせる（ルールだけで終わらせない）</h2>
+<p>ルールを配っただけでは、現場は動きません。<strong>「何に、どう使えばいいか」が分からないと、結局使われず終わる</strong>からです。定着には、ルールと一緒に<strong>使い方の教育</strong>をセットにするのが有効です。</p>
+<ul>
+  <li><strong>身近な業務で成功体験を作る</strong>：メールの下書き、議事録の要約など、すぐ役立つ使い方から教える。</li>
+  <li><strong>良い指示の出し方を共有する</strong>：同じAIでも、指示の仕方で結果が大きく変わる。<a href="2026-05-12-claude-prompt-5gensoku.html" style="color:var(--gold-a);text-decoration:underline;">指示の5原則</a>のような型を社内で共有する。</li>
+  <li><strong>研修で底上げする</strong>：全員の土台をそろえるには研修が近道。<a href="../claude-training-lp.html" style="color:var(--gold-a);text-decoration:underline;">AI研修</a>も活用できる。</li>
+</ul>
+
+<h2>6. さらに安全にするなら「自社専用AI」も</h2>
+<p>より機密性の高い情報を扱いたい、社内の資料をAIに読ませたい、という場合は、<strong>自社専用のAI環境をつくる</strong>という選択肢もあります。外部サービスに情報を預ける範囲を絞り、自社の管理下で使える形にする考え方です。TRUSTEPの<a href="../fde-lp.html" style="color:var(--gold-a);text-decoration:underline;">現場伴走型 AI実装（FDE）</a>では、こうした自社に合わせたAIの仕組みづくりから、現場での定着までをご一緒します。</p>
+
+<h2>7. まとめ</h2>
+<p>生成AIは、禁止ではなく「安全に使える形を整える」のが正解です。最大のリスクは機密情報の入力。まずは「入れてよい情報／ダメな情報の線引き」と「最終確認は人がする」の2つを決め、A4一枚のガイドラインから始めましょう。学習に使わせない設定や会社アカウントでの管理で守りを固め、研修で使い方を底上げすれば、少ない人手を大きく助けてくれます。ルールづくりから自社専用AIまで、TRUSTEPが一社で伴走します。お気軽に無料相談をご利用ください。</p>
+
+<h2>よくある質問（FAQ）</h2>
+<div class="faq-block">
+  <p><strong>Q. 生成AIは社内で禁止したほうが安全ですか。</strong><br>A. 全面禁止はおすすめしません。禁止しても便利さを知った社員が私用アカウントで隠れて使い始め、会社の目が届かないところで機密情報が入力される温床になり、かえって危険です。正しいのは『どう使えば安全か』をルールにして堂々と使える状態にすることです。リスクを正しく抑えれば、少ない人手を大きく助けてくれます。</p>
+  <p><strong>Q. 生成AIで一番気をつけるべきリスクは何ですか。</strong><br>A. 機密情報・個人情報をそのまま入力してしまうことです。サービスやプランによっては入力内容がAIの改善（学習）に使われる場合があり、意図せず情報が外に出るおそれがあります。顧客の個人情報、取引先との契約・価格、未公開の経営情報、ID・パスワードなどは入力を避け、迷ったら入れない、を合言葉にするのが安全です。</p>
+  <p><strong>Q. 中小企業はまず何からルールを作ればいいですか。</strong><br>A. まず2つだけ決めれば十分です。1つは『入力してよい情報／ダメな情報の線引き』、もう1つは『最終確認は必ず人がする』です。これをA4一枚のガイドラインにまとめて全社員に配るところから始めます。完璧な規程を作ろうとして動けなくなるより、一枚配って安全に使い始めるほうが現実的で、守りも早く立ち上がります。</p>
+  <p><strong>Q. 入力した情報が学習に使われないようにできますか。</strong><br>A. できる場合があります。入力内容をAIの学習に使わない設定・プラン（法人向けプランなど）を選ぶのが基本です。無料版と法人版で扱いが違うことがあるため、使うサービスの設定を確認してください。あわせて、私用アカウントの業務利用を避けて会社管理のアカウントに集約し、使える人と退職時のアクセス停止を管理すると、より安全になります。</p>
+  <p><strong>Q. ルールづくりや社員研修まで相談できますか。</strong><br>A. できます。TRUSTEPはAIを現場で実装してきた開発会社として、御社に合うAI利用ガイドラインのたたき台づくり、情報漏洩を防ぐ設定、社員研修、さらに機密性の高い情報を扱うための自社専用AIの構築までを一社で支援します。『使わせたいが情報漏洩が怖い』という段階からで構いません。ご返信は原則1営業日以内です。</p>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html&text=生成AIを社内で安全に使うルールと情報漏洩対策【中小企業向け】" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・ご支援の例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="contact">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>生成AIの社内ルールづくり、<br>一緒に整えます。</h2>
+      <p>
+        AIを現場で使ってきた開発会社の立場から、生成AIを社内で安全に使うためのルールづくり、情報漏洩を防ぐ設定、社員への研修、業務への落とし込みまでをお手伝いします。「使わせたいが情報漏洩が怖い」「ルールをどう作ればいいか分からない」という段階で構いません。いまの不安を伺い、無理のない整え方を一緒に設計します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>茨城営業所（龍ケ崎市）と全国オンラインで対応します</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">茨城営業所 TEL <a href="tel:05037185250">050-3718-5250</a>（龍ケ崎市下町4872-11 3F）<br>平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_22_seisei_ai_shanai_rule" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="fde">
+          <input type="hidden" name="source" value="blog/2026-11-22-seisei-ai-shanai-rule">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="社内ルールを作りたい" aria-pressed="false">社内ルールを作りたい</button>
+            <button type="button" data-tj-chip="情報漏洩が心配" aria-pressed="false">情報漏洩が心配</button>
+            <button type="button" data-tj-chip="社員に研修したい" aria-pressed="false">社員に研修したい</button>
+            <button type="button" data-tj-chip="業務でAIを使いたい" aria-pressed="false">業務でAIを使いたい</button>
+            <button type="button" data-tj-chip="安全な設定を知りたい" aria-pressed="false">安全な設定を知りたい</button>
+            <button type="button" data-tj-chip="自社専用AIを検討したい" aria-pressed="false">自社専用AIを検討したい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-company">会社名・屋号<span class="tjf-opt">任意</span></label>
+              <input type="text" id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+
+          <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_22_seisei_ai_shanai_rule-message">ご相談内容<span class="tjf-opt">任意</span></label>
+            <textarea id="tjf_blog_2026_11_22_seisei_ai_shanai_rule-message" name="message" placeholder="例）社員がChatGPTを使い始めました。情報漏洩が心配なのでルールを作りたいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-08-21-chatgpt-claude-tsukaiwake.html" class="related-card">
+      <span class="related-cat cat-ai">AI活用</span>
+      <div class="related-title">ChatGPTとClaudeの使い分け｜中小企業の業務での選び方</div>
+    </a>
+    <a href="2026-05-12-claude-prompt-5gensoku.html" class="related-card">
+      <span class="related-cat cat-ai">AI活用</span>
+      <div class="related-title">Claudeへの指示の5原則｜狙った答えを引き出すプロンプト</div>
+    </a>
+    <a href="2026-11-04-claude-code-hojin-kenshu.html" class="related-card">
+      <span class="related-cat cat-ai">AI研修</span>
+      <div class="related-title">Claude Codeの法人研修｜現場で使えるようになるまで</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・AI開発・営業支援・補助金活用までを一気通貫で提供する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../fde-lp.html">現場伴走型 AI実装（FDE）</a></li><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>茨城営業所：茨城県龍ケ崎市下町4872-11 3F<br>TEL <a href="tel:05037185250">050-3718-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>生成AIの社内ルールづくりのご相談は、45分の無料相談から</b>
+      <span>茨城営業所（龍ケ崎市）／全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+</body>
+</html>

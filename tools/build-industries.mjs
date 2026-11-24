@@ -192,7 +192,7 @@ const nationSection = (d) => `    <!-- 全国対応 -->
             </p>
             <ul class="tj-hero-points" style="color:#16202e;">
               <li style="color:#16202e;">オンライン会議とメールだけで、ご相談から納品まで進みます</li>
-              <li style="color:#16202e;">初回の30分相談は無料。まだ考えが固まっていない段階でも構いません</li>
+              <li style="color:#16202e;">初回の45分相談は無料。まだ考えが固まっていない段階でも構いません</li>
               <li style="color:#16202e;">ご返信は原則1営業日以内。遠方のお客様をお待たせしません</li>
             </ul>
             <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>この業種の相談をする →</a>
@@ -416,7 +416,7 @@ const formSection = (opts = {}) => {
     '補助金を使いたい',
     'Excelの手作業をやめたい'
   ];
-  const pitch = opts.pitch || `${industry || 'この業種'}の業務について、まずは30分お話を伺います。`;
+  const pitch = opts.pitch || `${industry || 'この業種'}の業務について、まずは45分お話を伺います。`;
 
   return `    <!-- 相談フォーム -->
     <!--
@@ -600,7 +600,7 @@ const stickyBar = (d) => `    <!-- 追従CTA -->
     <div class="tj-sticky" data-tj-sticky>
       <div class="tj-sticky-in">
         <div class="tj-sticky-txt">
-          <b>${esc(d ? d.name_short + 'の業務システム、まずは30分の無料相談から' : 'まずは30分の無料相談から')}</b>
+          <b>${esc(d ? d.name_short + 'の業務システム、まずは45分の無料相談から' : 'まずは45分の無料相談から')}</b>
           <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
         </div>
         <div class="tj-sticky-btns">
@@ -728,7 +728,7 @@ function buildIndustryPage(d) {
             <li>全国どこからでもオンラインでご相談いただけます</li>
           </ul>
           <div class="tj-hero-cta">
-            <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>30分の無料相談を申し込む →</a>
+            <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>45分の無料相談を申し込む →</a>
             <a class="tj-btn tj-btn--ghost" href="#systems">作れるものを見る</a>
           </div>
           <p class="tj-hero-note">ご相談・お見積り・デモ画面のご提示まで費用はかかりません。その場でのご契約はお願いしません。</p>
@@ -763,7 +763,7 @@ ${trustBlock}
           </div>`).join('\n          ')}
         </div>
         <div class="tj-midcta">
-          <p>当てはまるものがありましたか？<small>どこから手を付けるべきかの整理だけでも、30分で形になります。</small></p>
+          <p>当てはまるものがありましたか？<small>どこから手を付けるべきかの整理だけでも、45分で形になります。</small></p>
           <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>無料で相談する →</a>
         </div>
       </div>
@@ -832,7 +832,7 @@ ${trustBlock}
           </div>`).join('\n          ')}
         </div>
         <div class="tj-midcta">
-          <p>この確認は、無料相談の30分の中で行います<small>お手元に資料をご用意いただく必要はありません。</small></p>
+          <p>この確認は、無料相談の45分の中で行います<small>お手元に資料をご用意いただく必要はありません。</small></p>
           <a class="tj-btn tj-btn--navy" href="#apply" data-tj-jump>日程を相談する →</a>
         </div>
       </div>
@@ -891,7 +891,7 @@ ${trustBlock}
       <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
         <h2 class="tj-h2">${esc(d.closing)}</h2>
         <p class="tj-lead" style="margin:0 auto 28px;">
-          まずは30分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
+          まずは45分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
         </p>
         <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>${esc(d.name_short)}の無料相談を申し込む →</a>
       </div>
@@ -902,7 +902,7 @@ ${trustBlock}
       industry: d.name,
       topic: 'industry',
       source: `industry/${d.slug}`,
-      pitch: `${d.name}の業務について、まずは30分お話を伺います。`
+      pitch: `${d.name}の業務について、まずは45分お話を伺います。`
     })
     + relatedSection(d)
     + footer()
@@ -1006,7 +1006,7 @@ ${trustBlock}
         <div class="tj-step">
           <div class="tj-step-row tj-rv">
             <div class="tj-step-no">01</div>
-            <div><h3>30分の無料相談（オンライン）</h3><p>いま手間がかかっている業務を伺います。資料のご用意は不要です。「何を作るべきか分からない」状態で構いません。</p></div>
+            <div><h3>45分の無料相談（オンライン）</h3><p>いま手間がかかっている業務を伺います。資料のご用意は不要です。「何を作るべきか分からない」状態で構いません。</p></div>
           </div>
           <div class="tj-step-row tj-rv">
             <div class="tj-step-no">02</div>
@@ -1028,7 +1028,7 @@ ${trustBlock}
       industry: '',
       topic: 'system-dev',
       source: 'industries/index',
-      pitch: '御社の業種と業務について、まずは30分お話を伺います。',
+      pitch: '御社の業種と業務について、まずは45分お話を伺います。',
       chips: [
         '何を作るべきか相談したい',
         '費用と期間を知りたい',

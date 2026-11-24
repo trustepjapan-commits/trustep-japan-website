@@ -1,17 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- Googleアナリティクス(GA4)。このページを何人が見たかを数えるために入れている。
-     ★消さないこと。消すと、このページの訪問者が1人も数えられなくなる。
-     　2026-11-22 に、ここが抜けていて数えられていなかったことが分かり、入れた。
-     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-EX5Q21DV8S');
-</script>
 <!--
   ============================================================================
    TRUSTEP JAPAN - 紹介代理店の募集ページ
@@ -20,6 +9,8 @@
    ★このファイルは手で直さないこと。次の生成で消えます。
      文章は tools/partner-lp-data.mjs を直し、
      node tools/build-partner-lp.mjs を実行してください。
+   ★見た目は fde-lp.html から読み出し、OEM提供のご案内と共通の部分は
+     tools/lp-shared.mjs にまとめています。
   ----------------------------------------------------------------------------
    本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
    Generated with SoloptiLinkAI (c) SoloptiLink
@@ -28,14 +19,22 @@
   ============================================================================
 -->
 <meta charset="UTF-8" />
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>紹介代理店の募集｜AIシステム開発を紹介するだけ・紹介料は継続｜TRUSTEP JAPAN</title>
 <meta name="description" content="お客様をご紹介いただくだけの代理店を募集しています。商談・デモ作成・契約・開発・保守はすべて当社が行います。紹介料は、ご契約が続く間ずっと毎月。初期費用0円、ノルマなし。" />
 <meta name="keywords" content="AI 代理店 募集,システム開発 代理店,紹介 代理店 募集,販売代理店 募集 IT,紹介料 継続,AI 紹介 ビジネス,士業 顧客紹介,業務システム 代理店" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://trustep-japan.co.jp/fde-partner-lp.html" />
-<meta name="theme-color" content="#1a2f5e" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M20 14 L44 14 L44 22 L36 22 L36 50 L28 50 L28 22 L20 22 Z' fill='%23e8c76a'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0d1f3c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f3c'/%3E%3Cpath d='M16 20 L48 20 M16 32 L38 32 M16 44 L30 44' stroke='%23e8c76a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='44' r='6' fill='none' stroke='%23e8c76a' stroke-width='3'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
@@ -47,542 +46,1592 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" />
 <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"紹介代理店の募集｜AIシステム開発を紹介するだけ・紹介料は継続｜TRUSTEP JAPAN","description":"お客様をご紹介いただくだけの代理店を募集しています。商談・デモ作成・契約・開発・保守はすべて当社が行います。紹介料は、ご契約が続く間ずっと毎月。初期費用0円、ノルマなし。","url":"https://trustep-japan.co.jp/fde-partner-lp.html","publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ノルマや最低件数はありますか。","acceptedAnswer":{"@type":"Answer","text":"ありません。1件もご紹介がない月があっても、費用が発生することも、契約が終了することもありません。本業の合間に、たまたま話が出たときだけご紹介いただく形で構いません。"}},{"@type":"Question","name":"費用はかかりますか。","acceptedAnswer":{"@type":"Answer","text":"かかりません。加盟金・保証金・システムの利用料・研修費は、いずれもいただきません。ご紹介が成約に至らなかった場合も同じです。"}},{"@type":"Question","name":"紹介した後、何かすることはありますか。","acceptedAnswer":{"@type":"Answer","text":"基本的にありません。商談、デモの作成、ご契約、開発、納品後の保守まで当社が行います。経過はご報告しますので、紹介先から状況を聞かれたときにお答えいただけます。"}},{"@type":"Question","name":"紹介料はいつから、いつまで支払われますか。","acceptedAnswer":{"@type":"Answer","text":"ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。そのお客様とのご契約が続く間、毎月お支払いします。お支払いの時期と方法は覚書で定めます。"}},{"@type":"Question","name":"自分の本業と競合しませんか。","acceptedAnswer":{"@type":"Answer","text":"当社が提供するのは、業務システムの開発と導入支援です。士業・保険・広告・人材といった本業と直接ぶつかる領域ではありません。むしろ、顧問先や取引先の困りごとに答えられる手段が増える形になります。"}},{"@type":"Question","name":"紹介した先が、当社と直接契約してしまうことはありませんか。","acceptedAnswer":{"@type":"Answer","text":"ご紹介いただいた時点で、どなたからのご紹介かを記録します。そのお客様については、ご契約が続く間、紹介料をお支払いします。当社から紹介料をお支払いしない形に切り替えることはありません。"}},{"@type":"Question","name":"TRUSTEP GROWの加盟とは何が違いますか。","acceptedAnswer":{"@type":"Answer","text":"紹介代理店は、お客様を引き合わせていただくだけです。TRUSTEP GROWは、ご自身の事業として顧客開拓から納品後の支援まで行っていただくフランチャイズで、収入もご自身の売上になります。まず紹介代理店から始めて、手ごたえがあれば加盟へ進む方もいらっしゃいます。"}},{"@type":"Question","name":"紹介できる案件の規模に決まりはありますか。","acceptedAnswer":{"@type":"Answer","text":"ありません。画面数の少ない小さなシステムから、基幹システムの置き換えまでお請けしています。「システムの話かどうかも分からない」という段階のご相談でも結構です。業務の困りごとであれば、まずお引き合わせください。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"サービス","item":"https://trustep-japan.co.jp/services.html"},{"@type":"ListItem","position":3,"name":"紹介代理店の募集","item":"https://trustep-japan.co.jp/fde-partner-lp.html"}]},{"@context":"https://schema.org","@type":"Service","name":"AIシステム開発の紹介代理店（紹介型パートナー）の募集","serviceType":"紹介代理店の募集・顧客紹介パートナー制度","description":"お客様をTRUSTEP JAPANに引き合わせていただくだけの紹介型の代理店です。商談、契約前のデモ作成、ご契約、開発、納品後の保守はすべてTRUSTEP JAPANが行います。加盟金・保証金・システム利用料・研修費はいずれも0円、ノルマや地域の区切りもありません。紹介料は、ご契約が続く間ずっと毎月お支払いする継続型です。","provider":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"areaServed":{"@type":"Country","name":"日本"},"audience":{"@type":"BusinessAudience","name":"税理士・社労士・行政書士などの士業、保険・金融の営業、広告・印刷・Web制作会社、ITベンダー・販売店、経営コンサルタント、経営者・個人事業主"},"url":"https://trustep-japan.co.jp/fde-partner-lp.html","termsOfService":"https://trustep-japan.co.jp/privacy-policy.html"},{"@context":"https://schema.org","@type":"HowTo","name":"紹介代理店のお申し込みから、紹介料のお支払いまで","description":"AIシステム開発の紹介代理店として始めるまでと、紹介料を受け取るまでの手順です。","totalTime":"P30D","step":[{"@type":"HowToStep","position":1,"name":"このページからお申し込み","text":"下のフォームから、30秒ほどでお申し込みいただけます。"},{"@type":"HowToStep","position":2,"name":"条件のご説明（45分・オンライン）","text":"紹介料の計算、お支払いの時期、取り決めの内容をご説明します。この時点でのお断りに費用はかかりません。"},{"@type":"HowToStep","position":3,"name":"覚書の取り交わし","text":"紹介料の条件と、お客様の情報の取り扱いについて書面で取り交わします。"},{"@type":"HowToStep","position":4,"name":"お客様のご紹介","text":"お名前とご連絡先をお知らせください。ご挨拶への同席は任意です。"},{"@type":"HowToStep","position":5,"name":"当社が対応","text":"無料相談、デモの作成、ご提示、ご契約まで当社が行います。経過はご報告します。"},{"@type":"HowToStep","position":6,"name":"ご成約・毎月のお支払い","text":"ご成約後、契約が続く間、毎月の紹介料をお支払いします。"}]}]</script>
 <style>
-    /* ★2026-11-20：ファーストビューの箇条書きは、1行をひとまとまりにする。
-       共通の見た目ファイルで li が横並び（flex）になっているため、
-       文中に太字を入れると、その太字だけが別の列として切り出され、
-       「ずっと　毎月　お支払い」のように行が割れていた。
-       文章を span で包み、その span を1つのまとまりとして扱わせる。 */
-    .tj-hero-points li > span{flex:1 1 auto;min-width:0}
+    /* ================================================================
+       ここから、AIシステム開発のご案内ページ（fde-lp.html）と同じ見た目。
+       このページを作り直すたびに、あちらから読み出して入れています。
+       ★ここを手で直しても、次の作り直しで消えます。
+       ================================================================ */
 
-    /* 数字で見る条件（ファーストビューの右側） */
-    .pt-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .pt-fact{
-      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-      border-radius:14px;padding:18px 18px 16px;
+    :root{
+      --navy:#1a2f5e; --navy-deep:#0d1f3c; --navy-night:#050d1f;
+      --gold:#b8963e; --gold-lt:#d4af50; --gold-glow:#e8c76a;
+      /* ★明るい背景に文字として置く金。#b8963e は白地で 2.81 しかなく読みにくい。
+         #8a6c14 なら白地 4.96・薄青 4.58・薄金 4.55 で基準を満たす。
+         濃い背景の上では従来どおり --gold-glow を使う。 */
+      --gold-ink:#8a6c14;
+      --txt:#16202e; --muted:#5b6b7c;
+      --bg:#ffffff; --bg-lt:#f3f6fb; --line:rgba(26,47,94,.12);
+      --fs:'Playfair Display',serif;
     }
-    .pt-fact .t{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#e8c76a}
-    .pt-fact b{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.3;margin:6px 0 7px}
-    .pt-fact .b{display:block;font-size:12.5px;line-height:1.75;color:rgba(234,240,248,.78)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Noto Sans JP',sans-serif; color:var(--txt);
+      background:var(--bg); line-height:1.85; font-size:16px;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .wrap--narrow{max-width:860px}
 
-    /* やること／当社がやること */
-    .pt-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+    /* ---- 共通の見出し ---- */
+    .eyebrow{
+      font-family:var(--fs); font-size:12.5px; letter-spacing:.24em;
+      text-transform:uppercase; color:var(--gold-ink); font-weight:700; margin:0 0 10px;
+    }
+    .eyebrow--gold{color:var(--gold-glow)}
+    /* ★ファーストビューは白地なので、ここは濃い金のまま（既定の .eyebrow）。
+       明るい金（--gold-glow）にすると白地で読めない。 */
+    h2{
+      font-size:clamp(23px,3.4vw,34px); line-height:1.5; font-weight:900;
+      margin:0 0 18px; letter-spacing:.01em;
+    }
+    .h2--w{color:#fff}
+    h3{font-size:17px;line-height:1.6;font-weight:800;margin:0 0 8px}
+    .lead{font-size:15.5px;color:var(--muted);margin:0 0 34px;max-width:70ch}
+    .lead--w{color:rgba(234,240,248,.85)}
+    .note{font-size:12.8px;color:var(--muted);margin:22px 0 0}
+
+    .sec{padding:clamp(56px,8vw,96px) 0}
+    .sec--light{background:var(--bg-lt)}
+    .sec--dark{
+      background:
+        radial-gradient(900px 440px at 85% 0%, rgba(184,150,62,.16), transparent 62%),
+        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-night) 100%);
+      color:#eaf0f8;
+    }
+    .sec-cta{margin-top:36px;text-align:center}
+
+    /* ---- ボタン ---- */
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;justify-content:center;
+      padding:17px 32px;border-radius:12px;font-weight:800;font-size:15.5px;
+      text-decoration:none;transition:transform .2s,box-shadow .2s;
+      line-height:1.4;text-align:center;
+    }
+    .btn .ar{transition:transform .2s}
+    .btn:hover .ar{transform:translateX(4px)}
+    .btn--gold{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#20170a;box-shadow:0 10px 26px rgba(184,150,62,.3)}
+    .btn--gold:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(184,150,62,.4)}
+    .btn--navy{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(26,47,94,.22)}
+    .btn--navy:hover{transform:translateY(-2px)}
+    .btn--ghost{background:transparent;color:#eaf0f8;border:1px solid rgba(234,240,248,.4)}
+    .btn--ghost:hover{background:rgba(234,240,248,.08)}
+
+    /* ---- 1. ファーストビュー（白地） ----
+       ★2026-11-20 に濃紺をやめ、白地に変えた。
+       　濃い地の上に明るい画面を置くと、どうしても灰色のもやが出る。
+       　白地なら、実際の画面（白い画面）をそのまま明るく置ける。
+       ★ここを濃い色に戻すときは、下の文字色・バッジ・パンくずも一緒に戻すこと。
+       　地の色だけ戻すと、白い文字が白地に乗って読めなくなる。 */
+    .hero{
+      position:relative;
+      background:
+        radial-gradient(1000px 540px at 80% 6%, rgba(184,150,62,.14), transparent 62%),
+        linear-gradient(168deg, #ffffff 0%, #f7f4ec 100%);
+      color:var(--txt); padding:clamp(64px,10vw,116px) 0 clamp(52px,7vw,84px);
+      overflow:hidden;
+      /* 次のセクションも明るいので、境目に細い線を入れる */
+      border-bottom:1px solid var(--line);
+      /* ★この中だけ金を濃くしている。
+         既定の #8a6c14 は、地の色が淡い方の端（#f7f4ec）で 4.49 となり、
+         小さな文字（FDE支援…の行）の基準 4.5 をわずかに下回るため。
+         この値なら 5.48 で、どこに置いても足りる。 */
+      --gold-ink:#7a6011;
+    }
+    /* ---- ファーストビューの背景（実際に納めた画面を右側に置く） ----
+       ★薄くして全面に敷かないこと（2026-11-20 ご指摘）。
+       　地の色の上に画面が透けて、灰色のもやになる。
+       　画面ははっきり見せ、置き場所は文字の右だけにする。 */
+    .hero-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .hero-art .ha{
+      position:absolute;border-radius:12px;overflow:hidden;
+      background:#eef1f6;border:1px solid rgba(26,47,94,.16);
+      box-shadow:0 30px 70px rgba(26,47,94,.22), 0 4px 14px rgba(26,47,94,.1);
+    }
+    .hero-art .ha-bar{
+      display:flex;gap:5px;align-items:center;
+      padding:7px 10px;background:#16233c;border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .hero-art .ha-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+    .hero-art .ha-bar i:first-child{background:#e8705f}
+    .hero-art .ha-bar i:nth-child(2){background:#e8c76a}
+    .hero-art .ha img{display:block;width:100%;height:auto}
+    /* 画面の置き方。文字の右の空いているところだけに置く。
+       ★横位置は中央からの距離で決めている（右端からではない）。
+       　本文は幅1120pxの枠の中に収まるので、中央+280pxより右は必ず空く。
+       　画面の幅に関わらず文字と重ならないのは、このため。
+       ★上は420pxより上げないこと（見出しと重なる）。
+       ★下は740pxより下げないこと（「契約前にお見せしている実際の画面」とぶつかる）。 */
+    .hero-art .ha1{width:min(36vw,500px);left:calc(50% + 322px);top:400px;transform:rotate(-5deg);z-index:1}
+    .hero-art .ha2{width:min(22vw,300px);left:calc(50% + 352px);top:318px;transform:rotate(6deg)}
+    /* 画面が狭いときは置き場所が無い。地の色だけにする */
+    @media (max-width:980px){
+      .hero-art{display:none}
+    }
+    /* ★ hero-in に position:relative を付けないこと。
+       以前これを付けて、見出しが画面の外へ押し出された。 */
+    .hero-in{position:relative;z-index:1}
+    .hero h1{
+      font-size:clamp(28px,5.4vw,52px);line-height:1.38;font-weight:900;
+      margin:0 0 16px;color:var(--navy-deep);letter-spacing:.005em;
+    }
+    /* 白地の上の金は、明るい金だと読めない。濃い金を使う（白地に対して約5.3:1）。
+       ★--gold-glow に戻さないこと。白地では 1.6:1 しかなく、文字が消える。 */
+    .hero h1 em{font-style:normal;color:var(--gold-ink)}
+    .hero-sub{font-size:clamp(16px,2.3vw,21px);font-weight:700;color:var(--gold-ink);margin:0 0 20px;line-height:1.6}
+    .hero-lead{font-size:15px;color:var(--muted);margin:0 0 30px;max-width:64ch}
+    .hero-badges{
+      list-style:none;padding:0;margin:0 0 32px;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:820px;
+    }
+    .hero-badges li{
+      background:#fff;border:1px solid var(--line);
+      border-radius:12px;padding:16px 12px;text-align:center;
+      box-shadow:0 6px 18px rgba(26,47,94,.07);
+    }
+    .hero-badges b{display:block;font-size:clamp(15px,2vw,19px);font-weight:900;color:var(--gold-ink);line-height:1.4}
+    .hero-badges span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px}
+    .hero-note{font-size:12.5px;color:var(--muted);margin:0}
+    /* 白地なので、枠線のボタンは濃い色にする */
+    .hero .btn--ghost{color:var(--navy-deep);border-color:rgba(26,47,94,.28);background:#fff}
+    .hero .btn--ghost:hover{background:rgba(26,47,94,.05)}
+
+    /* ---- デモ画面の見せ方 ----
+       実際の画面であることが伝わるよう、ブラウザの枠で囲む。 */
+    .shot{
+      margin:0;border-radius:14px;overflow:hidden;background:#0b1526;
+      border:1px solid rgba(232,199,106,.28);
+      box-shadow:0 26px 60px rgba(0,0,0,.42);
+    }
+    .shot-bar{display:flex;gap:6px;align-items:center;padding:9px 13px;background:#16233c;border-bottom:1px solid rgba(255,255,255,.07)}
+    .shot-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+    .shot-bar i:first-child{background:#e8705f}
+    .shot-bar i:nth-child(2){background:#e8c76a}
+    .shot img{display:block;width:100%;height:auto}
+
+    /* ファーストビューの画面。少し傾けて、奥行きを出す */
+    .hero-shot{max-width:1100px;margin:44px auto 0;padding:0 20px;position:relative;z-index:1}
+    .hero-shot-tag{
+      display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+      color:#20170a;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+      border-radius:999px;padding:5px 16px;margin:0 0 14px;
+    }
+    /* ★傾けない。
+       以前 rotateX で奥行きを付けていたが、画面によっては
+       画像が歪んで見え、不具合と受け取られた。
+       奥行きは影と光の縁取りだけで出す。 */
+    /* 白地なので、影は黒ではなく紺で落とす。黒い影は白地だと汚れて見える */
+    .hero-shot .shot{
+      border-color:rgba(26,47,94,.16);
+      box-shadow:0 30px 70px rgba(26,47,94,.22), 0 6px 18px rgba(26,47,94,.1);
+    }
+
+    /* 操作の様子（動画） */
+    .vid{max-width:1120px;margin:0 auto 48px}
+    .vid-tag{
+      display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+      color:#20170a;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+      border-radius:999px;padding:5px 16px;margin:0 0 14px;
+    }
+    .vid video{display:block;width:100%;height:auto;background:#0b1526}
+    .vid-note{font-size:13px;color:rgba(234,240,248,.82);margin:14px 0 0}
+    .vid-sec{margin-left:10px;font-size:11.5px;color:rgba(234,240,248,.6)}
+    /* 業種を切り替えるボタン */
+    .vid-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+    .vid-tabs button{
+      flex:1 1 200px;min-height:56px;text-align:left;cursor:pointer;
+      background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.26);
+      border-radius:12px;padding:11px 16px;color:rgba(234,240,248,.82);
+      font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.5;
+      transition:border-color .2s,background .2s;
+    }
+    .vid-tabs button span{display:block;font-size:13.5px;font-weight:700;color:#fff;margin-top:3px}
+    .vid-tabs button:hover{border-color:var(--gold-glow)}
+    .vid-tabs button[aria-selected="true"]{
+      background:rgba(232,199,106,.14);border-color:var(--gold-glow);color:var(--gold-glow);
+    }
+    .vid-panel[hidden]{display:none}
+    /* 動きを減らす設定の方には、自動再生を止めて表紙だけ見せる */
+    @media (prefers-reduced-motion:reduce){
+      .vid video{animation:none}
+    }
+
+    /* デモ画面の並び */
+    .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin:0 0 50px}
+    .gal-item{margin:0}
+    .gal-item figcaption{padding:16px 2px 0}
+    .gal-item h4{font-size:16px;font-weight:900;color:var(--gold-glow);margin:0 0 6px;line-height:1.5}
+    .gal-item figcaption p{font-size:13.6px;color:rgba(234,240,248,.8);margin:0}
+
+    /* 8分野のカード：画像つき */
+    .card--shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .card-img{line-height:0;border-bottom:1px solid var(--line);background:#eef2f8}
+    .card-img img{display:block;width:100%;height:auto}
+    .card--shot .card-b{padding:20px 20px 24px;flex:1}
+    .card--shot .ic{font-size:22px;display:block;margin-bottom:6px}
+
+    /* 実績カード：画像つき */
+    .case{overflow:hidden;padding:0}
+    .case-img{line-height:0;border-bottom:1px solid var(--line);background:#eef2f8}
+    .case-img img{display:block;width:100%;height:auto}
+    .case>*:not(.case-img){margin-left:22px;margin-right:22px}
+    .case-ind{margin-top:20px}
+    .case-n{margin-bottom:24px}
+
+    /* ---- 並べる ---- */
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      padding:24px 22px;box-shadow:0 2px 14px rgba(13,31,60,.04);
+    }
+    .card p{font-size:14px;color:var(--muted);margin:0}
+    .card--ic .ic{font-size:26px;display:block;margin-bottom:10px}
+
+    /* ---- 3. 無料デモ ---- */
+    .steps{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+    .steps li{background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.22);border-radius:14px;padding:24px 20px}
+    .steps .n{font-family:var(--fs);font-size:26px;font-weight:700;color:var(--gold-glow);display:block;margin-bottom:8px}
+    .steps h3{color:#fff}
+    .steps p{font-size:13.6px;color:rgba(234,240,248,.78);margin:0}
+    .know{background:rgba(232,199,106,.09);border:1px solid rgba(232,199,106,.3);border-radius:14px;padding:26px;margin:0 0 44px}
+    .know h3{color:var(--gold-glow);margin-bottom:12px}
+    .know ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .know li{font-size:14.2px;color:#eaf0f8;padding-left:24px;position:relative}
+    .know li::before{content:'✓';position:absolute;left:0;color:var(--gold-glow);font-weight:900}
+    .cmp-h{font-size:19px;color:#fff;margin:0 0 16px;font-weight:900}
+    .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+    .cmp th,.cmp td{padding:13px 14px;text-align:left;border-bottom:1px solid rgba(234,240,248,.14)}
+    .cmp thead th,.cmp tr:first-child th{font-weight:800;color:rgba(234,240,248,.7);font-size:12.8px}
+    .cmp th[scope="row"]{color:rgba(234,240,248,.72);font-weight:600;width:28%}
+    .cmp td{color:rgba(234,240,248,.86)}
+    .cmp .hl{background:rgba(232,199,106,.12);color:var(--gold-glow);font-weight:800}
+
+    /* ---- 5. 実績 ---- */
+    .case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;box-shadow:0 2px 14px rgba(13,31,60,.05)}
+    .case-ind{display:inline-block;font-size:12px;font-weight:800;color:var(--gold-ink);border:1px solid rgba(138,108,20,.45);border-radius:999px;padding:4px 13px;margin:0 0 12px}
+    .case h3{font-size:18px;margin-bottom:4px}
+    .case-client{font-size:12.8px;color:var(--muted);margin:0 0 12px}
+    .case-b{font-size:14px;color:var(--muted);margin:0 0 18px}
+    .case-n{margin:0;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+    .case-n>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .case-n dt{font-size:12.5px;color:var(--muted);margin:0}
+    .case-n dd{margin:0;font-size:14px;font-weight:800;color:var(--navy)}
+    .case-n dd.hl{color:var(--gold-ink)}
+
+    /* ---- 6. 料金 ---- */
+    .price-main{text-align:center;margin:0 0 36px}
+    .price-v{font-size:clamp(34px,6.6vw,62px);font-weight:900;color:var(--gold-glow);margin:0;line-height:1.2}
+    .price-v small{font-size:.38em;font-weight:700;margin-left:8px;color:rgba(234,240,248,.7)}
+    .price-u{font-size:15px;color:rgba(234,240,248,.8);margin:6px 0 0}
+    .price-pts{margin-bottom:44px}
+    .ppt{background:rgba(255,255,255,.05);border:1px solid rgba(232,199,106,.22);border-radius:14px;padding:20px 18px;text-align:center}
+    .ppt-t{font-size:12.5px;color:rgba(234,240,248,.7);margin:0 0 6px}
+    .ppt-v{font-size:21px;font-weight:900;color:var(--gold-glow);margin:0 0 8px}
+    .ppt-b{font-size:12.5px;color:rgba(234,240,248,.72);margin:0}
+    .what{display:grid;gap:12px;margin:0 0 40px}
+    .what-row{background:rgba(255,255,255,.04);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:18px 20px}
+    .what-t{font-weight:900;color:var(--gold-glow);margin:0 0 6px;font-size:15px}
+    .what-b{font-size:14px;color:rgba(234,240,248,.82);margin:0}
+    .varies{background:rgba(255,255,255,.05);border:1px solid rgba(234,240,248,.16);border-radius:14px;padding:24px}
+    .varies h3{color:#fff}
+    .varies p{font-size:14px;color:rgba(234,240,248,.8);margin:0}
+
+    /* ---- 7. 流れ ---- */
+    .flow{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:f}
+    .flow li{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+    .flow .n{font-family:var(--fs);font-size:26px;font-weight:700;color:var(--gold-ink);flex:0 0 auto;line-height:1.2}
+    .flow h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}
+    .flow .when{font-size:12px;font-weight:700;color:#6d5510;background:#fff;border:1px solid rgba(109,85,16,.3);border-radius:999px;padding:3px 12px}
+    .flow p{font-size:14px;color:var(--muted);margin:0}
+
+    /* ---- 8. 会社 ---- */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 36px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 14px;text-align:center}
+    .stat b{display:block;font-size:clamp(20px,3vw,28px);font-weight:900;color:var(--navy);line-height:1.3}
+    .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+    .info{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;min-width:540px}
+    .info th,.info td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    .info th{width:28%;background:#fafbfe;font-weight:700;color:var(--navy);white-space:nowrap}
+    .info td{color:var(--muted)}
+    .ind-links{margin-top:40px}
+    .ind-h{font-size:14px;font-weight:700;margin:0 0 14px}
+    .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .ind-grid a{
+      display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+      border-radius:10px;padding:14px;min-height:46px;text-decoration:none;color:var(--txt);font-size:13.6px;
+      transition:border-color .2s,transform .2s;
+    }
+    .ind-grid a:hover{border-color:var(--gold);transform:translateY(-1px)}
+
+    /* ---- 9. FAQ ---- */
+    .faq{display:grid;gap:10px}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .faq summary{
+      cursor:pointer;list-style:none;padding:18px 52px 18px 22px;position:relative;
+      font-weight:700;font-size:15px;line-height:1.6;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{
+      content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);
+      font-size:21px;color:var(--gold-ink);font-weight:700;
+    }
+    .faq details[open] summary::after{content:'−'}
+    .faq-a{padding:0 22px 20px}
+    .faq-a p{font-size:14.2px;color:var(--muted);margin:0}
+
+    /* ---- 30秒診断 ---- */
+    .qz{
+      background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.3);
+      border-radius:16px;padding:30px 28px;min-height:338px;
+    }
+    .qz-n{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-glow);margin:0 0 10px}
+    .qz-q{font-size:21px;color:#fff;margin:0 0 20px;line-height:1.5}
+    .qz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .qz-opts button{
+      text-align:left;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;
+      background:rgba(255,255,255,.07);border:1px solid rgba(234,240,248,.25);border-radius:12px;
+      padding:16px 18px;color:#eaf0f8;min-height:58px;transition:background .18s,border-color .18s,transform .18s;
+    }
+    .qz-opts button:hover{background:rgba(232,199,106,.16);border-color:var(--gold-glow);transform:translateY(-2px)}
+    .qz-label{font-size:25px;color:var(--gold-glow);margin:0 0 18px}
+    .qz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+    .qz-nums div{background:rgba(255,255,255,.06);border:1px solid rgba(232,199,106,.24);border-radius:12px;padding:15px 12px;text-align:center}
+    .qz-nums span{display:block;font-size:12px;color:rgba(234,240,248,.72);margin-bottom:5px}
+    .qz-nums b{display:block;font-size:19px;font-weight:900;color:#fff;line-height:1.4}
+    .qz-body{font-size:14.5px;color:rgba(234,240,248,.86);margin:0 0 12px;line-height:1.75}
+    .qz-note{font-size:12.5px;color:rgba(234,240,248,.68);margin:0 0 20px;line-height:1.7}
+    .qz-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .qz-again{
+      background:none;border:1px solid rgba(234,240,248,.34);color:rgba(234,240,248,.85);
+      border-radius:10px;padding:13px 20px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:48px;
+    }
+    .qz-again:hover{border-color:var(--gold-glow);color:var(--gold-glow)}
+
+    /* ---- ご提案資料 ---- */
+    .doc{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+    .doc-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+    .doc-list li{font-size:14.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.7}
+    .doc-list li::before{content:'✓';position:absolute;left:0;color:var(--gold-ink);font-weight:900}
+    /* 資料を開くボタンと、相談へ進む控えめな入口 */
+    .doc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+    .doc-sub{
+      font-size:14px;color:var(--gold-ink);font-weight:700;
+      text-decoration:underline;text-underline-offset:4px;
+    }
+    .doc-sub:hover{color:var(--navy-deep)}
+    .doc-shot{margin:0}
+
+    /* ブランド動画（2026-11-11 追加） */
+    .movie{
+      position:relative;border-radius:18px;overflow:hidden;
+      box-shadow:0 26px 60px rgba(13,31,60,.18), 0 0 0 1px rgba(184,150,62,.3);
+      background:#0d1f3c;aspect-ratio:16/9;
+    }
+    .movie video{display:block;width:100%;height:100%;object-fit:cover}
+    /* 再生ボタン。押されるまで動画は読み込まない */
+    .movie-play{
+      position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      background:linear-gradient(180deg, rgba(13,31,60,.1), rgba(13,31,60,.55));
+      font:inherit;color:#fff;
+    }
+    .movie-play .tri{
+      width:84px;height:84px;border-radius:50%;
+      background:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35);
+      display:grid;place-items:center;transition:transform .22s cubic-bezier(.22,1,.36,1);
+    }
+    .movie-play .tri::after{
+      content:'';border-style:solid;border-width:15px 0 15px 25px;
+      border-color:transparent transparent transparent #20170a;margin-left:6px;
+    }
+    .movie-play:hover .tri{transform:scale(1.07)}
+    .movie-play .txt{font-size:15px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.6);line-height:1.6}
+    .movie-play .txt small{display:block;font-size:12px;font-weight:700;opacity:.86;margin-top:2px}
+    .movie-play.is-gone{display:none}
+    .movie-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.8}
+    @media (max-width:860px){
+      .movie-play .tri{width:64px;height:64px}
+      .movie-play .tri::after{border-width:12px 0 12px 20px}
+    }
+
+    /* ご紹介いただける方への帯（細く、本来のお申し込みを食わないように） */
+    .pt-band{
+      display:grid;grid-template-columns:1fr 300px;gap:30px 40px;align-items:center;
+      background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold-ink);
+      border-radius:18px;padding:34px 36px;
+    }
+    .pt-band-h{font-size:26px;line-height:1.5;margin:6px 0 14px}
+    .pt-band-h em{font-style:normal;color:var(--gold-ink)}
+    .pt-band-p{font-size:14.5px;line-height:1.95;color:var(--ink);margin:0 0 14px}
+    .pt-band-ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .pt-band-ul li{
+      font-size:13.5px;line-height:1.8;color:var(--muted);padding-left:22px;position:relative;
+    }
+    .pt-band-ul li::before{content:'✓';position:absolute;left:0;color:var(--gold-ink);font-weight:900}
+    .pt-band-cta{text-align:center}
+    .pt-band-cta .btn{width:100%}
+    .pt-band-note{font-size:12px;line-height:1.75;color:var(--muted);margin:12px 0 0}
+    /* 2つ目の帯（OEM）。1つ目との間を空ける */
+    .pt-band--oem{margin-top:20px}
+    /* 3つの形を比べるページへの一行（2026-11-22 追加） */
+    /* ★この節は明るい地（sec--light）なので、金は濃い金（--gold-ink）を使うこと。
+         明るい金にすると、白地の上で文字が読めなくなる。 */
+    .pt-band-pick{margin:20px 0 0;text-align:center}
+    .pt-band-pick a{
+      font-size:14.5px;font-weight:800;color:var(--gold-ink);
+      text-decoration:underline;text-underline-offset:5px;
+    }
+    .pt-band-pick a:hover{color:var(--navy-deep)}
+    @media (max-width:860px){
+      .pt-band{grid-template-columns:1fr;padding:26px 22px;gap:22px}
+      .pt-band-h{font-size:21px}
+    }
+
+    /* ================================================================
+       きらめき
+       ★使うのは「光」だけで、位置や大きさは変えない。
+         位置が動く飾りを足すと、文字がずれて読みにくくなるため。
+       ================================================================ */
+
+    /* 見出しの金文字に、ゆっくり光が流れる */
+    .h2--w .accent-g, .price-v{
+      background:linear-gradient(100deg,
+        var(--gold) 0%, var(--gold-glow) 28%, #fff6d8 42%, var(--gold-glow) 56%, var(--gold) 80%);
+      background-size:260% 100%;
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+      animation:tjShine 6.5s linear infinite;
+    }
+    @keyframes tjShine{from{background-position:180% 0}to{background-position:-80% 0}}
+    /* ★金文字の中の小さな添え書き（「（税別）」など）は光を流さない。
+       光らせる指定は中の文字にも引き継がれるため、そのままでは
+       小さな文字が金色の流れに溶けて読みにくくなる。 */
+    .h2--w .accent-g small,.price-v small{
+      background:none;-webkit-background-clip:border-box;background-clip:border-box;
+      -webkit-text-fill-color:currentColor;animation:none;
+    }
+
+    /* 濃い背景の上の小さな光の粒 */
+    .sec--dark, .hero{position:relative}
+    .sec--dark::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        radial-gradient(1.6px 1.6px at 14% 22%, rgba(255,245,214,.85), transparent 60%),
+        radial-gradient(1.3px 1.3px at 68% 12%, rgba(255,245,214,.7), transparent 60%),
+        radial-gradient(1.8px 1.8px at 86% 58%, rgba(255,245,214,.75), transparent 60%),
+        radial-gradient(1.2px 1.2px at 31% 74%, rgba(255,245,214,.6), transparent 60%),
+        radial-gradient(1.5px 1.5px at 54% 42%, rgba(255,245,214,.65), transparent 60%),
+        radial-gradient(1.2px 1.2px at 92% 28%, rgba(255,245,214,.6), transparent 60%),
+        radial-gradient(1.4px 1.4px at 8% 62%, rgba(255,245,214,.55), transparent 60%);
+      animation:tjTwinkle 4.2s ease-in-out infinite;
+    }
+    .sec--dark > .wrap{position:relative;z-index:1}
+    @keyframes tjTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+
+    /* 金のボタンに光が走る */
+    .btn--gold{position:relative;overflow:hidden}
+    .btn--gold::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform:skewX(-18deg);
+      animation:tjGlint 4.6s ease-in-out infinite;
+    }
+    @keyframes tjGlint{0%,62%{left:-60%}82%,100%{left:120%}}
+
+    /* 料金の枠と、無料デモの手順の枠が、ほのかに光る */
+    .pbox, .steps li{
+      box-shadow:0 0 0 0 rgba(232,199,106,0);
+      animation:tjGlow 5.2s ease-in-out infinite;
+    }
+    .steps li:nth-child(2),.pbox:nth-child(2){animation-delay:.5s}
+    .steps li:nth-child(3),.pbox:nth-child(3){animation-delay:1s}
+    .steps li:nth-child(4),.pbox:nth-child(4){animation-delay:1.5s}
+    @keyframes tjGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(232,199,106,0)}
+      50%{box-shadow:0 0 26px -6px rgba(232,199,106,.32)}
+    }
+
+    /* ご紹介いただける方への帯を光らせる（2026-11-07 ご指示）
+       ・金のふちがゆっくり明るくなったり落ち着いたりする
+       ・ボタンの上を、たまに光がすっと走る
+       ★大きさも位置も変えない。文字がずれると読みにくくなるため。 */
+    .pt-band{position:relative;overflow:hidden;animation:tjBandGlow 5.6s ease-in-out infinite}
+    .pt-band::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(520px 200px at 12% 0%, rgba(232,199,106,.16), transparent 70%);
+    }
+    .pt-band > *{position:relative;z-index:1}
+    @keyframes tjBandGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(232,199,106,0), 0 10px 28px rgba(13,31,60,.06)}
+      50%{box-shadow:0 0 34px -4px rgba(232,199,106,.42), 0 10px 28px rgba(13,31,60,.08)}
+    }
+    .pt-band-cta .btn{position:relative;overflow:hidden}
+    .pt-band-cta .btn::after{
+      content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+      background:linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+      transform:skewX(-18deg);
+      animation:tjGlint 4.6s ease-in-out infinite .9s;
+    }
+
+    /* 白いカードは、触れたときに縁が金に光る */
+    .card:hover,.case:hover,.stat:hover{box-shadow:0 14px 34px rgba(13,31,60,.1), 0 0 0 1px rgba(184,150,62,.5)}
+
+    /* ★動きを減らす設定の方には、きらめきも止める */
+    @media (prefers-reduced-motion:reduce){
+      .h2--w .accent-g,.price-v{animation:none;background:none;-webkit-text-fill-color:var(--gold-glow);color:var(--gold-glow)}
+      .sec--dark::before,.btn--gold::after,.pbox,.steps li,.pt-band,.pt-band-cta .btn::after{animation:none}
+    }
+
+    /* ================================================================
+       動き
+       ★ずれ（CLS）を起こさないこと。
+         大きさや位置が変わる動きは使わず、透明度とわずかな上下移動だけにする。
+         移動量は12pxに抑え、要素の場所は最初から確定させている。
+       ★JSが動かない場合も中身は見える。
+         .tj-rv は「JSが動いたとき」だけ透明になる（下の .js-on 付き指定）。
+       ================================================================ */
+    .js-on .tj-rv{opacity:0;transform:translateY(12px)}
+    .js-on .tj-rv.is-in{
+      opacity:1;transform:none;
+      transition:opacity .62s cubic-bezier(.22,1,.36,1), transform .62s cubic-bezier(.22,1,.36,1);
+    }
+    /* ★いちばん外側の保険
+       「出す」指示を出したのに、ブラウザ側で動きが進まないまま
+       止まってしまうことがある（画面が描かれていないときなど）。
+       そのときは動きそのものをやめさせ、必ず中身を見せる。
+       下のJSが、実際に透明のままのものが残っていたときだけ rv-off を付ける。 */
+    .js-on.rv-off .tj-rv{opacity:1 !important;transform:none !important;transition:none !important}
+
+    /* 並んだものは少しずつ遅らせる */
+    .js-on .tj-rv.is-in:nth-child(2){transition-delay:.07s}
+    .js-on .tj-rv.is-in:nth-child(3){transition-delay:.14s}
+    .js-on .tj-rv.is-in:nth-child(4){transition-delay:.21s}
+    .js-on .tj-rv.is-in:nth-child(5){transition-delay:.28s}
+    .js-on .tj-rv.is-in:nth-child(6){transition-delay:.35s}
+    .js-on .tj-rv.is-in:nth-child(7){transition-delay:.42s}
+    .js-on .tj-rv.is-in:nth-child(8){transition-delay:.49s}
+
+    /* カードに触れたときの浮き上がり */
+    .card,.case,.ppt,.steps li,.flow li,.stat,.gal-item{
+      transition:transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s, border-color .26s;
+    }
+    .card:hover,.case:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,31,60,.1);border-color:rgba(138,108,20,.4)}
+    .ppt:hover,.steps li:hover{transform:translateY(-3px);border-color:rgba(232,199,106,.55)}
+
+    /* 数字が増える動き（幅が変わらないよう、等幅の数字で表示する） */
+    [data-tj-count]{font-variant-numeric:tabular-nums}
+
+    /* デモ画面を読み取っている風の走査線（AIらしさ） */
+    .shot{position:relative}
+    .js-on .shot.is-in::after{
+      content:'';position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;
+      background:linear-gradient(180deg, rgba(232,199,106,0) 0%, rgba(232,199,106,.16) 55%, rgba(232,199,106,0) 100%);
+      animation:tjScan 2.6s cubic-bezier(.4,0,.2,1) .25s 2;
+    }
+    @keyframes tjScan{from{transform:translateY(-120px)}to{transform:translateY(780px)}}
+
+    /* 見出しの下に引かれる線 */
+    .js-on h2.tj-rv.is-in::after{
+      content:'';display:block;width:0;height:3px;margin-top:12px;border-radius:2px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-glow));
+      animation:tjLine .7s cubic-bezier(.22,1,.36,1) .2s forwards;
+    }
+    @keyframes tjLine{to{width:78px}}
+
+    /* ★動きを減らす設定の方には、いっさい動かさない */
+    @media (prefers-reduced-motion:reduce){
+      .js-on .tj-rv{opacity:1;transform:none;transition:none}
+      .js-on .shot.is-in::after,.js-on h2.tj-rv.is-in::after{animation:none}
+      .card:hover,.case:hover,.stat:hover,.ppt:hover,.steps li:hover{transform:none}
+    }
+
+    /* ---- スマホ ---- */
+    @media (max-width:980px){
+      .gal{grid-template-columns:1fr;gap:22px}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .ind-grid{grid-template-columns:repeat(3,1fr)}
+      .hero-badges{grid-template-columns:repeat(2,1fr)}
+      .doc{grid-template-columns:1fr;gap:26px}
+    }
+    @media (max-width:640px){
+      body{font-size:15.5px;line-height:1.8}
+      .grid-3,.grid-4,.steps,.stats{grid-template-columns:1fr}
+      .qz-opts{grid-template-columns:1fr}
+      .qz-nums{grid-template-columns:1fr}
+      .doc{grid-template-columns:1fr;gap:26px}
+      .qz-cta .btn{width:100%}
+      .qz-again{width:100%}
+      .ind-grid{grid-template-columns:repeat(2,1fr)}
+      .know ul{grid-template-columns:1fr}
+      .hero-cta .btn{width:100%}
+      .flow li{flex-direction:column;gap:8px}
+      .case-n>div{flex-direction:column;gap:2px}
+      /* 画面下の固定ボタンに隠れないよう、下に余白を取る */
+      body{padding-bottom:84px}
+    }
+
+
+  /* パンくずとフッター（このページだけの指定） */
+  /* ★ファーストビューが白地なので、この帯も明るくしている。
+     濃紺のままだと、すぐ下の白地との間に黒い線が入ったように見える。 */
+  .tj-crumbs{background:var(--bg-lt);border-bottom:1px solid var(--line);padding:10px 0;font-size:12.5px}
+  .tj-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+  .tj-crumbs a{color:var(--muted);text-decoration:none;display:inline-block;padding:6px 2px}
+  .tj-crumbs a:hover{color:var(--gold-ink);text-decoration:underline}
+  .tj-crumbs li[aria-hidden]{color:rgba(91,107,124,.6)}
+  .tj-crumbs span{color:var(--txt);font-weight:700}
+  .tj-foot{background:var(--navy-night);color:rgba(234,240,248,.72);padding:48px 0 36px;font-size:13px;text-align:center}
+  .tj-foot p{margin:0 0 6px}
+  .tj-foot-name{font-size:17px;font-weight:900;color:#fff;margin-bottom:10px}
+  .tj-foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin:20px 0}
+  .tj-foot-links a{color:rgba(234,240,248,.82);text-decoration:none;font-size:13px;display:inline-block;padding:10px 2px}
+  .tj-foot-links a:hover{color:var(--gold-glow);text-decoration:underline}
+  .tj-foot-c{font-size:12px;color:rgba(234,240,248,.62)}
+
+    /* ================================================================
+       ここから、OEM提供のご案内と共通の見た目（tools/lp-shared.mjs）
+       ================================================================ */
+
+    /* ---- ファーストビューの箇条書き ----
+       ★ファーストビューは白地（fde-lp.html が 2026-11-20 に濃紺から白地へ変更）。
+         文字は濃い色、金は濃い金（--gold-ink）を使うこと。
+         明るい金にすると、白地の上で文字が消える。 */
+    .hero-pts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:9px;max-width:66ch}
+    .hero-pts li{display:flex;gap:11px;font-size:14.8px;color:var(--txt);line-height:1.8}
+    .hero-pts li > span{flex:1 1 auto;min-width:0}
+    .hero-pts li::before{
+      content:'✓';flex:0 0 20px;height:20px;margin-top:5px;
+      display:grid;place-items:center;border-radius:50%;
+      background:rgba(184,150,62,.16);color:var(--gold-ink);font-size:11px;font-weight:700;
+    }
+    .hero-pts b{color:var(--gold-ink)}
+
+    /* ---- AIで作っていることを示す小さな札 ---- */
+    .ai-chip{
+      display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
+      font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-ink);
+      background:rgba(184,150,62,.1);border:1px solid rgba(184,150,62,.34);
+      border-radius:999px;padding:7px 16px 7px 13px;
+    }
+    .ai-chip i{
+      width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 8px;
+      box-shadow:0 0 0 0 rgba(184,150,62,.6);animation:aiBeat 2.2s ease-out infinite;
+    }
+    @keyframes aiBeat{
+      0%{box-shadow:0 0 0 0 rgba(184,150,62,.55)}
+      70%{box-shadow:0 0 0 9px rgba(184,150,62,0)}
+      100%{box-shadow:0 0 0 0 rgba(184,150,62,0)}
+    }
+
+    /* ---- ファーストビューを左右の2段組みにする ----
+       ★左は文章、右は濃紺の枠。
+         明るい地に濃紺を1枚置くことで、画面が締まり、
+         文字の塊だけが重く見える状態を解消する。 */
+    .hero-in--2col{
+      display:grid;grid-template-columns:minmax(0,1fr) 404px;
+      gap:clamp(36px,4.6vw,64px);align-items:center;
+    }
+    .hero-txt{min-width:0}
+    .hero-txt .hero-lead{margin-bottom:26px}
+
+    /* ---- 右の濃紺の枠 ---- */
+    .hero-panel{
+      position:relative;border-radius:20px;overflow:hidden;
+      background:
+        radial-gradient(620px 300px at 78% 0%, rgba(184,150,62,.2), transparent 64%),
+        linear-gradient(158deg, var(--navy-deep) 0%, var(--navy-night) 100%);
+      box-shadow:0 30px 70px rgba(13,31,60,.28), 0 0 0 1px rgba(232,199,106,.26);
+      padding:22px 22px 0;
+    }
+    /* 枠の中にも、小さな光の粒を散らす（濃紺の節と同じ見せ方） */
+    .hero-panel::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 16%, rgba(255,245,214,.8), transparent 60%),
+        radial-gradient(1.2px 1.2px at 72% 9%, rgba(255,245,214,.65), transparent 60%),
+        radial-gradient(1.6px 1.6px at 88% 46%, rgba(255,245,214,.7), transparent 60%),
+        radial-gradient(1.2px 1.2px at 28% 62%, rgba(255,245,214,.55), transparent 60%);
+      animation:tjTwinkle 4.2s ease-in-out infinite;
+    }
+    .hero-panel > *{position:relative;z-index:1}
+    .hero-panel-h{
+      display:flex;align-items:center;gap:9px;margin:0;
+      font-size:11.5px;font-weight:800;letter-spacing:.1em;color:rgba(234,240,248,.72);
+    }
+    .hero-panel-h i{
+      width:7px;height:7px;border-radius:50%;background:var(--gold-glow);flex:0 0 7px;
+      box-shadow:0 0 0 0 rgba(232,199,106,.6);animation:aiBeat 2.2s ease-out infinite;
+    }
+    /* 枠の中の4つの数字 */
+    .hero-panel-facts{
+      list-style:none;margin:0 -22px;padding:0;
+      display:grid;grid-template-columns:1fr 1fr;
+      border-top:1px solid rgba(232,199,106,.22);
+    }
+    .hero-panel-facts li{
+      padding:16px 18px;text-align:center;
+      border-bottom:1px solid rgba(232,199,106,.14);
+    }
+    .hero-panel-facts li:nth-child(odd){border-right:1px solid rgba(232,199,106,.14)}
+    .hero-panel-facts li:nth-last-child(-n+2){border-bottom:0}
+    .hero-panel-facts b{
+      display:block;font-size:clamp(17px,1.5vw,21px);font-weight:900;
+      color:var(--gold-glow);line-height:1.35;
+    }
+    .hero-panel-facts span{display:block;font-size:11.5px;color:rgba(234,240,248,.68);margin-top:5px}
+
+    /* ---- 枠の中の「光の回路」 ---- */
+    .ai-net{margin:14px 0 18px;pointer-events:none}
+    .ai-net svg{display:block;width:100%;height:auto;overflow:visible}
+    .ai-line path{stroke:rgba(232,199,106,.26);stroke-width:1.1}
+    .ai-flow path{
+      stroke:var(--gold-glow);stroke-width:2.4;stroke-linecap:round;
+      stroke-dasharray:18 1100;stroke-dashoffset:0;
+      animation:aiFlow 5.2s linear infinite;
+    }
+    @keyframes aiFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-1118}}
+    .ai-dot circle{fill:var(--gold-glow);animation:aiPulse 3.4s ease-in-out infinite}
+    .ai-ring circle{
+      fill:none;stroke:rgba(232,199,106,.55);stroke-width:1.2;
+      transform-box:fill-box;transform-origin:center;
+      animation:aiRing 3.4s ease-in-out infinite;
+    }
+    @keyframes aiPulse{0%,100%{opacity:.45}50%{opacity:1}}
+    @keyframes aiRing{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.85;transform:scale(1)}70%{opacity:0;transform:scale(1.25)}}
+
+    /* ---- 2列に並べる（fde-lp には3列と4列しかないため足す） ---- */
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+
+    /* ---- 濃い背景の上の補足文 ---- */
+    .note--w{color:rgba(234,240,248,.68)}
+
+    /* ---- 立場を2枚並べて示す図 ---- */
+    .oem-roles{
+      display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:0 0 30px;
+    }
+    .oem-role{
+      border-radius:16px;padding:24px 26px;background:#fff;border:2px solid var(--gold-ink);
+      display:flex;flex-direction:column;justify-content:center;
+      box-shadow:0 2px 14px rgba(13,31,60,.05);
+    }
+    .oem-role--back{
+      background:linear-gradient(160deg,var(--navy-deep),var(--navy-night));border:1px solid var(--navy-deep);
+      box-shadow:0 14px 34px rgba(13,31,60,.22);
+    }
+    .oem-role-t{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+    .oem-role--back .oem-role-t{color:rgba(234,240,248,.72)}
+    .oem-role b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--navy);line-height:1.4;margin-top:6px}
+    .oem-role--back b{color:var(--gold-glow)}
+    /* 2枚の間を、光の粒が渡っていく線 */
+    .oem-wire{position:relative;width:118px;display:grid;place-items:center}
+    .oem-wire .w{
+      position:absolute;left:8px;right:8px;top:50%;height:2px;border-radius:2px;
+      background:linear-gradient(90deg,rgba(184,150,62,.15),rgba(184,150,62,.5),rgba(184,150,62,.15));
+    }
+    .oem-wire .p{
+      position:absolute;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;
+      background:var(--gold);box-shadow:0 0 10px rgba(184,150,62,.85);
+      animation:oemWire 2.6s linear infinite;
+    }
+    .oem-wire .p2{animation-delay:.86s}
+    .oem-wire .p3{animation-delay:1.72s}
+    /* 右から左へ渡る（既定） */
+    @keyframes oemWire{
+      0%{left:calc(100% - 14px);opacity:0}
+      12%{opacity:1}
+      88%{opacity:1}
+      100%{left:6px;opacity:0}
+    }
+    /* 左から右へ渡したいときは .oem-wire--rev を付ける */
+    .oem-wire--rev .p{animation-name:oemWireRev}
+    @keyframes oemWireRev{
+      0%{left:6px;opacity:0}
+      12%{opacity:1}
+      88%{opacity:1}
+      100%{left:calc(100% - 14px);opacity:0}
+    }
+    .oem-wire .ar{
+      position:relative;z-index:1;font-size:15px;color:var(--gold-ink);
+      background:var(--bg-lt);padding:0 6px;
+    }
+
+    /* ---- ひとことでの説明（AI検索にも、人にも、最初に読ませる箱） ---- */
+    .oem-def{
+      background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold-ink);
+      border-radius:0 16px 16px 0;padding:24px 28px;margin:0 0 30px;
+      box-shadow:0 2px 14px rgba(13,31,60,.05);
+    }
+    .oem-def-h{
+      margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold-ink);
+    }
+    .oem-def-b{margin:0;font-size:15.2px;line-height:1.95;color:var(--txt)}
+    .oem-def-b b{color:var(--navy-deep)}
+
+    /* ---- 当社の側で進む順番（光が左から右へ走る） ---- */
+    .oem-pipe{
+      margin:0 0 30px;background:#fff;border:1px solid var(--line);border-radius:16px;
+      padding:22px 24px 20px;box-shadow:0 2px 14px rgba(13,31,60,.04);
+      position:relative;overflow:hidden;
+    }
+    .oem-pipe::after{
+      content:'';position:absolute;left:-30%;top:0;width:28%;height:100%;pointer-events:none;
+      background:linear-gradient(100deg,transparent,rgba(184,150,62,.16),transparent);
+      transform:skewX(-16deg);animation:oemSweep 6s ease-in-out infinite;
+    }
+    @keyframes oemSweep{0%,58%{left:-30%}88%,100%{left:120%}}
+    .oem-pipe-h{margin:0 0 16px;font-size:13px;font-weight:800;color:var(--gold-ink);letter-spacing:.04em}
+    .oem-pipe-steps{
+      list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+      position:relative;
+    }
+    .oem-pipe-steps li{
+      position:relative;font-size:12.8px;font-weight:700;line-height:1.6;color:var(--muted);
+      padding-top:22px;text-align:center;
+    }
+    /* 工程と工程をつなぐ線 */
+    .oem-pipe-steps li:not(:last-child)::after{
+      content:'';position:absolute;top:5px;left:calc(50% + 9px);right:calc(-50% + 9px);
+      height:2px;background:rgba(26,47,94,.12);
+    }
+    .oem-pipe-steps .d{
+      position:absolute;top:0;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;
+      background:#dfe6ee;border:2px solid #fff;box-shadow:0 0 0 1px rgba(26,47,94,.12);
+      animation:oemStep 5s ease-in-out infinite;
+    }
+    .oem-pipe-steps li:nth-child(2) .d{animation-delay:.5s}
+    .oem-pipe-steps li:nth-child(3) .d{animation-delay:1s}
+    .oem-pipe-steps li:nth-child(4) .d{animation-delay:1.5s}
+    .oem-pipe-steps li:nth-child(5) .d{animation-delay:2s}
+    .oem-pipe-steps li:nth-child(6) .d{animation-delay:2.5s}
+    @keyframes oemStep{
+      0%,100%{background:#dfe6ee;box-shadow:0 0 0 1px rgba(26,47,94,.12)}
+      14%,30%{background:var(--gold);box-shadow:0 0 0 1px rgba(184,150,62,.5),0 0 14px rgba(184,150,62,.7)}
+      46%{background:#dfe6ee;box-shadow:0 0 0 1px rgba(26,47,94,.12)}
+    }
+    /* 工程が6つのとき */
+    .oem-pipe-steps--6{grid-template-columns:repeat(6,1fr)}
+
+    /* ---- 御社がすること／当社がすること（濃紺の上） ---- */
+    .pt-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 0}
     .pt-mine,.pt-ours{border-radius:16px;padding:26px 26px 22px}
-    .pt-mine{background:#fff;border:2px solid var(--gold-ink,#8a6c14)}
-    .pt-ours{background:#f3f6fa;border:1px solid #dfe6ee}
-    .pt-mine h3,.pt-ours h3{font-size:17px;font-weight:900;margin:0 0 14px;color:#13233d}
+    .pt-mine{background:rgba(232,199,106,.09);border:1px solid rgba(232,199,106,.42)}
+    .pt-ours{background:rgba(255,255,255,.05);border:1px solid rgba(234,240,248,.16)}
+    .pt-mine h3,.pt-ours h3{font-size:17px;font-weight:900;margin:0 0 14px}
+    .pt-mine h3{color:var(--gold-glow)}
+    .pt-ours h3{color:#fff}
     .pt-mine ul,.pt-ours ul{list-style:none;margin:0;padding:0}
     .pt-mine li,.pt-ours li{
-      font-size:14.5px;line-height:1.85;padding-left:26px;position:relative;margin-bottom:10px;color:#2c3a4d;
+      font-size:14.3px;line-height:1.85;padding-left:26px;position:relative;margin-bottom:10px;
+      color:rgba(234,240,248,.88);
     }
-    .pt-mine li::before{content:'✓';position:absolute;left:0;color:#8a6c14;font-weight:900}
-    .pt-ours li::before{content:'●';position:absolute;left:2px;top:-1px;font-size:10px;color:#9fb0c4}
-    .pt-note{margin-top:20px;font-size:13.5px;line-height:1.9;color:#5b6b7c}
-    .pt-link{margin-top:14px;font-size:14.5px;font-weight:700}
-    .pt-link a{color:#8a6c14;text-decoration:underline;text-underline-offset:4px}
+    .pt-mine li::before{content:'✓';position:absolute;left:0;color:var(--gold-glow);font-weight:900}
+    .pt-ours li::before{content:'●';position:absolute;left:3px;top:-1px;font-size:10px;color:rgba(234,240,248,.45)}
+    /* 金色の枠のほうが、ほのかに光る（fde-lp の料金の枠と同じ動き） */
+    .pt-mine{animation:tjGlow 5.2s ease-in-out infinite}
 
-    /* 条件はお打ち合わせで、の箱 */
-    .pt-closed{
-      margin-top:28px;background:#13233d;color:#eaf0f8;border-radius:16px;
-      padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between;
+    /* ---- 比べる表（列が多いので、横に広く取る） ---- */
+    .cmp--4{min-width:820px}
+    .cmp--4 th[scope="row"]{width:19%}
+
+    /* ---- 比べる表の下のリンク ---- */
+    .oem-links{display:grid;gap:10px;margin:14px 0 0}
+    .oem-links a{
+      font-size:14.5px;font-weight:700;color:var(--gold-glow);
+      text-decoration:underline;text-underline-offset:4px;
     }
-    .pt-closed p{margin:0;font-size:14.5px;line-height:1.9;max-width:640px}
+    .oem-links a:hover{color:#fff}
 
-    /* 比べる表 */
-    .pt-tablewrap{overflow-x:auto;margin-top:24px}
-    .pt-table{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
-    .pt-table th,.pt-table td{
-      font-size:14px;line-height:1.75;text-align:left;padding:14px 16px;border-bottom:1px solid #e3e9f0;vertical-align:top;
+    /* ---- 読んでおくと分かること ---- */
+    .oem-read{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+    .oem-read a{
+      display:block;padding:19px 22px;border:1px solid var(--line);border-radius:14px;
+      background:#fff;text-decoration:none;color:inherit;
+      box-shadow:0 2px 14px rgba(13,31,60,.04);
+      transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s,border-color .26s;
     }
-    .pt-table thead th{background:#f3f6fa;font-weight:900;color:#13233d;font-size:13.5px}
-    .pt-table thead th.us{background:#13233d;color:#fff}
-    .pt-table tbody th{width:22%;font-weight:700;color:#13233d;background:#f8fafc}
-    .pt-table td.us{background:#fdf9ee;font-weight:700;color:#13233d}
-
-    /* 流れの「いつ」 */
-    .pt-when{
-      display:inline-block;margin-left:10px;font-size:11.5px;font-weight:700;
-      color:#8a6c14;background:#fdf6e3;border-radius:999px;padding:3px 10px;vertical-align:middle;
+    .oem-read a:hover{
+      transform:translateY(-3px);border-color:rgba(138,108,20,.4);
+      box-shadow:0 14px 34px rgba(13,31,60,.1),0 0 0 1px rgba(184,150,62,.5);
     }
+    .oem-read .t{display:block;font-weight:800;line-height:1.5;font-size:15px}
+    .oem-read .b{display:block;margin-top:6px;font-size:13.6px;line-height:1.75;color:var(--muted)}
 
-    @media (max-width:860px){
-      .pt-facts{grid-template-columns:1fr 1fr}
+    /* ---- お申し込みボタンを横いっぱいに ---- */
+    .tjf-submit-btn{width:100%}
+
+    /* ---- 狭い画面 ---- */
+    @media (max-width:980px){
+      .grid-2{grid-template-columns:1fr}
       .pt-split{grid-template-columns:1fr}
-      .pt-closed{flex-direction:column;align-items:flex-start}
-      .pt-closed .tj-btn{width:100%}
+    }
+    /* ---- 濃紺の節に、ゆっくり流れる格子を敷く（データが流れている感じ） ----
+       ★きらめき（光の粒）は fde-lp 側の指定が ::before を使っているので、
+         こちらは ::after を使う。文字の下に敷く。 */
+    .sec--dark::after{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85;
+      background-image:
+        linear-gradient(rgba(232,199,106,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,199,106,.13) 1px, transparent 1px);
+      background-size:52px 52px;
+      -webkit-mask-image:radial-gradient(760px 420px at 78% 12%, #000, transparent 72%);
+      mask-image:radial-gradient(760px 420px at 78% 12%, #000, transparent 72%);
+      animation:oemGrid 26s linear infinite;
+    }
+    @keyframes oemGrid{from{background-position:0 0, 0 0}to{background-position:0 52px, 52px 0}}
+
+    /* ---- 流れの番号が、上から順に灯る ---- */
+    .flow .n{animation:oemNum 6s ease-in-out infinite}
+    .flow li:nth-child(2) .n{animation-delay:.45s}
+    .flow li:nth-child(3) .n{animation-delay:.9s}
+    .flow li:nth-child(4) .n{animation-delay:1.35s}
+    .flow li:nth-child(5) .n{animation-delay:1.8s}
+    .flow li:nth-child(6) .n{animation-delay:2.25s}
+    @keyframes oemNum{0%,100%{opacity:.62;text-shadow:none}10%,20%{opacity:1;text-shadow:0 0 16px rgba(184,150,62,.6)}34%{opacity:.62;text-shadow:none}}
+
+    /* ---- 立場の図が、出たときに光がなでる ---- */
+    .js-on .oem-roles.is-in .oem-role{position:relative;overflow:hidden}
+    .js-on .oem-roles.is-in .oem-role::after{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(100deg,transparent 42%,rgba(184,150,62,.22) 50%,transparent 58%);
+      background-size:260% 100%;
+      animation:oemScan 1.9s cubic-bezier(.4,0,.2,1) .2s 2;
+    }
+    @keyframes oemScan{from{background-position:160% 0}to{background-position:-60% 0}}
+
+    /* ---- 狭くなったら、右の枠は文章の下へ ---- */
+    @media (max-width:1080px){
+      .hero-in--2col{grid-template-columns:1fr;gap:34px}
+      .hero-panel{max-width:560px}
+    }
+    @media (max-width:980px){
+      .oem-pipe-steps,.oem-pipe-steps--6{grid-template-columns:repeat(2,1fr);gap:16px 10px}
+      .oem-pipe-steps li:not(:last-child)::after{display:none}
+    }
+    @media (max-width:860px){
+      .oem-roles{grid-template-columns:1fr;gap:10px}
+      /* 縦に並ぶので、光の粒も縦に渡す */
+      .oem-wire{width:auto;height:46px}
+      .oem-wire .w{left:50%;right:auto;top:6px;bottom:6px;width:2px;height:auto;margin-left:-1px;
+        background:linear-gradient(180deg,rgba(184,150,62,.15),rgba(184,150,62,.5),rgba(184,150,62,.15))}
+      .oem-wire .p{left:50%;margin-left:-4px;margin-top:0;animation-name:oemWireV}
+      .oem-wire--rev .p{animation-name:oemWireVRev}
+      .oem-wire .ar{transform:rotate(90deg)}
+      @keyframes oemWireV{
+        0%{top:calc(100% - 12px);opacity:0}
+        12%{opacity:1}
+        88%{opacity:1}
+        100%{top:4px;opacity:0}
+      }
+      @keyframes oemWireVRev{
+        0%{top:4px;opacity:0}
+        12%{opacity:1}
+        88%{opacity:1}
+        100%{top:calc(100% - 12px);opacity:0}
+      }
+    }
+    @media (max-width:640px){
+      .hero-cta .btn{width:100%}
+      .oem-pipe-steps,.oem-pipe-steps--6{grid-template-columns:1fr;gap:14px}
+      .oem-pipe-steps li{text-align:left;padding-top:0;padding-left:26px}
+      .oem-pipe-steps .d{top:5px;left:0;margin-left:0}
+    }
+    /* ★動きを減らす設定の方には、足した動きもすべて止める */
+    @media (prefers-reduced-motion:reduce){
+      .pt-mine,.ai-chip i,.ai-flow path,.ai-dot circle,.ai-ring circle,
+      .oem-wire .p,.oem-pipe::after,.oem-pipe-steps .d,.sec--dark::after,.flow .n{animation:none}
+      .js-on .oem-roles.is-in .oem-role::after{display:none}
+      .ai-flow path{opacity:.55;stroke-dasharray:none;stroke-width:1.4}
+      .ai-ring circle{opacity:.6;transform:none}
+      .ai-dot circle{opacity:1}
+      .oem-pipe-steps .d{background:var(--gold)}
+      .oem-read a:hover{transform:none}
     }
 </style>
-<!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
-     動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
-<script>document.documentElement.className += ' js-rv';</script>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"紹介代理店の募集｜AIシステム開発を紹介するだけ・紹介料は継続｜TRUSTEP JAPAN","description":"お客様をご紹介いただくだけの代理店を募集しています。商談・デモ作成・契約・開発・保守はすべて当社が行います。紹介料は、ご契約が続く間ずっと毎月。初期費用0円、ノルマなし。","url":"https://trustep-japan.co.jp/fde-partner-lp.html","publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ノルマや最低件数はありますか。","acceptedAnswer":{"@type":"Answer","text":"ありません。1件もご紹介がない月があっても、費用が発生することも、契約が終了することもありません。本業の合間に、たまたま話が出たときだけご紹介いただく形で構いません。"}},{"@type":"Question","name":"費用はかかりますか。","acceptedAnswer":{"@type":"Answer","text":"かかりません。加盟金・保証金・システムの利用料・研修費は、いずれもいただきません。ご紹介が成約に至らなかった場合も同じです。"}},{"@type":"Question","name":"紹介した後、何かすることはありますか。","acceptedAnswer":{"@type":"Answer","text":"基本的にありません。商談、デモの作成、ご契約、開発、納品後の保守まで当社が行います。経過はご報告しますので、紹介先から状況を聞かれたときにお答えいただけます。"}},{"@type":"Question","name":"紹介料はいつから、いつまで支払われますか。","acceptedAnswer":{"@type":"Answer","text":"ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。そのお客様とのご契約が続く間、毎月お支払いします。お支払いの時期と方法は覚書で定めます。"}},{"@type":"Question","name":"自分の本業と競合しませんか。","acceptedAnswer":{"@type":"Answer","text":"当社が提供するのは、業務システムの開発と導入支援です。士業・保険・広告・人材といった本業と直接ぶつかる領域ではありません。むしろ、顧問先や取引先の困りごとに答えられる手段が増える形になります。"}},{"@type":"Question","name":"紹介した先が、当社と直接契約してしまうことはありませんか。","acceptedAnswer":{"@type":"Answer","text":"ご紹介いただいた時点で、どなたからのご紹介かを記録します。そのお客様については、ご契約が続く間、紹介料をお支払いします。当社から紹介料をお支払いしない形に切り替えることはありません。"}},{"@type":"Question","name":"TRUSTEP GROWの加盟とは何が違いますか。","acceptedAnswer":{"@type":"Answer","text":"紹介代理店は、お客様を引き合わせていただくだけです。TRUSTEP GROWは、ご自身の事業として顧客開拓から納品後の支援まで行っていただくフランチャイズで、収入もご自身の売上になります。まず紹介代理店から始めて、手ごたえがあれば加盟へ進む方もいらっしゃいます。"}},{"@type":"Question","name":"紹介できる案件の規模に決まりはありますか。","acceptedAnswer":{"@type":"Answer","text":"ありません。画面数の少ない小さなシステムから、基幹システムの置き換えまでお請けしています。「システムの話かどうかも分からない」という段階のご相談でも結構です。業務の困りごとであれば、まずお引き合わせください。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"サービス","item":"https://trustep-japan.co.jp/services.html"},{"@type":"ListItem","position":3,"name":"紹介代理店の募集","item":"https://trustep-japan.co.jp/fde-partner-lp.html"}]}]</script>
 <!-- 広告の計測（Meta Pixel）。他の作業でサイト全体に入れているもの。
      ★このページは自動生成なので、ここに置かないと次の生成で消える。 -->
 <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
 </head>
 <body>
 
-<header class="tj-head">
-  <div class="tj-head-in">
-    <a class="tj-logo" href="/">
-      <span class="mk">T</span>
-      <span>TRUSTEP JAPAN<br /><small style="font-weight:500;font-size:10.5px;color:#61707f;">業務システム開発</small></span>
-    </a>
-    <nav class="tj-head-nav">
-      <a href="/fde-lp.html">AIシステム開発</a>
-      <a href="/fde-oem-lp.html">OEM提供</a>
-      <a href="/grow/">フランチャイズ加盟</a>
-      <a href="/industries/">業種から探す</a>
-      <a class="tj-head-tel" href="tel:0368695250">☎ 03-6869-5250</a>
-      <a class="tj-head-cta" href="#apply" data-tj-jump>資料を受け取る</a>
-    </nav>
-  </div>
-</header>
+  <!-- パンくず -->
+  <nav class="tj-crumbs" aria-label="パンくずリスト">
+    <div class="wrap">
+      <ol>
+        <li><a href="/index.html">ホーム</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/services.html">サービス</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page">紹介代理店の募集</span></li>
+      </ol>
+    </div>
+  </nav>
 
-<!-- パンくず -->
-<nav class="tj-crumb" aria-label="現在の位置">
-  <ol><li><a href="/">ホーム</a></li><li><a href="/services.html">サービス</a></li><li aria-current="page">紹介代理店の募集</li></ol>
-</nav>
 
-<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-in hero-in--2col">
+      <div class="hero-txt">
+        <p class="eyebrow">紹介代理店 ／ ご紹介いただくだけ</p>
+        <p class="ai-chip"><i aria-hidden="true"></i>AI × 社内エンジニアで開発します</p>
+        <h1>紹介するだけ。<br>あとは、すべて当社が。</h1>
+        <p class="hero-sub">ご紹介いただくのは、お名前とご連絡先だけです。</p>
+        <p class="hero-lead">お客様を引き合わせていただくところまでが、代理店様のお仕事です。商談も、デモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。</p>
 
-    <section class="tj-hero">
-      <div class="tj-wrap tj-hero-in">
-        <div>
-          <p class="tj-hero-badge">🤝 紹介代理店 募集</p>
-          <h1>紹介するだけ。<br>あとは、すべて当社が。</h1>
-          <p class="tj-hero-sub">お客様を引き合わせていただくところまでが、代理店様のお仕事です。商談も、デモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。</p>
-          <ul class="tj-hero-points">
-            <li><span>紹介料は、ご契約が続く間ずっと <b>毎月</b>お支払い</span></li>
-            <li><span>初期費用・加盟金は <b>0円</b>。ノルマもありません</span></li>
-            <li><span>契約前に、紹介先専用の<b>無料デモ</b>をお見せします</span></li>
-          </ul>
-          <div class="tj-hero-cta">
-            <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>代理店の資料を受け取る →</a>
-            <a class="tj-btn tj-btn--ghost" href="#work">やることを見る</a>
-          </div>
-          <p class="tj-hero-note">ご登録や費用は一切かかりません。まずは条件だけご確認ください。</p>
+        <ul class="hero-pts">
+          <li><span>紹介料は、ご契約が続く間ずっと <b>毎月</b>お支払い</span></li>
+          <li><span>初期費用・加盟金は <b>0円</b>。ノルマもありません</span></li>
+          <li><span>契約前に、紹介先専用の<b>無料デモ</b>をお見せします</span></li>
+        </ul>
+
+        <div class="hero-cta">
+          <a class="btn btn--gold" href="#apply" data-tj-jump>代理店の資料を受け取る<span class="ar">→</span></a>
+          <a class="btn btn--ghost" href="tel:0368695250">☎ 03-6869-5250</a>
         </div>
-        <div>
-          <div class="pt-facts">
-            <div class="pt-fact">
-              <span class="t">紹介料</span>
-              <b>継続</b>
-              <span class="b">ご契約が続く間ずっと毎月。一度きりではありません。条件はお打ち合わせでお伝えします。</span>
-            </div>
-            <div class="pt-fact">
-              <span class="t">初期費用</span>
-              <b>0円</b>
-              <span class="b">加盟金・保証金・システム利用料はいただきません。</span>
-            </div>
-            <div class="pt-fact">
-              <span class="t">ノルマ</span>
-              <b>なし</b>
-              <span class="b">最低件数の取り決めはありません。1件からで結構です。</span>
-            </div>
-            <div class="pt-fact">
-              <span class="t">お願いすること</span>
-              <b>紹介のみ</b>
-              <span class="b">商談以降は当社が引き取ります。</span>
-            </div>
-          </div>
-        </div>
+        <p class="hero-note">ご登録や費用は一切かかりません。まずは条件だけご確認ください。</p>
       </div>
-    </section>
 
-    <section class="tj-sec" id="who">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Who</p>
-        <h2 class="tj-h2">こんな方に向いています</h2>
-        <p class="tj-lead">共通しているのは、<b>経営者や業務の責任者と話す機会がある</b>ことです。IT の知識は要りません。</p>
-        <div class="tj-grid tj-grid--3">
-          <div class="tj-card tj-rv">
-            <h3>士業の先生</h3>
-            <p>税理士・社労士・行政書士の先生。顧問先から「この作業が大変で」と相談を受ける機会が多い立場です。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>保険・金融の営業</h3>
-            <p>経営者と定期的にお会いする立場。本業と競合せず、話のきっかけにもなります。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>広告・印刷・Web制作</h3>
-            <p>すでに中小企業の販促を支えている立場。業務の困りごとも耳に入ります。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>ITベンダー・販売店</h3>
-            <p>自社で開発までは請けられない案件を、取りこぼさずに収益に変えられます。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>コンサルタント</h3>
-            <p>改善の提案はできても、作る手段がない。その先を任せられます。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>経営者・個人事業主</h3>
-            <p>取引先や同業の集まりで、困りごとを聞く機会がある方。</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="hero-panel">
+        <p class="hero-panel-h"><i aria-hidden="true"></i>ご紹介のあとを引き受ける側</p>
 
-    <section class="tj-sec tj-sec--soft" id="work">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Your part</p>
-        <h2 class="tj-h2">やっていただくことは、ひとつだけ</h2>
-        <p class="tj-lead">お客様と当社を引き合わせていただく。それだけです。</p>
-        <div class="pt-split">
-          <div class="pt-mine">
-            <h3>代理店様にお願いすること</h3>
-            <ul>
-              <li>お客様を当社にご紹介いただく（お名前とご連絡先をお知らせいただくだけ）</li>
-              <li>ご希望があれば、初回のご挨拶に同席いただく（任意です）</li>
-            </ul>
-          </div>
-          <div class="pt-ours">
-            <h3>当社が行うこと</h3>
-            <ul>
-              <li>無料相談（45分・オンライン）</li>
-              <li>紹介先専用のデモシステムの作成（無料）</li>
-              <li>費用と期間のご提示、ご契約の手続き</li>
-              <li>システムの開発・導入・操作説明</li>
-              <li>納品後の保守とお問い合わせ対応</li>
-              <li>請求とご入金の管理</li>
-            </ul>
-          </div>
-        </div>
-        <p class="pt-note">紹介した責任を負っていただくことはありません。当社がお断りすることも、紹介先がお断りになることもありますが、代理店様に費用は発生しません。</p>
-      </div>
-    </section>
-
-    <section class="tj-sec" id="money">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Reward</p>
-        <h2 class="tj-h2">紹介料の考え方</h2>
-        <p class="tj-lead">当社のAIシステム開発は<b>月額制</b>です。紹介料も、一度きりではなく<b>ご契約が続く間、毎月</b>お支払いします。</p>
-        <div class="tj-grid tj-grid--3">
-          <div class="tj-card tj-rv">
-            <h3>なぜ継続でお支払いするのか</h3>
-            <p>当社の収入が、毎月いただく月額だからです。一度きりの紹介料にすると、紹介した後のことに誰も関心を持たなくなります。お客様が使い続けてくださる限り、ご紹介いただいた方にもお支払いが続く形にしました。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>いつから始まるか</h3>
-            <p>ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。成約に至らなかった場合、代理店様に費用が発生することはありません。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>どなたからのご紹介かを記録します</h3>
-            <p>ご紹介いただいた時点で記録し、そのお客様とのご契約が続く間、紹介料をお支払いします。途中でお支払いしない形に切り替えることはありません。</p>
-          </div>
-        </div>
-        <div class="pt-closed tj-rv">
-          <p>具体的な率と、お支払いの時期・方法は、お打ち合わせの場でお伝えします。オンラインで45分、費用はかかりません。その場でのお申し込みはお願いしません。</p>
-          <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>代理店の資料を受け取る →</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="tj-sec tj-sec--soft" id="easy">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Why easy</p>
-        <h2 class="tj-h2">紹介しやすい理由</h2>
-        <p class="tj-lead">人をご紹介いただくということは、代理店様の信用をお預かりするということです。その信用を損なわない作りにしています。</p>
-        <div class="tj-grid tj-grid--2">
-          <div class="tj-card tj-rv">
-            <h3>契約前に、動くものをお見せします</h3>
-            <p>紹介先に合わせたデモシステムを、ご契約前に無料でお作りします。「とりあえず見てもらってください」と言える状態でご紹介いただけます。提案書だけを持って行く必要はありません。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>初期費用0円・1ヶ月単位</h3>
-            <p>紹介先にとっても、初期費用がなく1ヶ月で止められる形です。「高い買い物をさせてしまった」ということが起こりにくい条件です。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>断られても費用はかかりません</h3>
-            <p>デモをご覧になったうえでお断りいただけます。紹介先にも代理店様にも費用は発生しません。</p>
-          </div>
-          <div class="tj-card tj-rv">
-            <h3>業種を選びません</h3>
-            <p>建設・製造・卸売・運送・不動産・医療・介護・士業・人材・小売・飲食など、これまで幅広い業種でお請けしています。「この業種は無理」とお返しすることはほとんどありません。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tj-sec" id="vs">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Compare</p>
-        <h2 class="tj-h2">「加盟」ではなく「紹介」です</h2>
-        <p class="tj-lead">当社には、ご自身の事業として本格的に取り組んでいただくフランチャイズ（TRUSTEP GROW）もあります。紹介代理店とは別のものです。</p>
-        <div class="pt-tablewrap tj-rv">
-          <table class="pt-table">
-            <thead>
-              <tr><th></th><th class="us">紹介代理店（このページ）</th><th>TRUSTEP GROW 加盟</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">やること</th><td class="us">お客様を紹介するだけ</td><td>顧客開拓・ヒアリング・提案・納品後の支援まで</td></tr>
-              <tr><th scope="row">初期費用</th><td class="us">0円</td><td>0円（事前予約の先着5社）</td></tr>
-              <tr><th scope="row">収入の形</th><td class="us">紹介料（継続してお支払い）</td><td>ご自身の売上</td></tr>
-              <tr><th scope="row">かかる時間</th><td class="us">ほとんどかかりません</td><td>事業として時間を使う前提</td></tr>
-              <tr><th scope="row">向いている方</th><td class="us">本業があり、その合間にご紹介いただける方</td><td>第二の柱として新しい事業を立ち上げたい方</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pt-note">まずは紹介代理店から始めて、手ごたえがあれば加盟へ、という進み方もできます。どちらが向いているかは、ご相談のうえでお決めいただけます。</p>
-        <p class="pt-link"><a href="/grow/">TRUSTEP GROW（フランチャイズ加盟）のご案内を見る →</a></p>
-        <p class="pt-link"><a href="/fde-oem-lp.html">OEM提供（御社の名前でお出しいただく形）のご案内を見る →</a></p>
-      </div>
-    </section>
-
-    <section class="tj-sec tj-sec--soft" id="flow">
-      <div class="tj-wrap">
-        <p class="tj-eyebrow">Process</p>
-        <h2 class="tj-h2">お申し込みから、お支払いまで</h2>
-        <div class="tj-step">
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">01</div>
-            <div>
-              <h3>このページからお申し込み<span class="pt-when">当日〜1営業日</span></h3>
-              <p>下のフォームから、30秒ほどでお申し込みいただけます。</p>
-            </div>
-          </div>
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">02</div>
-            <div>
-              <h3>条件のご説明（45分・オンライン）<span class="pt-when">45分</span></h3>
-              <p>紹介料の計算、お支払いの時期、取り決めの内容をご説明します。この時点でのお断りに費用はかかりません。</p>
-            </div>
-          </div>
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">03</div>
-            <div>
-              <h3>覚書の取り交わし<span class="pt-when">数日</span></h3>
-              <p>紹介料の条件と、お客様の情報の取り扱いについて書面で取り交わします。</p>
-            </div>
-          </div>
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">04</div>
-            <div>
-              <h3>お客様のご紹介<span class="pt-when">随時</span></h3>
-              <p>お名前とご連絡先をお知らせください。ご挨拶への同席は任意です。</p>
-            </div>
-          </div>
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">05</div>
-            <div>
-              <h3>当社が対応<span class="pt-when">数日〜2週間</span></h3>
-              <p>無料相談、デモの作成、ご提示、ご契約まで当社が行います。経過はご報告します。</p>
-            </div>
-          </div>
-          <div class="tj-step-row tj-rv">
-            <div class="tj-step-no">06</div>
-            <div>
-              <h3>ご成約・毎月のお支払い<span class="pt-when">契約が続く間</span></h3>
-              <p>ご成約後、契約が続く間、毎月の紹介料をお支払いします。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="tj-sec" id="faq">
-      <div class="tj-wrap tj-wrap--narrow">
-        <p class="tj-eyebrow">FAQ</p>
-        <h2 class="tj-h2">よくあるご質問</h2>
-        <div class="tj-faq">
-          <details>
-            <summary>ノルマや最低件数はありますか。</summary>
-            <div class="tj-faq-a">ありません。1件もご紹介がない月があっても、費用が発生することも、契約が終了することもありません。本業の合間に、たまたま話が出たときだけご紹介いただく形で構いません。</div>
-          </details>
-          <details>
-            <summary>費用はかかりますか。</summary>
-            <div class="tj-faq-a">かかりません。加盟金・保証金・システムの利用料・研修費は、いずれもいただきません。ご紹介が成約に至らなかった場合も同じです。</div>
-          </details>
-          <details>
-            <summary>紹介した後、何かすることはありますか。</summary>
-            <div class="tj-faq-a">基本的にありません。商談、デモの作成、ご契約、開発、納品後の保守まで当社が行います。経過はご報告しますので、紹介先から状況を聞かれたときにお答えいただけます。</div>
-          </details>
-          <details>
-            <summary>紹介料はいつから、いつまで支払われますか。</summary>
-            <div class="tj-faq-a">ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。そのお客様とのご契約が続く間、毎月お支払いします。お支払いの時期と方法は覚書で定めます。</div>
-          </details>
-          <details>
-            <summary>自分の本業と競合しませんか。</summary>
-            <div class="tj-faq-a">当社が提供するのは、業務システムの開発と導入支援です。士業・保険・広告・人材といった本業と直接ぶつかる領域ではありません。むしろ、顧問先や取引先の困りごとに答えられる手段が増える形になります。</div>
-          </details>
-          <details>
-            <summary>紹介した先が、当社と直接契約してしまうことはありませんか。</summary>
-            <div class="tj-faq-a">ご紹介いただいた時点で、どなたからのご紹介かを記録します。そのお客様については、ご契約が続く間、紹介料をお支払いします。当社から紹介料をお支払いしない形に切り替えることはありません。</div>
-          </details>
-          <details>
-            <summary>TRUSTEP GROWの加盟とは何が違いますか。</summary>
-            <div class="tj-faq-a">紹介代理店は、お客様を引き合わせていただくだけです。TRUSTEP GROWは、ご自身の事業として顧客開拓から納品後の支援まで行っていただくフランチャイズで、収入もご自身の売上になります。まず紹介代理店から始めて、手ごたえがあれば加盟へ進む方もいらっしゃいます。</div>
-          </details>
-          <details>
-            <summary>紹介できる案件の規模に決まりはありますか。</summary>
-            <div class="tj-faq-a">ありません。画面数の少ない小さなシステムから、基幹システムの置き換えまでお請けしています。「システムの話かどうかも分からない」という段階のご相談でも結構です。業務の困りごとであれば、まずお引き合わせください。</div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="tj-sec tj-sec--soft" id="read">
-      <div class="tj-wrap tj-wrap--narrow">
-        <p class="tj-eyebrow">READ</p>
-        <h2 class="tj-h2">お決めになる前に、読んでおくと分かること</h2>
-        <p class="tj-lead">ご不明な点は、先に記事でご確認いただけます。いずれも費用の話まで書いています。</p>
-        <ul style="list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px">
-          <li><a href="/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
-            <span style="display:block;font-weight:700;line-height:1.5">FDEフランチャイズと代理店の違い</span>
-            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">加盟して自分の事業にする形（TRUSTEP GROW）と、紹介だけの形。何が変わるのかを並べています。</span>
-          </a></li>
-          <li><a href="/blog/2026-11-11-fde-dairiten-nani-wo-suru.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
-            <span style="display:block;font-weight:700;line-height:1.5">FDE代理店が、実際にやること</span>
-            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">やらなくてよいことから書いています。紹介してからお支払いまでの流れも順番に。</span>
-          </a></li>
-          <li><a href="/blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
-            <span style="display:block;font-weight:700;line-height:1.5">いまの商材に、AI導入支援を一つ足す</span>
-            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">どのお客様から話すか、本業と競合しない線引き、切り出し方まで。</span>
-          </a></li>
-          <li><a href="/blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
-            <span style="display:block;font-weight:700;line-height:1.5">地域でAI導入支援の窓口になる</span>
-            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">地元で名前が挙がる状態のつくり方と、地図の検索（MEO）の整え方。</span>
-          </a></li>
-          <li><a href="/blog/2026-11-11-fde-hiyou-to-kikan.html" style="display:block;padding:18px 20px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;text-decoration:none;color:inherit">
-            <span style="display:block;font-weight:700;line-height:1.5">ご紹介先に、いくらかかるのか</span>
-            <span style="display:block;margin-top:6px;font-size:.92em;line-height:1.7;opacity:.78">初期費用と月額の考え方、実際に納めたものの画面数と期間。ご紹介先に聞かれたときに、そのままお渡しいただけます。</span>
-          </a></li>
+    <div class="ai-net" aria-hidden="true">
+      <!-- ★viewBox は、点が実際にある範囲ぴったりに取ること。
+           余裕を取りすぎると、図の周りに濃紺の空きができて間延びします。 -->
+      <svg viewBox="36 34 444 348" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="ai-line">
+          <path d="M64 96 L262 62" />
+          <path d="M64 96 L262 208" />
+          <path d="M64 96 L262 354" />
+          <path d="M64 208 L262 62" />
+          <path d="M64 208 L262 208" />
+          <path d="M64 208 L262 354" />
+          <path d="M64 320 L262 62" />
+          <path d="M64 320 L262 208" />
+          <path d="M64 320 L262 354" />
+          <path d="M262 62 L452 134" />
+          <path d="M262 62 L452 282" />
+          <path d="M262 208 L452 134" />
+          <path d="M262 208 L452 282" />
+          <path d="M262 354 L452 134" />
+          <path d="M262 354 L452 282" />
+        </g>
+        <g class="ai-flow">
+          <path d="M64 96 L262 62" style="animation-delay:0.00s" />
+          <path d="M64 96 L262 208" style="animation-delay:0.34s" />
+          <path d="M64 96 L262 354" style="animation-delay:0.68s" />
+          <path d="M64 208 L262 62" style="animation-delay:1.02s" />
+          <path d="M64 208 L262 208" style="animation-delay:1.36s" />
+          <path d="M64 208 L262 354" style="animation-delay:1.70s" />
+          <path d="M64 320 L262 62" style="animation-delay:2.04s" />
+          <path d="M64 320 L262 208" style="animation-delay:2.38s" />
+          <path d="M64 320 L262 354" style="animation-delay:2.72s" />
+          <path d="M262 62 L452 134" style="animation-delay:3.06s" />
+          <path d="M262 62 L452 282" style="animation-delay:3.40s" />
+          <path d="M262 208 L452 134" style="animation-delay:3.74s" />
+          <path d="M262 208 L452 282" style="animation-delay:4.08s" />
+          <path d="M262 354 L452 134" style="animation-delay:4.42s" />
+          <path d="M262 354 L452 282" style="animation-delay:4.76s" />
+        </g>
+        <g class="ai-ring">
+          <circle cx="64" cy="96" r="12" style="animation-delay:0.00s" />
+          <circle cx="64" cy="208" r="12" style="animation-delay:0.38s" />
+          <circle cx="64" cy="320" r="12" style="animation-delay:0.76s" />
+          <circle cx="262" cy="62" r="12" style="animation-delay:1.14s" />
+          <circle cx="262" cy="208" r="12" style="animation-delay:1.52s" />
+          <circle cx="262" cy="354" r="12" style="animation-delay:1.90s" />
+          <circle cx="452" cy="134" r="12" style="animation-delay:2.28s" />
+          <circle cx="452" cy="282" r="12" style="animation-delay:2.66s" />
+        </g>
+        <g class="ai-dot">
+          <circle cx="64" cy="96" r="5" style="animation-delay:0.00s" />
+          <circle cx="64" cy="208" r="5" style="animation-delay:0.38s" />
+          <circle cx="64" cy="320" r="5" style="animation-delay:0.76s" />
+          <circle cx="262" cy="62" r="5" style="animation-delay:1.14s" />
+          <circle cx="262" cy="208" r="5" style="animation-delay:1.52s" />
+          <circle cx="262" cy="354" r="5" style="animation-delay:1.90s" />
+          <circle cx="452" cy="134" r="5" style="animation-delay:2.28s" />
+          <circle cx="452" cy="282" r="5" style="animation-delay:2.66s" />
+        </g>
+      </svg>
+    </div>
+        <ul class="hero-panel-facts">
+          <li><b>継続</b><span>紹介料</span></li>
+          <li><b>0円</b><span>初期費用</span></li>
+          <li><b>なし</b><span>ノルマ</span></li>
+          <li><b>紹介のみ</b><span>お願いすること</span></li>
         </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="tjf-sec" id="apply">
-      <div class="tjf-in">
-        <div class="tjf-pitch">
-          <p class="tj-eyebrow">Apply</p>
-          <h2>まずは、条件だけご確認ください</h2>
-          <p>お申し込みをもって代理店になるものではありません。紹介料の計算、お支払いの時期、取り決めの内容をご説明したうえで、お決めいただけます。</p>
-          <ul>
-            <li>ご説明は45分・オンライン。その場でのお申し込みはお願いしません</li>
-            <li>費用は一切かかりません</li>
-            <li>ご返信は原則1営業日以内</li>
-          </ul>
-          <div class="tjf-contact-alt">
-            <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
-            <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
-            <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
-          </div>
+  <section class="sec sec--light" id="what">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>お願いするのは、引き合わせまでです</h2>
+      <p class="lead">そのあとに起きることは、すべて当社が引き受けます。代理店様の手が止まることはありません。</p>
+
+      <!-- ★ひとことでの説明。
+           AI検索（ChatGPT・Perplexity・Googleのaiによる概要 など）は、
+           そのまま引用できる短い定義文を探します。
+           人にとっても「結局どういう形か」が最初に分かる場所になります。 -->
+      <div class="oem-def">
+        <p class="oem-def-h">ひとことで言うと</p>
+        <p class="oem-def-b">
+          <b>紹介代理店とは、お客様を当社に引き合わせていただくだけの形です。</b>
+          商談も、契約前のデモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。
+          加盟金・保証金・システムの利用料・研修費はいずれも0円で、ノルマや地域の区切りもありません。
+          紹介料は一度きりではなく、ご契約が続く間ずっと毎月お支払いします。
+        </p>
+      </div>
+
+      <div class="oem-roles">
+        <div class="oem-role">
+          <span class="oem-role-t">していただくのは</span>
+          <b>ご紹介だけ</b>
         </div>
-
-        <div data-tj-formbox>
-          <div class="tjf-box">
-            <h3 class="tjf-box-head">紹介代理店のお申し込み・お問い合わせ</h3>
-            <p class="tjf-box-sub">入力は<b>約30秒</b>。必須は4項目です。このままこの画面で送信いただけます。</p>
-
-            <form id="tjf_partner" data-tj-form action="/send-mail.php" method="POST" novalidate>
-              <input type="hidden" name="topic" value="partner">
-              <input type="hidden" name="source" value="lp/fde-partner-lp">
-              <input type="hidden" name="page" value="">
-              <input type="hidden" name="referrer" value="">
-              <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-
-              <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご関心のあること<span class="tjf-opt">任意・複数選べます</span></p>
-              <div class="tjf-chips">
-                <button type="button" data-tj-chip="紹介料の条件を知りたい" aria-pressed="false">紹介料の条件を知りたい</button>
-                <button type="button" data-tj-chip="取り決めの内容を見たい" aria-pressed="false">取り決めの内容を見たい</button>
-                <button type="button" data-tj-chip="紹介できそうな先がある" aria-pressed="false">紹介できそうな先がある</button>
-                <button type="button" data-tj-chip="GROW加盟と比べたい" aria-pressed="false">GROW加盟と比べたい</button>
-                <button type="button" data-tj-chip="まず話を聞きたい" aria-pressed="false">まず話を聞きたい</button>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="tjf_partner-company">会社名・屋号<span class="tjf-req">必須</span></label>
-                  <input type="text" id="tjf_partner-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="tjf_partner-name">ご担当者名<span class="tjf-req">必須</span></label>
-                  <input type="text" id="tjf_partner-name" name="name" autocomplete="name" placeholder="山田 太郎">
-                </div>
-              </div>
-
-              <div class="tjf-row">
-                <div class="tjf-field" data-tj-field>
-                  <label for="tjf_partner-email">メールアドレス<span class="tjf-req">必須</span></label>
-                  <input type="email" id="tjf_partner-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
-                </div>
-                <div class="tjf-field" data-tj-field>
-                  <label for="tjf_partner-phone">電話番号<span class="tjf-opt">任意</span></label>
-                  <input type="tel" id="tjf_partner-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
-                </div>
-              </div>
-
-              <div class="tjf-field" data-tj-field>
-                <label for="tjf_partner-industry">ご本業<span class="tjf-opt">任意</span></label>
-                <select id="tjf_partner-industry" name="industry"><option value="">選択してください</option></select>
-              </div>
-
-              <div class="tjf-field" data-tj-field>
-                <label for="tjf_partner-message">ご質問・ご状況<span class="tjf-req">必須</span></label>
-                <textarea id="tjf_partner-message" name="message" placeholder="例）顧問先が20社ほどあり、経理の手作業で困っている先が何社かあります。まず条件を知りたいです。"></textarea>
-                <p class="tjf-hint">一行でも構いません。「まず条件を知りたい」だけでも送信いただけます。</p>
-              </div>
-
-              <div class="tjf-sched">
-                <p class="tjf-sched-head">オンラインでのご説明の希望日時<span class="tjf-opt">任意</span></p>
-                <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
-                <div class="tjf-row">
-                  <div class="tjf-field" data-tj-field>
-                    <label for="tjf_partner-date1">第1希望日</label>
-                    <input type="date" id="tjf_partner-date1" name="date1">
-                  </div>
-                  <div class="tjf-field" data-tj-field>
-                    <label for="tjf_partner-time1">時間帯</label>
-                    <select id="tjf_partner-time1" name="time1">
-                      <option value="">選択してください</option>
-                      <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
-                      <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
-                      <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
-                      <option value="18時以降">18時以降</option>
-                      <option value="いつでも可">いつでも可</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>代理店の資料を受け取る</button>
-              <p class="tjf-result" data-tj-result></p>
-              <p class="tjf-submit-note">
-                送信いただいた内容は、ご相談への対応のみに使用します。<br>
-                <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
-              </p>
-            </form>
-          </div>
+        <!-- 御社から当社へ、ご紹介が渡っていく線 -->
+        <div class="oem-wire oem-wire--rev" aria-hidden="true">
+          <span class="w"></span>
+          <i class="p p1"></i><i class="p p2"></i><i class="p p3"></i>
+          <span class="ar">▶</span>
+        </div>
+        <div class="oem-role oem-role--back">
+          <span class="oem-role-t">そのあとを引き受けるのは</span>
+          <b>当社</b>
         </div>
       </div>
-    </section>
-</main>
 
-<footer class="tj-foot">
-  <div class="tj-wrap">
-    <p class="tj-foot-name">TRUSTEP JAPAN株式会社</p>
-    <p>AIシステム開発・業務システム開発／経営コンサルティング／補助金申請支援／法人向け生成AI研修</p>
-    <p>〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F ／ TEL 03-6869-5250 ／ info@trustep-japan.co.jp</p>
-    <nav class="tj-foot-links" aria-label="フッターナビゲーション">
-      <a href="/index.html">ホーム</a>
-      <a href="/services.html">サービス</a>
-      <a href="/fde-lp.html">AIシステム開発</a>
-      <a href="/fde-oem-lp.html">OEM提供のご案内</a>
-      <a href="/grow/">フランチャイズ加盟</a>
-      <a href="/industries/index.html">業種から探す</a>
-      <a href="/about.html">会社概要</a>
-      <a href="/contact.html">お問い合わせ</a>
-      <a href="/privacy-policy.html">プライバシーポリシー</a>
-    </nav>
-    <p class="tj-foot-c">© TRUSTEP JAPAN Co., Ltd. All Rights Reserved.</p>
-  </div>
-</footer>
+      <!-- ご紹介のあと、当社の側でこの順に進みます -->
+      <div class="oem-pipe">
+        <p class="oem-pipe-h">ご紹介のあと、当社がこの順に進めます</p>
+        <ol class="oem-pipe-steps oem-pipe-steps--6">
+          <li><span class="d" aria-hidden="true"></span>無料相談（45分）</li>
+          <li><span class="d" aria-hidden="true"></span>専用デモの作成</li>
+          <li><span class="d" aria-hidden="true"></span>費用と期間のご提示</li>
+          <li><span class="d" aria-hidden="true"></span>ご契約の手続き</li>
+          <li><span class="d" aria-hidden="true"></span>開発・導入・操作説明</li>
+          <li><span class="d" aria-hidden="true"></span>納品後の保守</li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-<!-- 画面下に常に出るボタン -->
+  <section class="sec" id="who">
+    <div class="wrap">
+      <p class="eyebrow">Who</p>
+      <h2>こんな方に向いています</h2>
+      <p class="lead">共通しているのは、<b>経営者や業務の責任者と話す機会がある</b>ことです。IT の知識は要りません。</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>士業の先生</h3>
+          <p>税理士・社労士・行政書士の先生。顧問先から「この作業が大変で」と相談を受ける機会が多い立場です。</p>
+        </div>
+        <div class="card">
+          <h3>保険・金融の営業</h3>
+          <p>経営者と定期的にお会いする立場。本業と競合せず、話のきっかけにもなります。</p>
+        </div>
+        <div class="card">
+          <h3>広告・印刷・Web制作</h3>
+          <p>すでに中小企業の販促を支えている立場。業務の困りごとも耳に入ります。</p>
+        </div>
+        <div class="card">
+          <h3>ITベンダー・販売店</h3>
+          <p>自社で開発までは請けられない案件を、取りこぼさずに収益に変えられます。</p>
+        </div>
+        <div class="card">
+          <h3>コンサルタント</h3>
+          <p>改善の提案はできても、作る手段がない。その先を任せられます。</p>
+        </div>
+        <div class="card">
+          <h3>経営者・個人事業主</h3>
+          <p>取引先や同業の集まりで、困りごとを聞く機会がある方。</p>
+        </div>
+      </div>
+      <div class="sec-cta">
+        <a class="btn btn--navy" href="#apply" data-tj-jump>代理店の資料を受け取る<span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="work">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--gold">Your part</p>
+      <h2 class="h2--w">やっていただくことは、ひとつだけ</h2>
+      <p class="lead lead--w">お客様と当社を引き合わせていただく。それだけです。</p>
+      <div class="pt-split">
+        <div class="pt-mine">
+          <h3>代理店様にお願いすること</h3>
+          <ul>
+            <li>お客様を当社にご紹介いただく（お名前とご連絡先をお知らせいただくだけ）</li>
+            <li>ご希望があれば、初回のご挨拶に同席いただく（任意です）</li>
+          </ul>
+        </div>
+        <div class="pt-ours">
+          <h3>当社が行うこと</h3>
+          <ul>
+            <li>無料相談（45分・オンライン）</li>
+            <li>紹介先専用のデモシステムの作成（無料）</li>
+            <li>費用と期間のご提示、ご契約の手続き</li>
+            <li>システムの開発・導入・操作説明</li>
+            <li>納品後の保守とお問い合わせ対応</li>
+            <li>請求とご入金の管理</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note note--w">紹介した責任を負っていただくことはありません。当社がお断りすることも、紹介先がお断りになることもありますが、代理店様に費用は発生しません。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="easy">
+    <div class="wrap">
+      <p class="eyebrow">Why easy</p>
+      <h2>紹介しやすい理由</h2>
+      <p class="lead">人をご紹介いただくということは、代理店様の信用をお預かりするということです。その信用を損なわない作りにしています。</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>契約前に、動くものをお見せします</h3>
+          <p>紹介先に合わせたデモシステムを、ご契約前に無料でお作りします。「とりあえず見てもらってください」と言える状態でご紹介いただけます。提案書だけを持って行く必要はありません。</p>
+        </div>
+        <div class="card">
+          <h3>初期費用0円・1ヶ月単位</h3>
+          <p>紹介先にとっても、初期費用がなく1ヶ月で止められる形です。「高い買い物をさせてしまった」ということが起こりにくい条件です。</p>
+        </div>
+        <div class="card">
+          <h3>断られても費用はかかりません</h3>
+          <p>デモをご覧になったうえでお断りいただけます。紹介先にも代理店様にも費用は発生しません。</p>
+        </div>
+        <div class="card">
+          <h3>業種を選びません</h3>
+          <p>建設・製造・卸売・運送・不動産・医療・介護・士業・人材・小売・飲食など、これまで幅広い業種でお請けしています。「この業種は無理」とお返しすることはほとんどありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="money">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--gold">Reward</p>
+      <h2 class="h2--w">紹介料は、<span class="accent-g">継続</span>でお支払いします。</h2>
+      <p class="lead lead--w">当社のAIシステム開発は<b>月額制</b>です。紹介料も、一度きりではなく<b>ご契約が続く間、毎月</b>お支払いします。</p>
+      <div class="what">
+        <div class="what-row">
+          <p class="what-t">なぜ継続でお支払いするのか</p>
+          <p class="what-b">当社の収入が、毎月いただく月額だからです。一度きりの紹介料にすると、紹介した後のことに誰も関心を持たなくなります。お客様が使い続けてくださる限り、ご紹介いただいた方にもお支払いが続く形にしました。</p>
+        </div>
+        <div class="what-row">
+          <p class="what-t">いつから始まるか</p>
+          <p class="what-b">ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。成約に至らなかった場合、代理店様に費用が発生することはありません。</p>
+        </div>
+        <div class="what-row">
+          <p class="what-t">どなたからのご紹介かを記録します</p>
+          <p class="what-b">ご紹介いただいた時点で記録し、そのお客様とのご契約が続く間、紹介料をお支払いします。途中でお支払いしない形に切り替えることはありません。</p>
+        </div>
+      </div>
+      <div class="varies">
+        <h3>紹介料の考え方は、お打ち合わせの場で</h3>
+        <p>具体的な率と、お支払いの時期・方法は、お打ち合わせの場でお伝えします。オンラインで45分、費用はかかりません。その場でのお申し込みはお願いしません。</p>
+      </div>
+      <div class="sec-cta">
+        <a class="btn btn--gold" href="#apply" data-tj-jump>代理店の資料を受け取る<span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="vs">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--gold">Compare</p>
+      <h2 class="h2--w">「加盟」ではなく「紹介」です</h2>
+      <p class="lead lead--w">当社には、ご自身の事業として本格的に取り組んでいただくフランチャイズ（TRUSTEP GROW）もあります。紹介代理店とは別のものです。</p>
+      <div class="tbl-wrap">
+        <table class="cmp">
+          <caption class="sr-only">紹介代理店とTRUSTEP GROW加盟の比較</caption>
+          <thead>
+            <tr><th scope="col"></th><th class="hl" scope="col">紹介代理店（このページ）</th><th scope="col">TRUSTEP GROW 加盟</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">やること</th><td class="hl">お客様を紹介するだけ</td><td>顧客開拓・ヒアリング・提案・納品後の支援まで</td></tr>
+            <tr><th scope="row">初期費用</th><td class="hl">0円</td><td>0円（事前予約の先着5社）</td></tr>
+            <tr><th scope="row">収入の形</th><td class="hl">紹介料（継続してお支払い）</td><td>ご自身の売上</td></tr>
+            <tr><th scope="row">かかる時間</th><td class="hl">ほとんどかかりません</td><td>事業として時間を使う前提</td></tr>
+            <tr><th scope="row">向いている方</th><td class="hl">本業があり、その合間にご紹介いただける方</td><td>第二の柱として新しい事業を立ち上げたい方</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note note--w">まずは紹介代理店から始めて、手ごたえがあれば加盟へ、という進み方もできます。どちらが向いているかは、ご相談のうえでお決めいただけます。</p>
+      <p class="oem-links">
+        <a href="/fde-compare.html">3つの形を1枚で比べる（30秒の診断つき） →</a>
+        <a href="/grow/">TRUSTEP GROW（フランチャイズ加盟）のご案内を見る →</a>
+        <a href="/fde-oem-lp.html">AI OEM提供（御社の名前でお出しいただく形）のご案内を見る →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec--light" id="flow">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>お申し込みから、お支払いまで</h2>
+      <ol class="flow">
+        <li>
+          <span class="n">01</span>
+          <div>
+            <h3>このページからお申し込み<span class="when">当日〜1営業日</span></h3>
+            <p>下のフォームから、30秒ほどでお申し込みいただけます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div>
+            <h3>条件のご説明（45分・オンライン）<span class="when">45分</span></h3>
+            <p>紹介料の計算、お支払いの時期、取り決めの内容をご説明します。この時点でのお断りに費用はかかりません。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div>
+            <h3>覚書の取り交わし<span class="when">数日</span></h3>
+            <p>紹介料の条件と、お客様の情報の取り扱いについて書面で取り交わします。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div>
+            <h3>お客様のご紹介<span class="when">随時</span></h3>
+            <p>お名前とご連絡先をお知らせください。ご挨拶への同席は任意です。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div>
+            <h3>当社が対応<span class="when">数日〜2週間</span></h3>
+            <p>無料相談、デモの作成、ご提示、ご契約まで当社が行います。経過はご報告します。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">06</span>
+          <div>
+            <h3>ご成約・毎月のお支払い<span class="when">契約が続く間</span></h3>
+            <p>ご成約後、契約が続く間、毎月の紹介料をお支払いします。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>よくあるご質問</h2>
+      <div class="faq">
+        <details>
+          <summary>ノルマや最低件数はありますか。</summary>
+          <div class="faq-a"><p>ありません。1件もご紹介がない月があっても、費用が発生することも、契約が終了することもありません。本業の合間に、たまたま話が出たときだけご紹介いただく形で構いません。</p></div>
+        </details>
+        <details>
+          <summary>費用はかかりますか。</summary>
+          <div class="faq-a"><p>かかりません。加盟金・保証金・システムの利用料・研修費は、いずれもいただきません。ご紹介が成約に至らなかった場合も同じです。</p></div>
+        </details>
+        <details>
+          <summary>紹介した後、何かすることはありますか。</summary>
+          <div class="faq-a"><p>基本的にありません。商談、デモの作成、ご契約、開発、納品後の保守まで当社が行います。経過はご報告しますので、紹介先から状況を聞かれたときにお答えいただけます。</p></div>
+        </details>
+        <details>
+          <summary>紹介料はいつから、いつまで支払われますか。</summary>
+          <div class="faq-a"><p>ご紹介いただいたお客様が成約し、月額のお支払いが始まってからです。そのお客様とのご契約が続く間、毎月お支払いします。お支払いの時期と方法は覚書で定めます。</p></div>
+        </details>
+        <details>
+          <summary>自分の本業と競合しませんか。</summary>
+          <div class="faq-a"><p>当社が提供するのは、業務システムの開発と導入支援です。士業・保険・広告・人材といった本業と直接ぶつかる領域ではありません。むしろ、顧問先や取引先の困りごとに答えられる手段が増える形になります。</p></div>
+        </details>
+        <details>
+          <summary>紹介した先が、当社と直接契約してしまうことはありませんか。</summary>
+          <div class="faq-a"><p>ご紹介いただいた時点で、どなたからのご紹介かを記録します。そのお客様については、ご契約が続く間、紹介料をお支払いします。当社から紹介料をお支払いしない形に切り替えることはありません。</p></div>
+        </details>
+        <details>
+          <summary>TRUSTEP GROWの加盟とは何が違いますか。</summary>
+          <div class="faq-a"><p>紹介代理店は、お客様を引き合わせていただくだけです。TRUSTEP GROWは、ご自身の事業として顧客開拓から納品後の支援まで行っていただくフランチャイズで、収入もご自身の売上になります。まず紹介代理店から始めて、手ごたえがあれば加盟へ進む方もいらっしゃいます。</p></div>
+        </details>
+        <details>
+          <summary>紹介できる案件の規模に決まりはありますか。</summary>
+          <div class="faq-a"><p>ありません。画面数の少ない小さなシステムから、基幹システムの置き換えまでお請けしています。「システムの話かどうかも分からない」という段階のご相談でも結構です。業務の困りごとであれば、まずお引き合わせください。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--light" id="read">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">READ</p>
+      <h2>お決めになる前に、読んでおくと分かること</h2>
+      <p class="lead">ご不明な点は、先に記事でご確認いただけます。いずれも費用の話まで書いています。</p>
+      <ul class="oem-read">
+        <li><a href="/fde-compare.html">
+          <span class="t">加盟・OEM・紹介代理店を1枚で比べる</span>
+          <span class="b">9項目の比較表と、30秒で合う形が分かる診断です。迷っている方はここから。</span>
+        </a></li>
+        <li><a href="/blog/2026-11-11-fde-franchise-to-dairiten-chigai.html">
+          <span class="t">FDEフランチャイズと代理店の違い</span>
+          <span class="b">加盟して自分の事業にする形（TRUSTEP GROW）と、紹介だけの形。何が変わるのかを並べています。</span>
+        </a></li>
+        <li><a href="/blog/2026-11-11-fde-dairiten-nani-wo-suru.html">
+          <span class="t">FDE代理店が、実際にやること</span>
+          <span class="b">やらなくてよいことから書いています。紹介してからお支払いまでの流れも順番に。</span>
+        </a></li>
+        <li><a href="/blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html">
+          <span class="t">いまの商材に、AI導入支援を一つ足す</span>
+          <span class="b">どのお客様から話すか、本業と競合しない線引き、切り出し方まで。</span>
+        </a></li>
+        <li><a href="/blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html">
+          <span class="t">地域でAI導入支援の窓口になる</span>
+          <span class="b">地元で名前が挙がる状態のつくり方と、地図の検索（MEO）の整え方。</span>
+        </a></li>
+        <li><a href="/blog/2026-11-11-fde-hiyou-to-kikan.html">
+          <span class="t">ご紹介先に、いくらかかるのか</span>
+          <span class="b">初期費用と月額の考え方、実際に納めたものの画面数と期間。ご紹介先に聞かれたときに、そのままお渡しいただけます。</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tjf-sec" id="apply">
+    <div class="tjf-in">
+      <div class="tjf-pitch">
+        <p class="eyebrow eyebrow--gold">Apply</p>
+        <h2>まずは、条件だけご確認ください</h2>
+        <p>お申し込みをもって代理店になるものではありません。紹介料の計算、お支払いの時期、取り決めの内容をご説明したうえで、お決めいただけます。</p>
+        <ul>
+          <li>ご説明は45分・オンライン。その場でのお申し込みはお願いしません</li>
+          <li>費用は一切かかりません</li>
+          <li>ご返信は原則1営業日以内</li>
+        </ul>
+        <div class="tjf-contact-alt">
+          <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+          <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+          <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+        </div>
+      </div>
+
+      <div data-tj-formbox>
+        <div class="tjf-box">
+          <h3 class="tjf-box-head">紹介代理店のお申し込み・お問い合わせ</h3>
+          <p class="tjf-box-sub">入力は<b>約30秒</b>。必須は4項目です。このままこの画面で送信いただけます。</p>
+
+          <form id="tjf_partner" data-tj-form action="/send-mail.php" method="POST" novalidate>
+            <input type="hidden" name="topic" value="partner">
+            <input type="hidden" name="source" value="lp/fde-partner-lp">
+            <input type="hidden" name="page" value="">
+            <input type="hidden" name="referrer" value="">
+            <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+            <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご関心のあること<span class="tjf-opt">任意・複数選べます</span></p>
+            <div class="tjf-chips">
+              <button type="button" data-tj-chip="紹介料の条件を知りたい" aria-pressed="false">紹介料の条件を知りたい</button>
+              <button type="button" data-tj-chip="取り決めの内容を見たい" aria-pressed="false">取り決めの内容を見たい</button>
+              <button type="button" data-tj-chip="紹介できそうな先がある" aria-pressed="false">紹介できそうな先がある</button>
+              <button type="button" data-tj-chip="GROW加盟と比べたい" aria-pressed="false">GROW加盟と比べたい</button>
+              <button type="button" data-tj-chip="まず話を聞きたい" aria-pressed="false">まず話を聞きたい</button>
+            </div>
+
+            <div class="tjf-row">
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-company">会社名・屋号<span class="tjf-req">必須</span></label>
+                <input type="text" id="tjf_partner-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+              </div>
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-name">ご担当者名<span class="tjf-req">必須</span></label>
+                <input type="text" id="tjf_partner-name" name="name" autocomplete="name" placeholder="山田 太郎">
+              </div>
+            </div>
+
+            <div class="tjf-row">
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-email">メールアドレス<span class="tjf-req">必須</span></label>
+                <input type="email" id="tjf_partner-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+              </div>
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_partner-phone">電話番号<span class="tjf-opt">任意</span></label>
+                <input type="tel" id="tjf_partner-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+              </div>
+            </div>
+
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_partner-industry">ご本業<span class="tjf-opt">任意</span></label>
+              <select id="tjf_partner-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_partner-message">ご質問・ご状況<span class="tjf-req">必須</span></label>
+              <textarea id="tjf_partner-message" name="message" placeholder="例）顧問先が20社ほどあり、経理の手作業で困っている先が何社かあります。まず条件を知りたいです。"></textarea>
+              <p class="tjf-hint">一行でも構いません。「まず条件を知りたい」だけでも送信いただけます。</p>
+            </div>
+
+            <div class="tjf-sched">
+              <p class="tjf-sched-head">オンラインでのご説明の希望日時<span class="tjf-opt">任意</span></p>
+              <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）です。空欄の場合は、こちらから候補日をご返信します。</p>
+              <div class="tjf-row">
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-date1">第1希望日</label>
+                  <input type="date" id="tjf_partner-date1" name="date1">
+                </div>
+                <div class="tjf-field" data-tj-field>
+                  <label for="tjf_partner-time1">時間帯</label>
+                  <select id="tjf_partner-time1" name="time1">
+                    <option value="">選択してください</option>
+                    <option value="午前（9:00〜12:00）">午前（9:00〜12:00）</option>
+                    <option value="午後前半（13:00〜15:00）">午後前半（13:00〜15:00）</option>
+                    <option value="午後後半（15:00〜18:00）">午後後半（15:00〜18:00）</option>
+                    <option value="18時以降">18時以降</option>
+                    <option value="いつでも可">いつでも可</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--gold tjf-submit-btn" data-tj-submit>代理店の資料を受け取る</button>
+            <p class="tjf-result" data-tj-result></p>
+            <p class="tjf-submit-note">
+              送信いただいた内容は、ご相談への対応のみに使用します。<br>
+              <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tj-foot">
+    <div class="wrap">
+      <p class="tj-foot-name">TRUSTEP JAPAN株式会社</p>
+      <p>AIシステム開発・業務システム開発／経営コンサルティング／補助金申請支援／法人向け生成AI研修</p>
+      <p>〒102-0074 東京都千代田区九段南1-5-6 りそな九段ビル5F ／ TEL 03-6869-5250 ／ info@trustep-japan.co.jp</p>
+      <nav class="tj-foot-links" aria-label="フッターナビゲーション">
+        <a href="/index.html">ホーム</a>
+        <a href="/services.html">サービス</a>
+        <a href="/fde-lp.html">AIシステム開発</a>
+        <a href="/fde-oem-lp.html">OEM提供のご案内</a>
+        <a href="/grow/">フランチャイズ加盟</a>
+        <a href="/industries/index.html">業種から探す</a>
+        <a href="/case-studies.html">導入事例</a>
+        <a href="/about.html">会社概要</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="/privacy-policy.html">プライバシーポリシー</a>
+      </nav>
+      <p class="tj-foot-c">© TRUSTEP JAPAN Co., Ltd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+<!-- 画面下に常に出る相談ボタン -->
 <div class="tj-sticky" data-tj-sticky>
   <div class="tj-sticky-in">
     <div class="tj-sticky-txt">
@@ -595,24 +1644,37 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=c593a7c6c0" defer></script>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 <script>
-  /* 画面に入った要素を少し持ち上げる（業種ページと同じ動き）
-     ★中身が見えなくなる事故を防ぐため、保険を重ねてある。
-       industry.css は .js-rv が付いているあいだ .tj-rv を透明にするので、
-       「出す」合図を取りこぼすと、その場所が白いまま残る。
-       (1) 読み込んだ直後に、すでに画面内にあるものを出す
-       (2) 画面に入った合図で出す
-       (3) スクロールのたびにも自分で確かめる
-       (4) それでも残ったものは3秒後にすべて出す
-       (5) 6秒たっても透明なものがあれば、動きそのものをやめて必ず見せる
-           （FDEのLPで、合図は出ているのに動きが進まず透明のまま
-             止まることが実際にあったため） */
+  /* ==================================================================
+     動き（AIシステム開発のご案内ページと同じ作り）
+     ・中身はJSが無くても見える。JSが動いたときだけ .js-on を付け、
+       そこで初めて「出てくる前は透明」という指定が効く。
+     ・動きを減らす設定の方には、何もしない。
+     ・画面に入った要素だけを動かし、一度動いたら観測をやめる（軽くする）。
+     ================================================================== */
   (function () {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var items = [].slice.call(document.querySelectorAll('.tj-rv'));
-    if (!items.length) return;
-    var io = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    document.documentElement.classList.add('js-on');
+
+    /* --- 出てくる動きを付ける対象を選ぶ --- */
+    var sel = '.sec > .wrap > *, .grid > *, .flow li, .faq details,'
+            + ' .what-row, .varies, .tbl-wrap, .oem-roles, .pt-mine, .pt-ours, .oem-read li';
+    var items = [];
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest('.hero')) return;              /* ファーストビューは最初から見せる */
+      if (el.closest('[data-tj-formbox]')) return;  /* 入力欄は動かさない（押しにくくなる） */
+      el.classList.add('tj-rv');
+      items.push(el);
+    });
+
+    /* ★見えなくなる事故を防ぐ作り
+         (1) 読み込んだ直後に、すでに画面内にあるものを出す
+         (2) 画面に入った合図で出す
+         (3) スクロールのたびにも自分で確かめる
+         (4) それでも残ったものは3秒後にすべて出す
+         (5) 6秒たっても透明なものがあれば、動きそのものをやめて必ず見せる */
     function inView(el) {
       var r = el.getBoundingClientRect();
       return r.top < (window.innerHeight || 0) + 80 && r.bottom > -80;
@@ -625,12 +1687,15 @@
     function sweep() {
       for (var i = items.length - 1; i >= 0; i--) { if (inView(items[i])) reveal(items[i]); }
     }
+
+    var io = null;
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
-      }, { threshold: 0.08 });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
       items.forEach(function (el) { io.observe(el); });
     }
+
     sweep();
     var t = null;
     window.addEventListener('scroll', function () {
@@ -646,7 +1711,7 @@
       if (!window.getComputedStyle) return;
       for (var i = 0; i < items.length; i++) {
         var op = parseFloat(window.getComputedStyle(items[i]).opacity);
-        if (op === op && op < 0.9) { document.documentElement.classList.remove('js-rv'); return; }
+        if (op === op && op < 0.9) { document.documentElement.classList.add('rv-off'); return; }
       }
     }, 6000);
   })();

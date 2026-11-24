@@ -161,6 +161,56 @@ if (ONLY.length && targets.length !== ONLY.length) {
 }
 
 /* ------------------------------------------------------------------------- *
+ *  書き出す前の点検：検索結果に出る説明文の長さ
+ * ----------------------------------------------------------------------------
+ *  ★なぜ止めるか（2026-11-23 追加）
+ *    説明文（seo_description）は、検索結果でページの題名の下に出る文章です。
+ *    長すぎると途中で「…」と切られ、いちばん伝えたいことが読まれません。
+ *    実際に、11月23日の時点で4本が上限を超えていました（最長210字）。
+ *    一度公開すると気づけないまま増え続けるので、書き出す前に止めます。
+ *
+ *  ★上限を160字にした理由
+ *    パソコンの検索結果で表示されるのが、おおよそこのあたりまでです。
+ *    サイト全体を調べる tools/check-site.mjs も同じ160字で見ています。
+ *    数えるのは文字数です（日本語は1文字を1と数えます）。
+ *
+ *  ★下限を80字にした理由
+ *    短すぎると、検索会社が説明文を使わず、本文から勝手に抜き出します。
+ *    そうなると、何のページか伝わらない文が出ることがあります。
+ *
+ *  ★止まったときの直し方
+ *    tools/article-data/<記事>.json の seo_description を書き直してください。
+ *    何字減らせばよいかは、下の一覧に出します。
+ * ------------------------------------------------------------------------- */
+const DESC_MAX = 160;
+const DESC_MIN = 80;
+const descProblems = [];
+for (const d of targets) {
+  const desc = (d.seo_description || '').trim();
+  if (!desc) {
+    descProblems.push(`${d.slug}: 説明文（seo_description）がありません`);
+  } else if (desc.length > DESC_MAX) {
+    descProblems.push(
+      `${d.slug}: 説明文が ${desc.length}字です。${desc.length - DESC_MAX}字 減らしてください（上限${DESC_MAX}字）\n` +
+      `      いまの文: ${desc.slice(0, DESC_MAX)}［ここから先は検索結果で切られます］${desc.slice(DESC_MAX)}`
+    );
+  } else if (desc.length < DESC_MIN) {
+    descProblems.push(
+      `${d.slug}: 説明文が ${desc.length}字です。あと ${DESC_MIN - desc.length}字 足してください（下限${DESC_MIN}字）`
+    );
+  }
+}
+if (descProblems.length) {
+  console.error('');
+  console.error('  ★説明文の点検で問題が見つかりました。記事を書き出していません:');
+  descProblems.forEach((p) => console.error(`    ・${p}`));
+  console.error('');
+  console.error(`  直す場所: tools/article-data/<記事>.json の seo_description`);
+  console.error('');
+  process.exit(1);
+}
+
+/* ------------------------------------------------------------------------- *
  *  記事1本のHTML
  * ------------------------------------------------------------------------- */
 function buildArticle(d, others) {
@@ -378,8 +428,8 @@ ${sectionsHtml}
 ${faqHtml}
 
 <div class="cta-card">
-  <div class="cta-card-kicker">${d.cta ? "45分の無料相談 受付中" : "30分の無料相談 受付中"}</div>
-  <div class="cta-card-title">${ctaBottom ? escBr(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは30分お話を伺います。'}</div>
+  <div class="cta-card-kicker">${d.cta ? "45分の無料相談 受付中" : "45分の無料相談 受付中"}</div>
+  <div class="cta-card-title">${ctaBottom ? escBr(ctaBottom.title) : esc(indLabel) + 'の業務について、<br>まずは45分お話を伺います。'}</div>
   <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
   <a href="${ctaBottom ? ctaBottom.url : indUrl + '#contact'}" class="cta-card-btn">${esc(ctaBottom ? ctaBottom.btn : indLabel + 'の無料相談を申し込む')} <span>&rarr;</span></a>
 </div>
