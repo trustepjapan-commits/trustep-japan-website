@@ -676,6 +676,19 @@
     }
     .vid-order b{color:var(--gold-a);font-weight:800}
 
+    /* AIアシスト（チャット）の置き場所（2026-11-24 追加）
+       ★このページは画面下に相談バーが出るため、既定の位置（下から22px）だと
+         ボタンがバーに隠れる。バーの高さぶん持ち上げる。 */
+    .chatbot-toggle{bottom:104px !important}
+    .chatbot-panel{bottom:180px !important}
+    .chatbot-label{bottom:120px !important}
+    @media (max-width:760px){
+      .chatbot-toggle{bottom:96px !important;right:16px !important}
+      .chatbot-panel{bottom:168px !important;right:16px !important}
+      /* スマホでは札が画面からはみ出すので出さない */
+      .chatbot-label{display:none !important}
+    }
+
     /* 最初の画面から費用対効果へ（2026-11-24 追加）
        ★ここは明るい地なので、金は濃い金（--gold-ink）を使うこと。
          明るい金にすると白地の上で読めなくなる。 */
@@ -1793,6 +1806,33 @@
       </ul>
     </div>
   </section>
+  <!-- 他の展開モデルへの動線（FC） -->
+  <section class="xm" aria-label="他の展開モデル">
+    <div class="xm-in">
+      <p class="xm-eyebrow">Other Models</p>
+      <h2 class="xm-h">他の取り組み方も、ご用意しています。</h2>
+      <p class="xm-lead">御社の体制やご希望に合わせて、関わり方をお選びいただけます。</p>
+      <div class="xm-grid">
+        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">現場伴走型 AI実装（FDE）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
+        <a class="xm-card" href="/grow/"><span class="xm-badge">フランチャイズ</span><span class="xm-ttl">AIフランチャイズ加盟（TRUSTEP GROW）</span><span class="xm-desc">当社の仕組みとブランドを使い、AIシステム開発を新規事業として始められます。</span><span class="xm-go">詳しく見る →</span></a>
+      </div>
+    </div>
+  </section>
+  <style>
+  .xm{background:linear-gradient(180deg,#0a1428,#070d1c);border-top:1px solid rgba(255,255,255,.06);padding:4.5rem 1.25rem}
+  .xm-in{max-width:1000px;margin:0 auto;text-align:center}
+  .xm-eyebrow{color:#e8c76a;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .8rem}
+  .xm-h{color:#fff;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;margin:0 0 .7rem;line-height:1.5}
+  .xm-lead{color:rgba(255,255,255,.72);font-size:.98rem;line-height:1.8;max-width:34em;margin:0 auto 2.2rem}
+  .xm-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .xm-card{display:flex;flex-direction:column;gap:7px;text-align:left;text-decoration:none;flex:1 1 260px;max-width:340px;padding:1.5rem 1.4rem;border:1px solid rgba(232,199,106,.3);border-radius:14px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s,box-shadow .2s}
+  .xm-card:hover{transform:translateY(-4px);border-color:rgba(232,199,106,.6);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .xm-badge{align-self:flex-start;color:#e8c76a;border:1px solid rgba(232,199,106,.5);border-radius:999px;padding:.25rem .8rem;font-size:.72rem;font-weight:700;letter-spacing:.05em}
+  .xm-ttl{color:#fff;font-size:1.08rem;font-weight:700;line-height:1.5;margin-top:.3rem}
+  .xm-desc{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.75}
+  .xm-go{color:#e8c76a;font-size:.86rem;font-weight:700;margin-top:.4rem}
+  @media(max-width:600px){.xm{padding:3.2rem 1rem}}
+  </style>
 
   <section class="tjf-sec" id="apply">
     <div class="tjf-in">
@@ -1935,6 +1975,13 @@
   </div>
 </div>
 <script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+<!-- 右下のAIアシスト（チャット）。
+     ★受け答えは tools/oem-assistant-data.mjs を直し、
+       node tools/build-oem-assistant.mjs で assets/js/oem-assistant.js を作り直すこと。
+     ★答えはこのページの文章（よくあるご質問・言葉の説明）から引いています。
+       外のAIには問い合わせないので、通信も費用も発生しません。
+     ★この行を消すと、アシストが出なくなります（組み立てる側が検査しています）。 -->
+<script src="/assets/js/oem-assistant.js?v=064a3f0bf2" defer></script>
 <script>
   /* ==================================================================
      動き（AIシステム開発のご案内ページと同じ作り）

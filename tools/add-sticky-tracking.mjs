@@ -30,11 +30,11 @@ const DRY = process.argv.includes('--dry');
 
 /* ページごとの設定。sticky:false は計測だけ入れる */
 const TARGETS = [
-  { file: 'index.html',   sticky: true,  label: '業務システムのご相談は、30分の無料相談から' },
-  { file: 'about.html',   sticky: true,  label: '業務システムのご相談は、30分の無料相談から' },
-  { file: 'services.html', sticky: true, label: '業務システムのご相談は、30分の無料相談から' },
+  { file: 'index.html',   sticky: true,  label: '業務システムのご相談は、45分の無料相談から' },
+  { file: 'about.html',   sticky: true,  label: '業務システムのご相談は、45分の無料相談から' },
+  { file: 'services.html', sticky: true, label: '業務システムのご相談は、45分の無料相談から' },
   { file: 'blog.html',    sticky: true,  label: '記事の内容について、お気軽にご相談ください' },
-  { file: 'news.html',    sticky: true,  label: '業務システムのご相談は、30分の無料相談から' },
+  { file: 'news.html',    sticky: true,  label: '業務システムのご相談は、45分の無料相談から' },
   { file: 'recruit.html', sticky: false, label: '' },
   { file: 'contact.html', sticky: false, label: '' }
 ];

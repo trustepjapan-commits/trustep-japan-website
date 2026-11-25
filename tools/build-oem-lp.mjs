@@ -39,8 +39,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
-  meta, hero, facts, what, offer, who, work, brand, money, vs, flow, faq, form, read
+  meta, hero, facts, what, terms, offer, who, work, brand, money, vs, flow, faq, form, read
 } from './oem-lp-data.mjs';
+import { themeCss, aiNet, sharedCss, revealScript } from './lp-shared.mjs';
+/* ★狙った言葉（AI OEM・FDE OEM）が消えていないかを、書き出す前に確かめます。
+     台帳は tools/seo-targets.mjs、検査の中身は tools/check-seo.mjs にあります。 */
+import { checkOnPage } from './check-seo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'fde-oem-lp.html');
@@ -53,25 +57,6 @@ const esc = (s) =>
 /* 文章中の <b> <br> だけは残したいので、そのまま通す用 */
 const raw = (s) => String(s);
 
-/* ------------------------------------------------------------------ *
- *  見た目を fde-lp.html から読み出す
- *  （書き写すと、片方を直したときにもう片方が置いていかれるため）
- * ------------------------------------------------------------------ */
-function themeCss() {
-  if (!existsSync(THEME_FROM)) {
-    console.error('\n  ★ fde-lp.html が見つかりません。');
-    console.error('    先に node tools/build-fde-lp.mjs を実行してください。\n');
-    process.exit(1);
-  }
-  const src = readFileSync(THEME_FROM, 'utf8');
-  const blocks = [...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
-  if (blocks.length < 2) {
-    console.error('\n  ★ fde-lp.html から見た目の指定を読み出せませんでした。\n');
-    process.exit(1);
-  }
-  /* 1つ目＝ページ本体の見た目、最後＝パンくずとフッターの見た目 */
-  return { base: blocks[0], chrome: blocks[blocks.length - 1] };
-}
 const THEME = themeCss();
 
 /* ------------------------------------------------------------------ *
@@ -143,6 +128,25 @@ const ld = [
     url: meta.url,
     termsOfService: 'https://trustep-japan.co.jp/privacy-policy.html'
   },
+  /* ★2026-11-23 追加：言葉の定義（DefinedTerm）
+     「AI OEM」「FDE OEM」が何を指す言葉なのかを、機械に読める形で渡します。
+     AIの検索（ChatGPT・Perplexity・Googleのaiによる概要 など）は、
+     言葉の意味を聞かれたときにこの形の情報を優先して読みます。
+     ★ここから言葉を外すと、tools/check-seo.mjs が公開を止めます。 */
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    name: 'AI OEM・FDE OEM の用語',
+    description: 'AIシステム開発のOEM提供で使う言葉の定義です。',
+    url: `${meta.url}#terms`,
+    hasDefinedTerm: terms.items.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.term,
+      description: `${t.lede}${t.b}`,
+      inDefinedTermSet: `${meta.url}#terms`,
+      url: `${meta.url}#terms`
+    }))
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -159,77 +163,45 @@ const ld = [
 ];
 
 /* ------------------------------------------------------------------ *
- *  ファーストビューの飾り「光の回路」
- * ------------------------------------------------------------------ *
- *  ★何を描いているか
- *    左の3点（お客様の業務）→ まん中の3点（整理と設計）→ 右の2点（できあがり）
- *    をつないだ図です。線の上を金色の光が流れ、点は呼吸するように明滅します。
- *  ★なぜ入れるか（2026-11-20 ご指示「AI感がほしい」）
- *    文字だけでは「AIで作っている」ことが絵として伝わらないためです。
- *  ★守っていること
- *    ・文字の右の空いているところにだけ置く（文字に重ねない）
- *    ・薄い色で置く。濃くすると見出しが読みにくくなる
- *    ・画面が狭いときは置き場所が無いので消す
- *    ・飾りなので読み上げには出さない
- *    ・動きを減らす設定の方には、光を止める
- * ------------------------------------------------------------------ */
-function aiNet() {
-  const L1 = [[64, 96], [64, 208], [64, 320]];
-  const L2 = [[262, 62], [262, 208], [262, 354]];
-  const L3 = [[452, 134], [452, 282]];
-  const links = [];
-  L1.forEach((a) => L2.forEach((b) => links.push([a, b])));
-  L2.forEach((a) => L3.forEach((b) => links.push([a, b])));
-  const d = ([a, b]) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
-  const nodes = [...L1, ...L2, ...L3];
-
-  return `
-    <div class="ai-net" aria-hidden="true">
-      <svg viewBox="0 0 516 416" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g class="ai-line">
-${links.map((l) => `          <path d="${d(l)}" />`).join('\n')}
-        </g>
-        <g class="ai-flow">
-${links.map((l, n) => `          <path d="${d(l)}" style="animation-delay:${(n * 0.34).toFixed(2)}s" />`).join('\n')}
-        </g>
-        <g class="ai-ring">
-${nodes.map((p, n) => `          <circle cx="${p[0]}" cy="${p[1]}" r="12" style="animation-delay:${(n * 0.38).toFixed(2)}s" />`).join('\n')}
-        </g>
-        <g class="ai-dot">
-${nodes.map((p, n) => `          <circle cx="${p[0]}" cy="${p[1]}" r="5" style="animation-delay:${(n * 0.38).toFixed(2)}s" />`).join('\n')}
-        </g>
-      </svg>
-    </div>`;
-}
-
-/* ------------------------------------------------------------------ *
  *  各区画（組み立ての部品名は fde-lp.html と同じものを使う）
  * ------------------------------------------------------------------ */
 
-/* 1. ファーストビュー */
+/* 1. ファーストビュー
+   ★2026-11-22 組み直し（ご指示「もう少しかっこよく、balanceも」）
+     以前は、光の回路が右の余白にぽつんと浮いていて、
+     文字の塊（左）と釣り合っていませんでした。
+     ・左右の2段組みにして、右に濃紺の枠を置く
+     ・光の回路はその枠の中に入れ、金色で見せる（明るい地に濃紺＝対比が出る）
+     ・4つの数字も枠の中へ移し、左の文章の縦の長さをそろえる
+     ・見出しのすぐ下の一行と、その下の説明文が同じ内容だったので直す */
 const secHero = () => `
   <section class="hero" id="top">
-${aiNet()}
-    <div class="wrap hero-in">
-      <p class="eyebrow">OEM ／ 御社ブランドでのご提供</p>
-      <p class="ai-chip"><i aria-hidden="true"></i>AI × 社内エンジニアで開発します</p>
-      <h1>御社の名前で、<br><em>AIシステム開発</em>を。</h1>
-      <p class="hero-sub">当社の名前は、お客様の前に出しません。</p>
-      <p class="hero-lead">${esc(hero.sub)}</p>
+    <div class="wrap hero-in hero-in--2col">
+      <div class="hero-txt">
+        <p class="eyebrow">${esc(hero.eyebrow)}</p>
+        <p class="ai-chip"><i aria-hidden="true"></i>AI × 社内エンジニアで開発します</p>
+        <h1>${raw(hero.h1)}</h1>
+        <p class="hero-sub">当社の名前は、お客様の前に出しません。</p>
+        <p class="hero-lead">${esc(hero.sub)}</p>
 
-      <ul class="hero-pts">
-${hero.points.map((p) => `        <li><span>${raw(p)}</span></li>`).join('\n')}
-      </ul>
+        <ul class="hero-pts">
+${hero.points.map((p) => `          <li><span>${raw(p)}</span></li>`).join('\n')}
+        </ul>
 
-      <ul class="hero-badges">
-${facts.map((f) => `        <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li>`).join('\n')}
-      </ul>
-
-      <div class="hero-cta">
-        <a class="btn btn--gold" href="#${FORM_ID}" data-tj-jump>${esc(hero.cta)}<span class="ar">→</span></a>
-        <a class="btn btn--ghost" href="tel:0368695250">☎ 03-6869-5250</a>
+        <div class="hero-cta">
+          <a class="btn btn--gold" href="#${FORM_ID}" data-tj-jump>${esc(hero.cta)}<span class="ar">→</span></a>
+          <a class="btn btn--ghost" href="tel:0368695250">☎ 03-6869-5250</a>
+        </div>
+        <p class="hero-note">${esc(hero.note)}</p>
       </div>
-      <p class="hero-note">${esc(hero.note)}</p>
+
+      <div class="hero-panel">
+        <p class="hero-panel-h"><i aria-hidden="true"></i>当社の側（お客様からは見えません）</p>
+${aiNet()}
+        <ul class="hero-panel-facts">
+${facts.map((f) => `          <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li>`).join('\n')}
+        </ul>
+      </div>
     </div>
   </section>`;
 
@@ -294,6 +266,33 @@ ${what.items
   )
   .join('\n')}
       </div>
+    </div>
+  </section>`;
+
+/* 2.5 言葉の説明（白い節）
+   ★2026-11-23 追加。「AI OEMとは」「FDE OEMとは」で検索して来られた方が、
+     いちばん最初に読む場所です。ファーストビューのすぐ下に置いてあります。
+   ★この節は明るい地なので、金は濃い金（--gold-ink）を使うこと。
+     明るい金（--gold-glow）にすると、白地の上で線が見えなくなります。 */
+const secTerms = () => `
+  <section class="sec" id="terms">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">${esc(terms.eyebrow)}</p>
+      <h2>${esc(terms.h2)}</h2>
+      <p class="lead">${esc(terms.lead)}</p>
+      <dl class="tm-list">
+${terms.items
+  .map(
+    (t) => `        <div class="tm-item">
+          <dt class="tm-q">${esc(t.q)}</dt>
+          <dd class="tm-a">
+            <p class="tm-lede">${esc(t.lede)}</p>
+            <p class="tm-b">${esc(t.b)}</p>
+          </dd>
+        </div>`
+  )
+  .join('\n')}
+      </dl>
     </div>
   </section>`;
 
@@ -615,289 +614,24 @@ ${form.chips.map((c) => `              <button type="button" data-tj-chip="${esc
  *  このページだけの見た目
  *  （土台は fde-lp.html から読み出したもの。ここは足りない分だけ）
  * ------------------------------------------------------------------ */
-const extraCss = `
-    /* ---- ファーストビューの箇条書き ----
-       ★ファーストビューは白地（fde-lp.html が 2026-11-20 に濃紺から白地へ変更）。
-         文字は濃い色、金は濃い金（--gold-ink）を使うこと。
-         明るい金にすると、白地の上で文字が消える。 */
-    .hero-pts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:9px;max-width:66ch}
-    .hero-pts li{display:flex;gap:11px;font-size:14.8px;color:var(--txt);line-height:1.8}
-    .hero-pts li > span{flex:1 1 auto;min-width:0}
-    .hero-pts li::before{
-      content:'✓';flex:0 0 20px;height:20px;margin-top:5px;
-      display:grid;place-items:center;border-radius:50%;
-      background:rgba(184,150,62,.16);color:var(--gold-ink);font-size:11px;font-weight:700;
-    }
-    .hero-pts b{color:var(--gold-ink)}
-
-    /* ---- AIで作っていることを示す小さな札 ---- */
-    .ai-chip{
-      display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
-      font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-ink);
-      background:rgba(184,150,62,.1);border:1px solid rgba(184,150,62,.34);
-      border-radius:999px;padding:7px 16px 7px 13px;
-    }
-    .ai-chip i{
-      width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 8px;
-      box-shadow:0 0 0 0 rgba(184,150,62,.6);animation:aiBeat 2.2s ease-out infinite;
-    }
-    @keyframes aiBeat{
-      0%{box-shadow:0 0 0 0 rgba(184,150,62,.55)}
-      70%{box-shadow:0 0 0 9px rgba(184,150,62,0)}
-      100%{box-shadow:0 0 0 0 rgba(184,150,62,0)}
-    }
-
-    /* ---- ファーストビューの「光の回路」 ----
-       ★文字の右の空いているところにだけ置く。
-         本文の枠は幅1120pxなので、中央+300pxより右は必ず空く。
-       ★薄く置くこと。濃くすると見出しが読みにくくなる。 */
-    .ai-net{
-      position:absolute;top:34px;left:calc(50% + 268px);
-      width:min(38vw,520px);pointer-events:none;z-index:0;opacity:.95;
-    }
-    .ai-net svg{display:block;width:100%;height:auto;overflow:visible}
-    .ai-line path{stroke:rgba(26,47,94,.16);stroke-width:1.1}
-    .ai-flow path{
-      stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;
-      stroke-dasharray:18 1100;stroke-dashoffset:0;
-      animation:aiFlow 5.2s linear infinite;
-    }
-    @keyframes aiFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-1118}}
-    .ai-dot circle{fill:var(--navy);animation:aiPulse 3.4s ease-in-out infinite}
-    .ai-ring circle{
-      fill:none;stroke:rgba(184,150,62,.5);stroke-width:1.2;
-      transform-box:fill-box;transform-origin:center;
-      animation:aiRing 3.4s ease-in-out infinite;
-    }
-    @keyframes aiPulse{0%,100%{opacity:.4}50%{opacity:1}}
-    @keyframes aiRing{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.85;transform:scale(1)}70%{opacity:0;transform:scale(1.25)}}
-    /* 置き場所が無い画面では消す（文字に重ねない） */
-    @media (max-width:1180px){ .ai-net{display:none} }
-
-    /* ---- 2列に並べる（fde-lp には3列と4列しかないため足す） ---- */
-    .grid-2{grid-template-columns:repeat(2,1fr)}
-
-    /* ---- 濃い背景の上の補足文 ---- */
-    .note--w{color:rgba(234,240,248,.68)}
-
-    /* ---- 表に出るのは御社・後ろは当社、の図 ---- */
-    .oem-roles{
-      display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin:0 0 30px;
-    }
-    .oem-role{
-      border-radius:16px;padding:24px 26px;background:#fff;border:2px solid var(--gold-ink);
-      display:flex;flex-direction:column;justify-content:center;
-      box-shadow:0 2px 14px rgba(13,31,60,.05);
-    }
-    .oem-role--back{
-      background:linear-gradient(160deg,var(--navy-deep),var(--navy-night));border:1px solid var(--navy-deep);
-      box-shadow:0 14px 34px rgba(13,31,60,.22);
-    }
-    .oem-role-t{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-    .oem-role--back .oem-role-t{color:rgba(234,240,248,.72)}
-    .oem-role b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--navy);line-height:1.4;margin-top:6px}
-    .oem-role--back b{color:var(--gold-glow)}
-    /* 当社から御社へ、光の粒が渡っていく線 */
-    .oem-wire{position:relative;width:118px;display:grid;place-items:center}
-    .oem-wire .w{
-      position:absolute;left:8px;right:8px;top:50%;height:2px;border-radius:2px;
-      background:linear-gradient(90deg,rgba(184,150,62,.15),rgba(184,150,62,.5),rgba(184,150,62,.15));
-    }
-    .oem-wire .p{
-      position:absolute;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;
-      background:var(--gold);box-shadow:0 0 10px rgba(184,150,62,.85);
-      animation:oemWire 2.6s linear infinite;
-    }
-    .oem-wire .p2{animation-delay:.86s}
-    .oem-wire .p3{animation-delay:1.72s}
-    /* 右（当社）から左（御社）へ渡る */
-    @keyframes oemWire{
-      0%{left:calc(100% - 14px);opacity:0}
-      12%{opacity:1}
-      88%{opacity:1}
-      100%{left:6px;opacity:0}
-    }
-    .oem-wire .ar{
-      position:relative;z-index:1;font-size:15px;color:var(--gold-ink);
-      background:var(--bg-lt);padding:0 6px;
-    }
-
-    /* ---- ひとことでの説明（AI検索にも、人にも、最初に読ませる箱） ---- */
-    .oem-def{
-      background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold-ink);
-      border-radius:0 16px 16px 0;padding:24px 28px;margin:0 0 30px;
-      box-shadow:0 2px 14px rgba(13,31,60,.05);
-    }
-    .oem-def-h{
-      margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold-ink);
-    }
-    .oem-def-b{margin:0;font-size:15.2px;line-height:1.95;color:var(--txt)}
-    .oem-def-b b{color:var(--navy-deep)}
-
-    /* ---- 当社の側で進む順番（光が左から右へ走る） ---- */
-    .oem-pipe{
-      margin:0 0 30px;background:#fff;border:1px solid var(--line);border-radius:16px;
-      padding:22px 24px 20px;box-shadow:0 2px 14px rgba(13,31,60,.04);
-      position:relative;overflow:hidden;
-    }
-    .oem-pipe::after{
-      content:'';position:absolute;left:-30%;top:0;width:28%;height:100%;pointer-events:none;
-      background:linear-gradient(100deg,transparent,rgba(184,150,62,.16),transparent);
-      transform:skewX(-16deg);animation:oemSweep 6s ease-in-out infinite;
-    }
-    @keyframes oemSweep{0%,58%{left:-30%}88%,100%{left:120%}}
-    .oem-pipe-h{margin:0 0 16px;font-size:13px;font-weight:800;color:var(--gold-ink);letter-spacing:.04em}
-    .oem-pipe-steps{
-      list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
-      position:relative;
-    }
-    .oem-pipe-steps li{
-      position:relative;font-size:12.8px;font-weight:700;line-height:1.6;color:var(--muted);
-      padding-top:22px;text-align:center;
-    }
-    /* 工程と工程をつなぐ線 */
-    .oem-pipe-steps li:not(:last-child)::after{
-      content:'';position:absolute;top:5px;left:calc(50% + 9px);right:calc(-50% + 9px);
-      height:2px;background:rgba(26,47,94,.12);
-    }
-    .oem-pipe-steps .d{
-      position:absolute;top:0;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;
-      background:#dfe6ee;border:2px solid #fff;box-shadow:0 0 0 1px rgba(26,47,94,.12);
-      animation:oemStep 5s ease-in-out infinite;
-    }
-    .oem-pipe-steps li:nth-child(2) .d{animation-delay:.5s}
-    .oem-pipe-steps li:nth-child(3) .d{animation-delay:1s}
-    .oem-pipe-steps li:nth-child(4) .d{animation-delay:1.5s}
-    .oem-pipe-steps li:nth-child(5) .d{animation-delay:2s}
-    @keyframes oemStep{
-      0%,100%{background:#dfe6ee;box-shadow:0 0 0 1px rgba(26,47,94,.12)}
-      14%,30%{background:var(--gold);box-shadow:0 0 0 1px rgba(184,150,62,.5),0 0 14px rgba(184,150,62,.7)}
-      46%{background:#dfe6ee;box-shadow:0 0 0 1px rgba(26,47,94,.12)}
-    }
-
-    /* ---- 御社がすること／当社がすること（濃紺の上） ---- */
-    .pt-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0 0}
-    .pt-mine,.pt-ours{border-radius:16px;padding:26px 26px 22px}
-    .pt-mine{background:rgba(232,199,106,.09);border:1px solid rgba(232,199,106,.42)}
-    .pt-ours{background:rgba(255,255,255,.05);border:1px solid rgba(234,240,248,.16)}
-    .pt-mine h3,.pt-ours h3{font-size:17px;font-weight:900;margin:0 0 14px}
-    .pt-mine h3{color:var(--gold-glow)}
-    .pt-ours h3{color:#fff}
-    .pt-mine ul,.pt-ours ul{list-style:none;margin:0;padding:0}
-    .pt-mine li,.pt-ours li{
-      font-size:14.3px;line-height:1.85;padding-left:26px;position:relative;margin-bottom:10px;
-      color:rgba(234,240,248,.88);
-    }
-    .pt-mine li::before{content:'✓';position:absolute;left:0;color:var(--gold-glow);font-weight:900}
-    .pt-ours li::before{content:'●';position:absolute;left:3px;top:-1px;font-size:10px;color:rgba(234,240,248,.45)}
-    /* 金色の枠のほうが、ほのかに光る（fde-lp の料金の枠と同じ動き） */
-    .pt-mine{animation:tjGlow 5.2s ease-in-out infinite}
-
-    /* ---- 比べる表（4列あるので、横に広く取る） ---- */
-    .cmp--4{min-width:820px}
-    .cmp--4 th[scope="row"]{width:19%}
-
-    /* ---- 比べる表の下のリンク ---- */
-    .oem-links{display:grid;gap:10px;margin:14px 0 0}
-    .oem-links a{
-      font-size:14.5px;font-weight:700;color:var(--gold-glow);
-      text-decoration:underline;text-underline-offset:4px;
-    }
-    .oem-links a:hover{color:#fff}
-
-    /* ---- 読んでおくと分かること ---- */
-    .oem-read{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
-    .oem-read a{
-      display:block;padding:19px 22px;border:1px solid var(--line);border-radius:14px;
-      background:#fff;text-decoration:none;color:inherit;
-      box-shadow:0 2px 14px rgba(13,31,60,.04);
-      transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s,border-color .26s;
-    }
-    .oem-read a:hover{
-      transform:translateY(-3px);border-color:rgba(138,108,20,.4);
-      box-shadow:0 14px 34px rgba(13,31,60,.1),0 0 0 1px rgba(184,150,62,.5);
-    }
-    .oem-read .t{display:block;font-weight:800;line-height:1.5;font-size:15px}
-    .oem-read .b{display:block;margin-top:6px;font-size:13.6px;line-height:1.75;color:var(--muted)}
-
-    /* ---- お申し込みボタンを横いっぱいに ---- */
-    .tjf-submit-btn{width:100%}
-
-    /* ---- 狭い画面 ---- */
-    @media (max-width:980px){
-      .grid-2{grid-template-columns:1fr}
-      .pt-split{grid-template-columns:1fr}
-    }
-    /* ---- 濃紺の節に、ゆっくり流れる格子を敷く（データが流れている感じ） ----
-       ★きらめき（光の粒）は fde-lp 側の指定が ::before を使っているので、
-         こちらは ::after を使う。文字の下に敷く。 */
-    .sec--dark::after{
-      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85;
-      background-image:
-        linear-gradient(rgba(232,199,106,.13) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232,199,106,.13) 1px, transparent 1px);
-      background-size:52px 52px;
-      -webkit-mask-image:radial-gradient(760px 420px at 78% 12%, #000, transparent 72%);
-      mask-image:radial-gradient(760px 420px at 78% 12%, #000, transparent 72%);
-      animation:oemGrid 26s linear infinite;
-    }
-    @keyframes oemGrid{from{background-position:0 0, 0 0}to{background-position:0 52px, 52px 0}}
-
-    /* ---- 流れの番号が、上から順に灯る ---- */
-    .flow .n{animation:oemNum 6s ease-in-out infinite}
-    .flow li:nth-child(2) .n{animation-delay:.45s}
-    .flow li:nth-child(3) .n{animation-delay:.9s}
-    .flow li:nth-child(4) .n{animation-delay:1.35s}
-    .flow li:nth-child(5) .n{animation-delay:1.8s}
-    .flow li:nth-child(6) .n{animation-delay:2.25s}
-    @keyframes oemNum{0%,100%{opacity:.62;text-shadow:none}10%,20%{opacity:1;text-shadow:0 0 16px rgba(184,150,62,.6)}34%{opacity:.62;text-shadow:none}}
-
-    /* ---- 「御社だけ／当社」の図を、出たときに光がなでる ---- */
-    .js-on .oem-roles.is-in .oem-role{position:relative;overflow:hidden}
-    .js-on .oem-roles.is-in .oem-role::after{
-      content:'';position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(100deg,transparent 42%,rgba(184,150,62,.22) 50%,transparent 58%);
-      background-size:260% 100%;
-      animation:oemScan 1.9s cubic-bezier(.4,0,.2,1) .2s 2;
-    }
-    @keyframes oemScan{from{background-position:160% 0}to{background-position:-60% 0}}
-
-    @media (max-width:980px){
-      .oem-pipe-steps{grid-template-columns:repeat(2,1fr);gap:16px 10px}
-      .oem-pipe-steps li:not(:last-child)::after{display:none}
-    }
-    @media (max-width:860px){
-      .oem-roles{grid-template-columns:1fr;gap:10px}
-      /* 縦に並ぶので、光の粒も縦に渡す */
-      .oem-wire{width:auto;height:46px}
-      .oem-wire .w{left:50%;right:auto;top:6px;bottom:6px;width:2px;height:auto;margin-left:-1px;
-        background:linear-gradient(180deg,rgba(184,150,62,.15),rgba(184,150,62,.5),rgba(184,150,62,.15))}
-      .oem-wire .p{left:50%;margin-left:-4px;margin-top:0;animation-name:oemWireV}
-      .oem-wire .ar{transform:rotate(90deg)}
-      @keyframes oemWireV{
-        0%{top:calc(100% - 12px);opacity:0}
-        12%{opacity:1}
-        88%{opacity:1}
-        100%{top:4px;opacity:0}
-      }
-    }
-    @media (max-width:640px){
-      .hero-cta .btn{width:100%}
-      .oem-pipe-steps{grid-template-columns:1fr;gap:14px}
-      .oem-pipe-steps li{text-align:left;padding-top:0;padding-left:26px}
-      .oem-pipe-steps .d{top:5px;left:0;margin-left:0}
-    }
-    /* ★動きを減らす設定の方には、足した動きもすべて止める */
-    @media (prefers-reduced-motion:reduce){
-      .pt-mine,.ai-chip i,.ai-flow path,.ai-dot circle,.ai-ring circle,
-      .oem-wire .p,.oem-pipe::after,.oem-pipe-steps .d,.sec--dark::after,.flow .n{animation:none}
-      .js-on .oem-roles.is-in .oem-role::after{display:none}
-      .ai-flow path{opacity:.55;stroke-dasharray:none;stroke-width:1.4}
-      .ai-ring circle{opacity:.6;transform:none}
-      .ai-dot circle{opacity:1}
-      .oem-pipe-steps .d{background:var(--gold)}
-      .oem-read a:hover{transform:none}
+/* 言葉の説明の節（#terms）だけの見た目。
+   ★明るい地の節なので、金は濃い金（--gold-ink）。明るい金では線が見えません。 */
+const termsCss = `
+    .tm-list{display:grid;gap:16px;margin:30px 0 0}
+    .tm-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold-ink);
+      border-radius:0 16px 16px 0;padding:24px 26px;box-shadow:0 2px 14px rgba(13,31,60,.04);}
+    .tm-q{font-size:17px;font-weight:900;color:var(--navy-deep);margin:0 0 10px;letter-spacing:.01em}
+    .tm-a{margin:0}
+    .tm-lede{margin:0 0 10px;font-size:15.5px;font-weight:800;line-height:1.85;color:var(--txt)}
+    .tm-b{margin:0;font-size:14.5px;line-height:1.95;color:var(--muted)}
+    @media(max-width:700px){
+      .tm-item{padding:20px 18px}
+      .tm-q{font-size:16px}
+      .tm-lede{font-size:15px}
+      .tm-b{font-size:14px}
     }`;
+
+const extraCss = sharedCss + termsCss;
 
 /* ------------------------------------------------------------------ *
  *  1枚に組み立てる
@@ -991,6 +725,7 @@ ${extraCss}
   </nav>
 
 ${secHero()}
+${secTerms()}
 ${secWhat()}
 ${secOffer()}
 ${secWho()}
@@ -1001,6 +736,33 @@ ${secVs()}
 ${secFlow()}
 ${secFaq()}
 ${secRead()}
+  <!-- 他の展開モデルへの動線（FC） -->
+  <section class="xm" aria-label="他の展開モデル">
+    <div class="xm-in">
+      <p class="xm-eyebrow">Other Models</p>
+      <h2 class="xm-h">他の取り組み方も、ご用意しています。</h2>
+      <p class="xm-lead">御社の体制やご希望に合わせて、関わり方をお選びいただけます。</p>
+      <div class="xm-grid">
+        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">現場伴走型 AI実装（FDE）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
+        <a class="xm-card" href="/grow/"><span class="xm-badge">フランチャイズ</span><span class="xm-ttl">AIフランチャイズ加盟（TRUSTEP GROW）</span><span class="xm-desc">当社の仕組みとブランドを使い、AIシステム開発を新規事業として始められます。</span><span class="xm-go">詳しく見る →</span></a>
+      </div>
+    </div>
+  </section>
+  <style>
+  .xm{background:linear-gradient(180deg,#0a1428,#070d1c);border-top:1px solid rgba(255,255,255,.06);padding:4.5rem 1.25rem}
+  .xm-in{max-width:1000px;margin:0 auto;text-align:center}
+  .xm-eyebrow{color:#e8c76a;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .8rem}
+  .xm-h{color:#fff;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;margin:0 0 .7rem;line-height:1.5}
+  .xm-lead{color:rgba(255,255,255,.72);font-size:.98rem;line-height:1.8;max-width:34em;margin:0 auto 2.2rem}
+  .xm-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .xm-card{display:flex;flex-direction:column;gap:7px;text-align:left;text-decoration:none;flex:1 1 260px;max-width:340px;padding:1.5rem 1.4rem;border:1px solid rgba(232,199,106,.3);border-radius:14px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s,box-shadow .2s}
+  .xm-card:hover{transform:translateY(-4px);border-color:rgba(232,199,106,.6);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .xm-badge{align-self:flex-start;color:#e8c76a;border:1px solid rgba(232,199,106,.5);border-radius:999px;padding:.25rem .8rem;font-size:.72rem;font-weight:700;letter-spacing:.05em}
+  .xm-ttl{color:#fff;font-size:1.08rem;font-weight:700;line-height:1.5;margin-top:.3rem}
+  .xm-desc{color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.75}
+  .xm-go{color:#e8c76a;font-size:.86rem;font-weight:700;margin-top:.4rem}
+  @media(max-width:600px){.xm{padding:3.2rem 1rem}}
+  </style>
 ${secForm()}
 
   <footer class="tj-foot">
@@ -1037,76 +799,14 @@ ${secForm()}
   </div>
 </div>
 <script src="/assets/js/lead-form.js" defer></script>
-<script>
-  /* ==================================================================
-     動き（AIシステム開発のご案内ページと同じ作り）
-     ・中身はJSが無くても見える。JSが動いたときだけ .js-on を付け、
-       そこで初めて「出てくる前は透明」という指定が効く。
-     ・動きを減らす設定の方には、何もしない。
-     ・画面に入った要素だけを動かし、一度動いたら観測をやめる（軽くする）。
-     ================================================================== */
-  (function () {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    document.documentElement.classList.add('js-on');
-
-    /* --- 出てくる動きを付ける対象を選ぶ --- */
-    var sel = '.sec > .wrap > *, .grid > *, .flow li, .faq details,'
-            + ' .what-row, .varies, .tbl-wrap, .oem-roles, .pt-mine, .pt-ours, .oem-read li';
-    var items = [];
-    document.querySelectorAll(sel).forEach(function (el) {
-      if (el.closest('.hero')) return;              /* ファーストビューは最初から見せる */
-      if (el.closest('[data-tj-formbox]')) return;  /* 入力欄は動かさない（押しにくくなる） */
-      el.classList.add('tj-rv');
-      items.push(el);
-    });
-
-    /* ★見えなくなる事故を防ぐ作り
-         (1) 読み込んだ直後に、すでに画面内にあるものを出す
-         (2) 画面に入った合図で出す
-         (3) スクロールのたびにも自分で確かめる
-         (4) それでも残ったものは3秒後にすべて出す
-         (5) 6秒たっても透明なものがあれば、動きそのものをやめて必ず見せる */
-    function inView(el) {
-      var r = el.getBoundingClientRect();
-      return r.top < (window.innerHeight || 0) + 80 && r.bottom > -80;
-    }
-    function reveal(el) {
-      if (el.classList.contains('is-in')) return;
-      el.classList.add('is-in');
-      if (io) io.unobserve(el);
-    }
-    function sweep() {
-      for (var i = items.length - 1; i >= 0; i--) { if (inView(items[i])) reveal(items[i]); }
-    }
-
-    var io = null;
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-      items.forEach(function (el) { io.observe(el); });
-    }
-
-    sweep();
-    var t = null;
-    window.addEventListener('scroll', function () {
-      if (t) return;
-      t = setTimeout(function () { t = null; sweep(); }, 120);
-    }, { passive: true });
-    window.addEventListener('resize', sweep, { passive: true });
-    setTimeout(function () {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-      if (io) io.disconnect();
-    }, 3000);
-    setTimeout(function () {
-      if (!window.getComputedStyle) return;
-      for (var i = 0; i < items.length; i++) {
-        var op = parseFloat(window.getComputedStyle(items[i]).opacity);
-        if (op === op && op < 0.9) { document.documentElement.classList.add('rv-off'); return; }
-      }
-    }, 6000);
-  })();
+<!-- 右下のAIアシスト（チャット）。
+     ★受け答えは tools/oem-assistant-data.mjs を直し、
+       node tools/build-oem-assistant.mjs で assets/js/oem-assistant.js を作り直すこと。
+     ★答えはこのページの文章（よくあるご質問・言葉の説明）から引いています。
+       外のAIには問い合わせないので、通信も費用も発生しません。
+     ★この行を消すと、アシストが出なくなります（組み立てる側が検査しています）。 -->
+<script src="/assets/js/oem-assistant.js" defer></script>
+<script>${revealScript}
 </script>
 </body>
 </html>
@@ -1157,6 +857,22 @@ for (const h of [...new Set([...html.matchAll(/href="(\/[^"#?]*)"/g)].map((m) =>
   if (!ok) problems.push(`リンク先がこのサイトにありません: ${h}`);
 }
 
+/* ★読み込んでいる部品（js・css）が、実際にこのサイトにあるか。
+     2026-11-24: AIアシストを足したときに、
+     ページには書いたのにファイルを作っていない、という事故を防ぐため。 */
+for (const s of [...new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"#?]+)"/g)].map((m) => m[1]))]) {
+  let ok = false;
+  try { ok = statSync(join(ROOT, s.replace(/^\//, ''))).isFile(); } catch { ok = false; }
+  if (!ok) problems.push(`読み込んでいる部品がありません: ${s}`);
+}
+/* ★AIアシストが外れていないか。
+     右下のチャットは、このページの要です（ご質問にその場でお答えして、
+     お申し込みへご案内する役）。読み込みの行が消えると静かに出なくなるため、
+     ここで止めます。外すときは、この検査も一緒に外してください。 */
+if (!/src="\/assets\/js\/oem-assistant\.js"/.test(html)) {
+  problems.push('AIアシスト（oem-assistant.js）の読み込みがありません');
+}
+
 /* ご相談区分が send-mail.php に登録されているか（未登録だと通知の件名が機械の言葉になる） */
 const mailer = join(ROOT, 'send-mail.php');
 if (existsSync(mailer)) {
@@ -1175,6 +891,11 @@ for (const tag of ['section', 'div', 'ul', 'ol', 'table', 'form', 'details']) {
   if (o !== c) problems.push(`<${tag}> の開き${o}と閉じ${c}が合いません`);
 }
 if (!/name="description"/.test(html)) problems.push('説明文がありません');
+
+/* ★狙った言葉（AI OEM・FDE OEM）が、ページの中にそろっているか。
+     台帳は tools/seo-targets.mjs。あとの作業で言葉が消える事故を防ぐための検査です。
+     ここで止まったときは、言葉を戻すか、台帳のほうを先に直してください。 */
+for (const p of checkOnPage(html, 'fde-oem-lp.html')) problems.push(`検索対策: ${p}`);
 
 /* ★不備があるときは書き出さない（壊れたページを公開に出さないため） */
 if (problems.length) {

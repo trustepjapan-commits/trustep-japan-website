@@ -91,7 +91,7 @@ form = sub(form, '<section class="tjf-sec" id="contact">', '<section class="tjf-
 
 form = sub(
   form,
-  '      <p class="tj-eyebrow">Contact</p>\n      <h2>その手間、システムで減らせるかもしれません。<br>まず30分だけ聞かせてください。</h2>',
+  '      <p class="tj-eyebrow">Contact</p>\n      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>',
   '      <p class="tj-eyebrow">Application</p>\n      <h2>受講のお申し込み・ご相談は、<br>このページからお送りいただけます。</h2>',
   '見出しを研修向けに変更'
 );
@@ -174,7 +174,7 @@ const SCHED = `
           <!-- 日程をここで決めてしまう（メールの往復をなくす） -->
           <div class="tjf-sched">
             <p class="tjf-sched-head">オンライン説明のご希望日時<span class="tjf-opt">任意</span></p>
-            <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。30分のオンライン（Google Meet 等）で、カリキュラムと日程をご説明します。空欄の場合は、こちらから候補日をご返信します。</p>
+            <p class="tjf-sched-note">ご記入いただくと、<b>1往復でお打ち合わせが決まります</b>。45分のオンライン（Google Meet 等）で、カリキュラムと日程をご説明します。空欄の場合は、こちらから候補日をご返信します。</p>
             <div class="tjf-row">
               <div class="tjf-field" data-tj-field>
                 <label for="aixc-date1">第1希望日</label>

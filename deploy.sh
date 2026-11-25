@@ -88,6 +88,70 @@ else
     echo ""
 fi
 
+# --- 公開前の関門：狙った言葉が、ページとリンクに残っているか ---
+# ★なぜ公開を止めるか（2026-11-23 追加）
+#   「AI OEM」「FDE OEM」という言葉が、サイトのどこにも1文字も無い状態が
+#   実際に起きていた。中身は合っているのに、言葉が無いので検索に出ようがなかった。
+#   言葉は、あとの文章の直しで簡単に消える。消えたまま公開すると、
+#   それまで積み上げた順位が落ちる。しかも落ちたことに気づけない。
+#   だから、ここで止める。
+#
+#   止まったときの直し方は、画面に出る一覧のとおり。
+#   言い換えたいときは、先に tools/seo-targets.mjs（言葉の台帳）を直すこと。
+#
+# ★この関門は「1位になること」を確かめるものではない。順位は検索会社が決める。
+#   確かめるのは「1位を取りにいくための条件が欠けていないこと」だけ。
+if command -v node >/dev/null 2>&1 && [ -f tools/check-seo.mjs ]; then
+    echo -e "${YELLOW}[0/5] 狙った言葉が残っているかの点検...${NC}"
+    if node tools/check-seo.mjs; then
+        :
+    else
+        echo ""
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo -e "${RED}  公開を中止しました。${NC}"
+        echo -e "${RED}  狙った言葉（AI OEM・FDE OEM）が足りていません。${NC}"
+        echo -e "${RED}  上の一覧のとおりに直してから、もう一度公開してください。${NC}"
+        echo -e "${RED}  言葉そのものを変えたいときは tools/seo-targets.mjs を直します。${NC}"
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo ""
+        exit 1
+    fi
+    echo ""
+fi
+
+# --- 公開前の関門：ページそのものが壊れていないか ---
+# ★なぜ公開を止めるか（2026-11-23 追加）
+#   これまで tools/check-site.mjs は、走らせても公開は止めませんでした。
+#   そのため、記しと画面の食い違い（検索会社の決まり違反）が、
+#   ずっと本番に出たままになっていました。
+#   補助金のページで、記しの文だけ6か所書き換わっていたのが実例です。
+#
+#   止めるのは、次のどれかが見つかったときだけです。
+#     ・タグの閉じ忘れ（画面に記号がそのまま出る）
+#     ・サイト内のリンク切れ
+#     ・記し（構造化データ）が壊れている
+#     ・題名・説明文・正規のURLが無い／大見出しが1つでない
+#     ・記しにある質問が、画面に出ていない
+#   それ以外（説明文が長いなど）は、出すだけで止めません。
+#
+#   止まったときの直し方は、画面に出る一覧のとおりです。
+if command -v node >/dev/null 2>&1 && [ -f tools/check-site.mjs ]; then
+    echo -e "${YELLOW}[0/5] ページが壊れていないかの点検...${NC}"
+    if node tools/check-site.mjs; then
+        :
+    else
+        echo ""
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo -e "${RED}  公開を中止しました。${NC}"
+        echo -e "${RED}  公開してはいけない不具合が見つかりました。${NC}"
+        echo -e "${RED}  上の一覧のとおりに直してから、もう一度公開してください。${NC}"
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo ""
+        exit 1
+    fi
+    echo ""
+fi
+
 # サーバー上のファイルサイズを取得（$2でサブディレクトリ指定可）
 remote_size() {
     local subdir="${2:-}"
@@ -184,7 +248,7 @@ for f in advisory-and-outside-director-consulting.html ai-talent-development-con
          early-management-improvement-lp.html early-management-improvement-contact.html \
          early-management-improvement-privacy.html mitasu-consul.html \
          top-seller-advance-lp.html top-seller-unlock-lp.html trust-forge-lp.html service-subsidy-support-consulting.html \
-         fde-lp.html fde-chat.php fde-partner-lp.html fde-oem-lp.html \
+         fde-lp.html fde-chat.php fde-partner-lp.html fde-oem-lp.html fde-compare.html \
          fde-academy-lp.html fde-academy-chat.php; do
     vput "$f" || FAILED=$((FAILED+1))
 done

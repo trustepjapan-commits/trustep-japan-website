@@ -123,7 +123,10 @@ $system = <<<SYS
 SYS;
 
 // ---- Anthropic API 呼び出し ----
-$MODEL = 'claude-haiku-4-5-20251001'; // コスト重視の既定。品質を上げたい場合は 'claude-sonnet-5' 等に変更可
+// 使うAIの種類。費用を抑える既定として Haiku を使う。
+// 受け答えの質を上げたいときは 'claude-sonnet-5-5' に変える（費用は上がる）。
+// 2026-11-24: 'claude-haiku-4-5-20251001' から最新の世代へ入れ替えた。
+$MODEL = 'claude-haiku-5-5';
 $payload = [
     'model'      => $MODEL,
     'max_tokens' => 700,

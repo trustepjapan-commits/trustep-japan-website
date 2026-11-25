@@ -54,6 +54,19 @@
     update();
   }
 
+  /* ---------- 用件をあらかじめ入れておく ----------
+     「資料を受け取る」のように用件がはっきりしているボタンから来た方は、
+     ご相談内容の欄に用件を先に入れておく。打ち込む手間が減るほど、
+     最後まで送っていただける。すでに書かれている内容は上書きしない。 */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-prefill]') : null;
+    if (!b) return;
+    var ta = document.querySelector('#growForm textarea[name="message"]');
+    if (!ta || ta.value.trim()) return;
+    ta.value = b.getAttribute('data-prefill') || '';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
   /* ---------- ボタンの押下を記録 ---------- */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('[data-cta]') : null;

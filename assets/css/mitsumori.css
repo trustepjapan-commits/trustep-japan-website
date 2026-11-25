@@ -1,0 +1,850 @@
+/*!
+ * ============================================================================
+ *  TRUSTEP JAPAN - かんたん見積診断 スタイル  (mitsumori.css)
+ * ----------------------------------------------------------------------------
+ *  本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+ *  著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+ *  当社のテンプレート等に相当する部分の権利は当社に留保されます。
+ * ----------------------------------------------------------------------------
+ *  用途: trust-forge-mitsumori.html（5問で費用と期間の目安を出す診断ページ）
+ *        専用の見た目。色・書体は trust-forge-lp.html と
+ *        /assets/css/industry.css の変数に合わせている。
+ *  依存: /assets/css/industry.css（--tj-* 変数と .tjf- フォーム部品、.tj-btn）
+ *  方針: スマホ優先。指で押せる大きさ（最小 56px）を確保し、
+ *        1画面に1問だけ出す。横スクロールは発生させない。
+ * ============================================================================
+ */
+
+/* ------------------------------------------------------------------ *
+ *  土台
+ * ------------------------------------------------------------------ */
+.ms-page {
+  overflow-x: hidden;
+}
+
+.ms-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .ms-wrap { padding: 0 24px; }
+}
+
+/* ------------------------------------------------------------------ *
+ *  ヘッダー（細く。前置きを置かないため最小限）
+ * ------------------------------------------------------------------ */
+.ms-head {
+  background: var(--tj-navy);
+  color: #fff;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.ms-head-in {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* industry.css の「body.tj-ind a { color: navy }」より強く指定する。
+   そうしないと、濃紺の上に濃紺の文字が乗って読めなくなる。 */
+.ms-head .ms-logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* 狭い画面では社名を省き、1行に収める（上の余白を食わせない） */
+.ms-logo-co { display: none; }
+
+@media (min-width: 430px) {
+  .ms-logo-co { display: inline; }
+}
+
+.ms-head .ms-logo b { color: var(--tj-gold-glow); }
+
+.ms-head .ms-head-tel {
+  color: var(--tj-gold-glow);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.ms-head .ms-head-tel:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------ *
+ *  見出し（1問目をすぐ見せるため、ごく短く）
+ * ------------------------------------------------------------------ */
+.ms-hero {
+  background: linear-gradient(170deg, var(--tj-navy) 0%, var(--tj-navy-deep) 100%);
+  color: #fff;
+  padding: 16px 0 60px;
+}
+
+.ms-hero h1 {
+  margin: 0 0 7px;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.ms-hero h1 em {
+  font-style: normal;
+  color: var(--tj-gold-glow);
+}
+
+.ms-hero-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(234, 240, 248, 0.82);
+}
+
+.ms-hero-facts {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ms-hero-facts li {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(232, 199, 106, 0.3);
+  color: var(--tj-gold-glow);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+@media (min-width: 768px) {
+  .ms-hero { padding: 36px 0 74px; }
+  .ms-hero h1 { font-size: 30px; }
+  .ms-hero-sub { font-size: 15px; }
+}
+
+/* ------------------------------------------------------------------ *
+ *  診断カード
+ * ------------------------------------------------------------------ */
+.ms-main { background: var(--tj-bg); padding-bottom: 40px; }
+
+.ms-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(13, 31, 60, 0.16);
+  padding: 18px 16px 22px;
+  margin-top: -46px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .ms-card { padding: 30px 32px 34px; border-radius: 22px; }
+}
+
+/* 進捗 */
+.ms-progress { margin: 0 0 18px; }
+
+.ms-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ms-progress-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tj-navy);
+}
+
+.ms-progress-count b {
+  font-size: 19px;
+  color: var(--tj-gold);
+  margin: 0 1px;
+}
+
+.ms-progress-note {
+  font-size: 11.5px;
+  color: var(--tj-muted);
+}
+
+.ms-progress-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(26, 47, 94, 0.1);
+  overflow: hidden;
+}
+
+.ms-progress-fill {
+  height: 100%;
+  width: 20%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tj-gold) 0%, var(--tj-gold-glow) 100%);
+  transition: width 0.35s var(--tj-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-progress-fill { transition: none; }
+}
+
+/* 質問 */
+.ms-q { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+.ms-q-legend {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: 18.5px;
+  line-height: 1.55;
+  font-weight: 800;
+  color: var(--tj-navy);
+}
+
+@media (min-width: 768px) {
+  .ms-q-legend { font-size: 22px; }
+}
+
+.ms-q-hint {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--tj-muted);
+}
+
+/* 選択肢（ラジオ。キーボードだけでも操作できる） */
+.ms-opts {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.ms-opt { position: relative; display: block; }
+
+.ms-opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.ms-opt-face {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 2px solid rgba(26, 47, 94, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--tj-text);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.ms-opt-face::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(26, 47, 94, 0.28);
+  background: #fff;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.ms-opt-face:hover {
+  border-color: var(--tj-gold);
+  background: #fffdf6;
+}
+
+.ms-opt input:checked + .ms-opt-face {
+  border-color: var(--tj-navy);
+  background: #f3f7fe;
+  box-shadow: 0 6px 18px rgba(26, 47, 94, 0.12);
+}
+
+.ms-opt input:checked + .ms-opt-face::before {
+  border-color: var(--tj-navy);
+  box-shadow: inset 0 0 0 5px var(--tj-gold);
+}
+
+/* キーボード操作が見えるようにする */
+.ms-opt input:focus-visible + .ms-opt-face {
+  outline: 3px solid var(--tj-gold);
+  outline-offset: 2px;
+  border-color: var(--tj-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-opt-face, .ms-opt-face::before { transition: none; }
+}
+
+/* 操作ボタン */
+.ms-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.ms-nav .ms-next { flex: 1 1 auto; }
+
+.ms-back {
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid rgba(26, 47, 94, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tj-navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ms-back:hover { background: var(--tj-bg); }
+
+.ms-next {
+  min-height: 56px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%);
+  color: #20170a;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(184, 150, 62, 0.3);
+}
+
+.ms-next:hover { transform: translateY(-1px); }
+.ms-next[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.ms-back:focus-visible, .ms-next:focus-visible {
+  outline: 3px solid var(--tj-navy);
+  outline-offset: 2px;
+}
+
+.ms-nav-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--tj-muted);
+  text-align: center;
+}
+
+/* 未選択のときの案内 */
+.ms-q-error {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c9302c;
+}
+
+/* ------------------------------------------------------------------ *
+ *  結果
+ * ------------------------------------------------------------------ */
+.ms-result-head {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--tj-line);
+  margin-bottom: 20px;
+}
+
+.ms-result-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--tj-gold);
+}
+
+.ms-result-head h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--tj-navy);
+}
+
+@media (min-width: 768px) {
+  .ms-result-head h2 { font-size: 25px; }
+}
+
+.ms-plan-chip {
+  display: inline-block;
+  background: var(--tj-navy);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 15px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* 金額と期間 */
+.ms-figures {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+@media (min-width: 620px) {
+  .ms-figures { grid-template-columns: 1fr 1fr; }
+}
+
+.ms-figure {
+  background: var(--tj-bg-soft);
+  border: 1px solid var(--tj-line);
+  border-radius: 14px;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.ms-figure-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tj-muted);
+}
+
+.ms-figure-value {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.35;
+  font-weight: 900;
+  color: var(--tj-navy);
+  word-break: keep-all;
+}
+
+@media (min-width: 768px) {
+  .ms-figure-value { font-size: 27px; }
+}
+
+.ms-figure-sub {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--tj-muted);
+}
+
+/* 作ることになるもの */
+.ms-block { margin: 0 0 20px; }
+
+.ms-block h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tj-navy);
+  padding-left: 11px;
+  border-left: 4px solid var(--tj-gold);
+  line-height: 1.5;
+}
+
+.ms-build {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.ms-build li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--tj-text);
+}
+
+.ms-build li::before {
+  content: '✓';
+  flex: 0 0 auto;
+  color: var(--tj-gold);
+  font-weight: 900;
+}
+
+/* 回答の控え */
+.ms-answers {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--tj-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ms-answers > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--tj-line);
+  background: #fff;
+}
+
+.ms-answers > div:last-child { border-bottom: 0; }
+
+.ms-answers dt {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tj-muted);
+}
+
+.ms-answers dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tj-text);
+}
+
+@media (min-width: 620px) {
+  .ms-answers > div { grid-template-columns: 170px 1fr; align-items: baseline; gap: 10px; }
+}
+
+/* 算出の根拠（正直に書く） */
+.ms-basis {
+  background: #fffdf4;
+  border: 1px solid rgba(184, 150, 62, 0.34);
+  border-radius: 14px;
+  padding: 15px 15px 13px;
+  margin: 0 0 20px;
+}
+
+.ms-basis h3 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #6f5512;
+  padding: 0;
+  border: 0;
+}
+
+.ms-basis p {
+  margin: 0 0 7px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #4d4536;
+}
+
+.ms-basis p:last-child { margin-bottom: 0; }
+
+.ms-basis strong { color: #6f5512; }
+
+/* やり直し */
+.ms-redo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid rgba(26, 47, 94, 0.2);
+  border-radius: 10px;
+  color: var(--tj-navy);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ms-redo:hover { background: var(--tj-bg); }
+.ms-redo:focus-visible { outline: 3px solid var(--tj-gold); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ *
+ *  相談フォーム（.tjf- 部品を使う。ここは配置だけ）
+ * ------------------------------------------------------------------ */
+.ms-form-sec {
+  background: var(--tj-navy-deep);
+  padding: 34px 0 40px;
+}
+
+.ms-form-lead { text-align: center; margin-bottom: 20px; color: #fff; }
+
+.ms-form-lead h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .ms-form-lead h2 { font-size: 26px; }
+}
+
+.ms-form-lead p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(234, 240, 248, 0.82);
+}
+
+.ms-form-sec .tjf-box { box-shadow: 0 22px 60px rgba(0, 0, 0, 0.32); }
+
+.ms-sent-figures {
+  background: var(--tj-bg-soft);
+  border: 1px solid var(--tj-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--tj-text);
+}
+
+.ms-sent-figures b { color: var(--tj-navy); }
+
+/* ------------------------------------------------------------------ *
+ *  結果だけ見て帰る方への導線
+ * ------------------------------------------------------------------ */
+.ms-exits {
+  background: var(--tj-bg);
+  padding: 30px 0 34px;
+}
+
+.ms-exits-grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 620px) {
+  .ms-exits-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.ms-exits .ms-exit {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--tj-line);
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--tj-text);
+  box-shadow: var(--tj-shadow);
+}
+
+.ms-exit:hover { border-color: var(--tj-gold); box-shadow: var(--tj-shadow-lg); }
+.ms-exit:focus-visible { outline: 3px solid var(--tj-navy); outline-offset: 2px; }
+
+.ms-exit-label {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--tj-gold);
+}
+
+.ms-exit-title {
+  margin: 0 0 5px;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--tj-navy);
+  line-height: 1.5;
+}
+
+.ms-exit-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--tj-muted);
+}
+
+/* ------------------------------------------------------------------ *
+ *  よくある質問
+ * ------------------------------------------------------------------ */
+.ms-faq { background: #fff; padding: 34px 0 40px; }
+
+.ms-faq h2 {
+  margin: 0 0 18px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--tj-navy);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ms-faq-list { display: grid; gap: 10px; }
+
+.ms-faq-item {
+  border: 1px solid var(--tj-line);
+  border-radius: 12px;
+  background: var(--tj-bg-soft);
+  overflow: hidden;
+}
+
+.ms-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 15px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--tj-navy);
+  line-height: 1.6;
+}
+
+.ms-faq-item summary::-webkit-details-marker { display: none; }
+
+.ms-faq-item summary::before {
+  content: 'Q';
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tj-navy);
+  color: var(--tj-gold-glow);
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-faq-item summary:focus-visible { outline: 3px solid var(--tj-gold); outline-offset: -3px; }
+
+.ms-faq-a {
+  padding: 0 15px 15px 49px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--tj-text);
+}
+
+/* ------------------------------------------------------------------ *
+ *  フッター
+ * ------------------------------------------------------------------ */
+.ms-foot {
+  background: var(--tj-navy-night);
+  color: rgba(234, 240, 248, 0.68);
+  padding: 26px 0 86px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.ms-foot .ms-wrap a { color: var(--tj-gold-glow); text-decoration: none; }
+.ms-foot .ms-wrap a:hover { text-decoration: underline; }
+
+.ms-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.ms-foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ------------------------------------------------------------------ *
+ *  画面下の追従バー（スマホで常に相談できるように）
+ * ------------------------------------------------------------------ */
+.ms-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(13, 31, 60, 0.97);
+  border-top: 1px solid rgba(232, 199, 106, 0.34);
+  padding: 8px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  transform: translateY(110%);
+  transition: transform 0.28s var(--tj-ease);
+}
+
+.ms-sticky.is-visible { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-sticky { transition: none; }
+}
+
+.ms-sticky-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(234, 240, 248, 0.86);
+  font-weight: 600;
+}
+
+.ms-sticky a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ms-sticky .ms-s-tel {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+.ms-sticky .ms-s-go {
+  background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%);
+  color: #20170a;
+}
+
+.ms-sticky a:focus-visible { outline: 3px solid var(--tj-gold-glow); outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .ms-sticky-txt { font-size: 13px; }
+  .ms-foot { padding-bottom: 92px; }
+}
+
+/* 読み上げ用（画面には出さないが読み上げには伝える） */
+.ms-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

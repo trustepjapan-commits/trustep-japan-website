@@ -167,8 +167,10 @@ export const vsgrow = {
      そちらへの行き来も足した（紹介は表に出るのが当社、OEMは表に出るのが御社）。
      組み立てる側は links を順に並べる。 */
   links: [
+    { label: '3つの形を1枚で比べる（30秒の診断つき）', href: '/fde-compare.html' },
     { label: 'TRUSTEP GROW（フランチャイズ加盟）のご案内を見る', href: '/grow/' },
-    { label: 'OEM提供（御社の名前でお出しいただく形）のご案内を見る', href: '/fde-oem-lp.html' }
+    /* ★リンクの文字の「AI OEM」は外さないこと（tools/check-seo.mjs が公開を止めます） */
+    { label: 'AI OEM提供（御社の名前でお出しいただく形）のご案内を見る', href: '/fde-oem-lp.html' }
   ]
 };
 
@@ -246,6 +248,11 @@ export const read = {
   h2: 'お決めになる前に、読んでおくと分かること',
   lead: 'ご不明な点は、先に記事でご確認いただけます。いずれも費用の話まで書いています。',
   items: [
+    {
+      t: '加盟・OEM・紹介代理店を1枚で比べる',
+      b: '9項目の比較表と、30秒で合う形が分かる診断です。迷っている方はここから。',
+      href: '/fde-compare.html'
+    },
     {
       t: 'FDEフランチャイズと代理店の違い',
       b: '加盟して自分の事業にする形（TRUSTEP GROW）と、紹介だけの形。何が変わるのかを並べています。',

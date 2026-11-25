@@ -222,13 +222,43 @@ if ($page === '' && !$fromOurSite && in_array('no-japanese-anywhere', $why, true
 $strongSpam  = (bool)array_intersect($why, ['foreign-script', 'too-many-urls', 'dummy-company', 'blocked-ip', 'foreign-contact', 'spam-phrase', 'no-js-marker']);
 $flagForReview = false;
 
+// ---------------------------------------------------------------------------
+// スパム判定の記録に、お名前・会社名・電話番号・IPをそのまま書かない（2026-11-26）
+//
+//   以前はサーバーの記録に平文で書いていた。とくに SPAM-REVIEW は
+//   「スパムらしい点数は出たが、捨てずに担当者へ回す」= 正当なお客様の
+//   ご相談が含まれる側である。そのお客様のお名前・会社名・IPが、
+//   消す仕組みのないサーバーの記録に残り続けるのは行き過ぎである。
+//
+//   判定の調整に要るのは「同じ相手か」「点数」「理由」であって、
+//   誰かを特定できることではない。そこで track.php と同じ考え方で、
+//   日替わりの符号（元に戻せない・日をまたぐと変わる）に置き換える。
+// ---------------------------------------------------------------------------
+$spamSaltFile = __DIR__ . '/access-log/.salt';
+$spamSalt = @file_get_contents($spamSaltFile);
+if ($spamSalt === false || strlen($spamSalt) < 16) {
+    $spamLogDir = __DIR__ . '/access-log';
+    if (!is_dir($spamLogDir)) { @mkdir($spamLogDir, 0700, true); }
+    $spamSalt = bin2hex(random_bytes(16));
+    @file_put_contents($spamSaltFile, $spamSalt);
+    @chmod($spamSaltFile, 0600);
+}
+/** 元に戻せない短い符号にする（日付を混ぜるので日をまたぐと変わる） */
+$spamTag = function ($value) use ($spamSalt) {
+    $value = (string)$value;
+    if ($value === '') { return '-'; }
+    return substr(hash('sha256', $spamSalt . date('Y-m-d') . $value), 0, 10);
+};
+
 if ($score >= 4) {
     if (!$strongSpam) {
         // 捨てずに通す。担当者が目で見て判断できるよう印だけ付ける。
         $flagForReview = true;
-        error_log('[SPAM-REVIEW score=' . $score . ' ' . implode(',', $why) . "] topic={$topic} ip={$clientIP} company={$company} name={$name}");
+        error_log('[SPAM-REVIEW score=' . $score . ' ' . implode(',', $why) . '] topic=' . $topic
+            . ' ip#=' . $spamTag($clientIP) . ' company#=' . $spamTag($company) . ' name#=' . $spamTag($name));
     } else {
-        error_log('[SPAM score=' . $score . ' ' . implode(',', $why) . "] ip={$clientIP} company={$company} name={$name} phone={$phone}");
+        error_log('[SPAM score=' . $score . ' ' . implode(',', $why) . '] ip#=' . $spamTag($clientIP)
+            . ' company#=' . $spamTag($company) . ' name#=' . $spamTag($name) . ' phone#=' . $spamTag($phone));
         // 機械に気づかせないため成功を返す
         echo json_encode(['success' => true]);
         exit;
@@ -273,6 +303,9 @@ $topics = [
     // OEM提供のご案内ページ（fde-oem-lp.html）からのお申し込み。2026-11-20 追加
     // ★ここを消すと、お申し込みの通知に「oem」とだけ出てしまいます。
     'oem'              => 'OEM提供（御社ブランドでの販売）のお申し込み・お問い合わせ',
+    // 3つの形を比べるページ（fde-compare.html）からのご相談。2026-11-22 追加
+    // ★「どの形が合うか決めかねている」方からのご相談です。
+    'compare'          => '加盟・OEM・紹介代理店の選び方のご相談',
     // AI顧問のご案内ページ（ai-komon.html）からのご相談。2026-11-11 追加
     'ai-komon'         => 'AI顧問のご相談',
     'training'         => '建設業向け 生成AI活用研修（受講のお申し込み・ご相談）',
@@ -374,7 +407,9 @@ foreach ($askPatterns as $pt) {
 // 営業らしく、かつ「こちらに頼む言い回し」が1つも無いときだけ印を付ける。
 $looksLikeSales = ($salesScore >= 3 && $askScore === 0);
 if ($looksLikeSales) {
-    error_log('[SALES score=' . $salesScore . ' ask=' . $askScore . "] company={$company} name={$name}");
+    // お名前・会社名はそのまま書かない（正当なご相談が誤って営業と判定される場合があるため）
+    error_log('[SALES score=' . $salesScore . ' ask=' . $askScore . '] company#=' . $spamTag($company)
+        . ' name#=' . $spamTag($name));
 }
 // ========================= 営業メールの仕分け ここまで ======================
 
@@ -448,20 +483,42 @@ $headers .= "X-Mailer: TRUSTEP-JAPAN-ContactForm/2.0\r\n";
 //   見出しは新規作成のときにしか書かないため、ずれたまま181件たまっていた。
 //   （送信ページと参照元の欄が読めず、どこから来た問い合わせか分からなかった）
 //   古いファイルはそのまま残し、ここから新しいファイルに正しい見出しで書く。
-$logFile = __DIR__ . '/contact-log-v2.csv';
+//
+// ★2026-11-26：もう一度、書き出し先を変えた（v2 → v3）。
+//   「どのフォームから来たか」(source) を受け取っているのに、
+//   記録の列に入っていなかった。1つのページに相談の入口が4か所あるため、
+//   送信ページだけでは4つとも同じに見えてしまい、
+//   「ページのどの位置の入口が効いたか」が分からなかった。
+//   v2 の見出しは15列のまま作られて既に中身がたまっているので、
+//   そこに16列目を足すと 11月15日と同じ「見出しと中身のずれ」が起きる。
+//   そのため、正しい見出しで新しいファイルに書く。v2 はそのまま残す。
+$logFile = __DIR__ . '/contact-log-v3.csv';
 $isNew   = !file_exists($logFile);
 if ($fh = @fopen($logFile, 'a')) {
     if ($isNew) {
         @fwrite($fh, "\xEF\xBB\xBF"); // Excelで開いたときに文字化けしないように
-        @fputcsv($fh, ['送信日時','会社名','お名前','メール','電話','都道府県','業種','相談区分','予算','希望時期','第1希望日時','第2希望日時','送信ページ','参照元','本文']);
+        @fputcsv($fh, ['送信日時','会社名','お名前','メール','電話','都道府県','業種','相談区分','予算','希望時期','第1希望日時','第2希望日時','送信ページ','フォーム','参照元','本文']);
     }
-    @fputcsv($fh, [
+    // ★2026-11-26: Excel で開いたときに計算式として動き出さないようにする。
+    //   Excel は中身が「=」「+」「-」「@」で始まるセルを計算式として実行する。
+    //   ご相談の本文・会社名・お名前は、公開のフォームから誰でも送れるため、
+    //   そこに「=」で始まる文字列を入れられると、社長がこの記録を開いた瞬間に動く。
+    //   先頭に見えない引用符を1つ足せば、Excel は文字として読む（表示は変わらない）。
+    $csvSafe = function ($v) {
+        $v = (string)$v;
+        if ($v !== '' && strpbrk(substr($v, 0, 1), "=+-@\t\r") !== false) {
+            return "'" . $v;
+        }
+        return $v;
+    };
+    @fputcsv($fh, array_map($csvSafe, [
         date('Y-m-d H:i:s'), $company, $name, $email, $phone, $prefecture,
         $industry, $topicLabel, $budgetLabel, $timingLabel,
         trim($date1 . ' ' . $time1), trim($date2 . ' ' . $time2), $page,
+        $source,
         trim($referrer . ($entry !== '' ? ' ｜ ' . $entry : '')),
         preg_replace('/\s+/u', ' ', $message)
-    ]);
+    ]));
     @fclose($fh);
     @chmod($logFile, 0600);
 }
@@ -562,6 +619,11 @@ if ($result) {
 
     echo json_encode(['success' => true]);
 } else {
-    error_log("[MAIL-FAIL] company={$company} email={$email} ip={$clientIP}");
+    // メールは届かなかったが、ご相談の中身は上の contact-log-v2.csv に保存済みである。
+    // そのため、ここに個人情報をもう一度書く必要はない。
+    // どの行かは送信日時でたどれるので、時刻と符号だけを残す。
+    error_log('[MAIL-FAIL] at=' . date('Y-m-d H:i:s') . ' company#=' . $spamTag($company)
+        . ' email#=' . $spamTag($email) . ' ip#=' . $spamTag($clientIP)
+        . ' ※中身は contact-log-v2.csv の同時刻の行にあります');
     echo json_encode(['success' => false, 'message' => 'Mail send failed']);
 }

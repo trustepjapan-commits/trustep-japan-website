@@ -278,7 +278,7 @@ s.addNotes('聞かれたら正直に。90万円以外は目安だと先に言う
 pres.addSection({ title: '次の一歩' });
 s = pres.addSlide({ masterName: 'STAT_DARK', sectionTitle: '次の一歩' });
 s.addText('次の一歩', { placeholder: 'title' });
-s.addText('まずは30分の無料相談から', { x: 0.9, y: 1.7, w: 11.5, h: 0.9, fontSize: 36, bold: true,
+s.addText('まずは45分の無料相談から', { x: 0.9, y: 1.7, w: 11.5, h: 0.9, fontSize: 36, bold: true,
   color: 'FFFFFF', fontFace: F, align: 'center', isTextBox: true });
 s.addText('事業の内容・本部の支援・ご自身の事業との相性・費用と条件をご説明します。\nその場でご契約をお願いすることはありません。',
   { x: 2.4, y: 2.75, w: 8.5, h: 0.9, fontSize: 14, color: 'CFE1F6', fontFace: F,

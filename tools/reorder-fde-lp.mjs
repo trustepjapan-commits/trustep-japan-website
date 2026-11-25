@@ -137,7 +137,7 @@ const closing = `
         <p class="tj-eyebrow">Let's Talk</p>
         <h2 class="tj-h2">その"止まっているもの"、<br />一緒に動かしませんか。</h2>
         <p class="tj-lead" style="margin:0 auto 26px;">
-          30分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモ画面をお見せします。
+          45分のご相談で御社の業務を伺い、次のお打ち合わせで御社専用のデモ画面をお見せします。
           ご相談・お見積り・デモのご提示まで無料です。その場でのご契約はお願いしません。
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">

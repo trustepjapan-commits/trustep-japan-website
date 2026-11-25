@@ -6,8 +6,29 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 23 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>FDE支援とは、何を頼める仕組みなのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-24-fde-shien-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-24-fde-shien-toha.html</guid>
+      <description>FDE支援で実際に何を頼めるのかを整理しました。受託開発・SES・コンサル・AI研修との違い、FDE支援会社の6つの型、頼む前に確かめる6つのこと、費用の形まで。当社のFDE支援（月額30万円・初期費用0円・1ヶ月単位）も同じ項目で書いています。</description>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI OEMの会社の選び方。任せる相手を7つの点で見る</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-kaisha-erabikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-kaisha-erabikata.html</guid>
+      <description>AI OEMで組む相手を間違えると、御社とお客様の関係まで壊れます。表に出るのは御社だからです。作れるかどうかより先に見るべき点を7つに整理し、相手に聞く質問の形でまとめました。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI OEMの契約で、先に決めておく6つのこと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-keiyaku-kimeru-koto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-keiyaku-kimeru-koto.html</guid>
+      <description>AI OEMで後から揉めるのは、だいたい同じ6か所です。ブランドの扱い、権利とソースコード、独占の有無、秘密保持、不具合の責任、終わり方。覚書に何をどう書いておくかを、実務の順に整理しました。</description>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>ノーコードで行き詰まったら、全部を作り直す前に</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-23-nocode-genkai-tsukuri-naoshi.html</link>

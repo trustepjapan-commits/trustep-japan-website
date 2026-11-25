@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+   TRUSTEP JAPAN - かんたん見積診断（業務システム開発の費用と期間の目安）
+  ----------------------------------------------------------------------------
+   本ファイルは TRUSTEP JAPAN株式会社 の制作物です。
+   著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
+   当社のテンプレート等に相当する部分の権利は当社に留保されます。
+  ----------------------------------------------------------------------------
+   用途: 「いきなり相談するのは重い」方の入口。5問に答えると
+         費用と期間の目安が出て、そのまま相談を送れる。
+   金額: trust-forge-lp.html の料金プラン（プランA 10万円〜／
+         プランB 50万円〜／プランC お見積）に合わせている。
+   依存: /assets/css/industry.css（配色・フォーム部品）
+         /assets/css/mitsumori.css
+         /assets/js/mitsumori.js
+   送信: /send-mail.php のみ。外部サービスへは個人情報を送らない。
+  ============================================================================
+-->
+<html lang="ja" data-theme="light">
+  <head>
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EX5Q21DV8S');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>業務システム開発の費用｜5問でわかる見積診断｜システム開発の相場と期間の目安｜TRUSTEP JAPAN株式会社</title>
+    <meta
+      name="description"
+      content="業務システムの開発費用がいくらかかるのか、5問に答えるだけで費用と期間の目安が分かります。中小企業向けの受託開発を10万円台〜・最短2週間のスモールスタートから。システム開発の見積・相場を知りたい方の入口です。相談・お見積りは無料。TRUSTEP JAPAN"
+    />
+    <meta name="keywords" content="業務システム 開発 費用,システム開発 見積,システム開発 相場,業務システム 開発 期間,受託開発 費用,中小企業 システム開発 費用,見積診断" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://trustep-japan.co.jp/trust-forge-mitsumori.html" />
+
+    <!-- Theme / Favicon -->
+    <meta name="theme-color" content="#1a2f5e" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M20 14 L44 14 L44 22 L36 22 L36 50 L28 50 L28 22 L20 22 Z' fill='%23e8c76a'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%231a2f5e'/%3E%3Cpath d='M58 40 L122 40 L122 62 L102 62 L102 140 L78 140 L78 62 L58 62 Z' fill='%23e8c76a'/%3E%3C/svg%3E"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
+    <meta property="og:title" content="業務システム開発の費用｜5問でわかる見積診断｜TRUSTEP JAPAN株式会社" />
+    <meta
+      property="og:description"
+      content="5問に答えるだけで、業務システム開発の費用と期間の目安が出ます。10万円台〜・最短2週間のスモールスタートから。相談・お見積りは無料。"
+    />
+    <meta property="og:url" content="https://trustep-japan.co.jp/trust-forge-mitsumori.html" />
+    <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="業務システム開発の費用がわかる かんたん見積診断｜TRUSTEP JAPAN株式会社" />
+    <meta property="og:locale" content="ja_JP" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="業務システム開発の費用｜5問でわかる見積診断｜TRUSTEP JAPAN株式会社" />
+    <meta
+      name="twitter:description"
+      content="5問に答えるだけで、業務システム開発の費用と期間の目安が出ます。10万円台〜・最短2週間のスモールスタートから。"
+    />
+    <meta name="twitter:image" content="https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png" />
+
+    <!-- DNS / Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://trustep-japan.co.jp" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://trustep-japan.co.jp/#organization",
+          "name": "TRUSTEP JAPAN株式会社",
+          "url": "https://trustep-japan.co.jp/",
+          "telephone": "+81-3-6869-5250",
+          "email": "info@trustep-japan.co.jp",
+          "areaServed": "JP"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#webpage",
+          "url": "https://trustep-japan.co.jp/trust-forge-mitsumori.html",
+          "name": "業務システム開発の費用｜5問でわかる見積診断",
+          "description": "業務システムの開発費用がいくらかかるのか、5問に答えるだけで費用と期間の目安が分かる診断ページです。中小企業向けの受託開発を10万円台〜・最短2週間のスモールスタートから承っています。",
+          "inLanguage": "ja",
+          "isPartOf": { "@id": "https://trustep-japan.co.jp/#organization" },
+          "about": { "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service" },
+          "publisher": { "@id": "https://trustep-japan.co.jp/#organization" },
+          "primaryImageOfPage": "https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "業務システムの開発費用は、いくらくらいかかりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "当社の場合、単機能のMVP（最小限の動くもの）から始めるプランAが10万円〜、複数機能の本格システムを作るプランBが50万円〜です。複数システムの連携や全社で使う基盤はプランCとして個別にお見積りします。このページの5問の診断で、御社の場合の目安をお出しします。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "この診断で出た金額は、そのままの見積もりになりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "いいえ、目安です。5問しか伺っていないため、扱うデータの量・いまお使いのソフト・社内の決まりごとによって金額は前後します。正式なお見積りは、45分のご相談で業務を伺ったうえでお出しします。ご相談・お見積りは無料です。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "システム開発の期間はどれくらいですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "単機能のMVPであれば最短2週間で第一弾を納品できます。複数機能の本格システムの場合は2〜2.5ヶ月で本番運用の開始を目指します。お急ぎの場合は、いちばん効く1機能だけを先にお渡しし、残りを後から足す進め方もできます。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "何を作るべきか決まっていなくても診断できますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "できます。「わからない」「まだ決めていない」をお選びいただいても、必ず費用と期間の目安が出ます。何を作るべきかが決まっていない段階のご相談のほうが、むしろ多くいただいています。要件定義書をご用意いただく必要はありません。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "診断したら、営業の電話がかかってきますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "診断だけなら、ご連絡先の入力は不要です。結果をご覧いただくだけで、何も送られません。ご相談のフォームを送っていただいた場合のみ、担当者より原則1営業日以内にご返信します。その時点でご契約をお願いすることはありません。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "IT導入補助金などは使えますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "要件によっては、IT導入補助金等の活用のご相談が可能です。認定経営革新等支援機関としての知見を活かし、適用できるかどうかの診断から申請の伴走までご相談いただけます。適用の可否は制度の要件によりますので、ご相談時に確認します。"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
+            { "@type": "ListItem", "position": 2, "name": "TRUST FORGE｜中小企業向けAIシステム開発", "item": "https://trustep-japan.co.jp/trust-forge-lp.html" },
+            { "@type": "ListItem", "position": 3, "name": "かんたん見積診断｜業務システム開発の費用", "item": "https://trustep-japan.co.jp/trust-forge-mitsumori.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+    <link rel="stylesheet" href="/assets/css/mitsumori.css?v=40152a2f0e" />
+  </head>
+
+  <body class="tj-ind ms-page">
+    <!-- ヘッダー（前置きを置かず、1問目をすぐ見せる） -->
+    <header class="ms-head">
+      <div class="ms-head-in">
+        <a class="ms-logo" href="/trust-forge-lp.html">
+          <span class="ms-logo-co">TRUSTEP JAPAN<b>／</b></span><span>TRUST FORGE</span>
+        </a>
+        <a class="ms-head-tel" href="tel:0368695250" aria-label="電話でのご相談 03-6869-5250">
+          ☎ 03-6869-5250
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 見出し：検索から来た方に、何のページかを一行で伝える -->
+      <section class="ms-hero">
+        <div class="ms-wrap">
+          <h1>業務システムの<em>開発費用</em>と<em>期間</em>の目安が、<br />5問でわかります。</h1>
+          <p class="ms-hero-sub">
+            下の5問に答えるだけで、御社の場合の目安をその場でお出しします。
+          </p>
+          <ul class="ms-hero-facts">
+            <li>約60秒</li>
+            <li>連絡先の入力は不要</li>
+            <li>10万円台〜対応</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 診断本体 -->
+      <section class="ms-main">
+        <div class="ms-wrap">
+          <div class="ms-card" data-ms-card>
+            <div class="ms-progress">
+              <div class="ms-progress-top">
+                <p class="ms-progress-count" data-ms-count aria-live="polite">5問中<b>1</b>問目</p>
+                <p class="ms-progress-note" data-ms-pnote>残り4問・約40秒</p>
+              </div>
+              <div
+                class="ms-progress-bar"
+                role="progressbar"
+                aria-label="診断の進み具合"
+                aria-valuemin="0"
+                aria-valuemax="5"
+                aria-valuenow="1"
+              >
+                <div class="ms-progress-fill" data-ms-fill></div>
+              </div>
+            </div>
+
+            <!-- ここに質問・結果が入る（JavaScript が描画する） -->
+            <div data-ms-stage>
+              <noscript>
+                <h2 class="ms-q-legend">恐れ入ります。この診断は JavaScript が必要です。</h2>
+                <p class="ms-q-hint">
+                  ブラウザの設定で JavaScript を有効にしていただくか、
+                  お電話（<a href="tel:0368695250">03-6869-5250</a>・平日 9:00〜18:00）または
+                  <a href="/trust-forge-lp.html#contact">無料相談フォーム</a>から直接お問い合わせください。
+                  費用の目安は、単機能のMVPが10万円〜（最短2週間）、複数機能の本格システムが50万円〜（2〜2.5ヶ月）です。
+                </p>
+              </noscript>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 相談フォーム（結果が出てから表示する） -->
+      <section class="ms-form-sec" id="soudan" hidden>
+        <div class="ms-wrap">
+          <div class="ms-form-lead">
+            <h2>この診断結果のまま、相談を送れます。</h2>
+            <p>
+              入力はお名前とメールアドレスだけです。<br />
+              5問のご回答と診断結果は、こちらで自動的に添えてお送りします。
+            </p>
+          </div>
+
+          <div data-ms-formbox>
+            <div class="tjf-box">
+              <h3 class="tjf-box-head">診断結果をもとに相談する（無料）</h3>
+              <p class="tjf-box-sub">入力は<b>約20秒</b>です。このままこの画面で送信いただけます。</p>
+
+              <div class="ms-sent-figures" data-ms-sent-summary></div>
+
+              <form id="msLeadForm" data-ms-form action="/send-mail.php" method="POST" novalidate>
+                <input type="hidden" name="topic" value="費用と期間を知りたい" />
+                <input type="hidden" name="source" value="trust-forge-mitsumori" />
+                <input type="hidden" name="page" value="" />
+                <input type="hidden" name="referrer" value="" />
+                <input type="hidden" name="budget" value="" />
+                <input type="hidden" name="timing" value="" />
+                <input type="hidden" name="entry" value="" />
+                <input type="hidden" name="message" value="" />
+
+                <!-- ハニーポット（人には見えない欄。埋まっていれば機械送信） -->
+                <div class="tjf-honey" aria-hidden="true">
+                  <label>この欄は入力しないでください
+                    <input type="text" name="_honey" tabindex="-1" autocomplete="off" />
+                  </label>
+                </div>
+
+                <div class="tjf-row">
+                  <div class="tjf-field" data-ms-field>
+                    <label for="ms-name">お名前<span class="tjf-req">必須</span></label>
+                    <input type="text" id="ms-name" name="name" autocomplete="name" placeholder="山田 太郎" required />
+                  </div>
+                  <div class="tjf-field" data-ms-field>
+                    <label for="ms-email">メールアドレス<span class="tjf-req">必須</span></label>
+                    <input type="email" id="ms-email" name="email" autocomplete="email" placeholder="you@example.co.jp" required />
+                  </div>
+                </div>
+
+                <div class="tjf-row">
+                  <div class="tjf-field" data-ms-field>
+                    <label for="ms-company">会社名・屋号<span class="tjf-opt">任意</span></label>
+                    <input type="text" id="ms-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ" />
+                  </div>
+                  <div class="tjf-field" data-ms-field>
+                    <label for="ms-phone">電話番号<span class="tjf-opt">任意</span></label>
+                    <input type="tel" id="ms-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678" />
+                  </div>
+                </div>
+
+                <div class="tjf-field" data-ms-field>
+                  <label for="ms-free">補足したいこと<span class="tjf-opt">任意</span></label>
+                  <textarea id="ms-free" name="ms_free" placeholder="例）請求書の作成に毎月3日かかっています。まず費用感だけ知りたいです。"></textarea>
+                  <p class="tjf-hint">
+                    空欄でも構いません。5問のご回答と診断結果は、こちらで自動的に添えてお送りします。
+                  </p>
+                </div>
+
+                <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-ms-submit>
+                  この内容で相談する（無料・20秒）
+                </button>
+                <p class="tjf-result" data-ms-result aria-live="polite"></p>
+                <p class="tjf-submit-note">
+                  送信いただいた内容は、ご相談への対応のみに使用します。<br />
+                  <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果だけ見て帰る方への導線 -->
+      <section class="ms-exits">
+        <div class="ms-wrap">
+          <div class="ms-exits-grid">
+            <a class="ms-exit" href="/trust-forge-lp.html">
+              <p class="ms-exit-label">SERVICE</p>
+              <p class="ms-exit-title">サービスの詳細を見る</p>
+              <p class="ms-exit-desc">
+                料金プランの内訳、開発の進め方、実際の開発事例、よくある質問まで。
+                TRUST FORGE のご案内ページです。
+              </p>
+            </a>
+            <a class="ms-exit" href="tel:0368695250">
+              <p class="ms-exit-label">TEL</p>
+              <p class="ms-exit-title">03-6869-5250 に電話する</p>
+              <p class="ms-exit-desc">
+                平日 9:00〜18:00。フォームより先に話したい方はこちらへ。
+                その場で費用感だけお伝えすることもできます。
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- よくある質問（上の JSON-LD と同じ内容） -->
+      <section class="ms-faq">
+        <div class="ms-wrap">
+          <h2>業務システム開発の費用について、よくあるご質問</h2>
+          <div class="ms-faq-list">
+            <details class="ms-faq-item">
+              <summary>業務システムの開発費用は、いくらくらいかかりますか？</summary>
+              <p class="ms-faq-a">
+                当社の場合、単機能のMVP（最小限の動くもの）から始めるプランAが<strong>10万円〜</strong>、
+                複数機能の本格システムを作るプランBが<strong>50万円〜</strong>です。
+                複数システムの連携や全社で使う基盤はプランCとして個別にお見積りします。
+                このページの5問の診断で、御社の場合の目安をお出しします。
+              </p>
+            </details>
+            <details class="ms-faq-item">
+              <summary>この診断で出た金額は、そのままの見積もりになりますか？</summary>
+              <p class="ms-faq-a">
+                いいえ、目安です。5問しか伺っていないため、扱うデータの量・いまお使いのソフト・
+                社内の決まりごとによって金額は前後します。
+                正式なお見積りは、45分のご相談で業務を伺ったうえでお出しします。ご相談・お見積りは無料です。
+              </p>
+            </details>
+            <details class="ms-faq-item">
+              <summary>システム開発の期間はどれくらいですか？</summary>
+              <p class="ms-faq-a">
+                単機能のMVPであれば<strong>最短2週間</strong>で第一弾を納品できます。
+                複数機能の本格システムの場合は<strong>2〜2.5ヶ月</strong>で本番運用の開始を目指します。
+                お急ぎの場合は、いちばん効く1機能だけを先にお渡しし、残りを後から足す進め方もできます。
+              </p>
+            </details>
+            <details class="ms-faq-item">
+              <summary>何を作るべきか決まっていなくても診断できますか？</summary>
+              <p class="ms-faq-a">
+                できます。「わからない」「まだ決めていない」をお選びいただいても、必ず費用と期間の目安が出ます。
+                何を作るべきかが決まっていない段階のご相談のほうが、むしろ多くいただいています。
+                要件定義書をご用意いただく必要はありません。
+              </p>
+            </details>
+            <details class="ms-faq-item">
+              <summary>診断したら、営業の電話がかかってきますか？</summary>
+              <p class="ms-faq-a">
+                診断だけなら、ご連絡先の入力は不要です。結果をご覧いただくだけで、何も送られません。
+                ご相談のフォームを送っていただいた場合のみ、担当者より原則1営業日以内にご返信します。
+                その時点でご契約をお願いすることはありません。
+              </p>
+            </details>
+            <details class="ms-faq-item">
+              <summary>IT導入補助金などは使えますか？</summary>
+              <p class="ms-faq-a">
+                要件によっては、IT導入補助金等の活用のご相談が可能です。
+                認定経営革新等支援機関としての知見を活かし、適用できるかどうかの診断から申請の伴走までご相談いただけます。
+                適用の可否は制度の要件によりますので、ご相談時に確認します。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ms-foot">
+      <div class="ms-wrap">
+        <p class="ms-foot-links">
+          <a href="/trust-forge-lp.html">TRUST FORGE（サービス詳細）</a>
+          <a href="/">TRUSTEP JAPAN トップ</a>
+          <a href="/privacy-policy.html">プライバシーポリシー</a>
+          <a href="/contact.html">お問い合わせ</a>
+        </p>
+        <p>
+          お電話でのご相談：<a href="tel:0368695250">03-6869-5250</a>（平日 9:00〜18:00）／
+          メール：<a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a>
+        </p>
+        <p>
+          このページの費用と期間は、すべて<strong>目安</strong>です。正式なお見積りはご相談のうえお出しします。<br />
+          &copy; TRUSTEP JAPAN株式会社
+        </p>
+      </div>
+    </footer>
+
+    <!-- 画面下の追従バー -->
+    <div class="ms-sticky" data-ms-sticky>
+      <div class="ms-sticky-txt">
+        <b>費用と期間の目安は、5問・約60秒で出ます</b>
+      </div>
+      <a class="ms-s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="ms-s-go" href="#soudan">相談する</a>
+    </div>
+
+    <script src="/assets/js/mitsumori.js?v=33829b146c" defer></script>
+  </body>
+</html>
