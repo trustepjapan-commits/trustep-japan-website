@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI導入がPoC止まりになる理由｜精度ではなく、試す前に決めていないこと｜TRUSTEP JAPAN</title>
+<meta name="description" content="AI導入が試験導入（PoC）で止まってしまう原因を整理しました。止まるのは精度の問題ではなく、試す前に決めていないことが理由です。止まる4つの場所、試す前に決める4つのこと、きれいなデータの罠、そしてPoCをやらずに進める方法まで。">
+<meta name="keywords" content="AI導入 失敗,PoC止まり,PoC 本番 進まない,AI 定着しない,AI導入 進め方,PoC 疲れ,AI 実証実験 失敗,AI導入 中小企業 失敗,AI 運用 誰が,PoC 合格ライン,AI データ 整備,AI導入 撤退基準">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI導入がPoC止まりになるのは、精度のせいではありません｜止まるのは、試す前に決めていないから">
+<meta property="og:description" content="AI導入が試験導入（PoC）で止まってしまう原因を整理しました。止まるのは精度の問題ではなく、試す前に決めていないことが理由です。止まる4つの場所、試す前に決める4つのこと、きれいなデータの罠、そしてPoCをやらずに進める方法まで。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-11-26T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI導入がPoC止まりになるのは、精度のせいではありません｜止まるのは、試す前に決めていないから","description":"AI導入が試験導入（PoC）で止まってしまう原因を整理しました。止まるのは精度の問題ではなく、試す前に決めていないことが理由です。止まる4つの場所、試す前に決める4つのこと、きれいなデータの罠、そしてPoCをやらずに進める方法まで。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-11-26","dateModified":"2026-11-26","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"AI導入 失敗,PoC止まり,PoC 本番 進まない,AI 定着しない,AI導入 進め方,PoC 疲れ,AI 実証実験 失敗,AI導入 中小企業 失敗,AI 運用 誰が,PoC 合格ライン,AI データ 整備,AI導入 撤退基準"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI導入がPoCで止まるのは、なぜですか。","acceptedAnswer":{"@type":"Answer","text":"精度が足りないからではないことがほとんどです。止まるのは4か所。動かなくなったとき誰が見るのかが決まっていない、合格ラインが無いので結果を見ても判断できない、試したデータが担当者の整えたきれいなもので本番と違う、AIを入れると変わる業務の手順を検証項目に入れていない。4つとも技術の話ではありません。"}},{"@type":"Question","name":"試す前に、何を決めておけばよいですか。","acceptedAnswer":{"@type":"Answer","text":"4つです。合格ライン（「作業時間が半分になったら」など、時間と品質の両方で）、期間（いつまで試すか）、判断する人（1人。合議にすると決まりません）、やめる基準（どうなったら撤退するか）。やめる基準を先に決めておくと、やめることが失敗ではなくなります。決めていないと引くに引けなくなります。"}},{"@type":"Question","name":"試すときのデータは、何を使えばよいですか。","acceptedAnswer":{"@type":"Answer","text":"直近1ヶ月の、手を入れていないデータをそのまま入れてください。きれいに整えたデータでうまくいくのは当たり前で、本番の予想になりません。本番のデータは、同じ取引先が3通りに書かれていたり、単位が混ざっていたり、備考欄に大事なことが書いてあったりします。データの整理そのものが、作るより大きな仕事になることもあります。"}},{"@type":"Question","name":"PoCは、やらないほうがよいのですか。","acceptedAnswer":{"@type":"Answer","text":"いいえ。必要な場合があります。社内の承認に数字が要るとき、技術的に本当に未知のとき、使う人が多い（50人・100人規模）ときです。ただし、PoCが独立した工程になると、報告書と会議が増えるだけで現場が変わらないことがあります。小さくても最初から本番で使うものを作る、という順番も検討してください。"}},{"@type":"Question","name":"「PoC疲れ」になってしまいました。どうすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"繰り返す回数を増やしても答えは出ません。足りないのは試行回数ではなく決めごとだからです。一度止めて、合格ライン・期間・判断する人・やめる基準の4つを紙1枚に書いてください。そのうえで、対象を1つの業務・1本の流れに絞り、小さく本番で使ってみるほうが前に進みます。"}},{"@type":"Question","name":"御社ではPoCをやりますか。","acceptedAnswer":{"@type":"Answer","text":"別立ての工程としては行っていません。ご契約の前に、御社専用の動くデモを無料でお作りし、それを見ていただいてから費用と期間をお出しします。検証のための試作ではなく、そのまま育てられる形でお作りします。この段階でお断りいただいても、費用は一切かかりません。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"AI導入がPoC止まりになるのは、精度のせいではありません","item":"https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">AI導入がPoC止まりになるのは、精度のせいではありません<br><em>止まるのは、試す前に決めていないから</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.11.26</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">止まる理由は、<br><span class="em">始める前にある。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>PoCで止まるのは、精度が足りないからではありません。</strong>「動くことは分かったが、この先どうするか決めていない」から止まります。<br>・止まる場所は4つ。<strong>運用する人／合格ライン／本番のデータ／業務の変更。</strong>どれも技術の話ではありません。<br>・<strong>試す前に決めるのは4つ。</strong>合格ライン・期間・判断する人・やめる基準。これを決めずに始めると、結果を見ても判断できません。<br>・<strong>PoCで使うきれいなデータは、本番には存在しません。</strong>ここで差が出ます。<br>・<strong>そもそもPoCを別立てにしない</strong>という選び方もあります。当社は、契約前に動く画面をお見せする形をとっています。</p>
+</div>
+
+<h2>1. 止まるのは、精度のせいではありません</h2>
+<p>「試してみたが、本番には進まなかった」。AI導入でよく聞く話です。そして多くの場合、<strong>理由は精度ではありません。</strong></p>
+<p>実際に止まった案件を聞いていくと、出てくるのはこういう言葉です。<strong>「動くことは分かったんですが、誰が運用するか決まっていなくて」。</strong></p>
+<p>つまり、<strong>技術の検証は終わっているのに、その先の話が誰も決めていない</strong>。そこで止まります。担当の方が異動して、そのまま立ち消えになる、というのもよくある形です。</p>
+<p>条件を変えてPoCを繰り返し、予算だけが消えていく状態を「PoC貧乏」「PoC疲れ」と呼ぶことがあります。<strong>繰り返すほど答えが出るわけではありません。</strong>足りないのは試行回数ではなく、決めごとだからです。</p>
+<p>では、何を決めていなかったのか。次の節で4つに分けます。</p>
+<ul>
+  <li>止まる理由は、精度ではないことが多い</li>
+  <li>出てくる言葉は「動くことは分かったが、誰が運用するか決まっていない」</li>
+  <li>技術の検証は終わっているのに、その先を誰も決めていない</li>
+  <li>担当者の異動で立ち消えになる形も多い</li>
+  <li>繰り返すほど答えが出るわけではない。足りないのは決めごと</li>
+</ul>
+
+<h2>2. 止まる4つの場所</h2>
+<p><strong>1. 運用する人が決まっていない。</strong>動かなくなったとき、おかしな答えが出たとき、誰が見るのか。<strong>ここが空白のまま試すと、うまくいっても本番に進めません。</strong>進めた瞬間、誰かの仕事が増えるからです。</p>
+<p><strong>2. 合格ラインが無い。</strong>「精度が高ければ進む」では判断できません。何%なら高いのか。誰が高いと言うのか。<strong>基準が無いと、結果を見ても会議が終わりません。</strong></p>
+<p><strong>3. 本番のデータが違う。</strong>試すときは、担当の方が整えたきれいなデータを使います。本番は、空欄があり、表記がばらばらで、例外だらけです。<strong>ここで数字が落ちます。</strong></p>
+<p><strong>4. 業務のほうを変える話が入っていない。</strong>AIを入れると、たいてい誰かの手順が変わります。入力の順番が変わる、確認する人が変わる。<strong>その調整を検証項目に入れていないと、本番で現場が止まります。</strong></p>
+<p><strong>4つとも、技術の話ではありません。</strong>だから技術者だけで試すと、この4つが宙に浮いたまま終わります。</p>
+<ul>
+  <li>① 運用する人が決まっていない（進めた瞬間、誰かの仕事が増える）</li>
+  <li>② 合格ラインが無い（基準が無いと結果を見ても判断できない）</li>
+  <li>③ 本番のデータが違う（きれいなデータでしか試していない）</li>
+  <li>④ 業務を変える話が入っていない（現場の手順が変わる）</li>
+  <li>★4つとも技術の話ではない。技術者だけで試すと宙に浮く</li>
+</ul>
+
+<h2>3. 試す前に決める、4つのこと</h2>
+<p>上の裏返しです。<strong>試す前に紙1枚でよいので決めてください。</strong></p>
+<p><strong>1. 合格ライン。</strong>「作業時間が半分になったら」「直す割合が◯件中◯件以内なら」。<strong>時間と品質の両方</strong>で決めるのがコツです。精度の%だけだと、現場の実感とずれます。</p>
+<p><strong>2. 期間。</strong>いつまで試すか。期限が無いと、ずるずる続いて誰も止められなくなります。</p>
+<p><strong>3. 判断する人。</strong>合格か不合格かを、誰が言うのか。複数人の合議にすると、たいてい決まりません。<strong>1人決めてください。</strong></p>
+<p><strong>4. やめる基準。</strong>どうなったら撤退するか。<strong>これを先に決めておくと、やめることが失敗ではなくなります。</strong>決めていないと、引くに引けなくなって予算が溶けます。</p>
+<p>この4つを決めるのに、技術の知識は要りません。<strong>決めるのは、頼む側の仕事です。</strong></p>
+<ul>
+  <li>① 合格ライン（時間と品質の両方で。精度の%だけにしない）</li>
+  <li>② 期間（期限が無いとずるずる続く）</li>
+  <li>③ 判断する人（1人決める。合議にすると決まらない）</li>
+  <li>④ やめる基準（先に決めると、やめることが失敗でなくなる）</li>
+  <li>★この4つを決めるのに技術の知識は要らない</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">契約前の無料デモ</div>
+  <div class="cta-card-title">試す前に決めることを、<br>一緒に決めます。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../fde-lp.html" class="cta-card-btn">無料デモのご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 「きれいなデータ」の罠</h2>
+<p>4つの中で、<strong>一番あとから効いてくるのがデータ</strong>です。</p>
+<p>試すときは、担当の方が時間をかけて整えたデータを使います。重複を消し、表記をそろえ、空欄を埋めたもの。<strong>そのデータなら、うまくいって当たり前です。</strong></p>
+<p>本番のデータは違います。同じ取引先が3通りに書かれている。単位が「個」と「ケース」で混ざっている。備考欄に大事なことが書いてある。<strong>そして、毎日増えます。</strong></p>
+<p>ですから、<strong>試すときは、わざと汚いデータを混ぜてください。</strong>直近1ヶ月の、手を入れていないデータをそのまま入れる。それでどうなるかを見ないと、本番の予想になりません。</p>
+<p><strong>データの整理そのものが、作るより大きな仕事になることもあります。</strong>先に見ておけば、見積りにも入れられます。</p>
+<ul>
+  <li>試すときのデータは、担当者が整えたきれいなもの</li>
+  <li>本番は、表記がばらばら・単位が混在・備考欄に大事なことが書いてある</li>
+  <li>★試すときに、わざと手を入れていないデータを混ぜる</li>
+  <li>直近1ヶ月のそのままのデータで見る</li>
+  <li>データの整理が、作るより大きな仕事になることもある</li>
+</ul>
+
+<h2>5. PoCを、別立てにしないという選び方</h2>
+<p>ここまでは「PoCをうまくやる」話でした。ただ、<strong>そもそもPoCを別の工程として立てない</strong>やり方もあります。</p>
+<p>PoCが独立した工程になると、<strong>それ自体が目的になりがち</strong>です。報告書が出て、会議があって、次の予算の話になる。その間、現場は何も変わりません。</p>
+<p>別の順番もあります。<strong>小さくてよいので、最初から本番で使うものを作る。</strong>1つの業務、1本の流れだけ。それを現場で実際に使ってみて、合わなければ直すか、やめる。</p>
+<p>この形なら、<strong>「動くことは分かったが、誰が運用するか」という宙ぶらりんが起きません。</strong>最初から運用しているからです。</p>
+<p>当社はこの考え方で、<strong>ご契約の前に御社専用の動くデモをお作りしています。</strong>検証のための試作ではなく、そのまま育てられる形でお見せします。お断りいただいても費用は一切かかりません。</p>
+<ul>
+  <li>PoCが独立した工程になると、それ自体が目的になりがち</li>
+  <li>報告書と会議が増えるだけで、現場は変わらない</li>
+  <li>別の順番：小さくても、最初から本番で使うものを作る</li>
+  <li>1つの業務、1本の流れだけ。合わなければ直すか、やめる</li>
+  <li>最初から運用しているので「誰が運用するか」が宙に浮かない</li>
+</ul>
+
+<h2>6. それでも試験導入が要る場合</h2>
+<p><strong>試験導入そのものを否定しているわけではありません。</strong>次の場合は、むしろ必要です。</p>
+<p><strong>社内の承認に必要なとき。</strong>取締役会や親会社に数字を出す必要があるなら、試して数字を取るのが近道です。</p>
+<p><strong>技術的に本当に未知のとき。</strong>前例のない処理や、精度がどこまで出るか誰にも分からない場合は、先に確かめる価値があります。</p>
+<p><strong>使う人が多いとき。</strong>50人、100人が使うものは、一部の部署で先に試したほうが安全です。</p>
+<p>この場合でも、<strong>上の4つ（合格ライン・期間・判断する人・やめる基準）は先に決めてください。</strong>決めずに始めると、結局どうなったか分からないまま終わります。</p>
+<ul>
+  <li>社内の承認に数字が必要なとき → 試す価値がある</li>
+  <li>技術的に本当に未知のとき → 先に確かめる</li>
+  <li>使う人が多いとき（50人・100人）→ 一部で先に試す</li>
+  <li>★その場合でも、4つは先に決める</li>
+</ul>
+
+<h2>7. まとめ</h2>
+<p><strong>PoCで止まるのは、精度のせいではありません。</strong>止まるのは、運用する人・合格ライン・本番のデータ・業務の変更。<strong>4つとも技術の話ではありません。</strong></p>
+<p>試す前に決めるのは4つ。<strong>合格ライン（時間と品質）・期間・判断する人（1人）・やめる基準。</strong>決めずに始めると、結果を見ても判断できません。</p>
+<p><strong>試すときは、わざと汚いデータを混ぜてください。</strong>きれいなデータでうまくいくのは当たり前です。</p>
+<p>そして、<strong>PoCを別立てにしないという選び方</strong>もあります。小さくても最初から本番で使うものを作れば、宙ぶらりんが起きません。</p>
+<p>当社でよければ、<strong>ご契約の前に御社専用の動くデモを無料でお作りします。</strong>検証のための試作ではなく、そのまま育てられる形です。見ていただいてお断りいただいても、費用は一切かかりません。</p>
+<ul>
+  <li>止まるのは精度のせいではない</li>
+  <li>止まる4つ（運用する人／合格ライン／本番のデータ／業務の変更）</li>
+  <li>試す前に決める4つ（合格ライン／期間／判断する人／やめる基準）</li>
+  <li>試すときは、わざと手を入れていないデータを混ぜる</li>
+  <li>PoCを別立てにせず、小さく本番で使うという選び方もある</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>AI導入がPoCで止まるのは、なぜですか。</summary><p>精度が足りないからではないことがほとんどです。止まるのは4か所。動かなくなったとき誰が見るのかが決まっていない、合格ラインが無いので結果を見ても判断できない、試したデータが担当者の整えたきれいなもので本番と違う、AIを入れると変わる業務の手順を検証項目に入れていない。4つとも技術の話ではありません。</p></details>
+<details class="qa"><summary>試す前に、何を決めておけばよいですか。</summary><p>4つです。合格ライン（「作業時間が半分になったら」など、時間と品質の両方で）、期間（いつまで試すか）、判断する人（1人。合議にすると決まりません）、やめる基準（どうなったら撤退するか）。やめる基準を先に決めておくと、やめることが失敗ではなくなります。決めていないと引くに引けなくなります。</p></details>
+<details class="qa"><summary>試すときのデータは、何を使えばよいですか。</summary><p>直近1ヶ月の、手を入れていないデータをそのまま入れてください。きれいに整えたデータでうまくいくのは当たり前で、本番の予想になりません。本番のデータは、同じ取引先が3通りに書かれていたり、単位が混ざっていたり、備考欄に大事なことが書いてあったりします。データの整理そのものが、作るより大きな仕事になることもあります。</p></details>
+<details class="qa"><summary>PoCは、やらないほうがよいのですか。</summary><p>いいえ。必要な場合があります。社内の承認に数字が要るとき、技術的に本当に未知のとき、使う人が多い（50人・100人規模）ときです。ただし、PoCが独立した工程になると、報告書と会議が増えるだけで現場が変わらないことがあります。小さくても最初から本番で使うものを作る、という順番も検討してください。</p></details>
+<details class="qa"><summary>「PoC疲れ」になってしまいました。どうすればよいですか。</summary><p>繰り返す回数を増やしても答えは出ません。足りないのは試行回数ではなく決めごとだからです。一度止めて、合格ライン・期間・判断する人・やめる基準の4つを紙1枚に書いてください。そのうえで、対象を1つの業務・1本の流れに絞り、小さく本番で使ってみるほうが前に進みます。</p></details>
+<details class="qa"><summary>御社ではPoCをやりますか。</summary><p>別立ての工程としては行っていません。ご契約の前に、御社専用の動くデモを無料でお作りし、それを見ていただいてから費用と期間をお出しします。検証のための試作ではなく、そのまま育てられる形でお作りします。この段階でお断りいただいても、費用は一切かかりません。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">PoCではなく、<br>動く画面からお見せします。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../fde-lp.html#apply" class="cta-card-btn">無料デモを申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-26-ai-dounyu-poc-domari.html&text=AI%E5%B0%8E%E5%85%A5%E3%81%8CPoC%E6%AD%A2%E3%81%BE%E3%82%8A%E3%81%AB%E3%81%AA%E3%82%8B%E3%81%AE%E3%81%AF%E3%80%81%E7%B2%BE%E5%BA%A6%E3%81%AE%E3%81%9B%E3%81%84%E3%81%A7%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-26-ai-dounyu-poc-domari.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-26-ai-dounyu-poc-domari.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_26_ai_dounyu_poc_domari" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-26-ai-dounyu-poc-domari">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_26_ai_dounyu_poc_domari-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_26_ai_dounyu_poc_domari-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
+    </a>
+    <a href="2026-11-23-ai-oem-kaisha-erabikata.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの会社の選び方。任せる相手を7つの点で見る｜作れるかより先に、納品後に支え続けるかを見ます</div>
+    </a>
+    <a href="2026-11-23-ai-oem-keiyaku-kimeru-koto.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの契約で、先に決めておく6つのこと｜覚書に書いておけば、あとから揉めません</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（現場伴走型のAI実装）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+</body>
+</html>
