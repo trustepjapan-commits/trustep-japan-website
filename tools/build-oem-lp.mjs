@@ -923,3 +923,10 @@ console.log('');
 console.log('  自己検査: 問題なし');
 console.log('');
 console.log('  書き出しました: fde-oem-lp.html');
+/* ★2026-11-28 追加の注意書き。
+     集客分析の計測タグ（TSA）は、このページを作り直すたびに消えます。
+     あとから tools/add-tsa-tag.mjs が </head> の直前に入れているためです。
+     入れ忘れると deploy.sh が公開を止めます（実際に1度止まりました）。 */
+console.log('');
+console.log('  ★このあと必ず実行してください: node tools/add-tsa-tag.mjs');
+console.log('    （作り直しで集客分析の計測タグが消えています。入れないと公開が止まります）');

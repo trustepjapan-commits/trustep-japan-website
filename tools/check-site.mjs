@@ -86,10 +86,19 @@ const metaOf = (h, name) => {
   const c = tag[0].match(/content\s*=\s*"([^"]*)"/s);
   return c ? c[1].replace(/\s+/g, ' ').trim() : null;
 };
+/* ★記号を元に戻してから比べること（2026-11-28 追加）
+     「M&A」は、HTMLの中では「M&amp;A」と書かれています。
+     戻さずに比べると、記しの「M&A」が画面で見つからず、
+     画面にちゃんと出ているのに「出ていない」と誤って止めてしまいます。
+     記事にこの記号が出てきて、実際に誤判定しました。 */
+const decodeEntities = (s) =>
+  s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
 const visibleText = (h) =>
-  h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, '');
+  decodeEntities(
+    h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  ).replace(/\s+/g, '');
 
 const found = [];
 const add = (kind, file, detail) => found.push({ kind, file, detail });

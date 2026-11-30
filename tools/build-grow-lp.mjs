@@ -42,7 +42,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
-  meta, hero, facts, about, who, market, what, fde, bizflow, systems,
+  meta, hero, facts, movie, about, who, market, what, fde, bizflow, systems,
   model, support, bonus, benefits, platform, cases, certified, roadmap,
   terms, nationwide, vs, steps, hq, faq, read, final, form, chrome
 } from './grow-lp-data.mjs';
@@ -174,7 +174,7 @@ const ld = {
           '@type': 'DefinedTerm',
           name: 'AI経営支援フランチャイズ',
           description:
-            'AI経営支援フランチャイズとは、AIを使って中小企業の業務改善・販路開拓・新規事業・人材育成を支援する事業を、本部の仕組みを使って始められるフランチャイズのことです。TRUSTEP GROWの場合、本部が集客システム・営業コパイロット・TRUSTEP AI・顧客案件管理という4つの基盤を提供します。加盟された方が担うのは、お客様との関係づくりと困りごとの聞き取りで、システムの構築は本部が担うため、エンジニアを採用する必要はありません。',
+            'AI経営支援フランチャイズとは、AIを使って中小企業の業務改善・販路開拓・新規事業・人材育成を支援する事業を、本部の仕組みを使って始められるフランチャイズのことです。TRUSTEP GROWの場合、本部が集客システム・営業コパイロット・TRUSTEP AI・顧客案件管理という4つの基盤を提供します。加盟された方は、商談からシステムの制作、納品までを担います。システムは本部のTRUSTEP AIを使って作るため、プログラムを書く必要も、エンジニアを採用する必要もありません。本部は仕組みとノウハウを渡し、案件の管理と品質の確認を行います。',
           inDefinedTermSet: meta.url + '#about',
           url: meta.url + '#about'
         },
@@ -266,6 +266,36 @@ const growCss = `
       text-decoration:underline;text-underline-offset:5px;
     }
     .gw-doc-lnk a:hover{color:var(--navy-deep)}
+
+    /* ---- 代表が話す動画（2026-11-30 追加） ---- */
+    .gw-movie{
+      position:relative;max-width:900px;margin:26px auto 0;border-radius:16px;overflow:hidden;
+      background:#071a35;box-shadow:0 18px 44px rgba(13,31,60,.18);
+    }
+    .gw-movie video{display:block;width:100%;height:auto;background:#071a35}
+    .gw-movie-play{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:12px;width:100%;border:0;cursor:pointer;color:#fff;
+      background:linear-gradient(180deg,rgba(7,26,53,.18),rgba(7,26,53,.52));
+      transition:opacity .25s;
+    }
+    .gw-movie-play .tri{
+      width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--gold-lt),var(--gold));
+      box-shadow:0 10px 26px rgba(184,150,62,.46);
+    }
+    .gw-movie-play .tri::after{
+      content:'';border-style:solid;border-width:12px 0 12px 20px;
+      border-color:transparent transparent transparent var(--navy-deep);margin-left:5px;
+    }
+    .gw-movie-play .txt{font-size:15px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.5);line-height:1.6}
+    .gw-movie-play .txt small{display:block;font-size:11.8px;font-weight:600;opacity:.88;margin-top:3px}
+    .gw-movie-play.is-gone{opacity:0;pointer-events:none}
+    .gw-movie-play:hover .tri{transform:scale(1.06)}
+    @media (max-width:640px){
+      .gw-movie-play .tri{width:56px;height:56px}
+      .gw-movie-play .txt{font-size:13.6px}
+    }
 
     /* ---- 読み進みの帯 ---- */
     .gw-prog{
@@ -416,6 +446,16 @@ const growCss = `
     .gw-stack-row .v{font-size:13px;font-weight:900;color:#fff;text-align:right}
     .gw-stack .note{margin-top:14px}
 
+    /* ---- 契約が終わっても残る保守の収入（濃紺の上・2026-11-26 追加） ---- */
+    .gw-maint{
+      background:rgba(232,199,106,.07);border:1px solid rgba(232,199,106,.34);
+      border-radius:14px;padding:22px 22px 18px;margin:0 0 24px;
+    }
+    .gw-maint .t{margin:0 0 9px;font-size:16px;font-weight:900;color:var(--gold-glow);line-height:1.5}
+    .gw-maint .b{margin:0;font-size:14.4px;line-height:1.95;color:rgba(234,240,248,.88)}
+    .gw-maint .b b{color:#fff}
+    .gw-maint .note{margin-top:12px}
+
     /* ---- その場で試せる計算機（濃紺の上・2026-11-24 追加） ---- */
     .gw-calc{
       background:rgba(232,199,106,.07);border:1px solid rgba(232,199,106,.34);
@@ -487,6 +527,15 @@ const growCss = `
     .gw-term-row .v{font-size:13.6px;line-height:1.9;color:var(--txt)}
     .gw-term-row .v b{color:var(--navy-deep)}
 
+    /* ---- いま全国から受け付けていること（濃紺の上・2026-11-28 追加） ---- */
+    .gw-nowwide{
+      margin:26px 0 0;background:rgba(232,199,106,.07);
+      border:1px solid rgba(232,199,106,.34);border-radius:14px;padding:22px 22px 20px;
+    }
+    .gw-nowwide .t{margin:0 0 9px;font-size:16px;font-weight:900;color:var(--gold-glow);line-height:1.5}
+    .gw-nowwide .b{margin:0;font-size:14.4px;line-height:1.95;color:rgba(234,240,248,.88)}
+    .gw-nowwide .b b{color:#fff}
+
     /* ---- 全国展開の構想（濃紺の上・2026-11-24 追加） ---- */
     .gw-net{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 0}
     .gw-net-card{
@@ -533,7 +582,8 @@ const growCss = `
     .gw-hq-name .role{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-ink)}
     .gw-hq-name .nm{margin:4px 0 0;font-size:21px;font-weight:900;color:var(--navy-deep)}
     .gw-hq-body p{margin:0 0 15px;font-size:14.8px;line-height:1.98;color:var(--txt)}
-    .gw-hq-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+    /* ★2026-11-26：4つに増えたので、2列×2段にしました（3列だと4つ目だけ余ります） */
+    .gw-hq-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
     .gw-hq-fact{background:var(--bg-lt);border:1px solid var(--line);border-radius:13px;padding:16px 12px;text-align:center}
     .gw-hq-fact .v{font-size:clamp(20px,2.2vw,26px);font-weight:900;color:var(--navy-deep);line-height:1.3;font-family:var(--fs,Georgia,serif)}
     .gw-hq-fact .l{margin-top:5px;font-size:11.4px;line-height:1.6;color:var(--muted)}
@@ -743,10 +793,12 @@ ${hero.points.map((p) => `          <li><span>${raw(p)}</span></li>`).join('\n')
                alt="TRUSTEP GROW 新FDE支援FC" fetchpriority="high" decoding="async">
         </div>
 ${aiNet()}
+        <!-- ★残り枠は、埋まるたびに必ず直すこと（日付も一緒に直す）。
+             　 古い数字のまま置くのが、いちばん信用を落とします。 -->
         <div class="gw-panel-badge">
-          <p class="l">事前予約</p>
-          <p class="v">先着 5社</p>
-          <p class="s">5社に達した時点で受付を終了します。本募集の開始時期は未定で、決まり次第ご案内します。</p>
+          <p class="l">事前予約・第1期</p>
+          <p class="v">残り 2社</p>
+          <p class="s">5社限定のうち3社が決まりました（2026年11月27日時点）。5社に達した時点で受付を終了します。お早めにご相談ください。</p>
         </div>
         <ul class="hero-panel-facts">
 ${facts.map((f) => `          <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li>`).join('\n')}
@@ -756,6 +808,28 @@ ${facts.map((f) => `          <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li
   </section>`;
 
 /* 3. TRUSTEP GROWとは（明るい節） */
+/* 1-2. 代表が話す動画（2026-11-30 追加）
+   ★ data-tj-src にしてあるのが肝。押すまで動画を読み込みません。
+     src に直接書くと、開いただけで26MBが流れます。 */
+const secMovie = () => `
+  <section class="sec sec--light" id="movie">
+    <div class="wrap">
+      <p class="eyebrow">${esc(movie.eyebrow)}</p>
+      <h2>${raw(movie.h2)}</h2>
+      <p class="lead">${esc(movie.lead)}</p>
+      <div class="gw-movie" data-gw-movie>
+        <video data-gw-src="${esc(movie.src)}" poster="${esc(movie.poster)}"
+          width="1280" height="720" playsinline preload="none"
+          aria-label="${esc(movie.alt)}"></video>
+        <button type="button" class="gw-movie-play" data-gw-movie-play aria-label="動画を再生する（${esc(movie.btnNote)}）">
+          <span class="tri" aria-hidden="true"></span>
+          <span class="txt">${esc(movie.btn)}<small>${esc(movie.btnNote)}</small></span>
+        </button>
+      </div>
+      <p class="note">${esc(movie.note)}</p>
+    </div>
+  </section>`;
+
 const secAbout = () => `
   <section class="sec sec--light" id="about">
     <div class="wrap wrap--narrow">
@@ -1042,6 +1116,13 @@ ${model.stack.rows
         <p class="note note--w">${esc(model.stack.note)}</p>
       </div>
 
+      <!-- 契約が終わっても残る保守の収入（2026-11-26 追加） -->
+      <div class="gw-maint">
+        <p class="t">${esc(model.maint.t)}</p>
+        <p class="b">${raw(model.maint.b)}</p>
+        <p class="note note--w">${esc(model.maint.note)}</p>
+      </div>
+
       <div class="gw-cond">
         <p class="t">${esc(model.cond.t)}</p>
         <p class="b">${raw(model.cond.b)}</p>
@@ -1165,6 +1246,14 @@ ${cases.rows
   )
   .join('\n')}
       </div>
+      <!-- 実績の共有サイト（2026-11-26 追加）
+           ★URLとパスワードはここに書かないこと。見られるのは加盟された方と、
+             無料相談にお越しの方だけです。 -->
+      <div class="gw-box">
+        <h3>${esc(cases.share.t)}</h3>
+        <p>${raw(cases.share.b)}</p>
+        <p class="note">${esc(cases.share.note)}</p>
+      </div>
       <p class="note">${esc(cases.note)}</p>
     </div>
   </section>`;
@@ -1256,6 +1345,12 @@ ${nationwide.items
         </div>`
   )
   .join('\n')}
+      </div>
+      <!-- いま時点で全国から受け付けていること（2026-11-28 追加）
+           ★上の年表だけだと「いまは東京だけ」と読まれます。消さないこと。 -->
+      <div class="gw-nowwide">
+        <p class="t">${esc(nationwide.now.t)}</p>
+        <p class="b">${raw(nationwide.now.b)}</p>
       </div>
       <p class="note note--w">${esc(nationwide.note)}</p>
     </div>
@@ -1686,6 +1781,26 @@ const pageScript = `
       paint();
     }
 
+    /* ---- 代表が話す動画（2026-11-30 追加） ----
+           押されて初めて読み込みます。26MBあるので、
+           最初から読み込ませると携帯の通信量を勝手に使うことになります。 */
+    function initMovie() {
+      var box = document.querySelector('[data-gw-movie]');
+      if (!box) return;
+      var v = box.querySelector('video');
+      var btn = box.querySelector('[data-gw-movie-play]');
+      if (!v || !btn) return;
+      btn.addEventListener('click', function () {
+        if (!v.src) v.src = v.getAttribute('data-gw-src');
+        /* 操作バーは再生を始めてから出す。先に出すと、押しても動かないボタンが二重に並ぶ */
+        v.controls = true;
+        btn.classList.add('is-gone');
+        ga('movie_play', { page_path: location.pathname });
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { btn.classList.remove('is-gone'); });
+      });
+    }
+
     /* ---- 相談ボタンの計測と、用件の先入れ ---- */
     function initCtaTracking() {
       document.addEventListener('click', function (ev) {
@@ -1899,7 +2014,7 @@ const pageScript = `
       });
     }
 
-    function boot() { initProgress(); initCountUp(); initCalc(); initCtaTracking(); initSticky(); initForm(); }
+    function boot() { initProgress(); initCountUp(); initCalc(); initMovie(); initCtaTracking(); initSticky(); initForm(); }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
     else { boot(); }
   })();`;
@@ -2002,6 +2117,7 @@ ${secHead()}
   </nav>
 
 ${secHero()}
+${secMovie()}
 ${secAbout()}
 ${secWho()}
 ${secMarket()}

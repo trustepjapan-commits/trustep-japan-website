@@ -27,7 +27,7 @@ pres.title = 'TRUSTEP GROW 加盟ご提案資料';
 
 const C = pres.SchemeColor;
 const foot = (dark) => ([
-  { text: { text: 'TRUSTEP GROW ／ 新FDE支援FC　事前予約 先着5社',
+  { text: { text: 'TRUSTEP GROW ／ 新FDE支援FC　事前予約 残り2社',
     options: { x: 0.75, y: 6.9, w: 8, h: 0.3, fontSize: 9,
       color: dark ? '8FA8C6' : MUTED, fontFace: F, align: 'left', isTextBox: true } } },
   { text: { text: 'TRUSTEP JAPAN株式会社',
@@ -88,7 +88,7 @@ const money = (s, x, y, w, h, val, label, sub, accent) => {
 pres.addSection({ title: 'はじめに' });
 let s = pres.addSlide({ masterName: 'TITLE_DARK', sectionTitle: 'はじめに' });
 s.addText('加盟いただく方が\n受け取るもの', { placeholder: 'title' });
-s.addText('TRUSTEP GROW ／ 新FDE支援FC\n事前予約 先着5社｜2026年11月', { placeholder: 'body' });
+s.addText('TRUSTEP GROW ／ 新FDE支援FC\n事前予約 残り2社｜2026年11月', { placeholder: 'body' });
 // ロゴ（白背景のカードに載せる）
 s.addShape(pres.ShapeType.roundRect, { x: 8.7, y: 2.05, w: 3.8, h: 1.5, rectRadius: 0.12,
   fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, objectName: 'cover-logo-card' });
