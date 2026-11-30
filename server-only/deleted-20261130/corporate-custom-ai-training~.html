@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRUSTEP JAPAN - オーダーメイドAI研修サービス</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Base Reset & Variables */
+      :root {
+        --primary: #1a56a0;
+        --primary-dark: #0d3b7a;
+        --primary-glow: #00f2ff;
+        --accent: #e63329;
+        --accent-hover: #ff4d42;
+        --text-main: #ffffff;
+        --text-sub: #b0c4de;
+        --bg-dark: #040d1a;
+        --bg-card: rgba(255, 255, 255, 0.05);
+        --bg-card-hover: rgba(255, 255, 255, 0.1);
+        --gradient-main: linear-gradient(135deg, #040d1a 0%, #0d3b7a 100%);
+        --font-main: 'Noto Sans JP', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-main);
+        color: var(--text-main);
+        background-color: var(--bg-dark);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .gradient-text {
+        background: linear-gradient(to right, #ffffff, #00f2ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: inline-block;
+      }
+
+      /* Layout */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      section {
+        padding: 100px 0;
+        position: relative;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        letter-spacing: 0.05em;
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 0 20px rgba(230, 51, 41, 0.4);
+      }
+
+      .btn-accent:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 30px rgba(230, 51, 41, 0.7);
+        background: var(--accent-hover);
+      }
+
+      .btn-glow {
+        background: transparent;
+        color: #00f2ff;
+        border: 2px solid #00f2ff;
+        box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+      }
+
+      .btn-glow:hover {
+        background: rgba(0, 242, 255, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 0 25px rgba(0, 242, 255, 0.5);
+        text-shadow: 0 0 8px rgba(0, 242, 255, 0.8);
+      }
+
+      /* Animations */
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .animate-on-scroll.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(4, 13, 26, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      .logo img {
+        height: 45px;
+        width: auto;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+      }
+
+      nav a {
+        color: var(--text-main);
+        font-weight: 500;
+        font-size: 0.95rem;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-glow);
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        min-height: 700px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background: #040d1a;
+        overflow: hidden;
+        padding: 0;
+      }
+
+      #hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        max-width: 1000px;
+        padding: 0 20px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 8px 24px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--primary-glow);
+        border-radius: 30px;
+        color: var(--primary-glow);
+        font-weight: 700;
+        margin-bottom: 30px;
+        backdrop-filter: blur(5px);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(0, 242, 255, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 242, 255, 0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        letter-spacing: -0.02em;
+        text-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        color: var(--text-sub);
+        min-height: 1.6em;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+        max-width: 800px;
+        margin: 0 auto 40px;
+        color: #b0c4de;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .scroll-down {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        color: white;
+        font-size: 2rem;
+        animation: bounce 2s infinite;
+        cursor: pointer;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-20px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+      }
+
+      /* Problems Section */
+      .problems {
+        background-color: #0a0a0a;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--primary);
+        margin: 20px auto 0;
+        border-radius: 2px;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .problem-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 16px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .problem-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(230, 51, 41, 0.1) 0%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .problem-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border-color: var(--accent);
+      }
+
+      .problem-card:hover::before {
+        opacity: 1;
+      }
+
+      .problem-card i {
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .problem-card span {
+        font-size: 1.1rem;
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Why Fail Section */
+      .why-fail {
+        background: #ffffff;
+        color: var(--bg-dark);
+      }
+
+      .why-fail .section-title::after {
+        background: var(--accent);
+      }
+
+      .fail-list {
+        max-width: 800px;
+        margin: 0 auto 50px;
+      }
+
+      .fail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .fail-item i {
+        color: #ccc;
+        margin-right: 20px;
+        font-size: 1.5rem;
+      }
+
+      .conclusion-box {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        color: white;
+        padding: 50px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: 0 20px 50px rgba(26, 86, 160, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .conclusion-box::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .conclusion-box h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .conclusion-box p {
+        position: relative;
+        z-index: 1;
+        font-size: 1.1rem;
+      }
+
+      /* Order Made Section */
+      .order-made {
+        background: linear-gradient(to bottom, #040d1a, #0a192f);
+        position: relative;
+      }
+
+      .industry-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .industry-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 40px;
+        transition: all 0.4s ease;
+      }
+
+      .industry-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 0 30px rgba(26, 86, 160, 0.3);
+        border-color: var(--primary);
+        background: rgba(26, 86, 160, 0.1);
+      }
+
+      .industry-card h3 {
+        font-size: 1.5rem;
+        color: var(--primary-glow);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+      }
+
+      .industry-card h3 i {
+        margin-right: 15px;
+        background: rgba(0, 242, 255, 0.1);
+        padding: 12px;
+        border-radius: 50%;
+      }
+
+      .industry-card ul li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 12px;
+        color: #ccc;
+      }
+
+      .industry-card ul li::before {
+        content: '\f00c';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        color: var(--primary-glow);
+        position: absolute;
+        left: 0;
+        top: 2px;
+      }
+
+      /* Benefits Section */
+      .benefits {
+        background: linear-gradient(180deg, #0a192f 0%, #1a56a0 100%);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+      }
+
+      .benefit-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .benefit-item:hover {
+        background: white;
+        transform: translateY(-5px);
+      }
+
+      .benefit-item:hover i,
+      .benefit-item:hover span {
+        color: var(--primary);
+      }
+
+      .benefit-item i {
+        font-size: 2.5rem;
+        color: white;
+        margin-bottom: 15px;
+        transition: color 0.3s;
+      }
+
+      .benefit-item span {
+        display: block;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: white;
+        transition: color 0.3s;
+      }
+
+      /* Reasons Section */
+      .reasons {
+        background: #040d1a;
+      }
+
+      .reason-card {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 40px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 40px;
+        border-radius: 20px;
+        border-left: 5px solid var(--accent);
+        transition: all 0.3s ease;
+      }
+
+      .reason-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateX(10px);
+      }
+
+      .reason-num {
+        font-size: 3rem;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.1);
+        line-height: 1;
+        margin-right: 30px;
+        min-width: 60px;
+      }
+
+      .reason-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: white;
+      }
+
+      .reason-content p {
+        color: #b0c4de;
+      }
+
+      /* Achievements */
+      .achievements {
+        background: var(--accent);
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .achievements::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      .counter-wrapper {
+        position: relative;
+        z-index: 2;
+      }
+
+      .counter {
+        font-size: 5rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .counter-label {
+        font-size: 1.5rem;
+        margin-top: 10px;
+        opacity: 0.9;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background: #000;
+        color: white;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: #111;
+        padding: 40px;
+        border-radius: 15px;
+        position: relative;
+        border: 1px solid #333;
+      }
+
+      .testimonial-card i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        color: #ddd;
+        line-height: 1.8;
+      }
+
+      /* Curriculum */
+      .curriculum {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: #333;
+      }
+
+      .curriculum .section-title {
+        color: #333;
+      }
+
+      .curriculum-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .curriculum-col {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .curriculum-col:hover {
+        transform: translateY(-10px);
+      }
+
+      .curriculum-header {
+        background: var(--primary);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .curriculum-body {
+        padding: 30px;
+      }
+
+      .curriculum-body ul li {
+        margin-bottom: 12px;
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .curriculum-body ul li::before {
+        content: '›';
+        font-size: 1.5rem;
+        color: var(--accent);
+        position: absolute;
+        left: 0;
+        top: -5px;
+        line-height: 1;
+      }
+
+      /* Steps */
+      .steps {
+        background: #0a0a0a;
+        position: relative;
+      }
+
+      .timeline {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 29px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .step-item {
+        position: relative;
+        padding-left: 80px;
+        margin-bottom: 50px;
+      }
+
+      .step-marker {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 60px;
+        height: 60px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 700;
+        z-index: 1;
+        box-shadow: 0 0 15px rgba(26, 86, 160, 0.5);
+        border: 3px solid #0a0a0a;
+      }
+
+      .step-item h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: white;
+      }
+
+      .step-item p {
+        color: #b0c4de;
+      }
+
+      /* Recommendation */
+      .recommend {
+        background: #ffffff;
+        color: #333;
+      }
+
+      .recommend .section-title {
+        color: #333;
+      }
+
+      .check-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+      }
+
+      .check-item {
+        background: #f0f4f8;
+        padding: 20px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+      }
+
+      .check-item i {
+        color: var(--accent);
+        font-size: 1.2rem;
+        margin-right: 15px;
+      }
+
+      /* Price */
+      .price {
+        background: #f8f9fa;
+        color: #333;
+        text-align: center;
+      }
+
+      .price-box {
+        background: white;
+        padding: 60px;
+        border-radius: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border-top: 5px solid var(--primary);
+      }
+
+      /* FAQ */
+      .faq {
+        background: #040d1a;
+      }
+
+      .faq-item {
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .faq-question {
+        padding: 25px;
+        cursor: pointer;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        transition: background 0.3s;
+      }
+
+      .faq-question:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .faq-answer p {
+        padding: 25px;
+        color: #b0c4de;
+        margin: 0;
+      }
+
+      .faq-icon {
+        transition: transform 0.3s;
+      }
+
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+      }
+
+      /* Final CTA */
+      .final-cta {
+        background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Particle effect substitute for final CTA */
+      .final-cta::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        transform: perspective(500px) rotateX(60deg);
+        animation: moveGrid 10s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes moveGrid {
+        0% {
+          transform: perspective(500px) rotateX(60deg) translateY(0);
+        }
+        100% {
+          transform: perspective(500px) rotateX(60deg) translateY(50px);
+        }
+      }
+
+      /* Contact Form */
+      .contact {
+        background: #ffffff;
+        color: #333;
+      }
+
+      .contact .section-title {
+        color: #333;
+      }
+
+      .form-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: #f8f9fa;
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      /* Footer */
+      footer {
+        background: #02060d;
+        padding: 60px 0 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        color: #666;
+      }
+
+      .footer-logo img {
+        filter: brightness(0) invert(1);
+        margin-bottom: 20px;
+        height: 40px;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+        nav {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .hero-subtitle {
+          font-size: 1.1rem;
+        }
+        .hero-cta {
+          flex-direction: column;
+        }
+        .btn {
+          width: 100%;
+        }
+        .section-title {
+          font-size: 1.8rem;
+        }
+        .conclusion-box {
+          padding: 30px;
+        }
+        .price-box {
+          padding: 30px;
+        }
+        .form-container {
+          padding: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header">
+      <div class="container header-inner">
+        <a href="#" class="logo">
+          <img src="https://www.genspark.ai/api/files/s/m6YWJfU9" alt="TRUSTEP JAPAN Logo" />
+        </a>
+        <div class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#problems">お悩み</a></li>
+            <li><a href="#reasons">選ばれる理由</a></li>
+            <li><a href="#curriculum">研修内容</a></li>
+            <li><a href="#steps">導入の流れ</a></li>
+            <li><a href="#faq">よくある質問</a></li>
+            <li>
+              <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-accent" style="padding: 10px 25px; font-size: 0.9rem; margin-left: 10px"
+                >お問い合わせ</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-check-circle"></i> 助成金活用のご相談可能</div>
+        <h1>
+          一律のAI研修では、<br />
+          <span class="gradient-text">会社は変わらない。</span>
+        </h1>
+        <div class="hero-subtitle" id="typing-text"></div>
+        <p class="hero-desc">
+          TRUSTEP
+          JAPAN株式会社では、企業ごとの課題・業種・業務内容・社員レベルに合わせて、完全オーダーメイドでAI研修を設計・実施しています。
+          "本当に使えるAI活用"を支援し、実務改善だけでなく、売上アップ・利益向上まで見据えた研修をご提供します。
+        </p>
+        <div class="hero-cta">
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-accent">無料相談はこちら</a>
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-glow">資料請求はこちら</a>
+        </div>
+      </div>
+      <div class="scroll-down" onclick="document.getElementById('problems').scrollIntoView({ behavior: 'smooth' })">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="problems">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">こんなお悩みはありませんか？</h2>
+        <div class="problem-grid">
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-question-circle"></i>
+            <span>AIが必要なのは分かるが、何から始めればいいか分からない</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>eラーニングを導入しても、結局現場で使われていない</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-layer-group"></i>
+            <span>社員向けにAI研修をしたいが、一般的な内容では物足りない</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-search"></i>
+            <span>自社の業務に合ったAI活用方法を知りたい</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-user-clock"></i>
+            <span>人手不足の中で業務効率化を進めたい</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-chart-line"></i>
+            <span>業務効率化だけでなく、売上や利益にもつなげたい</span>
+          </div>
+          <div class="problem-card animate-on-scroll">
+            <i class="fas fa-hand-holding-usd"></i>
+            <span>助成金も活用しながら導入したい</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Fail Section -->
+    <section class="why-fail">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">なぜ、一般的なAI研修では<br />成果が出にくいのか？</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: #555" class="animate-on-scroll">
+          最近はAI研修やeラーニングが数多くあります。しかし、その多くはどの企業にも同じ内容を提供する汎用型です。<br />
+          そのため、以下のような問題が起こりやすくなります。
+        </p>
+
+        <div class="fail-list animate-on-scroll">
+          <div class="fail-item">
+            <i class="fas fa-times-circle"></i>
+            <span>学んでも自社業務にどう活かせばいいか分からない</span>
+          </div>
+          <div class="fail-item">
+            <i class="fas fa-times-circle"></i>
+            <span>現場社員が自分ごととして捉えられない</span>
+          </div>
+          <div class="fail-item">
+            <i class="fas fa-times-circle"></i>
+            <span>受講後に実務で使われない</span>
+          </div>
+          <div class="fail-item">
+            <i class="fas fa-times-circle"></i>
+            <span>一時的に盛り上がって終わる</span>
+          </div>
+          <div class="fail-item">
+            <i class="fas fa-times-circle"></i>
+            <span>投資したのに成果が見えない</span>
+          </div>
+        </div>
+
+        <div class="conclusion-box animate-on-scroll">
+          <h3>だからこそ必要なのは「オーダーメイド」</h3>
+          <p>
+            AI活用で本当に成果を出すためには、企業ごとの業務フロー、課題、業界特性、社員のレベル感に合わせて内容を最適化することが不可欠です。<br />
+            <strong>「どこでも同じAI研修」ではなく、「自社専用に設計されたオーダーメイドAI研修」が必要です。</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Made Section -->
+    <section class="order-made">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">
+          TRUSTEP JAPANのAI研修は、<br /><span class="gradient-text">完全オーダーメイド</span>です。
+        </h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: #b0c4de" class="animate-on-scroll">
+          事前ヒアリングを通じて、企業ごとの課題や目的、対象部署、業務内容を明確にし、実務に直結する形で研修内容を設計します。
+        </p>
+
+        <div class="industry-grid">
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-concierge-bell"></i> サービス業 × AI研修</h3>
+            <ul>
+              <li>顧客対応文の作成効率化</li>
+              <li>接客マニュアルや教育資料の整備</li>
+              <li>提案資料、案内文、社内共有資料の作成</li>
+              <li>予約対応、問い合わせ対応の効率化</li>
+            </ul>
+          </div>
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-building"></i> 不動産業 × AI研修</h3>
+            <ul>
+              <li>物件紹介文の作成</li>
+              <li>営業トーク、提案文の整理</li>
+              <li>顧客対応文面の効率化</li>
+              <li>社内ナレッジの整理・共有</li>
+            </ul>
+          </div>
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-industry"></i> 製造業 × AI研修</h3>
+            <ul>
+              <li>手順書、標準書、報告書の作成</li>
+              <li>教育マニュアルの整備</li>
+              <li>品質改善に向けた情報整理</li>
+              <li>業務の標準化と属人化解消</li>
+            </ul>
+          </div>
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-laptop-house"></i> 管理部門向けAI研修</h3>
+            <ul>
+              <li>人事、総務、経理、営業事務の効率化</li>
+              <li>文書作成、通知文、教育資料の作成支援</li>
+              <li>社内ルールやマニュアルの整備</li>
+            </ul>
+          </div>
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-user-tie"></i> 経営・管理職向けAI研修</h3>
+            <ul>
+              <li>経営判断のための情報整理</li>
+              <li>会議や戦略設計の効率化</li>
+              <li>社内教育体制の整備</li>
+              <li>マネジメント力、生産性向上の支援</li>
+            </ul>
+          </div>
+          <div class="industry-card animate-on-scroll">
+            <h3><i class="fas fa-handshake"></i> 営業 × AI研修</h3>
+            <ul>
+              <li>提案書・営業資料の高速作成</li>
+              <li>顧客ヒアリングシートの自動整理</li>
+              <li>営業トーク・メールの文章生成</li>
+              <li>競合分析・市場調査の効率化</li>
+              <li>商談後フォロー文・お礼メールの作成</li>
+              <li>受注率向上につながる情報活用</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">オーダーメイドだからこそ、<br />成果につながります。</h2>
+        <div class="benefits-grid">
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-clock"></i>
+            <span>業務時間削減</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>スピード向上</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-users-cog"></i>
+            <span>属人化の解消</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-user-graduate"></i>
+            <span>若手の早期戦力化</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-tasks"></i>
+            <span>マネジメント負担軽減</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-rocket"></i>
+            <span>生産性向上</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-lightbulb"></i>
+            <span>提案力・営業力強化</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-gavel"></i>
+            <span>意思決定向上</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-arrow-up"></i>
+            <span>売上アップ</span>
+          </div>
+          <div class="benefit-item animate-on-scroll">
+            <i class="fas fa-yen-sign"></i>
+            <span>利益向上</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section id="reasons" class="reasons">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">TRUSTEP JAPANが選ばれる理由</h2>
+
+        <div class="reason-card animate-on-scroll">
+          <div class="reason-num">1</div>
+          <div class="reason-content">
+            <h3>完全カスタマイズ型</h3>
+            <p>
+              企業ごとの業種、部署、対象者、現場課題、経営課題に合わせて内容を設計します。画一的なパッケージではありません。
+            </p>
+          </div>
+        </div>
+        <div class="reason-card animate-on-scroll">
+          <div class="reason-num">2</div>
+          <div class="reason-content">
+            <h3>実務に直結する内容</h3>
+            <p>
+              AIの一般論で終わらず、実際の仕事の中でどう使うかまで落とし込みます。「明日から使える」状態を目指します。
+            </p>
+          </div>
+        </div>
+        <div class="reason-card animate-on-scroll">
+          <div class="reason-num">3</div>
+          <div class="reason-content">
+            <h3>売上・利益向上まで見据える</h3>
+            <p>
+              業務効率化だけでなく、提案力・営業力・情報処理力の向上を通じて、最終的な売上・利益アップにつなげます。
+            </p>
+          </div>
+        </div>
+        <div class="reason-card animate-on-scroll">
+          <div class="reason-num">4</div>
+          <div class="reason-content">
+            <h3>オンライン・オフライン両対応</h3>
+            <p>全国どこでも柔軟に実施可能です。対象人数や形式に合わせて最適な方法をご提案します。</p>
+          </div>
+        </div>
+        <div class="reason-card animate-on-scroll">
+          <div class="reason-num">5</div>
+          <div class="reason-content">
+            <h3>助成金活用も相談可能</h3>
+            <p>
+              内容や条件によっては、リスキリング関連の助成金活用のご相談も可能です。コストを抑えた導入を支援します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+      <div class="container counter-wrapper">
+        <h2>支援実績</h2>
+        <div class="counter" data-target="50">0</div>
+        <div class="counter-label">社以上</div>
+        <p style="margin-top: 30px; font-size: 1.1rem; opacity: 0.9">
+          多くの企業様に選ばれています。<br />
+          「現場で活用されること」「成果につながること」を重視したご提案を行っています。
+        </p>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">お客様の声</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial-card animate-on-scroll">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">
+              「一般的なAI研修ではなく、自社の業務に落とし込んでくれたので、社員が実際に使える内容だった」
+            </p>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">
+              「現場で使う資料や文書作成のスピードが大きく変わった。もっと早く導入すればよかった」
+            </p>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">「管理職も現場も、それぞれに合った内容で受講できたのが良かった」</p>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">
+              「単なる効率化だけでなく、営業や提案にも活かせる視点があり、非常に実践的だった」
+            </p>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <i class="fas fa-quote-left"></i>
+            <p class="testimonial-text">「助成金の相談もできたため、導入のハードルが下がった」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="curriculum">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">研修内容の一例</h2>
+        <p style="text-align: center; margin-bottom: 50px; color: #555">
+          内容はすべて、貴社の業務や目的に合わせて調整いたします。
+        </p>
+
+        <div class="curriculum-grid">
+          <div class="curriculum-col animate-on-scroll">
+            <div class="curriculum-header">基礎編</div>
+            <div class="curriculum-body">
+              <ul>
+                <li>生成AIの基本理解</li>
+                <li>AI活用の考え方</li>
+                <li>企業活用時の注意点</li>
+                <li>情報管理、セキュリティ</li>
+                <li>社内ルールの理解</li>
+              </ul>
+            </div>
+          </div>
+          <div class="curriculum-col animate-on-scroll">
+            <div class="curriculum-header">実践編</div>
+            <div class="curriculum-body">
+              <ul>
+                <li>自社業務に合わせたAI活用法</li>
+                <li>報告書、議事録の作成</li>
+                <li>提案書、説明資料の作成</li>
+                <li>営業、採用、管理業務への応用</li>
+                <li>部署別演習とテンプレート作成</li>
+              </ul>
+            </div>
+          </div>
+          <div class="curriculum-col animate-on-scroll">
+            <div class="curriculum-header">定着編</div>
+            <div class="curriculum-body">
+              <ul>
+                <li>使い続けるための運用設計</li>
+                <li>管理職、推進担当者向け支援</li>
+                <li>社内活用ルールの整備</li>
+                <li>継続的な活用支援</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section id="steps" class="steps">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">導入までの流れ</h2>
+        <div class="timeline">
+          <div class="step-item animate-on-scroll">
+            <div class="step-marker">01</div>
+            <h3>お問い合わせ・無料相談</h3>
+            <p>まずは現状の課題やご希望をお聞かせください。</p>
+          </div>
+          <div class="step-item animate-on-scroll">
+            <div class="step-marker">02</div>
+            <h3>ヒアリング</h3>
+            <p>業種、対象部署、対象人数、現在の課題、導入目的を詳しく確認します。</p>
+          </div>
+          <div class="step-item animate-on-scroll">
+            <div class="step-marker">03</div>
+            <h3>オーダーメイド研修プランのご提案</h3>
+            <p>貴社専用の研修プランをご提案します。助成金活用の方向性もご相談可能です。</p>
+          </div>
+          <div class="step-item animate-on-scroll">
+            <div class="step-marker">04</div>
+            <h3>研修実施</h3>
+            <p>オンライン・オフライン問わず、柔軟に実施いたします。</p>
+          </div>
+          <div class="step-item animate-on-scroll">
+            <div class="step-marker">05</div>
+            <h3>定着支援</h3>
+            <p>必要に応じて、継続支援や追加研修にも対応可能です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommend Section -->
+    <section class="recommend">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">このような企業様におすすめです</h2>
+        <div class="check-list animate-on-scroll">
+          <div class="check-item"><i class="fas fa-check"></i> AI活用を本格的に進めたい企業様</div>
+          <div class="check-item"><i class="fas fa-check"></i> 一律のeラーニングでは成果が出にくい</div>
+          <div class="check-item"><i class="fas fa-check"></i> 自社業務に合ったAI研修を導入したい</div>
+          <div class="check-item"><i class="fas fa-check"></i> サービス・不動産・製造業など業界特性に合わせたい</div>
+          <div class="check-item"><i class="fas fa-check"></i> 人手不足の中で生産性向上を進めたい</div>
+          <div class="check-item"><i class="fas fa-check"></i> 業務効率化だけでなく売上・利益向上も目指したい</div>
+          <div class="check-item"><i class="fas fa-check"></i> 社員教育を通じて会社全体のレベルアップを図りたい</div>
+          <div class="check-item"><i class="fas fa-check"></i> 助成金活用も含めて相談したい</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Price Section -->
+    <section class="price">
+      <div class="container">
+        <div class="price-box animate-on-scroll">
+          <h2 style="color: var(--primary); margin-bottom: 20px">料金について</h2>
+          <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px">
+            本サービスは、企業ごとの課題、対象者、実施方法、研修内容に応じて<br /><strong>完全カスタマイズ</strong
+            >でご提案しております。<br />
+            そのため、料金は一律ではなく、都度ご相談のうえ最適な内容でご案内いたします。
+          </p>
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-accent">お見積り・相談はこちら</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">よくある質問</h2>
+        <div style="max-width: 800px; margin: 0 auto">
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">Q. どの業種でも対応できますか？<i class="fas fa-chevron-down faq-icon"></i></div>
+            <div class="faq-answer">
+              <p>
+                A.
+                はい、対応可能です。サービス業、不動産業、製造業をはじめ、業種や業務内容に合わせてオーダーメイドで設計します。
+              </p>
+            </div>
+          </div>
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              Q. オンラインとオフライン、両方対応できますか？<i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>A. はい、可能です。企業様のご希望や対象人数に応じて柔軟に対応いたします。</p>
+            </div>
+          </div>
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              Q. 社員のITリテラシーが高くなくても大丈夫ですか？<i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>A. はい、大丈夫です。初心者向けから実務活用まで、対象者のレベルに合わせて内容を調整いたします。</p>
+            </div>
+          </div>
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              Q. 研修内容はどこまでカスタマイズできますか？<i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>A. 業種、部署、対象者、目的、課題に応じて柔軟に設計可能です。貴社に合わせた内容でご提案いたします。</p>
+            </div>
+          </div>
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">Q. 助成金の相談もできますか？<i class="fas fa-chevron-down faq-icon"></i></div>
+            <div class="faq-answer">
+              <p>A. はい、可能です。研修内容や条件によって活用できる場合がありますので、個別にご相談ください。</p>
+            </div>
+          </div>
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">Q. 料金はいくらですか？<i class="fas fa-chevron-down faq-icon"></i></div>
+            <div class="faq-answer">
+              <p>
+                A. 完全カスタマイズ型のため、一律料金ではなく都度ご相談となります。まずはお気軽にお問い合わせください。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <h2 class="animate-on-scroll">AI研修は、“自社に合っているか”で成果が決まります。</h2>
+        <p style="max-width: 700px; margin: 20px auto 40px; color: #b0c4de" class="animate-on-scroll">
+          AI活用は、導入すること自体が目的ではありません。実際に現場で使われ、会社の成長や業績向上につながってこそ意味があります。<br />
+          貴社に合ったAI研修の可能性を、ぜひ一度ご相談ください。
+        </p>
+        <div class="animate-on-scroll">
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-accent">無料相談を申し込む</a>
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-glow" style="margin-left: 20px">資料請求をする</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" style="background: linear-gradient(135deg, #040d1a 0%, #0d3b7a 100%); color: white; text-align: center; padding: 100px 0;">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll" style="color: white;">まずは無料相談・お問い合わせください</h2>
+        <p style="margin: 0 auto 40px; color: #b0c4de; font-size: 1.1rem; max-width: 700px; line-height: 1.9;" class="animate-on-scroll">
+          貴社専用のAI研修をご提案します。<br />
+          業種・課題・対象者に応じて、完全オーダーメイドで設計。<br />
+          オンライン・オフライン対応可能。助成金活用のご相談も可能です。<br />
+          料金は都度ご相談となりますので、まずはお気軽にお問い合わせください。
+        </p>
+        <div class="animate-on-scroll">
+          <a href="https://trustep-japan.co.jp/contact/" target="_blank" class="btn btn-accent" style="font-size: 1.2rem; padding: 22px 70px;">お問い合わせはこちら <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-logo">
+          <img src="https://www.genspark.ai/api/files/s/m6YWJfU9" alt="TRUSTEP JAPAN Logo" />
+        </div>
+        <h3>TRUSTEP JAPAN株式会社</h3>
+        <p style="margin-top: 30px; font-size: 0.9rem">&copy; TRUSTEP JAPAN All Rights Reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #444">
+          ※助成金活用については、研修内容・実施方法・対象者・申請要件等により適用可否が異なります。詳細は個別にご相談ください。
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Hero Background Particle Animation
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      // Colors
+      const colors = ['rgba(255, 255, 255, 0.5)', 'rgba(0, 242, 255, 0.5)', 'rgba(26, 86, 160, 0.5)'];
+
+      function initCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        createParticles();
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 1.5;
+          this.vy = (Math.random() - 0.5) * 1.5;
+          this.size = Math.random() * 2 + 1;
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      function createParticles() {
+        particles = [];
+        const particleCount = Math.floor(width / 15); // Density
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function drawLines() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0, 242, 255, ${1 - distance / 120})`;
+              ctx.lineWidth = 0.5;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        drawLines();
+        requestAnimationFrame(animateCanvas);
+      }
+
+      window.addEventListener('resize', initCanvas);
+      initCanvas();
+      animateCanvas();
+
+      // Typing Animation
+      const textElement = document.getElementById('typing-text');
+      const textToType = 'オーダーメイドAI研修で、業務効率化・生産性向上・売上アップ・利益向上へ。';
+      let charIndex = 0;
+
+      function typeText() {
+        if (charIndex < textToType.length) {
+          textElement.innerHTML += textToType.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeText, 60);
+        }
+      }
+      setTimeout(typeText, 500);
+
+      // Scroll Animation (Intersection Observer)
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px',
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Stop observing once visible if desired, or keep to re-animate
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Counter Animation
+      const counterSection = document.querySelector('.achievements');
+      let counterStarted = false;
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !counterStarted) {
+              counterStarted = true;
+              const counter = entry.target.querySelector('.counter');
+              const target = +counter.getAttribute('data-target');
+              const duration = 2000; // ms
+              const stepTime = Math.abs(Math.floor(duration / target));
+              let current = 0;
+
+              const timer = setInterval(() => {
+                current += 1;
+                counter.innerText = current;
+                if (current >= target) {
+                  counter.innerText = target + '+'; // add plus sign at end
+                  clearInterval(timer);
+                }
+              }, stepTime);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      if (counterSection) counterObserver.observe(counterSection);
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach((item) => {
+        item.addEventListener('click', () => {
+          const parent = item.parentElement;
+          parent.classList.toggle('active');
+        });
+      });
+    </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

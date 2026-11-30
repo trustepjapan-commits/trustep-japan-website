@@ -119,6 +119,19 @@ if command -v node >/dev/null 2>&1 && [ -f tools/check-seo.mjs ]; then
     echo ""
 fi
 
+# --- 公開前のお知らせ：AI（ChatGPT等）に引用されやすい形の点検 ---
+# ★これは公開を止めない「お知らせ」です（2026-11-28 追加）。
+#   検索エンジン向けの対策は上の関門で守っていますが、
+#   AIの概要に引用される形（一問一答・言い切りの定義文・比較表・問いの見出し）は
+#   これまで公開のたびには見えていませんでした。
+#   ここで毎回、弱点の多い順に上位だけを表示し、気づけるようにします。
+#   足りなくても公開は止めません。直すかどうかはご判断にお任せします。
+if command -v node >/dev/null 2>&1 && [ -f tools/aio-audit.mjs ]; then
+    echo -e "${YELLOW}[参考] AI（ChatGPT等）に引用されやすい形の点検（公開は止めません）...${NC}"
+    node tools/aio-audit.mjs 2>/dev/null | head -18 || true
+    echo ""
+fi
+
 # --- 公開前の関門：ページそのものが壊れていないか ---
 # ★なぜ公開を止めるか（2026-11-23 追加）
 #   これまで tools/check-site.mjs は、走らせても公開は止めませんでした。
@@ -145,6 +158,78 @@ if command -v node >/dev/null 2>&1 && [ -f tools/check-site.mjs ]; then
         echo -e "${RED}  公開を中止しました。${NC}"
         echo -e "${RED}  公開してはいけない不具合が見つかりました。${NC}"
         echo -e "${RED}  上の一覧のとおりに直してから、もう一度公開してください。${NC}"
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo ""
+        exit 1
+    fi
+    echo ""
+fi
+
+# --- 公開前の関門：AIに読ませるための下ごしらえ ---
+# ★なぜ公開を止めるか（2026-11-28 追加。ご指示「seo・aio・llmo・GEOを今後もずっと」）
+#   AIの検索は「誰が書いたどのページか」が分からない情報を引用しません。
+#   調べたところ、28ページが次のどれかを欠いていました。
+#     ・会社の情報（Organization）の記しが無い
+#     ・SNS・AIに渡す題名／説明／画像／URLが無い
+#   一度直しても、ページを足すたびに同じことが起きます。
+#   ここで毎回測り、欠けていれば公開を止めます。
+#
+#   止まったときの直し方は1行です:
+#     node tools/add-aio-basics.mjs
+#   （そのページがすでに持っている題名・説明文・正規のURLから作ります。
+#     文章を勝手に作ることはありません）
+if command -v node >/dev/null 2>&1 && [ -f tools/add-aio-basics.mjs ]; then
+    echo -e "${YELLOW}[0/5] AIに読ませるための下ごしらえの点検...${NC}"
+    if node tools/add-aio-basics.mjs --check; then
+        :
+    else
+        echo ""
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo -e "${RED}  公開を中止しました。${NC}"
+        echo -e "${RED}  AIに読ませるための下ごしらえが足りないページがあります。${NC}"
+        echo -e "${RED}  次の1行で入れてから、もう一度公開してください。${NC}"
+        echo -e "${RED}    node tools/add-aio-basics.mjs${NC}"
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo ""
+        exit 1
+    fi
+    echo ""
+fi
+
+# --- 公開前の関門：集客分析の計測タグが全ページに入っているか ---
+# ★なぜ公開を止めるか（2026-11-26 追加）
+#   計測タグが抜けているページは、人が来ていても1人も数えられません。
+#   しかも「誰も来ていない」ように見えるため、抜けていることに気づけません。
+#   アクセス解析（GA4）では、実際に34ページで抜けたまま出てしまい、
+#   2026-11-22 に後から補修しました。同じことを繰り返さないために、
+#   ここで止めます。
+#
+#   止まったときの直し方は、画面に出るとおり:
+#     node tools/add-tsa-tag.mjs
+#
+# ★お客様の会社のサイト（納品物・デモ）は、この点検の対象外です。
+#   弊社の計測の鍵を他社のサイトに入れないようにしてあります。
+#
+# ★手戻り根絶（2026-11-30 変更）
+#   生成ページ（grow・ブログ等）は、作り直すと計測タグが一旦外れます。
+#   以前はここで止まり、手で node tools/add-tsa-tag.mjs を打ち直していました。
+#   そこで「まず自動でタグを補完」してから点検する形にしました。
+#   add-tsa-tag.mjs は、入っていないページにだけ入れる安全な道具（何度流しても二重には入りません。
+#   弊社サイト専用で、お客様の会社のサイトには入れません）。
+#   補完しても抜けが残った場合（新種のページ等）は、これまで通り止めて知らせます。
+if command -v node >/dev/null 2>&1 && [ -f tools/add-tsa-tag.mjs ]; then
+    echo -e "${YELLOW}[0/5] 集客分析の計測タグを補完して点検...${NC}"
+    # 先に自動補完（抜けているページにだけ入る。報告の要点だけ表示）
+    node tools/add-tsa-tag.mjs 2>/dev/null | grep -E "入れた|もともと|対象外" || true
+    # その上で安全網の点検。ここで落ちるのは、道具が扱えない新種のページだけ。
+    if node tools/add-tsa-tag.mjs --check; then
+        :
+    else
+        echo ""
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo -e "${RED}  公開を中止しました。${NC}"
+        echo -e "${RED}  自動補完しても計測タグが入らないページが残っています。${NC}"
+        echo -e "${RED}  このページは道具が自動では扱えません。手で確認してください。${NC}"
         echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
         echo ""
         exit 1
@@ -224,7 +309,7 @@ FAILED=0
 # --- Step 1: コアHTML + ルートファイル ---
 echo -e "${GREEN}[1/5] コアHTML/ルートファイル...${NC}"
 for f in index.html about.html services.html news.html blog.html contact.html \
-         faq.html recruit.html case-studies.html privacy-policy.html terms.html \
+         faq.html recruit.html case-studies.html privacy-policy.html terms.html tokushoho.html \
          admin.html .htaccess .user.ini sitemap.xml robots.txt feed.xml \
          send-mail.php lead-mail.php track.php access-report.php dm-lp.html 404.html site.webmanifest; do
     vput "$f" || FAILED=$((FAILED+1))

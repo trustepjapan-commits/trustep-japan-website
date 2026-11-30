@@ -6,8 +6,127 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>人材育成を外に頼むとき、どう選ぶか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-jinzai-ikusei-gaibu-erabikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-jinzai-ikusei-gaibu-erabikata.html</guid>
+      <description>人材育成を外部に頼むとき、研修会社・コンサルタント・AI研修では担う範囲が違います。どれが自社に合うかの見分け方と、申し込む前に確かめる6つのことを整理しました。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内システムを外注するとき、費用はどう見るか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-shanai-system-gaichu-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-shanai-system-gaichu-hiyou.html</guid>
+      <description>社内システムの外注費用は、同じ依頼でも会社によって大きく変わります。なぜ差が出るのか、見積書のどこを見れば比べられるのかを、金額が動く6つの理由とあわせて整理しました。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>その仕事、あなたでなくても回りますか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-shigoto-wo-shikumi-ni.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-shigoto-wo-shikumi-ni.html</guid>
+      <description>特定の人がいないと止まる仕事を、会社の側に移すには。仕事が人に乗っているかを見分ける3つのサインと、頭の中にあるものを外に出す手順、仕組みにしてはいけない仕事までを整理しました。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>仕組みづくりは、どこから手をつけるか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-shikumizukuri-tejun.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-shikumizukuri-tejun.html</guid>
+      <description>仕組みづくりをどこから始めるか、順番で迷っていませんか。最初に選ぶ業務の決め方から、手順の書き出し、人を外す、道具に載せる、回し続けるまでを5つの段階に分けて整理しました。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Googleの店舗情報で、直す4つ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-gbp-naosu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-gbp-naosu.html</guid>
+      <description>生成AIは地域の質問に答えるとき、Googleの店舗情報から会社を拾っています。候補に入るために確かめる4つを、自社で実際に直した記録とともにまとめました。すべて無料でできます。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI検索からの訪問は、どう測るか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-kouka-hakaru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-kouka-hakaru.html</guid>
+      <description>ChatGPTやGeminiから自社サイトに何人来ているかは、GA4で分かります。「AI Assistant」というチャネルの見方と、件数だけ見てはいけない理由をまとめました。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ChatGPTやGeminiに、自社が候補として出てこない</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html</guid>
+      <description>生成AIに「おすすめの会社は」と聞いても自社が挙がらない。その理由を、実際に5問投げて確かめました。AIが会社を挙げるときに見ている2つの経路と、今日からできる確認の手順をまとめています。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Googleに、会社名を勝手に変えられていた</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-google-shamei-kakikae.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-google-shamei-kakikae.html</guid>
+      <description>Googleの店舗情報で、会社名が知らないうちに書き換えられていることがあります。実際に当社で起きた例をもとに、気づき方・戻し方・放置したときの影響をまとめました。確認は数分で終わります。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>比較サイトへ、載るべきか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-28-hikaku-site-keisai-hitsuyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-28-hikaku-site-keisai-hitsuyou.html</guid>
+      <description>生成AIは比較サイトの記事を読んで会社を挙げています。では載るべきか。料金の3つの型と、申し込む前に必ず確かめる5つをまとめました。無料でできることを先に済ませるのが順番です。</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>顧問・社外取締役・外部CxO、どれを置くか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-komon-dore-wo-oku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-komon-dore-wo-oku.html</guid>
+      <description>外部顧問・社外顧問・経営顧問・外部CxO・社外取締役。似ているようで、登記・責任・決議・やめやすさがまったく違います。5つを並べて比べ、自社はどれを置くべきかを3つの質問で決められるように整理しました。中小企業の視点でまとめています。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業に、社外取締役は必要か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-chusho-shagai-torishimariyaku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-chusho-shagai-torishimariyaku.html</guid>
+      <description>中小企業に社外取締役を置く義務はありません。それでも置く会社がある2つの理由（事業承継と、外部からの資金）と、顧問で足りる場合の見分け方を整理しました。社外取締役と顧問の違い、置くときに確かめること、よくある失敗まで。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>外部顧問とは。社内顧問と、何が違うのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-gaibu-komon-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-gaibu-komon-toha.html</guid>
+      <description>外部顧問とは何か、社内顧問（退任した役員が残る形）と何が違うのかを整理しました。外に頼む意味は「利害関係がないこと」と「他社を見ていること」の2つ。頼めること・頼めないこと、契約で決める5つ、うまくいかない3つのパターンまで中小企業の視点でまとめています。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社外顧問とは何か。社外取締役と、どこが違うのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-shagai-komon-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-shagai-komon-toha.html</guid>
+      <description>社外顧問とは何か、社外取締役と何が違うのかを整理しました。いちばんの違いは登記と法的責任です。顧問・経営顧問・外部CxO・社外取締役の呼び分け、社外顧問に頼めること／頼めないこと、契約で決めておく5つのこと、置いてもうまくいかない3つのパターンまで。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI導入がPoC止まりになるのは、精度のせいではありません</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html</guid>
+      <description>AI導入が試験導入（PoC）で止まってしまう原因を整理しました。止まるのは精度の問題ではなく、試す前に決めていないことが理由です。止まる4つの場所、試す前に決める4つのこと、きれいなデータの罠、そしてPoCをやらずに進める方法まで。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>業務システムは、どれから作るか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-system-ka-yusenjuni.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-system-ka-yusenjuni.html</guid>
+      <description>業務システムを、どれから作るか。全部を一度にやらずに順番を決めるための3つのものさし（毎日使う・間違いが損になる・二重入力が多い）と、作らないと決める業務の見分け方、最初の1本の選び方をまとめました。作る前に決めておくことも整理しています。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIシステムの導入費用は、どの形で入れるかで桁が変わる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-ai-system-dounyu-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-ai-system-dounyu-hiyou.html</guid>
+      <description>AIシステムの導入費用を、中小企業の視点で整理しました。既製のサービスを使う・既製に足す・自社専用に作るの3つで桁が変わること、見積りに入っていないことが多い4つの費用、どの形を選ぶかの決め方まで。当社の条件（月額30万円・初期費用0円・1ヶ月単位）も書いています。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEの業務委託とは、何を引き受ける仕事か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-11-26-fde-gyomu-itaku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-fde-gyomu-itaku.html</guid>
+      <description>FDE（Forward Deployed Engineer）を業務委託で受けるときの実務をまとめました。請負と準委任のどちらになるか、契約の前に決めておく5つのこと、AIエンジニアの業務委託との違い、単価の確かめ方、未経験から入る道筋まで。当社の案件紹介の条件も書いています。</description>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>FDE支援とは、何を頼める仕組みなのか</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-24-fde-shien-toha.html</link>

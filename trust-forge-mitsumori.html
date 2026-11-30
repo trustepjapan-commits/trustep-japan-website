@@ -111,7 +111,107 @@
           "isPartOf": { "@id": "https://trustep-japan.co.jp/#organization" },
           "about": { "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service" },
           "publisher": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "primaryImageOfPage": "https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png"
+          "primaryImageOfPage": "https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png",
+          "mainEntity": { "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands" }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands",
+          "name": "業務システム開発の費用と期間の目安（全5パターン）",
+          "description": "見積診断がお見せする費用と期間の目安。5問の答えの合計点で、この5通りのいずれかに当てはめています。",
+          "numberOfItems": 5,
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Offer",
+                "name": "プランA スモールスタート",
+                "description": "診断の合計点 0〜2点。期間の目安は2〜3週間ほど。",
+                "availability": "https://schema.org/InStock",
+                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "priceCurrency": "JPY",
+                  "minPrice": 100000,
+                  "maxPrice": 200000,
+                  "valueAddedTaxIncluded": false
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Offer",
+                "name": "プランA スモールスタート（やや広め）",
+                "description": "診断の合計点 3〜4点。期間の目安は3〜5週間ほど。",
+                "availability": "https://schema.org/InStock",
+                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "priceCurrency": "JPY",
+                  "minPrice": 200000,
+                  "maxPrice": 400000,
+                  "valueAddedTaxIncluded": false
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Offer",
+                "name": "プランA の上限〜プランB の入口",
+                "description": "診断の合計点 5〜6点。期間の目安は1.5〜2ヶ月ほど。",
+                "availability": "https://schema.org/InStock",
+                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "priceCurrency": "JPY",
+                  "minPrice": 400000,
+                  "maxPrice": 600000,
+                  "valueAddedTaxIncluded": false
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Offer",
+                "name": "プランB スタンダード開発",
+                "description": "診断の合計点 7〜8点。期間の目安は2〜2.5ヶ月ほど。",
+                "availability": "https://schema.org/InStock",
+                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "priceCurrency": "JPY",
+                  "minPrice": 500000,
+                  "maxPrice": 1000000,
+                  "valueAddedTaxIncluded": false
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "Offer",
+                "name": "プランC エンタープライズ",
+                "description": "診断の合計点 9点以上。個別にお見積りします。期間の目安は3ヶ月以上。",
+                "availability": "https://schema.org/InStock",
+                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "priceCurrency": "JPY",
+                  "minPrice": 1000000,
+                  "valueAddedTaxIncluded": false
+                }
+              }
+            }
+          ]
         },
         {
           "@type": "FAQPage",
@@ -181,7 +281,16 @@
     </script>
 
     <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
-    <link rel="stylesheet" href="/assets/css/mitsumori.css?v=40152a2f0e" />
+    <link rel="stylesheet" href="/assets/css/mitsumori.css?v=9ce19f5843" />
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
   </head>
 
   <body class="tj-ind ms-page">
@@ -326,6 +435,90 @@
               </form>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!--
+        ★2026-11-26 追加：費用と期間の目安を、HTMLの本文として静的に載せる。
+        これまで5通りの金額は assets/js/mitsumori.js の中にしか無く、
+        画面では診断を5問答えたあとにしか現れなかった。
+        検索エンジンと、AIの回答に引用する側は JavaScript を動かさずに読むため、
+        「業務システム開発の費用」というこのページの主題そのものが、
+        外からは1つも読めない状態だった（10万円以外の金額がHTMLに0回）。
+        下の表は mitsumori.js の TIERS と同じ内容である。
+        金額を変えるときは、必ず両方を直すこと。
+      -->
+      <section class="ms-bands" id="mefasu">
+        <div class="ms-wrap">
+          <h2>業務システム開発の費用と期間の目安（全5パターン）</h2>
+          <p class="ms-bands-lead">
+            この診断がお見せする費用と期間は、下の5通りです。
+            5問の答えに点数を付け、その合計で当てはめています。
+            診断を待たずに、ここで相場の全体像をご確認いただけます。
+          </p>
+
+          <div class="ms-bands-table-wrap">
+            <table class="ms-bands-table">
+              <caption class="ms-sr">
+                業務システム開発の費用と期間の目安（プラン別・5パターン）
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">診断の合計点</th>
+                  <th scope="col">プラン</th>
+                  <th scope="col">費用の目安</th>
+                  <th scope="col">期間の目安</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0〜2点</td>
+                  <th scope="row">プランA スモールスタート</th>
+                  <td><strong>10万円〜20万円</strong>くらい</td>
+                  <td>2〜3週間ほど</td>
+                </tr>
+                <tr>
+                  <td>3〜4点</td>
+                  <th scope="row">プランA スモールスタート（やや広め）</th>
+                  <td><strong>20万円〜40万円</strong>くらい</td>
+                  <td>3〜5週間ほど</td>
+                </tr>
+                <tr>
+                  <td>5〜6点</td>
+                  <th scope="row">プランA の上限〜プランB の入口</th>
+                  <td><strong>40万円〜60万円</strong>くらい</td>
+                  <td>1.5〜2ヶ月ほど</td>
+                </tr>
+                <tr>
+                  <td>7〜8点</td>
+                  <th scope="row">プランB スタンダード開発</th>
+                  <td><strong>50万円〜100万円</strong>くらい</td>
+                  <td>2〜2.5ヶ月ほど</td>
+                </tr>
+                <tr>
+                  <td>9点以上</td>
+                  <th scope="row">プランC エンタープライズ</th>
+                  <td><strong>お見積</strong>（個別に算定します）</td>
+                  <td>3ヶ月以上</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="ms-bands-sub">どの答えで点数が上がるか</h3>
+          <ul class="ms-bands-points">
+            <li><strong>何を楽にしたいか</strong>：在庫や受発注の管理は2点。請求書・見積書、問い合わせ返信、情報共有は各1点。データ集計は0点。</li>
+            <li><strong>いまのやり方</strong>：紙とメール、既存ソフトが使いにくいは各1点。Excelや手書き、何もしていないは0点。</li>
+            <li><strong>使う人数</strong>：31人以上は3点、11〜30人は2点、4〜10人は1点、1〜3人は0点。</li>
+            <li><strong>いつまでに</strong>：1〜2ヶ月、3ヶ月以降は各1点。今すぐ、まだ決めていないは0点。</li>
+            <li><strong>つなぎたい先</strong>：会計ソフト、販売管理は各2点。チャットは1点。ない、わからないは0点。</li>
+          </ul>
+
+          <p class="ms-bands-note">
+            5問の答えの組み合わせは全1920通りあり、そのうち約4分の3は
+            真ん中の2行（20万円〜40万円、または40万円〜60万円）に入ります。
+            上の金額は目安です。実際のお見積は、業務の内容を伺ったうえで個別にお出しします。
+          </p>
         </div>
       </section>
 

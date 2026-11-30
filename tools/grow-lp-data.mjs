@@ -90,7 +90,10 @@ export const movie = {
   lead:
     '代表の飛田が、どんな事業なのか、本部が何を用意するのかをご説明します。文章を読む前に、まずこちらをご覧ください。',
   src: '/assets/videos/grow-movie.mp4',
-  poster: '/assets/images/demo/grow-movie-poster.jpg',
+  /* ★2026-11-30：最初は2秒目を使ったが、目を閉じた場面だった。
+       2.9秒目（目が開いて正面を向き、口を閉じている場面）に差し替え。
+       同じ名前のまま差し替えると、前の絵を持っている方に古いまま出るので名前を変えた。 */
+  poster: '/assets/images/demo/grow-movie-poster-v2.jpg',
   sec: '約84秒',
   btn: '再生する',
   btnNote: '約84秒・音が出ます',

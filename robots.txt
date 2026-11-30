@@ -10,6 +10,8 @@ Disallow: /sales-tools/
 Disallow: /tools/
 Disallow: /contact-log.csv
 Disallow: /contact-log-v2.csv
+Disallow: /contact-log-v3.csv
+Disallow: /access-log/
 Disallow: /*.bak$
 Disallow: /*.bak-*
 

@@ -88,6 +88,36 @@ RedirectMatch 301 ^/tokyo-market-development-subsidy-2026(/.*)?$ /blog/2026-04-2
 RedirectMatch 301 ^/chatgpt-sme-efficiency-subsidy(/.*)?$ /claude-training-lp.html
 RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
 
+# ------------------------------------------------------------------
+# サーバーにだけ残っていた複製ファイルの後始末（2026-11-30）
+#
+#   ★なにがあったか
+#     本番のサーバーと作業フォルダを突き合わせたところ、
+#     手元に無いHTMLが本番にだけ8件あった。編集時の控え（末尾に ~）や、
+#     ファイル名を打ち間違えたもの、WordPress時代の置き土産である。
+#     どれも作業フォルダから公開しているものではなく、
+#     過去の手作業で入り込んだと思われる。
+#     本物と同じ中身を別のURLで出していたため、検索で取り合いになる。
+#
+#   ★消すだけにしなかった理由
+#     消すと 404（見つかりません）になる。
+#     trustforge-lp .html は3か月で23回表示されており、
+#     404にするとその評価は捨てられる。本物へ転送すれば引き継げる。
+#     ほかの4件も、中身は本物と同じなので本物へ送る。
+#
+#   ファイルは 2026-11-30 に本番から削除済み。
+#   控えは server-only/deleted-20261130/ に取ってある。
+# ------------------------------------------------------------------
+RedirectMatch 301 ^/advisory-and-outside-director-consulting~\.html$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/ai-talent-development-consulting~\.html$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/corporate-custom-ai-training~\.html$ /corporate-custom-ai-training.html
+RedirectMatch 301 ^/top-seller-advance-lp~\.html$ /top-seller-advance-lp.html
+# ファイル名に空白が入っている。URLの上では %20 になる
+RedirectMatch 301 ^/trustforge-lp(%20|\s)\.html$ /trust-forge-lp.html
+# WordPress の ReadMe。入っていたことと版が外から読めるため消す。
+# 引き継ぐ値は無いので、恒久削除（410）として扱う
+RedirectMatch 410 ^/readme\.html$
+
 <FilesMatch "(^contact-log.*\.csv$|\.bak($|[-.])|\.backup|\.log$|^\.indexnow-key$)">
   <IfModule mod_authz_core.c>
     Require all denied

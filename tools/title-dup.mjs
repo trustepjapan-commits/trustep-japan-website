@@ -59,15 +59,39 @@ export function collectTitles() {
   return pages;
 }
 
+/* よくある語の「切れ端」も外します。
+   「サービス」を外しても「サービ」が残ると、3本と出て止まってしまうためです
+   （2026-11-30 に実際に起きました）。 */
+const COMMON_PARTS = (() => {
+  const words = String(TOO_COMMON).replace(/^\/\^\(|\)\$\/$/g, '').split('|');
+  const set = new Set();
+  for (const w of words) {
+    for (let len = 3; len <= w.length; len++) {
+      for (let i = 0; i + len <= w.length; i++) set.add(w.slice(i, i + len));
+    }
+  }
+  return set;
+})();
+
 /** 題名から、かぶりの手がかりになる言葉を取り出す（漢字・カタカナの3〜8文字） */
 export function termsOf(title) {
+  /* ★ひらがなを間に含む言葉も拾うこと。
+       「仕組み化」「使い分け」などは、漢字だけで切ると
+       「仕組」と「化」に割れて見つかりません（2026-11-30 に実際に起きました）。
+       そこで、始まりと終わりが漢字かカタカナであれば、間のひらがなは認めます。 */
+  const body = String(title).replace(/[\s　｜|・、。「」（）()【】［］\[\]…—\-–—/／]+/g, '\n');
+  const HEAD = /[一-龥ァ-ヴー]/;
   const out = new Set();
-  for (const m of String(title).matchAll(/[一-龥ァ-ヴー]{3,12}/g)) {
-    const w = m[0];
+  for (const w of body.split('\n')) {
     for (let len = 3; len <= Math.min(8, w.length); len++) {
       for (let i = 0; i + len <= w.length; i++) {
         const t = w.slice(i, i + len);
-        if (!TOO_COMMON.test(t)) out.add(t);
+        if (!HEAD.test(t[0]) || !HEAD.test(t[t.length - 1])) continue;
+        /* 間がひらがなだらけのものは、言葉として意味を持ちません */
+        const kanji = (t.match(/[一-龥ァ-ヴー]/g) || []).length;
+        if (kanji < 2) continue;
+        if (TOO_COMMON.test(t) || COMMON_PARTS.has(t)) continue;
+        out.add(t);
       }
     }
   }

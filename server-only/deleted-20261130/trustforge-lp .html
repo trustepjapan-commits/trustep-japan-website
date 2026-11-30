@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUSTFORGE | 信頼を、鍛える。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0a0a0a; --dark:#111214; --dark2:#1a1c20; --steel:#1e2329;
+  --gold:#c9a84c; --gold2:#e8c97a; --gold-dim:rgba(201,168,76,0.15);
+  --white:#f0ede8; --white2:#b8b5ae; --red:#c0392b;
+  --border:rgba(201,168,76,0.25);
+  --font-display:'Bebas Neue',sans-serif;
+  --font-heading:'Rajdhani',sans-serif;
+  --font-body:'Noto Sans JP',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(10,10,10,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo-svg{height:34px;width:auto;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-family:var(--font-heading);font-size:14px;font-weight:600;letter-spacing:2px;color:var(--white2);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--black)!important;padding:10px 24px;font-weight:700!important;transition:background 0.2s!important;}
+.nav-cta:hover{background:var(--gold2)!important;}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 48px 80px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 65% 50%,rgba(201,168,76,0.10) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 15% 85%,rgba(192,57,43,0.07) 0%,transparent 55%),linear-gradient(160deg,#0d0d0d 0%,#0a0a0a 100%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.05) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 80%);}
+.hero-sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.spark{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;animation:sparkFloat linear infinite;opacity:0;}
+.spark:nth-child(1){left:8%;animation-duration:9s;animation-delay:0s;width:3px;height:3px;}
+.spark:nth-child(2){left:18%;animation-duration:13s;animation-delay:1.2s;}
+.spark:nth-child(3){left:32%;animation-duration:10s;animation-delay:3s;background:rgba(201,168,76,0.6);}
+.spark:nth-child(4){left:48%;animation-duration:15s;animation-delay:0.5s;width:3px;height:3px;}
+.spark:nth-child(5){left:63%;animation-duration:11s;animation-delay:2.2s;}
+.spark:nth-child(6){left:76%;animation-duration:12s;animation-delay:4.5s;background:rgba(201,168,76,0.5);}
+.spark:nth-child(7){left:87%;animation-duration:8s;animation-delay:1.8s;width:4px;height:4px;}
+.spark:nth-child(8){left:43%;animation-duration:14s;animation-delay:6.2s;}
+.spark:nth-child(9){left:24%;animation-duration:10s;animation-delay:2.8s;width:3px;height:3px;}
+.spark:nth-child(10){left:70%;animation-duration:17s;animation-delay:0.9s;}
+@keyframes sparkFloat{0%{bottom:-10px;opacity:0;transform:translateX(0) scale(1);}10%{opacity:0.8;}50%{transform:translateX(28px) scale(1.2);}90%{opacity:0.3;}100%{bottom:110%;opacity:0;transform:translateX(-18px) scale(0.4);}}
+.hero-beam{position:absolute;top:-20%;width:1px;height:140%;background:linear-gradient(180deg,transparent,rgba(201,168,76,0.1),transparent);transform:rotate(15deg);animation:beamPulse 7s ease-in-out infinite;}
+.hero-beam:nth-child(1){right:8%;width:2px;animation-delay:0s;}
+.hero-beam:nth-child(2){right:28%;animation-delay:2.3s;}
+.hero-beam:nth-child(3){right:48%;animation-delay:4.6s;}
+@keyframes beamPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+.hero-bg-text{position:absolute;right:-20px;bottom:-50px;font-family:var(--font-display);font-size:clamp(120px,18vw,260px);color:rgba(201,168,76,0.04);letter-spacing:8px;line-height:1;pointer-events:none;white-space:nowrap;user-select:none;}
+.hero-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.25;animation:scanline 8s ease-in-out infinite;}
+@keyframes scanline{0%{top:10%;opacity:0;}15%{opacity:0.35;}85%{opacity:0.35;}100%{top:90%;opacity:0;}}
+.hero-content{position:relative;z-index:2;max-width:900px;}
+.hero-eyebrow{font-family:var(--font-heading);font-size:13px;font-weight:600;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+.hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
+.hero-logo-svg{display:block;width:min(640px,88vw);margin-bottom:28px;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero-subtitle-ja{font-size:clamp(20px,2.4vw,30px);font-weight:300;color:var(--white2);letter-spacing:8px;margin-bottom:40px;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-desc{margin-bottom:56px;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.hero-desc .big{font-size:clamp(24px,2.8vw,40px);font-weight:900;color:var(--white);line-height:1.5;display:block;margin-bottom:4px;}
+.hero-desc .big .accent{color:var(--gold);}
+.hero-desc .sub{font-size:clamp(13px,1.3vw,16px);color:var(--white2);font-weight:300;display:block;margin-top:20px;line-height:2;}
+.hero-cta-group{display:flex;gap:20px;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 1s forwards;}
+.btn-primary{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--black);font-family:var(--font-heading);font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:18px 40px;text-decoration:none;transition:all 0.3s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.3);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;color:var(--white2);font-family:var(--font-heading);font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;transition:all 0.3s;}
+.btn-secondary:hover{color:var(--gold);border-color:var(--gold);}
+.hero-badge{position:absolute;right:80px;top:50%;transform:translateY(-50%);width:160px;height:160px;border:1px solid var(--border);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);opacity:0;animation:fadeIn 1s 1.2s forwards,rotateBadge 20s linear infinite;}
+@keyframes rotateBadge{from{transform:translateY(-50%) rotate(0deg);}to{transform:translateY(-50%) rotate(360deg);}}
+.hero-badge-inner{animation:counterRotate 20s linear infinite;}
+@keyframes counterRotate{from{transform:rotate(0deg);}to{transform:rotate(-360deg);}}
+.hero-badge .num{font-family:var(--font-display);font-size:44px;color:var(--gold);line-height:1;}
+.hero-badge .label{font-family:var(--font-heading);font-size:10px;letter-spacing:2px;color:var(--white2);text-transform:uppercase;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── SECTIONS ── */
+section{padding:120px 48px;}
+.section-label{font-family:var(--font-heading);font-size:12px;font-weight:600;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px;}
+.section-title{font-family:var(--font-display);font-size:clamp(40px,5vw,72px);letter-spacing:2px;line-height:1;margin-bottom:16px;}
+.section-title .gold{color:var(--gold);}
+.section-sub{font-size:15px;color:var(--white2);font-weight:300;line-height:1.8;max-width:600px;}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+
+/* ── PAIN 10 ── */
+#pain{background:var(--dark);position:relative;}
+#pain::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,transparent,var(--red),transparent);}
+.pain-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:60px;border:1px solid var(--border);}
+.pain-item{background:var(--steel);padding:32px 24px;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.3s;}
+.pain-item:hover{background:#222730;}
+.pain-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);opacity:0;transition:opacity 0.3s;}
+.pain-item:hover::before{opacity:1;}
+.pain-num{font-family:var(--font-display);font-size:40px;color:rgba(192,57,43,0.2);line-height:1;margin-bottom:12px;}
+.pain-text{font-size:13px;color:var(--white2);line-height:1.8;font-weight:300;}
+.pain-text strong{color:var(--white);font-weight:700;display:block;margin-bottom:8px;font-size:14px;}
+
+/* ── STRENGTHS ── */
+#strengths{background:var(--black);}
+.strength-list{margin-top:60px;display:flex;flex-direction:column;}
+.strength-item{display:grid;grid-template-columns:80px 1fr 1fr;border-bottom:1px solid var(--border);padding:48px 0;align-items:start;position:relative;overflow:hidden;transition:all 0.3s;}
+.strength-item::after{content:'';position:absolute;inset:0;background:var(--gold-dim);opacity:0;transition:opacity 0.3s;}
+.strength-item:hover::after{opacity:1;}
+.strength-num{font-family:var(--font-display);font-size:56px;color:var(--gold);opacity:0.3;line-height:1;}
+.strength-head{padding-right:40px;}
+.strength-icon{font-size:32px;margin-bottom:16px;}
+.strength-title{font-family:var(--font-heading);font-size:22px;font-weight:700;letter-spacing:2px;color:var(--white);margin-bottom:8px;text-transform:uppercase;}
+.strength-ja{font-size:13px;color:var(--gold);font-weight:500;}
+.strength-body{font-size:14px;color:var(--white2);line-height:1.9;font-weight:300;padding-top:8px;}
+
+/* ── SERVICES 10 ── */
+#services{background:var(--dark);}
+.service-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:60px;background:var(--border);border:1px solid var(--border);}
+.service-card{background:var(--dark2);padding:32px 24px;transition:background 0.3s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.service-card:hover{background:var(--steel);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{width:44px;height:44px;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;}
+.service-name{font-family:var(--font-heading);font-size:15px;font-weight:700;color:var(--white);margin-bottom:10px;letter-spacing:0.5px;}
+.service-desc{font-size:12px;color:var(--white2);line-height:1.7;font-weight:300;}
+
+/* ── CASES ── */
+#cases{background:var(--black);}
+.case-list{margin-top:60px;display:flex;flex-direction:column;gap:2px;}
+.case-item{background:var(--steel);border:1px solid var(--border);display:grid;grid-template-columns:240px 1fr;overflow:hidden;transition:border-color 0.3s;}
+.case-item:hover{border-color:var(--gold);}
+.case-left{background:var(--dark2);padding:36px 28px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;}
+.case-industry{font-family:var(--font-heading);font-size:18px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.case-size{font-size:12px;color:var(--white2);font-weight:300;}
+.case-system{font-size:12px;color:var(--white2);background:var(--gold-dim);border:1px solid var(--border);padding:6px 10px;display:inline-block;margin-top:16px;}
+.case-right{padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.case-section-title{font-family:var(--font-heading);font-size:11px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.case-text{font-size:13px;color:var(--white2);line-height:1.8;font-weight:300;}
+.case-results{grid-column:1/-1;border-top:1px solid var(--border);padding-top:20px;}
+.case-result-list{display:flex;gap:28px;flex-wrap:wrap;}
+.case-result-item{display:flex;align-items:center;gap:8px;}
+.case-result-item::before{content:'▶';color:var(--gold);font-size:9px;}
+.case-result-item span{font-size:13px;color:var(--white);font-weight:500;}
+.case-voice{grid-column:1/-1;border-top:1px solid var(--border);padding-top:18px;font-size:13px;color:var(--white2);font-style:italic;font-weight:300;line-height:1.8;}
+.case-voice::before{content:'"';font-family:var(--font-display);font-size:36px;color:var(--gold);opacity:0.4;float:left;line-height:0.8;margin-right:6px;}
+
+/* ── FLOW ── */
+#flow{background:var(--dark);}
+.flow-list{margin-top:60px;display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+.flow-list::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent);opacity:0.25;}
+.flow-item{text-align:center;padding:0 16px;}
+.flow-num{width:72px;height:72px;border:1px solid var(--gold);background:var(--dark2);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:var(--font-display);font-size:28px;color:var(--gold);position:relative;z-index:2;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.flow-title{font-family:var(--font-heading);font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;margin-bottom:10px;}
+.flow-desc{font-size:12px;color:var(--white2);line-height:1.7;font-weight:300;}
+
+/* ── PRICING ── */
+#pricing{background:var(--black);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:60px;background:var(--border);border:1px solid var(--border);}
+.pricing-card{background:var(--dark2);padding:48px 36px;position:relative;overflow:hidden;transition:background 0.3s;}
+.pricing-card.featured{background:var(--steel);}
+.pricing-card.featured::before{content:'POPULAR';position:absolute;top:20px;right:-28px;background:var(--gold);color:var(--black);font-family:var(--font-heading);font-size:10px;font-weight:700;letter-spacing:2px;padding:6px 40px;transform:rotate(45deg);}
+.pricing-card:hover{background:#1f2228;}
+.pricing-plan{font-family:var(--font-heading);font-size:13px;font-weight:600;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:20px;}
+.pricing-price{font-family:var(--font-display);font-size:56px;color:var(--white);line-height:1;margin-bottom:4px;}
+.pricing-unit{font-size:13px;color:var(--white2);font-weight:300;margin-bottom:32px;}
+.pricing-divider{height:1px;background:var(--border);margin-bottom:32px;}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:40px;}
+.pricing-features li{font-size:13px;color:var(--white2);font-weight:300;display:flex;gap:10px;align-items:flex-start;}
+.pricing-features li::before{content:'◆';color:var(--gold);font-size:8px;margin-top:4px;flex-shrink:0;}
+.pricing-cta{display:block;text-align:center;padding:14px;font-family:var(--font-heading);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);color:var(--white2);transition:all 0.3s;}
+.pricing-card.featured .pricing-cta{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.pricing-cta:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+/* ── FAQ ── */
+#faq{background:var(--dark);}
+.faq-list{margin-top:60px;max-width:800px;display:flex;flex-direction:column;}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden;}
+.faq-q{padding:28px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15px;font-weight:500;color:var(--white);gap:20px;transition:color 0.2s;}
+.faq-q:hover{color:var(--gold);}
+.faq-q-label{font-family:var(--font-heading);font-size:13px;font-weight:700;color:var(--gold);margin-right:16px;flex-shrink:0;}
+.faq-icon{font-size:20px;color:var(--gold);flex-shrink:0;transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.faq-item.open .faq-a{max-height:220px;}
+.faq-a-inner{padding:0 0 28px 36px;font-size:14px;color:var(--white2);line-height:1.9;font-weight:300;}
+
+/* ── COMPANY ── */
+#company{background:var(--black);}
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px;align-items:start;}
+.company-table{width:100%;border-collapse:collapse;}
+.company-table tr{border-bottom:1px solid var(--border);}
+.company-table th{font-family:var(--font-heading);font-size:12px;font-weight:600;letter-spacing:2px;color:var(--gold);text-transform:uppercase;padding:20px 0;text-align:left;width:120px;vertical-align:top;}
+.company-table td{font-size:14px;color:var(--white2);font-weight:300;padding:20px 0;line-height:1.7;}
+.company-message{background:var(--steel);border:1px solid var(--border);border-left:3px solid var(--gold);padding:40px;}
+.company-message-title{font-family:var(--font-heading);font-size:13px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:24px;}
+.company-message p{font-size:14px;color:var(--white2);line-height:2;font-weight:300;margin-bottom:20px;}
+.company-sign{font-family:var(--font-heading);font-size:16px;font-weight:700;color:var(--white);letter-spacing:2px;}
+.company-sign span{font-size:12px;color:var(--gold);display:block;font-weight:500;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px;}
+
+/* ── CONTACT ── */
+#contact{background:var(--dark);position:relative;overflow:hidden;}
+#contact::before{content:'TRUSTFORGE';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:var(--font-display);font-size:200px;color:rgba(201,168,76,0.03);letter-spacing:10px;pointer-events:none;white-space:nowrap;}
+.contact-inner{position:relative;z-index:2;max-width:720px;}
+.contact-form{margin-top:60px;display:flex;flex-direction:column;gap:2px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.form-field{display:flex;flex-direction:column;}
+.form-label{font-family:var(--font-heading);font-size:11px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;padding:16px 20px 8px;background:var(--steel);border:1px solid var(--border);border-bottom:none;}
+.form-label .req{color:var(--red);margin-left:4px;}
+.form-input,.form-textarea,.form-select{background:var(--dark2);border:1px solid var(--border);border-top:none;color:var(--white);font-family:var(--font-body);font-size:14px;font-weight:300;padding:16px 20px;outline:none;transition:border-color 0.2s,background 0.2s;width:100%;-webkit-appearance:none;}
+.form-select{cursor:pointer;}
+.form-select option{background:var(--dark2);color:var(--white);}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--gold);background:var(--steel);}
+.form-textarea{resize:vertical;min-height:140px;}
+.form-submit{margin-top:16px;background:var(--gold);color:var(--black);font-family:var(--font-heading);font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:22px;border:none;cursor:pointer;transition:all 0.3s;width:100%;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));}
+.form-submit:hover{background:var(--gold2);box-shadow:0 12px 40px rgba(201,168,76,0.3);}
+.contact-note{margin-top:20px;font-size:12px;color:var(--white2);font-weight:300;line-height:1.8;opacity:0.6;}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--border);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;}
+.footer-logo-svg{height:28px;width:auto;}
+.footer-copy{font-size:12px;color:var(--white2);font-weight:300;opacity:0.5;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .pain-grid{grid-template-columns:repeat(5,1fr);}
+  .service-grid{grid-template-columns:repeat(5,1fr);}
+}
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  section{padding:80px 24px;}
+  #hero{padding:100px 24px 60px;}
+  .hero-badge{display:none;}
+  .pain-grid{grid-template-columns:repeat(2,1fr);}
+  .service-grid{grid-template-columns:repeat(2,1fr);}
+  .strength-item{grid-template-columns:1fr;gap:16px;}
+  .case-item{grid-template-columns:1fr;}
+  .case-left{border-right:none;border-bottom:1px solid var(--border);}
+  .case-right{grid-template-columns:1fr;}
+  .flow-list{grid-template-columns:1fr 1fr;}
+  .flow-list::before{display:none;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .company-grid{grid-template-columns:1fr;gap:40px;}
+  .form-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#">
+    <svg class="nav-logo-svg" viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ng" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c9a84c"/>
+          <stop offset="50%" stop-color="#e8c97a"/>
+          <stop offset="100%" stop-color="#c9a84c"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="2" height="38" fill="#c9a84c" opacity="0.5"/>
+      <text x="6" y="34" font-family="'Bebas Neue',sans-serif" font-size="38" letter-spacing="3" fill="url(#ng)">TRUST</text>
+      <text x="136" y="34" font-family="'Bebas Neue',sans-serif" font-size="38" letter-spacing="3" fill="#f0ede8">FORGE</text>
+      <line x1="6" y1="37" x2="132" y2="37" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#strengths">強み</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#cases">導入事例</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#contact" class="nav-cta">無料相談</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-sparks">
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div>
+  </div>
+  <div class="hero-beam"></div>
+  <div class="hero-beam"></div>
+  <div class="hero-beam"></div>
+  <div class="hero-bg-text">FORGE</div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">AI SYSTEM DEVELOPMENT FOR SME</div>
+
+    <svg class="hero-logo-svg" viewBox="0 0 680 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#b8922a"/>
+          <stop offset="35%" stop-color="#e8c97a"/>
+          <stop offset="65%" stop-color="#c9a84c"/>
+          <stop offset="100%" stop-color="#e8c97a"/>
+        </linearGradient>
+        <linearGradient id="hw" x1="0" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f0ede8"/>
+          <stop offset="100%" stop-color="#ccc9c4"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <text x="4" y="106" font-family="'Bebas Neue',sans-serif" font-size="116" letter-spacing="5" fill="url(#hg)" filter="url(#glow)">TRUST</text>
+      <text x="348" y="106" font-family="'Bebas Neue',sans-serif" font-size="116" letter-spacing="5" fill="url(#hw)">FORGE</text>
+      <line x1="342" y1="8" x2="342" y2="114" stroke="#c9a84c" stroke-width="1" opacity="0.35"/>
+      <line x1="4" y1="114" x2="340" y2="114" stroke="url(#hg)" stroke-width="2"/>
+      <line x1="344" y1="114" x2="676" y2="114" stroke="#f0ede8" stroke-width="0.5" opacity="0.2"/>
+      <polyline points="648,5 674,5 674,28" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.55"/>
+      <polyline points="28,119 4,119 4,96" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.55"/>
+    </svg>
+
+    <p class="hero-subtitle-ja">信頼を、鍛える。</p>
+
+    <div class="hero-desc">
+      <span class="big">
+        中小企業の<span class="accent">「あったらいいな」</span>を、<br>
+        AIシステムで<span class="accent">現実にする。</span>
+      </span>
+      <span class="sub">
+        業務特化型・圧倒的スピード・中小企業向け価格。<br>
+        御社専用のシステムで、生産性を根本から変えます。
+      </span>
+    </div>
+
+    <div class="hero-cta-group">
+      <a href="#contact" class="btn-primary">無料相談はこちら ▶</a>
+      <a href="#cases" class="btn-secondary">導入事例を見る →</a>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-inner">
+      <div class="num">AI</div>
+      <div class="label">Powered<br>System</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PAIN 10個 ═══ -->
+<section id="pain">
+  <div class="section-label">PROBLEM</div>
+  <h2 class="section-title">こんなお悩み、<br><span class="gold">ありませんか？</span></h2>
+  <div class="pain-grid reveal">
+    <div class="pain-item"><div class="pain-num">01</div><div class="pain-text"><strong>毎月同じ作業に何時間も</strong>請求書・見積書・報告書の作成に追われ、本来の業務に集中できていない</div></div>
+    <div class="pain-item"><div class="pain-num">02</div><div class="pain-text"><strong>Excelでの管理に限界</strong>案件・顧客・売上管理がバラバラで、情報共有や集計に毎回時間がかかる</div></div>
+    <div class="pain-item"><div class="pain-num">03</div><div class="pain-text"><strong>高額システムは導入できない</strong>大手向けのシステムは費用が高すぎて手が出せない。でも何とかしたい</div></div>
+    <div class="pain-item"><div class="pain-num">04</div><div class="pain-text"><strong>社内にエンジニアがいない</strong>DXを進めたいが、技術的なことがわからず何から手をつければいいか不明</div></div>
+    <div class="pain-item"><div class="pain-num">05</div><div class="pain-text"><strong>対応漏れ・ミスが減らない</strong>人手でやっているためヒューマンエラーが発生し、機会損失が続いている</div></div>
+    <div class="pain-item"><div class="pain-num">06</div><div class="pain-text"><strong>経営判断に必要な数字が遅い</strong>売上・利益・KPIをまとめるのに時間がかかり、スピーディな意思決定ができない</div></div>
+    <div class="pain-item"><div class="pain-num">07</div><div class="pain-text"><strong>情報が属人化している</strong>担当者しかわからない業務が多く、退職・休暇のたびに業務が止まる</div></div>
+    <div class="pain-item"><div class="pain-num">08</div><div class="pain-text"><strong>新規開拓の手が足りない</strong>営業したくても事務作業に追われ、アタック件数が増やせない</div></div>
+    <div class="pain-item"><div class="pain-num">09</div><div class="pain-text"><strong>既存ツールが使いにくい</strong>汎用ツールを導入したが自社業務に合わず、結局Excelに戻ってしまった</div></div>
+    <div class="pain-item"><div class="pain-num">10</div><div class="pain-text"><strong>社員の残業が減らない</strong>非効率な作業プロセスが放置されており、毎月残業代が膨らんでいる</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STRENGTHS ═══ -->
+<section id="strengths">
+  <div class="section-label">WHY TRUSTFORGE</div>
+  <h2 class="section-title">3つの<span class="gold">強み</span></h2>
+  <p class="section-sub">大手には真似できない。中小企業専門だからこそできる、圧倒的な価値提供。</p>
+  <div class="strength-list">
+    <div class="strength-item reveal">
+      <div class="strength-num">01</div>
+      <div class="strength-head"><div class="strength-icon">⚡</div><div class="strength-title">RAPID DELIVERY</div><div class="strength-ja">圧倒的スピード納品</div></div>
+      <div class="strength-body">AI開発技術を活用し、従来の1/3の期間で納品。最短2週間でシステムを稼働させます。「急いで欲しい」「来月から使いたい」そんな要望にも最速で対応します。</div>
+    </div>
+    <div class="strength-item reveal reveal-delay-1">
+      <div class="strength-num">02</div>
+      <div class="strength-head"><div class="strength-icon">💰</div><div class="strength-title">SME PRICING</div><div class="strength-ja">中小企業向け適正価格</div></div>
+      <div class="strength-body">大手SIerに頼めば数百万円かかるシステムを、10万円台から提供。必要な機能だけに絞り込むことで、コストを大幅に抑えながら高品質なシステムを実現します。</div>
+    </div>
+    <div class="strength-item reveal reveal-delay-2">
+      <div class="strength-num">03</div>
+      <div class="strength-head"><div class="strength-icon">🎯</div><div class="strength-title">CUSTOM BUILT</div><div class="strength-ja">御社専用・業務特化型</div></div>
+      <div class="strength-body">汎用ツールや既製品ではなく、御社の業務フローに完全特化したシステムを構築。「こういう機能が欲しい」から相談できます。中小企業の現場を熟知したコンサルタントが要件を整理します。</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SERVICES 10個 ═══ -->
+<section id="services">
+  <div class="section-label">SERVICES</div>
+  <h2 class="section-title">対応<span class="gold">システム例</span></h2>
+  <p class="section-sub">以下はあくまで一例です。「こんなシステムが欲しい」からでもお気軽にご相談ください。</p>
+  <div class="service-grid reveal">
+    <div class="service-card"><div class="service-icon">🤖</div><div class="service-name">補助金・助成金マッチングAI</div><div class="service-desc">企業情報を入力するだけで活用できる補助金を自動抽出。提案書ドラフトまで生成</div></div>
+    <div class="service-card"><div class="service-icon">📋</div><div class="service-name">議事録→タスク自動変換</div><div class="service-desc">会議の録音・テキストから担当者別ToDoを自動生成。対応漏れをゼロに</div></div>
+    <div class="service-card"><div class="service-icon">📄</div><div class="service-name">請求書・見積書自動生成</div><div class="service-desc">案件情報入力だけでPDF自動生成→送付まで完全自動化。毎月の事務作業を激減</div></div>
+    <div class="service-card"><div class="service-icon">📊</div><div class="service-name">KPIダッシュボード</div><div class="service-desc">売上・利益率・問い合わせ数を毎日自動集計してグラフ表示。経営判断をスピードアップ</div></div>
+    <div class="service-card"><div class="service-icon">📧</div><div class="service-name">問い合わせ自動仕分け</div><div class="service-desc">受信メールをAIが判別→分類→担当者へ自動振り分け。対応漏れを撲滅</div></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-name">社内ナレッジベースAI</div><div class="service-desc">過去の提案書・議事録・マニュアルを全文AI検索。必要な情報に瞬時にアクセス</div></div>
+    <div class="service-card"><div class="service-icon">📣</div><div class="service-name">フォーム営業自動化</div><div class="service-desc">ターゲット企業への営業フォーム送信を自動化。新規開拓件数を大幅に増加</div></div>
+    <div class="service-card"><div class="service-icon">👥</div><div class="service-name">軽量CRM（顧客管理）</div><div class="service-desc">商談状況・クライアント情報・次回アクションを一元管理。営業の抜け漏れゼロ</div></div>
+    <div class="service-card"><div class="service-icon">🎓</div><div class="service-name">研修・進捗管理システム</div><div class="service-desc">受講者の進捗・理解度・修了証を一元管理。研修品質を標準化・見える化</div></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><div class="service-name">その他カスタム対応</div><div class="service-desc">「こんな機能が欲しい」からでもOK。御社の課題をヒアリングして最適解を提案</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CASES ═══ -->
+<section id="cases">
+  <div class="section-label">CASE STUDIES</div>
+  <h2 class="section-title">導入<span class="gold">事例</span></h2>
+  <p class="section-sub">業種・規模を問わず、現場の課題をシステムで解決してきた実績です。</p>
+  <div class="case-list">
+
+    <div class="case-item reveal">
+      <div class="case-left">
+        <div><div class="case-industry">建設業</div><div class="case-size">従業員30名｜茨城県</div></div>
+        <div class="case-system">請求書・見積書自動生成システム</div>
+      </div>
+      <div class="case-right">
+        <div><div class="case-section-title">課題</div><div class="case-text">毎月の請求書作成に事務担当者が丸2日取られていた。案件数増加とともにミスも増え、入金管理も追いつかない状態。</div></div>
+        <div><div class="case-section-title">解決策</div><div class="case-text">案件情報入力→PDF自動生成→メール送付→入金管理まで一気通貫で自動化。</div></div>
+        <div class="case-results"><div class="case-section-title">導入効果</div><div class="case-result-list"><div class="case-result-item"><span>作業時間：月16時間 → 1時間</span></div><div class="case-result-item"><span>入金漏れゼロ</span></div><div class="case-result-item"><span>残業消滅</span></div></div></div>
+        <div class="case-voice">まさかここまで早く終わるとは思いませんでした。毎月のストレスが一気になくなりました。（総務担当・40代女性）</div>
+      </div>
+    </div>
+
+    <div class="case-item reveal reveal-delay-1">
+      <div class="case-left">
+        <div><div class="case-industry">不動産業</div><div class="case-size">従業員15名｜東京都</div></div>
+        <div class="case-system">問い合わせ自動仕分けシステム</div>
+      </div>
+      <div class="case-right">
+        <div><div class="case-section-title">課題</div><div class="case-text">1日30〜50件届く問い合わせの仕分け・担当振り分けに毎朝1時間以上。対応漏れによる機会損失も発生していた。</div></div>
+        <div><div class="case-section-title">解決策</div><div class="case-text">AIが内容を自動判別→カテゴリ分類→担当者へ自動振り分け。優先度付きで通知。</div></div>
+        <div class="case-results"><div class="case-section-title">導入効果</div><div class="case-result-list"><div class="case-result-item"><span>仕分け作業：1日1時間 → ゼロ</span></div><div class="case-result-item"><span>対応漏れ完全消滅</span></div><div class="case-result-item"><span>商談時間が増加</span></div></div></div>
+        <div class="case-voice">対応漏れで失注することが何度かあったので、本当に助かりました。もっと早く導入すればよかった。（営業マネージャー・30代男性）</div>
+      </div>
+    </div>
+
+    <div class="case-item reveal reveal-delay-2">
+      <div class="case-left">
+        <div><div class="case-industry">製造業</div><div class="case-size">従業員50名｜埼玉県</div></div>
+        <div class="case-system">議事録→タスク自動変換ツール</div>
+      </div>
+      <div class="case-right">
+        <div><div class="case-section-title">課題</div><div class="case-text">週次生産会議の議事録まとめに毎回2〜3時間消費。タスクの抜け漏れも多く、進捗管理がExcelで属人化していた。</div></div>
+        <div><div class="case-section-title">解決策</div><div class="case-text">録音データ→文字起こし→担当者別タスク自動生成→進捗管理画面へ自動反映。</div></div>
+        <div class="case-results"><div class="case-section-title">導入効果</div><div class="case-result-list"><div class="case-result-item"><span>議事録作成：週3時間 → 15分</span></div><div class="case-result-item"><span>タスク漏れ大幅減</span></div><div class="case-result-item"><span>管理職の現場時間増加</span></div></div></div>
+        <div class="case-voice">会議が終わった瞬間にタスクリストができているのには驚きました。管理職全員の生産性が上がっています。（製造部長・50代男性）</div>
+      </div>
+    </div>
+
+    <div class="case-item reveal reveal-delay-3">
+      <div class="case-left">
+        <div><div class="case-industry">コンサル</div><div class="case-size">従業員8名｜東京都</div></div>
+        <div class="case-system">補助金申請管理AIシステム</div>
+      </div>
+      <div class="case-right">
+        <div><div class="case-section-title">課題</div><div class="case-text">複数クライアントの補助金申請を並行管理。締切管理・書類チェック・進捗共有がバラバラで管理コストが高かった。</div></div>
+        <div><div class="case-section-title">解決策</div><div class="case-text">申請状況の一元管理・書類不備の自動検知・締切リマインド・進捗報告を自動化。</div></div>
+        <div class="case-results"><div class="case-section-title">導入効果</div><div class="case-result-list"><div class="case-result-item"><span>締切見落としゼロ</span></div><div class="case-result-item"><span>申請件数が同人数で2倍に</span></div><div class="case-result-item"><span>残業が激減</span></div></div></div>
+        <div class="case-voice">申請件数が2倍になっても同じ人数で回せるようになりました。スタッフの残業も激減しています。（代表・40代男性）</div>
+      </div>
+    </div>
+
+    <div class="case-item reveal">
+      <div class="case-left">
+        <div><div class="case-industry">小売・EC</div><div class="case-size">従業員20名｜関東圏3店舗</div></div>
+        <div class="case-system">売上・KPIダッシュボード</div>
+      </div>
+      <div class="case-right">
+        <div><div class="case-section-title">課題</div><div class="case-text">店舗ごとの売上・在庫データがバラバラで、本部での集計に毎週半日かかる。リアルタイムで状況を把握できない。</div></div>
+        <div><div class="case-section-title">解決策</div><div class="case-text">各店舗データを自動集計→リアルタイムダッシュボードで可視化。店舗別・商品別に即確認可能。</div></div>
+        <div class="case-results"><div class="case-section-title">導入効果</div><div class="case-result-list"><div class="case-result-item"><span>集計作業：週4時間 → ゼロ</span></div><div class="case-result-item"><span>リアルタイム経営把握</span></div><div class="case-result-item"><span>仕入れ判断スピード向上</span></div></div></div>
+        <div class="case-voice">数字を見るために時間を使うのではなく、数字をもとに考える時間に使えるようになりました。（代表取締役・40代男性）</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FLOW ═══ -->
+<section id="flow">
+  <div class="section-label">HOW IT WORKS</div>
+  <h2 class="section-title">制作の<span class="gold">流れ</span></h2>
+  <p class="section-sub">最短2週間でシステムを稼働させます。まずは無料相談から。</p>
+  <div class="flow-list reveal">
+    <div class="flow-item"><div class="flow-num">01</div><div class="flow-title">無料相談</div><div class="flow-desc">オンライン30分。課題・要望・予算感をざっくばらんにお聞きします</div></div>
+    <div class="flow-item"><div class="flow-num">02</div><div class="flow-title">要件整理・見積</div><div class="flow-desc">必要な機能を整理し、開発期間・費用のお見積もりを提示</div></div>
+    <div class="flow-item"><div class="flow-num">03</div><div class="flow-title">開発・テスト</div><div class="flow-desc">AI開発技術で高速開発。途中経過を共有しながら進めます</div></div>
+    <div class="flow-item"><div class="flow-num">04</div><div class="flow-title">納品・レクチャー</div><div class="flow-desc">操作説明・マニュアル付きで納品。すぐに使い始められます</div></div>
+    <div class="flow-item"><div class="flow-num">05</div><div class="flow-title">保守・改善</div><div class="flow-desc">納品後も継続サポート可能。使いながら改善していけます</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="section-label">PRICING</div>
+  <h2 class="section-title">料金<span class="gold">目安</span></h2>
+  <p class="section-sub">まずは無料相談にてヒアリング後、正式なお見積もりをご提示します。</p>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="pricing-plan">LIGHT</div>
+      <div class="pricing-price">10万〜</div>
+      <div class="pricing-unit">30万円程度</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>単機能・シンプルツール</li>
+        <li>画面数：1〜3画面</li>
+        <li>外部連携なし</li>
+        <li>納期目安：1〜2週間</li>
+        <li>請求書自動生成・メールテンプレートなど</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">相談する</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-plan">STANDARD</div>
+      <div class="pricing-price">30万〜</div>
+      <div class="pricing-unit">80万円程度</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>業務特化・AI連携あり</li>
+        <li>画面数：3〜8画面</li>
+        <li>外部API連携</li>
+        <li>納期目安：2〜4週間</li>
+        <li>補助金マッチングAI・KPIダッシュボードなど</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">相談する</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-plan">ENTERPRISE</div>
+      <div class="pricing-price">80万〜</div>
+      <div class="pricing-unit">応相談</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>複数機能・権限管理あり</li>
+        <li>画面数：8画面以上</li>
+        <li>複数外部システム連携</li>
+        <li>納期目安：1〜2ヶ月</li>
+        <li>フランチャイズ管理・CRM・大規模自動化など</li>
+      </ul>
+      <a href="#contact" class="pricing-cta">相談する</a>
+    </div>
+  </div>
+  <p style="margin-top:24px;font-size:13px;color:var(--white2);font-weight:300;opacity:0.7;">※ 保守・月額サポートは別途ご相談。※ 上記はあくまで目安です。要件により異なります。</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">よくある<span class="gold">質問</span></h2>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span><span class="faq-q-label">Q</span>エンジニアがいなくても使えますか？</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい、問題ありません。納品時に操作説明とマニュアルをご用意します。ITに詳しくない方でも使いやすいUIで設計しますので、ご安心ください。不明点があれば納品後もサポートします。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span><span class="faq-q-label">Q</span>既存のシステムやExcelと連携できますか？</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">多くの場合、連携可能です。ExcelデータのインポートエクスポートはもちろんAPI連携にも対応しています。ご相談時に現在お使いのツールをお聞かせください。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span><span class="faq-q-label">Q</span>納品後のサポートはありますか？</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">はい、保守・改善サポートプランをご用意しています。「追加機能が欲しい」「業務フローが変わった」などにも柔軟に対応します。月額サポートの詳細はお問い合わせください。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span><span class="faq-q-label">Q</span>まず相談だけでも大丈夫ですか？</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">もちろんです。「何ができるか知りたい」「こんな課題があるが解決できるか」という段階でも大歓迎です。無料相談（オンライン30分）でお気軽にどうぞ。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span><span class="faq-q-label">Q</span>納期はどのくらいかかりますか？</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">規模によりますが、ライトプランで最短1〜2週間、スタンダードプランで2〜4週間が目安です。急ぎのご要望にも可能な限り対応します。まずはご相談ください。</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ COMPANY ═══ -->
+<section id="company">
+  <div class="section-label">COMPANY</div>
+  <h2 class="section-title">会社<span class="gold">情報</span></h2>
+  <div class="company-grid">
+    <table class="company-table reveal">
+      <tr><th>サービス名</th><td>TRUSTFORGE</td></tr>
+      <tr><th>運営会社</th><td>TRUSTEP JAPAN株式会社</td></tr>
+      <tr><th>代表</th><td>飛田 昌邦</td></tr>
+      <tr><th>連絡先</th><td>info@trustep-japan.co.jp</td></tr>
+      <tr><th>Web</th><td>trustep-japan.co.jp</td></tr>
+    </table>
+    <div class="company-message reveal reveal-delay-2">
+      <div class="company-message-title">MESSAGE FROM THE DIRECTOR</div>
+      <p>日本の中小企業には、まだまだ「もったいない非効率」が溢れています。毎月繰り返される手作業、Excelの限界、対応漏れ——これらは全て、適切なシステムで解決できます。</p>
+      <p>TRUSTFORGEは、大手には頼めない、でも何とかしたい——そんな中小企業の経営者・管理職の方々のために生まれました。AIの力を使い、圧倒的なスピードと価格で、御社専用のシステムを提供します。</p>
+      <p>まずは気軽にご相談ください。一緒に、業務を変えましょう。</p>
+      <div class="company-sign"><span>REPRESENTATIVE</span>飛田 昌邦</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">CONTACT</div>
+    <h2 class="section-title">無料<span class="gold">相談</span></h2>
+    <p class="section-sub">まずはお気軽にご相談ください。オンライン30分、無料でご対応します。</p>
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <div class="form-label">会社名<span class="req">*</span></div>
+          <input type="text" class="form-input" placeholder="株式会社○○" required>
+        </div>
+        <div class="form-field">
+          <div class="form-label">お名前<span class="req">*</span></div>
+          <input type="text" class="form-input" placeholder="山田 太郎" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <div class="form-label">メールアドレス<span class="req">*</span></div>
+          <input type="email" class="form-input" placeholder="example@company.co.jp" required>
+        </div>
+        <div class="form-field">
+          <div class="form-label">電話番号</div>
+          <input type="tel" class="form-input" placeholder="03-0000-0000">
+        </div>
+      </div>
+      <div class="form-field">
+        <div class="form-label">ご予算感</div>
+        <select class="form-select">
+          <option value="">選択してください</option>
+          <option>〜30万円</option>
+          <option>30万〜80万円</option>
+          <option>80万円〜</option>
+          <option>未定・相談したい</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <div class="form-label">相談内容<span class="req">*</span></div>
+        <textarea class="form-textarea" placeholder="どのような業務課題をお持ちですか？どんなシステムが欲しいか、ざっくりで構いません。" required></textarea>
+      </div>
+      <button type="submit" class="form-submit">無料相談を申し込む ▶</button>
+    </form>
+    <p class="contact-note">
+      ※ 送信後、1営業日以内にご連絡します。<br>
+      ※ 直接のお問い合わせ：info@trustep-japan.co.jp
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <svg class="footer-logo-svg" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fg" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#c9a84c"/>
+        <stop offset="50%" stop-color="#e8c97a"/>
+        <stop offset="100%" stop-color="#c9a84c"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="2" height="32" fill="#c9a84c" opacity="0.4"/>
+    <text x="6" y="30" font-family="'Bebas Neue',sans-serif" font-size="34" letter-spacing="3" fill="url(#fg)">TRUST</text>
+    <text x="118" y="30" font-family="'Bebas Neue',sans-serif" font-size="34" letter-spacing="3" fill="#f0ede8">FORGE</text>
+    <line x1="6" y1="33" x2="114" y2="33" stroke="#c9a84c" stroke-width="1.2" opacity="0.5"/>
+  </svg>
+  <div class="footer-copy">© 2026 TRUSTEP JAPAN株式会社 All Rights Reserved.</div>
+</footer>
+
+<script>
+  // スクロール表示
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ アコーディオン
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // フォーム送信
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '送信完了しました ✓';
+    btn.style.background = '#2ecc71';
+    btn.style.clipPath = 'none';
+    setTimeout(() => {
+      btn.textContent = '無料相談を申し込む ▶';
+      btn.style.background = '';
+      btn.style.clipPath = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // スムーススクロール
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>

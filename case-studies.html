@@ -166,8 +166,52 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "どんな実績がありますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "業務システムの開発実績は200件以上、経営支援実績は400社以上、補助金・資金調達の支援実績は1,000社超（採択率80%以上）です。見積書・請求書の自動作成、営業・顧客管理、工事台帳・原価管理、物件管理・家賃消込など、業種に合わせた事例があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自社に近い事例はありますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建設・製造・卸売・運送・不動産・介護・医療・士業・人材・小売・飲食・設備保守など幅広い業種で支援しています。近い事例は初回の無料相談でご案内できます。契約前に御社専用のデモシステムを無料で作成し、実際に動かして確認いただけます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのくらいの成果が出ますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "成果は業務や規模によって異なりますが、手作業の帳票作成や転記を自動化し、月あたりの作業時間を大きく減らした事例があります。一般的に1,000万円以上かかる規模のシステムも、月30万円×平均3ヶ月・100万円以下が目安です。最短1〜2週間で実際に触れる画面を提示します。"
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://trustep-japan.co.jp/#organization","name":"TRUSTEP JAPAN株式会社","alternateName":"TRUSTEP JAPAN","url":"https://trustep-japan.co.jp/","logo":"https://trustep-japan.co.jp/assets/trustep-logo-white.png","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","streetAddress":"九段南 1-5-6 りそな九段ビル 5F","addressLocality":"千代田区","addressRegion":"東京都","postalCode":"102-0074","addressCountry":"JP"},"areaServed":{"@type":"Country","name":"Japan"}}</script>
   </head>
 <body class="noise">
 
@@ -452,6 +496,28 @@
 </section>
 
 <!-- 相談フォーム -->
+<!-- faq-visible -->
+<!-- ★地の色が濃いページにも置くため、この節は自前で明るい地を持ちます。
+     これを外すと、濃紺のページで見出しが沈んで読めなくなります。 -->
+<section aria-label="よくいただくご質問" style="background:#f4f7fb;padding:52px 0;">
+  <div style="max-width:880px;margin:0 auto;padding:0 20px;box-sizing:border-box;">
+    <h2 style="font-size:clamp(21px,2.6vw,28px);font-weight:800;color:#071a35;margin:0 0 8px;line-height:1.5;">よくいただくご質問</h2>
+    <p style="margin:0 0 22px;font-size:14.4px;line-height:1.9;color:#5a6b7d;">ここに無いことも、無料相談でお尋ねいただけます。</p>
+    <details style="background:#fff;border:1px solid #dce3ec;border-radius:12px;margin-bottom:10px;">
+      <summary style="cursor:pointer;padding:16px 18px;font-size:15.4px;font-weight:700;color:#071a35;line-height:1.6;">どんな実績がありますか。</summary>
+      <div style="padding:0 18px 16px;font-size:14.4px;line-height:1.95;color:#3a4a60;">業務システムの開発実績は200件以上、経営支援実績は400社以上、補助金・資金調達の支援実績は1,000社超（採択率80%以上）です。見積書・請求書の自動作成、営業・顧客管理、工事台帳・原価管理、物件管理・家賃消込など、業種に合わせた事例があります。</div>
+    </details>
+    <details style="background:#fff;border:1px solid #dce3ec;border-radius:12px;margin-bottom:10px;">
+      <summary style="cursor:pointer;padding:16px 18px;font-size:15.4px;font-weight:700;color:#071a35;line-height:1.6;">自社に近い事例はありますか。</summary>
+      <div style="padding:0 18px 16px;font-size:14.4px;line-height:1.95;color:#3a4a60;">建設・製造・卸売・運送・不動産・介護・医療・士業・人材・小売・飲食・設備保守など幅広い業種で支援しています。近い事例は初回の無料相談でご案内できます。契約前に御社専用のデモシステムを無料で作成し、実際に動かして確認いただけます。</div>
+    </details>
+    <details style="background:#fff;border:1px solid #dce3ec;border-radius:12px;margin-bottom:10px;">
+      <summary style="cursor:pointer;padding:16px 18px;font-size:15.4px;font-weight:700;color:#071a35;line-height:1.6;">どのくらいの成果が出ますか。</summary>
+      <div style="padding:0 18px 16px;font-size:14.4px;line-height:1.95;color:#3a4a60;">成果は業務や規模によって異なりますが、手作業の帳票作成や転記を自動化し、月あたりの作業時間を大きく減らした事例があります。一般的に1,000万円以上かかる規模のシステムも、月30万円×平均3ヶ月・100万円以下が目安です。最短1〜2週間で実際に触れる画面を提示します。</div>
+    </details>
+  </div>
+</section>
+<!-- /faq-visible -->
 <section class="tjf-sec" id="contact">
   <div class="tjf-in">
     <div class="tjf-pitch">

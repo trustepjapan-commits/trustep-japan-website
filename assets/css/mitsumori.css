@@ -848,3 +848,128 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* ===========================================================================
+   費用と期間の目安（全5パターン）
+   ★2026-11-26 追加
+   これまで5通りの金額は mitsumori.js の中にしか無く、診断を5問答えるまで
+   画面にも現れなかった。検索エンジンと、AIの回答に引用する側は JavaScript を
+   動かさずに読むため、このページの主題（業務システム開発の費用）が外から
+   1つも読めなかった。そのため本文として静的に載せ、ここで見た目を整える。
+   =========================================================================== */
+.ms-bands {
+  background: var(--tj-bg-soft);
+  padding: 34px 0 40px;
+  border-top: 1px solid var(--tj-line);
+}
+
+.ms-bands h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--tj-navy);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ms-bands-lead {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--tj-text);
+  text-align: center;
+}
+
+/* 横に収まらない幅のときだけ横スクロールさせる（表を崩さないため） */
+.ms-bands-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid var(--tj-line);
+  border-radius: 12px;
+  box-shadow: var(--tj-shadow);
+}
+
+.ms-bands-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ms-bands-table thead th {
+  background: var(--tj-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  text-align: left;
+  padding: 11px 14px;
+  white-space: nowrap;
+}
+
+.ms-bands-table tbody th,
+.ms-bands-table tbody td {
+  padding: 13px 14px;
+  border-top: 1px solid var(--tj-line);
+  line-height: 1.7;
+  vertical-align: top;
+  text-align: left;
+}
+
+.ms-bands-table tbody th {
+  font-weight: 700;
+  color: var(--tj-navy);
+}
+
+.ms-bands-table tbody td strong {
+  color: var(--tj-navy);
+  font-weight: 800;
+}
+
+/* 真ん中の2行に、約4分の3の方が入る。目が行くように薄く敷く */
+.ms-bands-table tbody tr:nth-child(2),
+.ms-bands-table tbody tr:nth-child(3) {
+  background: var(--tj-gold-glow);
+}
+
+.ms-bands-sub {
+  margin: 26px 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--tj-navy);
+}
+
+.ms-bands-points {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--tj-text);
+}
+
+.ms-bands-points strong { color: var(--tj-navy); font-weight: 700; }
+
+.ms-bands-note {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--tj-line);
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--tj-muted);
+}
+
+@media (min-width: 768px) {
+  .ms-bands { padding: 46px 0 54px; }
+  .ms-bands h2 { font-size: 23px; }
+  .ms-bands-lead { font-size: 15px; }
+  .ms-bands-table { font-size: 14px; }
+  .ms-bands-table thead th { font-size: 13px; padding: 13px 18px; }
+  .ms-bands-table tbody th,
+  .ms-bands-table tbody td { padding: 15px 18px; }
+  .ms-bands-points { font-size: 14px; }
+  .ms-bands-note { font-size: 13px; }
+}
