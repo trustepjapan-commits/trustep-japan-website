@@ -63,7 +63,30 @@ export const targets = [
       'fde-lp.html',
       'fde-compare.html',
       'fde-partner-lp.html',
-      'grow/index.html'
+      'grow/index.html',
+      /* ★2026-11-30 追加。業種ページ12本＋一覧から OEM へつないだ分。
+           業種のお客様を多く持っている会社様（専門商社・業界に強いベンダー）が
+           ここに辿り着くため、いちばん近い読み手がいる場所。
+           リンクの文字は、フッターの「AI OEM提供（御社ブランド）」が条件を満たす。
+           本文側のボタンは業種名を入れた言い回しにしてあり、言葉を詰め込んでいない。
+           生成元は tools/build-industries.mjs（手で直さないこと）。
+         ★2026-11-30 21:21、別の作業窓がこのファイルと build-industries.mjs を
+           前の版に戻し、この追加と OEM の区画がいったん消えた。
+           消えたまま公開すると本番から導線が無くなるので、
+           公開前に必ず node tools/check-seo.mjs を通すこと（ここが欠けると止まる）。 */
+      'industries/index.html',
+      'industries/construction.html',
+      'industries/manufacturing.html',
+      'industries/wholesale.html',
+      'industries/logistics.html',
+      'industries/realestate.html',
+      'industries/nursing-care.html',
+      'industries/medical.html',
+      'industries/professional.html',
+      'industries/staffing.html',
+      'industries/retail.html',
+      'industries/food-hospitality.html',
+      'industries/maintenance.html'
     ]
   },
   {

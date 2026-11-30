@@ -60,3 +60,7 @@ agent-evidence/
 
 # 別案件（予約システム）。このリポジトリには含めない
 bungelingbay-reservation/
+
+# 記事を書き換える前の控え（tools/add-article-oem.mjs などが作る）
+# 中身は blog/ の記事と同じものなので、記録には残さない。
+tools/.backups/

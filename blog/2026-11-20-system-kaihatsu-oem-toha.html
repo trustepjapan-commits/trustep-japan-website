@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<!-- Googleアナリティクス(GA4)。このページを何人が見たかを数えるために入れている。
-     ★消さないこと。消すと、このページの訪問者が1人も数えられなくなる。
-     　2026-11-22 に、ここが抜けていて数えられていなかったことが分かり、入れた。
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
      ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
 <script>
@@ -123,6 +123,7 @@
 <h2>1. システム開発のOEMとは、どういう形ですか</h2>
 <p>OEMは本来、製造業の言葉です。作る会社と、自社の名前を付けて売る会社が別になっている形を指します。家電や食品では当たり前に行われており、棚に並んでいる商品の多くが、実際には別の会社の工場で作られています。</p>
 <p>システム開発でも、同じ形が成り立ちます。開発を担う会社が表に出ず、販売する会社の名前でエンドユーザーに届ける。画面に出るロゴも、提案資料の社名も、請求書の差出人も、販売する会社のものになります。ホワイトラベルと呼ばれることもあります。</p>
+<p>言い換えると、<strong>システム開発のOEMとは、開発する会社とは別の会社が、自社の名前でそのシステムをお客様に提供する形</strong>です。</p>
 <p>ここで大事なのは、見た目だけの話ではないということです。エンドユーザーと契約を結ぶのは販売する会社で、請求も販売する会社が行います。つまり、販売する会社が元請になります。</p>
 <ul>
   <li>作る会社と、売る会社が別になっている形</li>
@@ -143,6 +144,17 @@
   <li>OEMの収入は販売価格と仕入れの差</li>
   <li>手間の少なさなら代理店、自社商品にしたいならOEM</li>
 </ul>
+<div class="tbl-wrap">
+<table>
+  <caption>OEM・代理店・受託（外注）の違い</caption>
+  <thead><tr><th scope="col">形</th><th scope="col">お客様に出る名前</th><th scope="col">契約の当事者</th><th scope="col">収入の形</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">OEM</th><td data-th="お客様に出る名前">売る会社</td><td data-th="契約の当事者">売る会社とお客様</td><td data-th="収入の形">販売価格と仕入れの差</td></tr>
+    <tr><th scope="row">代理店</th><td data-th="お客様に出る名前">メーカー（作る会社）</td><td data-th="契約の当事者">メーカーとお客様</td><td data-th="収入の形">紹介料・販売手数料</td></tr>
+    <tr><th scope="row">受託・外注</th><td data-th="お客様に出る名前">作る会社</td><td data-th="契約の当事者">作る会社とお客様</td><td data-th="収入の形">開発の対価</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>3. 外注や再委託とは違うのですか</h2>
 <p>実務の流れだけを見れば、外注や再委託とよく似ています。売る会社がエンドユーザーから請け、作業を別の会社に出す。この点は同じです。</p>
@@ -224,111 +236,42 @@
 
 </article>
 
-
-<!-- 相談フォーム -->
-<section class="tjf-sec" id="contact">
-  <div class="tjf-in">
-    <div class="tjf-pitch">
-      <p class="tj-eyebrow">Contact</p>
-      <h2>システム開発のOEMの始め方、<br>まず45分ご相談ください。</h2>
-      <p>
-        「技術者を抱えずにシステムを商品化したい」「OEMと代理店で迷っている」という段階で構いません。
-        いまのご状況を伺い、自社に合う形と始め方、開発をTRUSTEPが担う座組みまでを一緒に整理します。
-      </p>
-      <ul>
-        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
-        <li>全国オンラインで対応します</li>
-        <li>ご返信は原則1営業日以内です</li>
-        <li>その場でのご契約をお願いすることはありません</li>
-      </ul>
-      <div class="tjf-contact-alt">
-        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
-        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
-        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
-      </div>
-    </div>
-
-    <div data-tj-formbox>
-      <div class="tjf-box">
-        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
-        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
-
-        <form id="tjf_blog_2026_11_20_system_oem" data-tj-form action="/send-mail.php" method="POST" novalidate>
-          <input type="hidden" name="topic" value="fde">
-          <input type="hidden" name="source" value="blog/2026-11-20-system-kaihatsu-oem-toha">
-          <input type="hidden" name="page" value="">
-          <input type="hidden" name="referrer" value="">
-          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-
-          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
-          <div class="tjf-chips">
-            <button type="button" data-tj-chip="自社商品にしたい" aria-pressed="false">自社商品にしたい</button>
-            <button type="button" data-tj-chip="OEMを相談したい" aria-pressed="false">OEMを相談したい</button>
-            <button type="button" data-tj-chip="代理店を相談したい" aria-pressed="false">代理店を相談したい</button>
-            <button type="button" data-tj-chip="開発を任せたい" aria-pressed="false">開発を任せたい</button>
-            <button type="button" data-tj-chip="何から始めるか相談したい" aria-pressed="false">何から始めるか相談したい</button>
-          </div>
-
-          <div class="tjf-row">
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_blog_2026_11_20_system_oem-company">会社名・屋号<span class="tjf-opt">任意</span></label>
-              <input type="text" id="tjf_blog_2026_11_20_system_oem-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
-            </div>
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_blog_2026_11_20_system_oem-name">ご担当者名<span class="tjf-req">必須</span></label>
-              <input type="text" id="tjf_blog_2026_11_20_system_oem-name" name="name" autocomplete="name" placeholder="山田 太郎">
-            </div>
-          </div>
-
-          <div class="tjf-row">
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_blog_2026_11_20_system_oem-email">メールアドレス<span class="tjf-req">必須</span></label>
-              <input type="email" id="tjf_blog_2026_11_20_system_oem-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
-            </div>
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_blog_2026_11_20_system_oem-phone">電話番号<span class="tjf-opt">任意</span></label>
-              <input type="tel" id="tjf_blog_2026_11_20_system_oem-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
-            </div>
-          </div>
-
-          <div class="tjf-field" data-tj-field>
-              <label for="tjf_blog_2026_11_20_system_oem-industry">業種<span class="tjf-opt">任意</span></label>
-              <select id="tjf_blog_2026_11_20_system_oem-industry" name="industry"><option value="">選択してください</option></select>
-            </div>
-
-          <div class="tjf-field" data-tj-field>
-            <label for="tjf_blog_2026_11_20_system_oem-message">ご相談内容<span class="tjf-opt">任意</span></label>
-            <textarea id="tjf_blog_2026_11_20_system_oem-message" name="message" placeholder="例）システム開発のOEMを始めたいです。何から準備すればいいか相談したいです。"></textarea>
-            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
-          </div>
-
-          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
-          <p class="tjf-result" data-tj-result></p>
-          <p class="tjf-submit-note">
-            送信いただいた内容は、ご相談への対応のみに使用します。<br>
-            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
-          </p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
   <div class="related-grid">
+    <a href="2026-11-22-ai-bansou-shien-toha.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI伴走支援とは、何をする支援か｜「教える」でも「作って渡す」でもない、三つめの形</div>
+    </a>
+    <a href="2026-11-26-ai-dounyu-poc-domari.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI導入がPoC止まりになるのは、精度のせいではありません｜止まるのは、試す前に決めていないから</div>
+    </a>
     <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
       <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
     </a>
-    <a href="2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html" class="related-card">
-      <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">地域でAI導入支援の窓口になる｜地元の会社は、まず地元に相談する</div>
-    </a>
-    <a href="2026-11-11-fde-dairiten-nani-wo-suru.html" class="related-card">
-      <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">FDE代理店が、実際にやること｜やらなくてよいことから先に書きます</div>
-    </a>
+  </div>
+</section>
+
+<!-- oem-invite -->
+<section id="oem-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+  <div style="max-width:1024px;margin:0 auto;">
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">OEM</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">お客様に、御社の名前でシステムを届けたい会社様へ</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 20px;">
+      当社が開発するAI業務システムを、<b style="color:#1a2f5e;">御社の名前でお客様にご提供いただけます</b>。OEM提供と呼んでいます。
+      お客様とのご契約・ご請求は御社の名前で進み、当社の名前はお客様の前に出しません。
+      設計・開発・納品後の保守は当社が裏側で担当しますので、社内に技術者を置いていただく必要はありません。
+      初期費用・加盟金は0円、1案件からお請けし、最低件数もありません。
+      全国47都道府県に対応し、やり取りはオンラインで完結します。
+    </p>
+    <p style="margin:0;">
+      <a href="/fde-oem-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:7px;">AI OEM提供について詳しく見る →</a>
+    </p>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:16px 0 0;">
+      ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+    </p>
   </div>
 </section>
 
@@ -346,20 +289,5 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
-
-<!-- 追従CTA（画面下に常に出る相談ボタン） -->
-<div class="tj-sticky" data-tj-sticky>
-  <div class="tj-sticky-in">
-    <div class="tj-sticky-txt">
-      <b>システムを自社商品にするご相談は、45分の無料相談から</b>
-      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
-    </div>
-    <div class="tj-sticky-btns">
-      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
-      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
-    </div>
-  </div>
-</div>
-<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

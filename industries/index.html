@@ -46,6 +46,10 @@
     <script>document.documentElement.className += ' js-rv';</script>
 
     <script type="application/ld+json">[{"@context":"https://schema.org","@type":"CollectionPage","name":"業種別 業務システム開発｜TRUSTEP JAPAN","description":"建設・製造・運送・不動産・介護・医療・士業・人材・卸売・小売・飲食宿泊・保守点検の12業種向けに、自社専用の業務システムを開発します。全国オンライン対応。","url":"https://trustep-japan.co.jp/industries/","hasPart":[{"@type":"WebPage","name":"建設・工事業向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/construction.html"},{"@type":"WebPage","name":"製造・加工業向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/manufacturing.html"},{"@type":"WebPage","name":"卸売・商社向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/wholesale.html"},{"@type":"WebPage","name":"運送・物流業向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/logistics.html"},{"@type":"WebPage","name":"不動産・賃貸管理向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/realestate.html"},{"@type":"WebPage","name":"介護・福祉向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/nursing-care.html"},{"@type":"WebPage","name":"医療・クリニック向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/medical.html"},{"@type":"WebPage","name":"士業・会計事務所向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/professional.html"},{"@type":"WebPage","name":"人材・派遣・SES向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/staffing.html"},{"@type":"WebPage","name":"小売・EC向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/retail.html"},{"@type":"WebPage","name":"飲食・宿泊向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/food-hospitality.html"},{"@type":"WebPage","name":"設備・保守点検業向け 業務システム開発","url":"https://trustep-japan.co.jp/industries/maintenance.html"}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"業種から探す","item":"https://trustep-japan.co.jp/industries/"}]}]</script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります
+       （deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://trustep-japan.co.jp/#organization","name":"TRUSTEP JAPAN株式会社","alternateName":"TRUSTEP JAPAN","url":"https://trustep-japan.co.jp/","logo":"https://trustep-japan.co.jp/assets/trustep-logo-white.png","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","streetAddress":"九段南 1-5-6 りそな九段ビル 5F","addressLocality":"千代田区","addressRegion":"東京都","postalCode":"102-0074","addressCountry":"JP"},"areaServed":{"@type":"Country","name":"Japan"}}</script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
        押されたかを数えるために入れている。
@@ -55,9 +59,6 @@
        ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
        ・入れ直すとき: node tools/add-tsa-tag.mjs -->
   <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
-  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
-       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://trustep-japan.co.jp/#organization","name":"TRUSTEP JAPAN株式会社","alternateName":"TRUSTEP JAPAN","url":"https://trustep-japan.co.jp/","logo":"https://trustep-japan.co.jp/assets/trustep-logo-white.png","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","streetAddress":"九段南 1-5-6 りそな九段ビル 5F","addressLocality":"千代田区","addressRegion":"東京都","postalCode":"102-0074","addressCountry":"JP"},"areaServed":{"@type":"Country","name":"Japan"}}</script>
   </head>
   <body class="tj-ind">
     <!-- ヘッダー -->
@@ -428,6 +429,41 @@
         </div>
       </div>
     </section>
+    <!-- OEM提供（別の読み手向け） -->
+    <section class="tj-sec tj-sec--soft" id="oem">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">OEM</p>
+        <h2 class="tj-h2">お客様をお持ちの、会社様へ</h2>
+        <p class="tj-lead">
+          ここまでは、ご自身の会社でお使いになる方に向けて書いてきました。
+          もし御社が、お客様に向けてサービスを提供されている立場でしたら、
+          <b>当社の開発を、御社の名前でお届けいただく</b>ことができます。OEM提供と呼んでいます。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 01</span>
+            <h3>御社の名前のまま</h3>
+            <p>お客様とのご契約・ご請求は御社の名前で進みます。当社の名前は、お客様の前に出しません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 02</span>
+            <h3>技術者はいりません</h3>
+            <p>設計・開発・納品後の保守は、当社が裏側で担当します。社内に技術者を置いていただく必要はありません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 03</span>
+            <h3>全国47都道府県</h3>
+            <p>やり取りはオンラインで完結します。初期費用・加盟金は0円。1案件からお請けし、最低件数もありません。</p>
+          </div>
+        </div>
+        <p style="margin:24px 0 0;">
+          <a class="tj-btn tj-btn--gold" href="/fde-oem-lp.html">業種別のお客様に、御社の名前で提供する（OEM） →</a>
+        </p>
+        <p style="font-size:12px;color:#9aa7b4;margin:14px 0 0;line-height:1.9;">
+          ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+        </p>
+      </div>
+    </section>
     <!-- フッター -->
     <footer class="tj-foot">
       <div class="tj-foot-in">
@@ -442,6 +478,7 @@
             <a href="/">トップ</a>
             <a href="/industries/">業種から探す</a>
             <a href="/fde-lp.html">次世代型FDE</a>
+            <a href="/fde-oem-lp.html">AI OEM提供（御社ブランド）</a>
             <a href="/trust-forge-lp.html">TRUST FORGE</a>
             <a href="/services.html">サービス</a>
             <a href="/case-studies.html">実績</a>

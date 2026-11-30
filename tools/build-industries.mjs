@@ -561,6 +561,60 @@ const relatedSection = (d) => {
 `;
 };
 
+/* ------------------------------------------------------------------------- *
+ *  OEM への導線（この業種のお客様をお持ちの「会社様」向け）
+ * ------------------------------------------------------------------------- *
+ *  ★このページの本文は「自社で使う会社様」に向けて書いている。
+ *    OEM の読み手はまったく別の人（その業種のお客様を持っている会社様）なので、
+ *    本文の途中には入れず、他の業種のあとに、名乗ってから置く。
+ *    混ざると、自社で使うつもりで来た方が「売る話か」と離れてしまう。
+ *
+ *  ★紹介料の率・金額・計算例は、ここには一切書かないこと。
+ *    条件はお打ち合わせの場でお伝えする（下の点検で機械が止める）。
+ * ------------------------------------------------------------------------- */
+const OEM_URL = '/fde-oem-lp.html';
+
+const oemSection = (d) => {
+  const to = d ? `${esc(d.name)}のお客様` : 'お客様';
+  const label = d ? esc(d.name_short) : '業種別';
+  return `    <!-- OEM提供（別の読み手向け） -->
+    <section class="tj-sec tj-sec--soft" id="oem">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">OEM</p>
+        <h2 class="tj-h2">${to}をお持ちの、会社様へ</h2>
+        <p class="tj-lead">
+          ここまでは、ご自身の会社でお使いになる方に向けて書いてきました。
+          もし御社が、${to}に向けてサービスを提供されている立場でしたら、
+          <b>当社の開発を、御社の名前でお届けいただく</b>ことができます。OEM提供と呼んでいます。
+        </p>
+        <div class="tj-grid tj-grid--3">
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 01</span>
+            <h3>御社の名前のまま</h3>
+            <p>お客様とのご契約・ご請求は御社の名前で進みます。当社の名前は、お客様の前に出しません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 02</span>
+            <h3>技術者はいりません</h3>
+            <p>設計・開発・納品後の保守は、当社が裏側で担当します。社内に技術者を置いていただく必要はありません。</p>
+          </div>
+          <div class="tj-card">
+            <span class="tj-card-no">POINT 03</span>
+            <h3>全国47都道府県</h3>
+            <p>やり取りはオンラインで完結します。初期費用・加盟金は0円。1案件からお請けし、最低件数もありません。</p>
+          </div>
+        </div>
+        <p style="margin:24px 0 0;">
+          <a class="tj-btn tj-btn--gold" href="${OEM_URL}">${label}のお客様に、御社の名前で提供する（OEM） →</a>
+        </p>
+        <p style="font-size:12px;color:#9aa7b4;margin:14px 0 0;line-height:1.9;">
+          ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+        </p>
+      </div>
+    </section>
+`;
+};
+
 const footer = () => `    <!-- フッター -->
     <footer class="tj-foot">
       <div class="tj-foot-in">
@@ -575,6 +629,7 @@ const footer = () => `    <!-- フッター -->
             <a href="/">トップ</a>
             <a href="/industries/">業種から探す</a>
             <a href="/fde-lp.html">次世代型FDE</a>
+            <a href="${OEM_URL}">AI OEM提供（御社ブランド）</a>
             <a href="/trust-forge-lp.html">TRUST FORGE</a>
             <a href="/services.html">サービス</a>
             <a href="/case-studies.html">実績</a>
@@ -905,6 +960,7 @@ ${trustBlock}
       pitch: `${d.name}の業務について、まずは45分お話を伺います。`
     })
     + relatedSection(d)
+    + oemSection(d)
     + footer()
     + stickyBar(d)
     + tailScripts();
@@ -1039,6 +1095,7 @@ ${trustBlock}
         '一覧に無い業種です'
       ]
     })
+    + oemSection(null)
     + footer()
     + stickyBar(null)
     + tailScripts();
@@ -1049,15 +1106,61 @@ ${trustBlock}
  * ========================================================================= */
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
 
-let n = 0;
-for (const d of ordered) {
-  const out = join(OUT_DIR, `${d.slug}.html`);
-  writeFileSync(out, buildIndustryPage(d), 'utf8');
-  console.log(`  ✓ industries/${d.slug}.html  (${d.name})`);
-  n++;
+/* ------------------------------------------------------------------------- *
+ *  自己点検。1つでも引っかかったら書き出さずに止める。
+ *  ★「出せたつもり」を防ぐため、書く前に全ページ分をまとめて調べる。
+ * ------------------------------------------------------------------------- */
+const problems = [];
+
+/* OEMページが本当にあるか（リンク先が無いまま導線を張らない） */
+if (!existsSync(join(ROOT, OEM_URL.replace(/^\//, '')))) {
+  problems.push(`リンク先がありません: ${OEM_URL}`);
 }
-writeFileSync(join(OUT_DIR, 'index.html'), buildIndexPage(), 'utf8');
-console.log(`  ✓ industries/index.html  (業種一覧)`);
+
+/* 紹介料の率・金額・計算例を外向きの文に書いていないか。
+   ★OEM・紹介代理店・比較のページと同じ約束。条件はお打ち合わせの場でお伝えする。 */
+const MONEY_NG = [
+  { re: /\d{1,3}\s*[%％]/, why: '割合（％）' },
+  { re: /\d+\s*万円/, why: '金額（万円）' },
+  { re: /\d+\s*割(?!合)/, why: '割合（〜割）' }
+];
+
+const pages = [
+  ...ordered.map((d) => ({ name: `industries/${d.slug}.html`, label: d.name, html: buildIndustryPage(d) })),
+  { name: 'industries/index.html', label: '業種一覧', html: buildIndexPage() }
+];
+
+for (const p of pages) {
+  /* OEMへの導線が本文とフッターの2か所に入っているか */
+  const links = (p.html.match(new RegExp(`href="${OEM_URL.replace('.', '\\.')}"`, 'g')) || []).length;
+  if (links < 2) {
+    problems.push(`${p.name}: OEMページへの導線が ${links} か所しかありません（本文＋フッターで2か所必要）`);
+  }
+  /* OEMの一区画だけを取り出して、金額の言い回しを調べる */
+  const sec = p.html.match(/<!-- OEM提供[\s\S]*?<\/section>/);
+  if (!sec) {
+    problems.push(`${p.name}: OEMのご案内の区画が見つかりません`);
+  } else {
+    for (const g of MONEY_NG) {
+      const hit = sec[0].match(g.re);
+      if (hit) problems.push(`${p.name}: OEMのご案内に${g.why}が書かれています（「${hit[0]}」）。条件はお打ち合わせの場でお伝えする約束です`);
+    }
+  }
+}
+
+if (problems.length) {
+  console.error('\n  ✗ 点検で止めました。1件も書き出していません。\n');
+  for (const m of problems) console.error(`    ・${m}`);
+  console.error('');
+  process.exit(1);
+}
+
+let n = 0;
+for (const p of pages) {
+  writeFileSync(join(ROOT, p.name), p.html, 'utf8');
+  console.log(`  ✓ ${p.name}  (${p.label})`);
+  if (p.name !== 'industries/index.html') n++;
+}
 
 /* sitemap 用の行も出しておく（貼り付けて使える形） */
 const smLines = [
@@ -1068,3 +1171,7 @@ writeFileSync(join(__dirname, 'industries-sitemap-lines.txt'), smLines.join('\n'
 
 console.log(`\n  完了: 業種ページ ${n} 件 + 一覧 1 件`);
 console.log(`  sitemap 用の行: tools/industries-sitemap-lines.txt`);
+console.log('');
+console.log('  ★このあと必ず実行してください（作り直すと消えるため）:');
+console.log('      node tools/add-aio-basics.mjs');
+console.log('      node tools/add-tsa-tag.mjs');

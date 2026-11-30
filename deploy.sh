@@ -196,6 +196,34 @@ if command -v node >/dev/null 2>&1 && [ -f tools/add-aio-basics.mjs ]; then
     echo ""
 fi
 
+# --- 公開前の関門：記事の一番下に OEM のご案内が入っているか ---
+#   なぜ毎回測るのか:
+#     記事は検索から人が来る入口で、OEMページへの出口はここにしかありません。
+#     記事を作り直すと、この区画は消えます。消えたまま公開すると、
+#     本番から出口が無くなったことに誰も気づけません。
+#     2026-11-30、業種ページで実際にこれが起きました（別の作業窓が
+#     生成スクリプトを前の版に戻し、導線が手元から消えた）。
+#
+#   止まったときの直し方は1行です:
+#     node tools/add-article-oem.mjs
+if command -v node >/dev/null 2>&1 && [ -f tools/add-article-oem.mjs ]; then
+    echo -e "${YELLOW}[0/5] 記事のOEMご案内の点検...${NC}"
+    if node tools/add-article-oem.mjs --check; then
+        :
+    else
+        echo ""
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo -e "${RED}  公開を中止しました。${NC}"
+        echo -e "${RED}  OEMのご案内が入っていない記事があります。${NC}"
+        echo -e "${RED}  次の1行で入れてから、もう一度公開してください。${NC}"
+        echo -e "${RED}    node tools/add-article-oem.mjs${NC}"
+        echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+        echo ""
+        exit 1
+    fi
+    echo ""
+fi
+
 # --- 公開前の関門：集客分析の計測タグが全ページに入っているか ---
 # ★なぜ公開を止めるか（2026-11-26 追加）
 #   計測タグが抜けているページは、人が来ていても1人も数えられません。

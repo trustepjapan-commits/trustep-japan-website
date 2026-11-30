@@ -205,6 +205,55 @@ ${facts.map((f) => `          <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li
     </div>
   </section>`;
 
+/* 1.5 動画（最初の画面のすぐ下） ------------------------------------------ *
+ *  ★ここに置く理由:
+ *    OEM という形は、文字だけだと「結局どうなるのか」が伝わりにくい。
+ *    最初の画面を見た直後、まだ読む気があるうちに見ていただく。
+ *
+ *  ★preload="none" にしてある理由:
+ *    この動画は26MB ある。preload を付けないと、ページを開いただけで
+ *    全員の通信を26MB使ってしまい、表示が重くなる。
+ *    "none" なら、再生ボタンを押した方だけが読み込む。
+ *    表紙の画像（poster）は91KBなので、見た目は最初から出る。
+ *
+ *  ★表紙の画像の作り直し方（動画を差し替えたとき）:
+ *    ffmpeg -y -ss 2 -i assets/videos/oem-movie.mp4 -frames:v 1 \
+ *      -vf "scale=1280:-2" -q:v 3 /tmp/p.jpg
+ *    sips -s format jpeg /tmp/p.jpg --out assets/images/demo/oem-movie-poster.jpg
+ * -------------------------------------------------------------------------- */
+const MOVIE_SRC = '/assets/videos/oem-movie.mp4';
+const MOVIE_POSTER = '/assets/images/demo/oem-movie-poster.jpg';
+
+const secMovie = () => `
+  <section class="sec" id="movie">
+    <div class="wrap">
+      <p class="eyebrow">Movie</p>
+      <h2>1分あまりで、OEM提供の形をご覧いただけます。</h2>
+      <p class="lead">お客様の前に出るのは御社の名前。設計・開発・保守は当社が裏側で担当します。その流れを動画にまとめました。</p>
+      <div class="oem-movie">
+        <video
+          class="oem-movie-v"
+          poster="${MOVIE_POSTER}"
+          width="1920"
+          height="1080"
+          controls
+          playsinline
+          preload="none">
+          <source src="${MOVIE_SRC}" type="video/mp4">
+          お使いの環境では動画を再生できません。<a href="${MOVIE_SRC}">動画ファイルを直接開く</a>
+        </video>
+      </div>
+      <p class="oem-movie-note">※ 音声が入っています。再生ボタンを押すまで、動画は読み込まれません。</p>
+    </div>
+  </section>
+
+  <style>
+  .oem-movie{max-width:900px;margin:2rem auto 0;border-radius:14px;overflow:hidden;background:#0a1428;box-shadow:0 18px 48px rgba(10,20,40,.28)}
+  .oem-movie-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1428}
+  .oem-movie-note{max-width:900px;margin:.9rem auto 0;font-size:.8rem;line-height:1.9;color:#9aa7b4}
+  @media(max-width:600px){.oem-movie{border-radius:10px;margin-top:1.4rem}}
+  </style>`;
+
 /* 2. 仕組み（明るい節） */
 const secWhat = () => `
   <section class="sec sec--light" id="what">
@@ -725,6 +774,7 @@ ${extraCss}
   </nav>
 
 ${secHero()}
+${secMovie()}
 ${secTerms()}
 ${secWhat()}
 ${secOffer()}
@@ -833,6 +883,23 @@ const count = (re) => (html.match(re) || []).length;
 if (count(/<h1[\s>]/g) !== 1) problems.push(`h1が${count(/<h1[\s>]/g)}個あります（1個にすること）`);
 if (count(new RegExp(`id="${FORM_ID}"`, 'g')) !== 1) problems.push(`id="${FORM_ID}" が1つではありません`);
 if (/id="contact"/.test(html)) problems.push('id="contact" が残っています（サイト内で重複します）');
+
+/* ★動画と、その表紙の画像が、実際にこのサイトにあるか。
+     上の「リンク先」の点検は href しか見ないので、video の src と poster は
+     そこを素通りしてしまう。再生ボタンだけ出て何も映らない事故を防ぐ。
+     あわせて preload も見る。これが none 以外だと、26MBの動画を
+     ページを開いた全員が読み込むことになり、表示が重くなる。 */
+for (const [what, path] of [['動画', MOVIE_SRC], ['動画の表紙の画像', MOVIE_POSTER]]) {
+  if (!html.includes(path)) { problems.push(`${what}の読み込みがありません: ${path}`); continue; }
+  let size = 0;
+  try { size = statSync(join(ROOT, path.replace(/^\//, ''))).size; } catch { size = -1; }
+  if (size < 0) problems.push(`${what}のファイルがありません: ${path}`);
+  else if (size < 10000) problems.push(`${what}が小さすぎます（${size}バイト）: ${path}`);
+}
+if (!/<video[^>]*\spreload="none"/.test(html)) {
+  problems.push('動画に preload="none" が付いていません（ページを開いただけで26MBを読み込んでしまいます）');
+}
+if (!/<video[^>]*\scontrols/.test(html)) problems.push('動画に再生ボタン（controls）が付いていません');
 
 /* 見た目が本当に入ったか（読み出しに失敗して空のまま出さないため） */
 if (!/--navy-deep:/.test(html)) problems.push('fde-lp.html の色づかいが入っていません');
