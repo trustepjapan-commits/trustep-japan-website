@@ -112,8 +112,11 @@ for (const [file, extra] of adds) {
   if (!existsSync(file)) { L(`  ✗ ${file} … ページがありません`); fail++; continue; }
   const s = readFileSync(file, 'utf8');
 
-  /* 二重に足さないための印 */
-  if (s.includes('<!-- faq-appended -->')) { L(`  － ${file.replace('blog/', '')} … すでに足しています`); skipped++; continue; }
+  /* ★二重に足さない仕組み（2026-11-30 に変えた）
+     はじめは印（faq-appended）があれば飛ばしていた。ところが
+     あとから別の問いを足したいとき、印のせいで足せなくなった。
+     いまは下の「問いが重なるか」の判定に任せている。
+     同じ問いは必ず弾かれるので、何度流しても二重にはならない。 */
 
   const base = faqOf(s);
   if (!base.length) { L(`  ✗ ${file.replace('blog/', '')} … 記しが読めません（中止）`); fail++; continue; }

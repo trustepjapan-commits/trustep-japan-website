@@ -38,6 +38,7 @@
  */
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { collectTitles, checkTitle, shouldStop } from './title-dup.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -268,6 +269,51 @@ if (descProblems.length) {
   console.error(`  直す場所: tools/article-data/<記事>.json の seo_description`);
   console.error('');
   process.exit(1);
+}
+
+/* ------------------------------------------------------------------------- *
+ *  題名のかぶりの点検（2026-11-30 追加）
+ *  ★なぜ要るか
+ *    2026-11-28 に、「社外取締役」を題名に持つ記事が6本、「仕組み化」が2本あり、
+ *    検索会社がどれを出すか決めかねて、表示はあるのにクリック0になっていました。
+ *    記事が118本あると、書く前に気づけません。だからここで止めます。
+ *  ★どうしても出したいときは --allow-dup を付けてください。
+ * ------------------------------------------------------------------------- */
+if (!process.argv.includes('--allow-dup')) {
+  const published = collectTitles();
+  const dupProblems = [];
+  for (const d of targets) {
+    const t = d.seo_title || d.title || '';
+    if (!t) continue;
+    const hits = checkTitle(t, published, { self: `blog/${PUB_DATE}-${d.slug}.html`, selfSlug: d.slug });
+    if (shouldStop(hits)) {
+      const worst = hits.filter((h) => h.pages.length >= 2).slice(0, 2);
+      dupProblems.push({ slug: d.slug, title: t, worst });
+    }
+  }
+  if (dupProblems.length) {
+    console.error('');
+    console.error('  ★題名が、すでにある記事とかぶっています。記事を書き出していません:');
+    for (const p of dupProblems) {
+      console.error('');
+      console.error(`    ・${p.slug}`);
+      console.error(`      ${p.title}`);
+      for (const h of p.worst) {
+        console.error(`      「${h.term}」は、すでに ${h.pages.length}本の題名に入っています:`);
+        for (const x of h.pages.slice(0, 4)) console.error(`          - ${x.file}`);
+      }
+    }
+    console.error('');
+    console.error('  同じ語を題名に持つ記事が増えると、検索会社がどれを出すか決めかね、');
+    console.error('  すでにある記事の邪魔をします（表示はあるのにクリックが0になります）。');
+    console.error('');
+    console.error('  どちらかにしてください:');
+    console.error('    ① この記事の題名から、その語を外す（本文にある別の言葉に替える）');
+    console.error('    ② すでにある記事のほうから外し、この記事を本命にする');
+    console.error('    ③ 承知のうえで出す場合は  node tools/build-articles.mjs --allow-dup');
+    console.error('');
+    process.exit(1);
+  }
 }
 
 /* ------------------------------------------------------------------------- *
