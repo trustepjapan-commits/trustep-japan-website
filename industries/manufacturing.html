@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
     <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+    <link rel="stylesheet" href="/assets/css/industry.css" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -724,38 +724,42 @@
         <p style="margin:20px 0 0;"><a href="/industries/" style="font-size:14px;font-weight:700;color:#1a2f5e;">業種の一覧をすべて見る →</a></p>
       </div>
     </section>
-    <!-- OEM提供（別の読み手向け） -->
+    <!-- 当社との関わり方（FDE・OEM・GROW） -->
     <section class="tj-sec tj-sec--soft" id="oem">
       <div class="tj-wrap">
-        <p class="tj-eyebrow">OEM</p>
-        <h2 class="tj-h2">製造・加工業のお客様をお持ちの、会社様へ</h2>
+        <p class="tj-eyebrow">SERVICE</p>
+        <h2 class="tj-h2">当社との関わり方は、3つあります</h2>
         <p class="tj-lead">
-          ここまでは、ご自身の会社でお使いになる方に向けて書いてきました。
-          もし御社が、製造・加工業のお客様に向けてサービスを提供されている立場でしたら、
-          <b>当社の開発を、御社の名前でお届けいただく</b>ことができます。OEM提供と呼んでいます。
+          当社が開発するAI業務システムには、<b>御社で使っていただく形</b>と、
+          <b>御社側で扱っていただく形</b>があります。
+          製造・加工業のお客様に向けてサービスを提供されている立場でしたら、2つめと3つめもご覧ください。
+          設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
         </p>
         <div class="tj-grid tj-grid--3">
           <div class="tj-card">
-            <span class="tj-card-no">POINT 01</span>
-            <h3>御社の名前のまま</h3>
-            <p>お客様とのご契約・ご請求は御社の名前で進みます。当社の名前は、お客様の前に出しません。</p>
+            <span class="tj-card-no">FDE</span>
+            <h3>御社の業務システムを、当社が作る</h3>
+            <p>ご自身の会社でお使いになる形です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+            <p style="margin:14px 0 0;"><a href="/fde-lp.html">FDEについて見る →</a></p>
           </div>
           <div class="tj-card">
-            <span class="tj-card-no">POINT 02</span>
-            <h3>技術者はいりません</h3>
-            <p>設計・開発・納品後の保守は、当社が裏側で担当します。社内に技術者を置いていただく必要はありません。</p>
+            <span class="tj-card-no">AI OEM</span>
+            <h3>御社の名前で、お客様にお届けいただく</h3>
+            <p>製造・加工業のお客様に、御社の名前でご提供いただく形です。ご契約・ご請求も御社の名前で進み、当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+            <p style="margin:14px 0 0;"><a href="/fde-oem-lp.html">AI OEM提供について見る →</a></p>
           </div>
           <div class="tj-card">
-            <span class="tj-card-no">POINT 03</span>
-            <h3>全国47都道府県</h3>
-            <p>やり取りはオンラインで完結します。初期費用・加盟金は0円。1案件からお請けし、最低件数もありません。</p>
+            <span class="tj-card-no">GROW</span>
+            <h3>加盟して、自分の事業として始める</h3>
+            <p>当社の看板も使っていただける形です。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。全国47都道府県に対応し、やり取りはオンラインで完結します。</p>
+            <p style="margin:14px 0 0;"><a href="/grow/">TRUSTEP GROW について見る →</a></p>
           </div>
         </div>
         <p style="margin:24px 0 0;">
           <a class="tj-btn tj-btn--gold" href="/fde-oem-lp.html">製造業のお客様に、御社の名前で提供する（OEM） →</a>
         </p>
         <p style="font-size:12px;color:#9aa7b4;margin:14px 0 0;line-height:1.9;">
-          ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+          ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
         </p>
       </div>
     </section>
@@ -806,7 +810,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+    <script src="/assets/js/lead-form.js" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {

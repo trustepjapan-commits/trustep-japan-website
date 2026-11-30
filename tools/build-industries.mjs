@@ -562,53 +562,67 @@ const relatedSection = (d) => {
 };
 
 /* ------------------------------------------------------------------------- *
- *  OEM への導線（この業種のお客様をお持ちの「会社様」向け）
+ *  当社との関わり方（3つ）への導線
  * ------------------------------------------------------------------------- *
  *  ★このページの本文は「自社で使う会社様」に向けて書いている。
- *    OEM の読み手はまったく別の人（その業種のお客様を持っている会社様）なので、
- *    本文の途中には入れず、他の業種のあとに、名乗ってから置く。
+ *    OEM と GROW の読み手はまったく別の人（その業種のお客様を持っている
+ *    会社様）なので、本文の途中には入れず、他の業種のあとに置く。
  *    混ざると、自社で使うつもりで来た方が「売る話か」と離れてしまう。
+ *
+ *  ★2026-12-01：OEM1つから、FDE・OEM・GROW の3つに変えた
+ *    記事の一番下の区画を同じ日に3つへ変えたので、業種ページもそろえた。
+ *    見る場所によって案内が食い違うと、どれが本当の形なのか分からなくなる。
+ *    FDEを先頭に置くのも記事と同じで、自社で使うつもりで来た方の目に
+ *    最初に入るようにしている。「売る側」への呼びかけは2枚目から始まる。
+ *    業種名を入れた言い回し（「建設業のお客様に、御社の名前で」）は
+ *    OEMのカードに残してある。
  *
  *  ★紹介料の率・金額・計算例は、ここには一切書かないこと。
  *    条件はお打ち合わせの場でお伝えする（下の点検で機械が止める）。
  * ------------------------------------------------------------------------- */
+const FDE_URL = '/fde-lp.html';
 const OEM_URL = '/fde-oem-lp.html';
+const GROW_URL = '/grow/';
 
 const oemSection = (d) => {
   const to = d ? `${esc(d.name)}のお客様` : 'お客様';
   const label = d ? esc(d.name_short) : '業種別';
-  return `    <!-- OEM提供（別の読み手向け） -->
+  return `    <!-- 当社との関わり方（FDE・OEM・GROW） -->
     <section class="tj-sec tj-sec--soft" id="oem">
       <div class="tj-wrap">
-        <p class="tj-eyebrow">OEM</p>
-        <h2 class="tj-h2">${to}をお持ちの、会社様へ</h2>
+        <p class="tj-eyebrow">SERVICE</p>
+        <h2 class="tj-h2">当社との関わり方は、3つあります</h2>
         <p class="tj-lead">
-          ここまでは、ご自身の会社でお使いになる方に向けて書いてきました。
-          もし御社が、${to}に向けてサービスを提供されている立場でしたら、
-          <b>当社の開発を、御社の名前でお届けいただく</b>ことができます。OEM提供と呼んでいます。
+          当社が開発するAI業務システムには、<b>御社で使っていただく形</b>と、
+          <b>御社側で扱っていただく形</b>があります。
+          ${to}に向けてサービスを提供されている立場でしたら、2つめと3つめもご覧ください。
+          設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
         </p>
         <div class="tj-grid tj-grid--3">
           <div class="tj-card">
-            <span class="tj-card-no">POINT 01</span>
-            <h3>御社の名前のまま</h3>
-            <p>お客様とのご契約・ご請求は御社の名前で進みます。当社の名前は、お客様の前に出しません。</p>
+            <span class="tj-card-no">FDE</span>
+            <h3>御社の業務システムを、当社が作る</h3>
+            <p>ご自身の会社でお使いになる形です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+            <p style="margin:14px 0 0;"><a href="${FDE_URL}">FDEについて見る →</a></p>
           </div>
           <div class="tj-card">
-            <span class="tj-card-no">POINT 02</span>
-            <h3>技術者はいりません</h3>
-            <p>設計・開発・納品後の保守は、当社が裏側で担当します。社内に技術者を置いていただく必要はありません。</p>
+            <span class="tj-card-no">AI OEM</span>
+            <h3>御社の名前で、お客様にお届けいただく</h3>
+            <p>${to}に、御社の名前でご提供いただく形です。ご契約・ご請求も御社の名前で進み、当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+            <p style="margin:14px 0 0;"><a href="${OEM_URL}">AI OEM提供について見る →</a></p>
           </div>
           <div class="tj-card">
-            <span class="tj-card-no">POINT 03</span>
-            <h3>全国47都道府県</h3>
-            <p>やり取りはオンラインで完結します。初期費用・加盟金は0円。1案件からお請けし、最低件数もありません。</p>
+            <span class="tj-card-no">GROW</span>
+            <h3>加盟して、自分の事業として始める</h3>
+            <p>当社の看板も使っていただける形です。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。全国47都道府県に対応し、やり取りはオンラインで完結します。</p>
+            <p style="margin:14px 0 0;"><a href="${GROW_URL}">TRUSTEP GROW について見る →</a></p>
           </div>
         </div>
         <p style="margin:24px 0 0;">
           <a class="tj-btn tj-btn--gold" href="${OEM_URL}">${label}のお客様に、御社の名前で提供する（OEM） →</a>
         </p>
         <p style="font-size:12px;color:#9aa7b4;margin:14px 0 0;line-height:1.9;">
-          ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+          ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
         </p>
       </div>
     </section>
@@ -1112,9 +1126,13 @@ if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
  * ------------------------------------------------------------------------- */
 const problems = [];
 
-/* OEMページが本当にあるか（リンク先が無いまま導線を張らない） */
-if (!existsSync(join(ROOT, OEM_URL.replace(/^\//, '')))) {
-  problems.push(`リンク先がありません: ${OEM_URL}`);
+/* 3つのリンク先が本当にあるか（リンク先が無いまま導線を張らない） */
+for (const [url, file] of [
+  [FDE_URL, 'fde-lp.html'],
+  [OEM_URL, 'fde-oem-lp.html'],
+  [GROW_URL, 'grow/index.html']
+]) {
+  if (!existsSync(join(ROOT, file))) problems.push(`リンク先がありません: ${url}`);
 }
 
 /* 紹介料の率・金額・計算例を外向きの文に書いていないか。
@@ -1131,19 +1149,28 @@ const pages = [
 ];
 
 for (const p of pages) {
-  /* OEMへの導線が本文とフッターの2か所に入っているか */
-  const links = (p.html.match(new RegExp(`href="${OEM_URL.replace('.', '\\.')}"`, 'g')) || []).length;
-  if (links < 2) {
-    problems.push(`${p.name}: OEMページへの導線が ${links} か所しかありません（本文＋フッターで2か所必要）`);
+  /* 3つのページそれぞれへの導線が入っているか。
+     ★2026-12-01：OEMだけを見ていたのを3つに広げた。
+       区画を3つに変えたとき、FDEやGROWのリンクが抜けても
+       OEMだけ見ていると気づけないため。 */
+  for (const [name, url, least] of [
+    ['FDE', FDE_URL, 2],     /* 本文のカード＋フッター */
+    ['OEM', OEM_URL, 2],     /* 本文のカード（とボタン）＋フッター */
+    ['GROW', GROW_URL, 1]    /* 本文のカードのみ（フッターには無い） */
+  ]) {
+    const links = (p.html.match(new RegExp(`href="${url.replace(/\./g, '\\.')}"`, 'g')) || []).length;
+    if (links < least) {
+      problems.push(`${p.name}: ${name}ページへの導線が ${links} か所しかありません（${least}か所必要）`);
+    }
   }
-  /* OEMの一区画だけを取り出して、金額の言い回しを調べる */
-  const sec = p.html.match(/<!-- OEM提供[\s\S]*?<\/section>/);
+  /* ご案内の一区画だけを取り出して、金額の言い回しを調べる */
+  const sec = p.html.match(/<!-- 当社との関わり方[\s\S]*?<\/section>/);
   if (!sec) {
-    problems.push(`${p.name}: OEMのご案内の区画が見つかりません`);
+    problems.push(`${p.name}: 当社との関わり方のご案内の区画が見つかりません`);
   } else {
     for (const g of MONEY_NG) {
       const hit = sec[0].match(g.re);
-      if (hit) problems.push(`${p.name}: OEMのご案内に${g.why}が書かれています（「${hit[0]}」）。条件はお打ち合わせの場でお伝えする約束です`);
+      if (hit) problems.push(`${p.name}: ご案内に${g.why}が書かれています（「${hit[0]}」）。条件はお打ち合わせの場でお伝えする約束です`);
     }
   }
 }
