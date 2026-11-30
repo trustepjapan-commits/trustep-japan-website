@@ -60,33 +60,41 @@ const DRY = process.argv.includes('--dry');
 const CHECK = process.argv.includes('--check');
 
 const OEM_PAGE = '/fde-oem-lp.html';
-const MARK = '<!-- oem-invite -->';          /* 入っているかどうかの目印 */
+const GROW_PAGE = '/grow/';
+const MARK = '<!-- partner-invite -->';        /* 入っているかどうかの目印 */
+const OLD_MARK = '<!-- oem-invite -->';          /* 前の版（OEM単独）の目印。見つけたら外して入れ替える */
 const ANCHOR = '<footer class="site-footer">'; /* この直前に差し込む */
 
 /* ------------------------------------------------------------------ *
- *  差し込む部品
- *  ★言葉づかいは fde-oem-lp.html と合わせてある。
+ *  差し込む部品（AI OEM と TRUSTEP GROW の2つの出口）
+ *  ★言葉づかいは fde-oem-lp.html / grow/ と合わせてある。
  *    「当社の名前はお客様の前に出しません」「全国47都道府県」
  *    「初期費用・加盟金は0円」「1案件から」は、あちらにも同じ形で書いてある。
  *  ★ここに率や金額（◯％・◯万円・◯割）を書かないこと。下で機械が止める。
+ *    GROWのロイヤリティの率や加盟の金額は、ここにも本番にも出さない約束。
  * ------------------------------------------------------------------ */
 const BLOCK = `${MARK}
-<section id="oem-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
   <div style="max-width:1024px;margin:0 auto;">
-    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">OEM</p>
-    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">お客様に、御社の名前でシステムを届けたい会社様へ</h2>
-    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 20px;">
-      当社が開発するAI業務システムを、<b style="color:#1a2f5e;">御社の名前でお客様にご提供いただけます</b>。OEM提供と呼んでいます。
-      お客様とのご契約・ご請求は御社の名前で進み、当社の名前はお客様の前に出しません。
-      設計・開発・納品後の保守は当社が裏側で担当しますので、社内に技術者を置いていただく必要はありません。
-      初期費用・加盟金は0円、1案件からお請けし、最低件数もありません。
-      全国47都道府県に対応し、やり取りはオンラインで完結します。
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">PARTNER</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">この仕組みを、御社の商材や御社の事業にしませんか</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社側で扱っていただく形があります。設計・開発・納品後の保守は当社が担当するため、社内に技術者を置いていただく必要はありません。代表的な2つをご案内します。
     </p>
-    <p style="margin:0;">
-      <a href="${OEM_PAGE}" style="display:inline-block;background:#b8963e;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:7px;">AI OEM提供について詳しく見る →</a>
-    </p>
-    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:16px 0 0;">
-      ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="${OEM_PAGE}" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="${GROW_PAGE}" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
     </p>
   </div>
 </section>
@@ -103,8 +111,8 @@ const MONEY_NG = [
 ];
 
 const fatal = [];
-if (!existsSync(join(ROOT, OEM_PAGE.replace(/^\//, '')))) {
-  fatal.push(`リンク先がありません: ${OEM_PAGE}`);
+for (const [page, file] of [[OEM_PAGE, 'fde-oem-lp.html'], [GROW_PAGE, 'grow/index.html']]) {
+  if (!existsSync(join(ROOT, file))) fatal.push(`リンク先がありません: ${page}`);
 }
 for (const g of MONEY_NG) {
   const hit = BLOCK.match(g.re);
@@ -144,7 +152,12 @@ for (const name of files) {
     continue;
   }
 
-  const at = html.indexOf(ANCHOR);
+  /* 前の版（OEM単独）の区画が入っていれば、外してから新しい区画に入れ替える */
+  const OLD_BOX = /<!-- oem-invite -->[\s\S]*?<\/section>\n*/;
+  const hadOld = html.includes(OLD_MARK);
+  const base = hadOld ? html.replace(OLD_BOX, '') : html;
+
+  const at = base.indexOf(ANCHOR);
   if (at < 0) {
     skipped.push(`${name}（差し込む場所「${ANCHOR}」が見つかりません）`);
     missing.push(name);
@@ -156,7 +169,7 @@ for (const name of files) {
   if (CHECK) continue;
 
   if (DRY) {
-    console.log(`  （予定）blog/${name}`);
+    console.log(`  （予定）blog/${name}${hadOld ? '（前の版を入れ替え）' : ''}`);
     added++;
     continue;
   }
@@ -164,10 +177,10 @@ for (const name of files) {
   if (!existsSync(BACKUP)) mkdirSync(BACKUP, { recursive: true });
   copyFileSync(path, join(BACKUP, name));
 
-  const next = html.slice(0, at) + BLOCK + html.slice(at);
+  const next = base.slice(0, at) + BLOCK + base.slice(at);
 
   /* 書いたものを読み返して、足した以外が変わっていないことを確かめる */
-  if (next.replace(BLOCK, '') !== html) {
+  if (next.replace(BLOCK, '') !== base) {
     skipped.push(`${name}（足す以外のところが変わってしまったため、書き込みを中止しました）`);
     continue;
   }

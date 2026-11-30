@@ -1,2 +1,1 @@
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-20-oem-to-dairiten-dochira.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-20-system-kaihatsu-oem-toha.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-ai-system-dounyu-hiyou.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

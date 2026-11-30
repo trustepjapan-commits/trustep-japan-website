@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<!-- Google Analytics (GA4) -->
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -36,8 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
@@ -50,17 +52,16 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-    <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
-  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
-       このページが何回見られ、どのボタン・リンク・電話・フォームが
-       押されたかを数えるために入れている。
-       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
-       ・Cookie は使わない。入力内容・個人情報は送らない。
-       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
-       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
-       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
-  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
-  </head>
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
 
 <body class="noise">
 <div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
@@ -71,7 +72,6 @@
     <nav class="site-nav">
       <a class="nav-item" href="../about.html">About</a>
       <a class="nav-item" href="../services.html">Services</a>
-      <a class="nav-item" href="../fde-academy-lp.html">Academy</a>
       <a class="nav-item" href="../case-studies.html">Cases</a>
       <a class="nav-item" href="../news.html">News</a>
       <a class="nav-item nav-active" href="../blog.html">Blog</a>
@@ -85,7 +85,6 @@
 <nav class="mobile-menu">
   <a href="../about.html">About <span class="arr">→</span></a>
   <a href="../services.html">Services <span class="arr">→</span></a>
-  <a href="../fde-academy-lp.html">Academy <span class="arr">→</span></a>
   <a href="../case-studies.html">Cases <span class="arr">→</span></a>
   <a href="../news.html">News <span class="arr">→</span></a>
   <a href="../blog.html">Blog <span class="arr">→</span></a>
@@ -123,6 +122,7 @@
 
 <h2>1. 「締めてから分かる」が普通になっている</h2>
 <p>月初に前月の請求書が届き、経理が入力し、Excelの工事台帳に転記して、ようやく現場ごとの粗利が出る。見えたときには、その工事はもう次の工程に進んでいる。中小の建設会社・専門工事会社の多くが、この順番で回しています。社長が「あの現場、どうだ」と聞いても、現場代理人の答えは「たぶん、まだ余裕はあります」。数字ではなく感覚で返ってくる。これは現場が悪いのではなく、<strong>数字が現場に届いていない</strong>からです。</p>
+<p><strong>工事台帳とは、工事ごとに、契約金額と、かかった原価（材料費・労務費・外注費・経費）を集めて、工事別の損益を管理する帳簿</strong>です。建設業では、建設業法で営業所ごとの帳簿の備付けも求められます。</p>
 <p>典型的なのは、こんな状態です。工事台帳は工事ごとに1シート。シートが増えるたびに前の工事をコピーして作る。見積と実行予算は別ファイル。注文書はWordで作り、金額は手で台帳に書き写す。日報は紙かメッセージアプリで集まり、月末にまとめて労務費に換算する。請求書はファイルに綴じて、入力は経理が月初に一気にやる。どれが最新か分からなくなるので、ファイル名の末尾に日付と「最新」が増えていく。</p>
 <p>この状態の一番の問題は、赤字が「発生した時」ではなく「集計した時」に判明することです。追加工事を口約束で受けてしまった、材料の歩留まりが悪かった、応援を多く入れた。どれも起きたその週に分かれば打ち返せますが、翌月に分かると、できるのは反省だけです。しかも反省は次の見積に反映されないまま、同じ単価で次を受注してしまいます。</p>
 <ul>
@@ -158,11 +158,23 @@
   <li>1行1工事の工事台帳と、1行1明細の原価シートの2枚構成にする</li>
   <li>誰がいつどの列を埋めるかを1枚の紙に書いて、台帳の近くに貼る</li>
 </ul>
+<div class="tbl-wrap">
+<table>
+  <caption>原価を締めの前に見るための、工事台帳の4つの金額列</caption>
+  <thead><tr><th scope="col">列</th><th scope="col">何を入れるか</th><th scope="col">入れるタイミング</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">見積金額</th><td data-th="何を入れるか">お客様に出した見積の額</td><td data-th="入れるタイミング">受注したとき</td></tr>
+    <tr><th scope="row">実行予算</th><td data-th="何を入れるか">かかる原価の計画額</td><td data-th="入れるタイミング">着工する前</td></tr>
+    <tr><th scope="row">注文書発行額</th><td data-th="何を入れるか">外注・材料に発注した額</td><td data-th="入れるタイミング">注文書を出したその日</td></tr>
+    <tr><th scope="row">請求確定額</th><td data-th="何を入れるか">届いた請求書の額</td><td data-th="入れるタイミング">請求書が届いたとき</td></tr>
+  </tbody>
+</table>
+</div>
 
 <div class="cta-card">
   <div class="cta-card-kicker">建設・工事業の業務システム</div>
   <div class="cta-card-title">建設・工事業向けに、<br>どんなものを作っているかをまとめました。</div>
-  <div class="cta-card-sub">よく伺う困りごと、ご支援の例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
   <a href="../industries/construction.html" class="cta-card-btn">建設・工事業の業務システム開発を見る <span>&rarr;</span></a>
 </div>
 
@@ -220,133 +232,49 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
 </article>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
   <div class="related-grid">
-    <a href="2026-10-27-genkaritsu-shimete-kara.html" class="related-card">
+    <a href="2026-11-22-ai-bansou-shien-toha.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">原価率と人件費率は、月末まで待たなくていい｜週単位で手を打つ進め方</div>
+      <div class="related-title">AI伴走支援とは、何をする支援か｜「教える」でも「作って渡す」でもない、三つめの形</div>
     </a>
-    <a href="2026-10-27-haisha-kousokujikan-kanri.html" class="related-card">
+    <a href="2026-11-26-ai-dounyu-poc-domari.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">配車がホワイトボードと記憶で回っている｜その状態を手順から直す</div>
+      <div class="related-title">AI導入がPoC止まりになるのは、精度のせいではありません｜止まるのは、試す前に決めていないから</div>
     </a>
-    <a href="2026-10-27-haken-teishokubi-kanri.html" class="related-card">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">派遣の抵触日と稼働を、ひとつの画面に集める｜管理台帳の記載漏れをなくす進め方</div>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
     </a>
   </div>
 </section>
 
-<section class="tjf-sec" id="contact">
-  <div class="tjf-in">
-    <div class="tjf-pitch">
-      <p class="tj-eyebrow">Contact</p>
-      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
-      <p>
-        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
-        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
-      </p>
-      <ul>
-        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
-        <li>全国オンライン対応。訪問は必要なときだけです</li>
-        <li>ご返信は原則1営業日以内です</li>
-        <li>その場でのご契約をお願いすることはありません</li>
-      </ul>
-      <div class="tjf-contact-alt">
-        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
-        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
-        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
-      </div>
-    </div>
-
-    <div data-tj-formbox>
-      <div class="tjf-box">
-        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
-        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
-
-        <form id="tjf_2026_10_27_koji_daicho_excel_genkai" data-tj-form action="/send-mail.php" method="POST" novalidate>
-          <input type="hidden" name="topic" value="system-dev">
-          <input type="hidden" name="source" value="blog/2026-10-27-koji-daicho-excel-genkai">
-          <input type="hidden" name="page" value="">
-          <input type="hidden" name="referrer" value="">
-          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-
-          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
-          <div class="tjf-chips">
-            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
-            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
-            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
-            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
-            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
-            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
-          </div>
-
-          <div class="tjf-row">
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_2026_10_27_koji_daicho_excel_genkai-company">会社名・屋号<span class="tjf-opt">任意</span></label>
-              <input type="text" id="tjf_2026_10_27_koji_daicho_excel_genkai-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
-            </div>
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_2026_10_27_koji_daicho_excel_genkai-name">ご担当者名<span class="tjf-req">必須</span></label>
-              <input type="text" id="tjf_2026_10_27_koji_daicho_excel_genkai-name" name="name" autocomplete="name" placeholder="山田 太郎">
-            </div>
-          </div>
-
-          <div class="tjf-row">
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_2026_10_27_koji_daicho_excel_genkai-email">メールアドレス<span class="tjf-req">必須</span></label>
-              <input type="email" id="tjf_2026_10_27_koji_daicho_excel_genkai-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
-            </div>
-            <div class="tjf-field" data-tj-field>
-              <label for="tjf_2026_10_27_koji_daicho_excel_genkai-phone">電話番号<span class="tjf-opt">任意</span></label>
-              <input type="tel" id="tjf_2026_10_27_koji_daicho_excel_genkai-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
-            </div>
-          </div>
-
-
-          <div class="tjf-field" data-tj-field>
-              <label for="tjf_2026_10_27_koji_daicho_excel_genkai-industry">業種<span class="tjf-opt">任意</span></label>
-              <select id="tjf_2026_10_27_koji_daicho_excel_genkai-industry" name="industry"><option value="">選択してください</option></select>
-            </div>
-
-          <div class="tjf-field" data-tj-field>
-            <label for="tjf_2026_10_27_koji_daicho_excel_genkai-message">ご相談内容<span class="tjf-opt">任意</span></label>
-            <textarea id="tjf_2026_10_27_koji_daicho_excel_genkai-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
-            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
-          </div>
-
-          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
-          <p class="tjf-result" data-tj-result></p>
-          <p class="tjf-submit-note">
-            送信いただいた内容は、ご相談への対応のみに使用します。<br>
-            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
-          </p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- oem-invite -->
-<section id="oem-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+<!-- partner-invite -->
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
   <div style="max-width:1024px;margin:0 auto;">
-    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">OEM</p>
-    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">お客様に、御社の名前でシステムを届けたい会社様へ</h2>
-    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 20px;">
-      当社が開発するAI業務システムを、<b style="color:#1a2f5e;">御社の名前でお客様にご提供いただけます</b>。OEM提供と呼んでいます。
-      お客様とのご契約・ご請求は御社の名前で進み、当社の名前はお客様の前に出しません。
-      設計・開発・納品後の保守は当社が裏側で担当しますので、社内に技術者を置いていただく必要はありません。
-      初期費用・加盟金は0円、1案件からお請けし、最低件数もありません。
-      全国47都道府県に対応し、やり取りはオンラインで完結します。
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">PARTNER</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">この仕組みを、御社の商材や御社の事業にしませんか</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社側で扱っていただく形があります。設計・開発・納品後の保守は当社が担当するため、社内に技術者を置いていただく必要はありません。代表的な2つをご案内します。
     </p>
-    <p style="margin:0;">
-      <a href="/fde-oem-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:15px;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:7px;">AI OEM提供について詳しく見る →</a>
-    </p>
-    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:16px 0 0;">
-      ※ お取引の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="/fde-oem-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="/grow/" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
     </p>
   </div>
 </section>
@@ -365,20 +293,5 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
-<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
-
-<!-- 追従CTA（画面下に常に出る相談ボタン） -->
-<div class="tj-sticky" data-tj-sticky>
-  <div class="tj-sticky-in">
-    <div class="tj-sticky-txt">
-      <b>業務システムのご相談は、45分の無料相談から</b>
-      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
-    </div>
-    <div class="tj-sticky-btns">
-      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
-      <a class="s-form" href="#contact" data-tj-jump>無料で相談する</a>
-    </div>
-  </div>
-</div>
 </body>
 </html>

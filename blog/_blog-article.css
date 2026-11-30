@@ -339,6 +339,14 @@
   .article-body tr,
   .article-body tbody th,
   .article-body td{ display:block; width:100%; }
+  /* ★2026-11-30 その2：このサーバーは前段でも中身を抱えている（x-nginx-cache）。
+     ?v=0a848784ed というURLに「直す前のCSS」が入ってしまい、印を新しくしても
+     古い中身が返り続けた。中身を変えて印を作り直し、別のURLにして回避した。
+     同じことが起きたら、ここに一行足して印を変えること。 */
+  /* ★2026-11-30：表を block にすると caption は table-caption のままでは
+     幅を決める相手を失い、1文字ずつ縦に崩れる（本番で実際に起きていた）。
+     block にして横幅いっぱいに戻す。この行を消すと再発する。 */
+  .article-body table caption{ display:block; width:100%; }
   .article-body thead{ display:none; }
   .article-body tr{
     margin-bottom:14px; border:1px solid rgba(255,255,255,.14);
