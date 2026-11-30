@@ -34,11 +34,26 @@
  *    差し替える中身は tools/faq-rewords.mjs に書きます。
  * ==========================================================================*/
 
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
 import process from 'node:process';
-import { REWORDS } from './faq-rewords.mjs';
 
 const DRY = process.argv.includes('--dry');
+
+/* ---- 差し替える中身を読む ----------------------------------------------
+   ★2026-12-01 に変えた点
+     はじめは tools/faq-rewords.mjs 1本だけを読んでいた。あとから別の回の
+     差し替えを足したいとき、1本のファイルに書き足すと「いつ・なぜ直したか」
+     が混ざって追えなくなる。回ごとにファイルを分けられるようにした。
+       tools/faq-rewords.mjs    … 2026-11-30 の回
+       tools/faq-rewords-2.mjs  … 2026-12-01 の回（以降も番号を足す）
+     すでに当て終わった回をもう一度流しても、同じ中身を同じ場所に書くだけで
+     害はない（問いの文字で場所を見つけ、その答えだけを置き換えるため）。 */
+const REWORDS = [];
+for (const f of readdirSync('tools').filter((f) => /^faq-rewords(-\d+)?\.mjs$/.test(f)).sort()) {
+  const mod = await import(`./${f}`);
+  for (const x of mod.REWORDS || []) REWORDS.push(x);
+  console.log(`  （${f} を読み込み）`);
+}
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
