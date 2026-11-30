@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年末調整とは、どういう手続きですか。","acceptedAnswer":{"@type":"Answer","text":"毎月の給与や賞与から源泉徴収してきた所得税の合計と、1年間の給与総額にもとづいて本来納めるべき年税額との差額を、年末に精算する手続きです。会社が従業員に代わって行うもので、多くの従業員にとっては、これで所得税の手続きが完了します。"}},{"@type":"Question","name":"いつから準備を始めればよいですか。","acceptedAnswer":{"@type":"Answer","text":"10月です。10月に準備を始め、11月に書類を回収し、12月に計算・精算するのが基本の段取りです。年末調整は本業の繁忙期と重なりやすいため、12月から動き始めると間に合わなくなります。"}},{"@type":"Question","name":"対象になるのは、どの従業員ですか。","acceptedAnswer":{"@type":"Answer","text":"一般的には年末まで在籍している従業員が対象です。年の途中で入社した人は、前の勤務先の源泉徴収票が必要になります。一方、給与の収入金額が一定額を超える人や、ほかの会社で年末調整を受ける人など、対象外となる場合もあります。判定基準は国税庁の手引きに示されていますので、最新の要件を公式情報でご確認ください。"}},{"@type":"Question","name":"担当者の負担を減らす方法はありますか。","acceptedAnswer":{"@type":"Answer","text":"書類のやり取りを電子化し、チェック作業にAIを活用する方法があります。社員数が少ない中小企業ほど、特定の担当者に負担が集中しやすい業務です。仕組みで分散させることが効きます。"}},{"@type":"Question","name":"判断に迷ったときは、どうすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"個別の税額計算や判断に迷うケースは、専門家にご確認ください。ミスが起きると従業員の税額や翌年の住民税にも影響します。なお税制・様式・期限は改正されることがあるため、最新は国税庁などの公式情報でご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -186,6 +196,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>年末調整とは、どういう手続きですか。</h3>
+  <p>毎月の給与や賞与から源泉徴収してきた所得税の合計と、1年間の給与総額にもとづいて本来納めるべき年税額との差額を、年末に精算する手続きです。会社が従業員に代わって行うもので、多くの従業員にとっては、これで所得税の手続きが完了します。</p>
+  <h3>いつから準備を始めればよいですか。</h3>
+  <p>10月です。10月に準備を始め、11月に書類を回収し、12月に計算・精算するのが基本の段取りです。年末調整は本業の繁忙期と重なりやすいため、12月から動き始めると間に合わなくなります。</p>
+  <h3>対象になるのは、どの従業員ですか。</h3>
+  <p>一般的には年末まで在籍している従業員が対象です。年の途中で入社した人は、前の勤務先の源泉徴収票が必要になります。一方、給与の収入金額が一定額を超える人や、ほかの会社で年末調整を受ける人など、対象外となる場合もあります。判定基準は国税庁の手引きに示されていますので、最新の要件を公式情報でご確認ください。</p>
+  <h3>担当者の負担を減らす方法はありますか。</h3>
+  <p>書類のやり取りを電子化し、チェック作業にAIを活用する方法があります。社員数が少ない中小企業ほど、特定の担当者に負担が集中しやすい業務です。仕組みで分散させることが効きます。</p>
+  <h3>判断に迷ったときは、どうすればよいですか。</h3>
+  <p>個別の税額計算や判断に迷うケースは、専門家にご確認ください。ミスが起きると従業員の税額や翌年の住民税にも影響します。なお税制・様式・期限は改正されることがあるため、最新は国税庁などの公式情報でご確認ください。</p>
+</section>
 </article>
 
 

@@ -284,3 +284,73 @@
 .related-cat.cat-insight{background:rgba(180,140,255,.1);color:#c5acff;}
 .related-cat.cat-hr{background:rgba(95,212,167,.1);color:#7be3b8;}
 .related-title{font-size:14px;line-height:1.6;font-weight:500;}
+
+/* ──────────────────────────────────────────────────────────────
+   記事本文の表（2026-11-28 追加）
+
+   なぜ要るか:
+     AIの概要（Googleの「AIによる概要」やChatGPTの回答）は、
+     比べる表と数字の表をそのまま引用しやすい。
+     サイト全体の点検で「表がある」が173本中140本で不足しており、
+     AI向けの点数が47%にとどまる最大の原因になっていた。
+
+   配色の注意:
+     記事の背景は濃い色で、本文の文字は #dee5f0。
+     明るい背景向けの濃い文字色を書くと読めなくなる（他ページで実害あり）。
+     濃い背景の上での見え方で確かめること。
+   ────────────────────────────────────────────────────────────── */
+.article-body .tbl-wrap{
+  margin:32px 0; overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.article-body table{
+  width:100%; border-collapse:collapse;
+  font-size:14.5px; line-height:1.85;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px; overflow:hidden;
+}
+.article-body table caption{
+  caption-side:top; text-align:left;
+  font-size:13px; font-weight:600; color:var(--gold-a);
+  padding:0 0 10px; letter-spacing:.02em;
+}
+.article-body th,
+.article-body td{
+  border:1px solid rgba(255,255,255,.12);
+  padding:11px 14px; text-align:left; vertical-align:top;
+}
+.article-body thead th{
+  background:rgba(232,199,106,.10);
+  color:#f0e4bd; font-weight:600; white-space:nowrap;
+}
+/* 行の先頭の見出し（1列目）。項目名が沈まないよう明るめにする */
+.article-body tbody th{
+  background:rgba(255,255,255,.05);
+  color:#eef3fa; font-weight:600; width:28%;
+}
+.article-body td{ color:#dee5f0; }
+.article-body tbody tr:nth-child(even) td{ background:rgba(255,255,255,.018); }
+
+@media (max-width:640px){
+  /* 画面が狭いときは、見出しと中身を上下に並べて横スクロールを無くす */
+  .article-body table,
+  .article-body tbody,
+  .article-body tr,
+  .article-body tbody th,
+  .article-body td{ display:block; width:100%; }
+  .article-body thead{ display:none; }
+  .article-body tr{
+    margin-bottom:14px; border:1px solid rgba(255,255,255,.14);
+    border-radius:10px; overflow:hidden;
+  }
+  .article-body tbody th,
+  .article-body td{ border:0; }
+  .article-body tbody th{ background:rgba(255,255,255,.07); }
+  /* 見出しを消した分、各マスの前に列名を出す（data-th に入れてある） */
+  .article-body td[data-th]::before{
+    content:attr(data-th);
+    display:block; font-size:11.5px; letter-spacing:.06em;
+    color:var(--gold-a); margin-bottom:3px;
+  }
+}

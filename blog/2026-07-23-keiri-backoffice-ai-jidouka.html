@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-07-23-keiri-backoffice-ai-jidouka.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI化は、どの業務から始めるのがよいですか。","acceptedAnswer":{"@type":"Answer","text":"「定型的で・毎月発生し・手間が大きい」業務から始めると効果が出やすくなります。経理・総務はまさにこの条件に当てはまります。売上に直結しない裏方の業務だからこそ、少人数で効率よく回せるようにする意味が大きい領域です。"}},{"@type":"Question","name":"最初の1つを選ぶなら、何がよいですか。","acceptedAnswer":{"@type":"Answer","text":"多くの場合、請求書です。毎月の請求書発行は、ひな形にして自動化する効果がもっとも出やすい業務です。データをもとに請求書を自動で作り、送付・保管まで仕組みにすれば、作業時間と発行ミスの両方を減らせます。"}},{"@type":"Question","name":"経費精算にも使えますか。","acceptedAnswer":{"@type":"Answer","text":"使えます。領収書の内容確認、規程との突き合わせ、集計といった経費処理は、AIによる読み取りと分類で大きく省力化できます。担当者は例外の判断に集中でき、月末の締め作業の負担が軽くなります。"}},{"@type":"Question","name":"問い合わせ対応は減らせますか。","acceptedAnswer":{"@type":"Answer","text":"減らせます。取引先や社内からのよくある問い合わせは、AIが回答の下書きを作り、担当者が確認して返信する形で効率化できます。社内向けのFAQチャットボットにすれば、総務への「聞かれ仕事」も減らせます。"}},{"@type":"Question","name":"よくある失敗は何ですか。","acceptedAnswer":{"@type":"Answer","text":"基幹システムを丸ごと入れ替える大がかりな計画を立てて、頓挫することです。まずは手間の大きい1業務から小さく始めて効果を確かめ、そこから横に広げるのが確実です。インボイス制度や電子帳簿保存法への対応も、仕組みに組み込んでおくと安心です。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -170,6 +183,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>AI化は、どの業務から始めるのがよいですか。</h3>
+  <p>「定型的で・毎月発生し・手間が大きい」業務から始めると効果が出やすくなります。経理・総務はまさにこの条件に当てはまります。売上に直結しない裏方の業務だからこそ、少人数で効率よく回せるようにする意味が大きい領域です。</p>
+  <h3>最初の1つを選ぶなら、何がよいですか。</h3>
+  <p>多くの場合、請求書です。毎月の請求書発行は、ひな形にして自動化する効果がもっとも出やすい業務です。データをもとに請求書を自動で作り、送付・保管まで仕組みにすれば、作業時間と発行ミスの両方を減らせます。</p>
+  <h3>経費精算にも使えますか。</h3>
+  <p>使えます。領収書の内容確認、規程との突き合わせ、集計といった経費処理は、AIによる読み取りと分類で大きく省力化できます。担当者は例外の判断に集中でき、月末の締め作業の負担が軽くなります。</p>
+  <h3>問い合わせ対応は減らせますか。</h3>
+  <p>減らせます。取引先や社内からのよくある問い合わせは、AIが回答の下書きを作り、担当者が確認して返信する形で効率化できます。社内向けのFAQチャットボットにすれば、総務への「聞かれ仕事」も減らせます。</p>
+  <h3>よくある失敗は何ですか。</h3>
+  <p>基幹システムを丸ごと入れ替える大がかりな計画を立てて、頓挫することです。まずは手間の大きい1業務から小さく始めて効果を確かめ、そこから横に広げるのが確実です。インボイス制度や電子帳簿保存法への対応も、仕組みに組み込んでおくと安心です。</p>
+</section>
 </article>
 
 

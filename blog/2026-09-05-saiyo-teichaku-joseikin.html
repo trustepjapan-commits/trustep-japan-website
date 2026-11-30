@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-05-saiyo-teichaku-joseikin.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"求人を出しても応募が来ないのは、なぜですか。","acceptedAnswer":{"@type":"Answer","text":"原因はたいてい2つのどちらかです。知られていないか、魅力が伝わっていないかです。前者は掲載する媒体や発信の見直しで、後者は求人票の中身の見直しで改善します。"}},{"@type":"Question","name":"応募が増える求人票は、何が違いますか。","acceptedAnswer":{"@type":"Answer","text":"仕事の中身を具体的に書いていることです。1日の流れ、任せたい役割まで書きます。また、給与だけでなく、成長・裁量・雰囲気・両立支援といった魅力を伝えることも大切です。"}},{"@type":"Question","name":"求人票を書くのに時間がかかります。","acceptedAnswer":{"@type":"Answer","text":"たたき台づくりには生成AIが使えます。短時間で複数のパターンを作れるため、ゼロから書く負担が減り、選んで整える作業に集中できます。"}},{"@type":"Question","name":"採っても早期に辞めてしまいます。","acceptedAnswer":{"@type":"Answer","text":"早期離職の多くは、入社後の受け入れ不足が原因です。最初の3ヶ月を丁寧に設計するだけで、定着率は大きく変わります。採用のやり方だけでなく、入社後90日の受け入れを見直してください。"}},{"@type":"Question","name":"育成にお金をかける余裕がありません。","acceptedAnswer":{"@type":"Answer","text":"育成には使える助成金があります。研修費用の大部分を圧縮できるため、投資のリスクを抑えて人を育てられます。賃上げの支援制度と組み合わせれば、待遇改善の負担も軽くできます。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -166,6 +179,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>求人を出しても応募が来ないのは、なぜですか。</h3>
+  <p>原因はたいてい2つのどちらかです。知られていないか、魅力が伝わっていないかです。前者は掲載する媒体や発信の見直しで、後者は求人票の中身の見直しで改善します。</p>
+  <h3>応募が増える求人票は、何が違いますか。</h3>
+  <p>仕事の中身を具体的に書いていることです。1日の流れ、任せたい役割まで書きます。また、給与だけでなく、成長・裁量・雰囲気・両立支援といった魅力を伝えることも大切です。</p>
+  <h3>求人票を書くのに時間がかかります。</h3>
+  <p>たたき台づくりには生成AIが使えます。短時間で複数のパターンを作れるため、ゼロから書く負担が減り、選んで整える作業に集中できます。</p>
+  <h3>採っても早期に辞めてしまいます。</h3>
+  <p>早期離職の多くは、入社後の受け入れ不足が原因です。最初の3ヶ月を丁寧に設計するだけで、定着率は大きく変わります。採用のやり方だけでなく、入社後90日の受け入れを見直してください。</p>
+  <h3>育成にお金をかける余裕がありません。</h3>
+  <p>育成には使える助成金があります。研修費用の大部分を圧縮できるため、投資のリスクを抑えて人を育てられます。賃上げの支援制度と組み合わせれば、待遇改善の負担も軽くできます。</p>
+</section>
 </article>
 
 

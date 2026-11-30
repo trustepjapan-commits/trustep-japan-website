@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-06-11-chingin-sokushin-zeisei-guide.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"賃上げ促進税制とは、どういう制度ですか。","acceptedAnswer":{"@type":"Answer","text":"従業員に支払う給与等の総額を前年度より増やした企業が、その増加額の一定割合を法人税額から差し引ける制度です。個人事業主の場合は所得税から控除します。賃上げの負担を、国が税金の面で後押しする制度と考えると分かりやすい内容です。"}},{"@type":"Question","name":"中小企業に有利な点はありますか。","acceptedAnswer":{"@type":"Answer","text":"中小企業向けには、大企業向けより優遇された設計になっています。賃上げはコスト増として心配されがちですが、税の面で戻ってくる分があるため、資金面では二重に効きます。"}},{"@type":"Question","name":"適用を受けるための基本の要件は何ですか。","acceptedAnswer":{"@type":"Answer","text":"前年度と比べて、雇用者全体への給与等の支給額が一定割合以上増えていることです。増加の割合が大きいほど、控除率も高くなる設計になっています。"}},{"@type":"Question","name":"控除率を上乗せする方法はありますか。","acceptedAnswer":{"@type":"Answer","text":"あります。子育て・女性活躍支援の認定を受けるなどの取り組みで、控除率を上乗せできます。人材育成（研修）への投資もこの上乗せ要件と相性がよく、賃上げ税制と同時に活かせます。"}},{"@type":"Question","name":"その年に控除しきれなかった分は、無駄になりますか。","acceptedAnswer":{"@type":"Answer","text":"無駄にはなりません。その年度に控除しきれなかった分は、一定期間繰り越すことができます。利益が少ない年に賃上げをしても、切り捨てにならない仕組みです。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -184,6 +197,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>賃上げ促進税制とは、どういう制度ですか。</h3>
+  <p>従業員に支払う給与等の総額を前年度より増やした企業が、その増加額の一定割合を法人税額から差し引ける制度です。個人事業主の場合は所得税から控除します。賃上げの負担を、国が税金の面で後押しする制度と考えると分かりやすい内容です。</p>
+  <h3>中小企業に有利な点はありますか。</h3>
+  <p>中小企業向けには、大企業向けより優遇された設計になっています。賃上げはコスト増として心配されがちですが、税の面で戻ってくる分があるため、資金面では二重に効きます。</p>
+  <h3>適用を受けるための基本の要件は何ですか。</h3>
+  <p>前年度と比べて、雇用者全体への給与等の支給額が一定割合以上増えていることです。増加の割合が大きいほど、控除率も高くなる設計になっています。</p>
+  <h3>控除率を上乗せする方法はありますか。</h3>
+  <p>あります。子育て・女性活躍支援の認定を受けるなどの取り組みで、控除率を上乗せできます。人材育成（研修）への投資もこの上乗せ要件と相性がよく、賃上げ税制と同時に活かせます。</p>
+  <h3>その年に控除しきれなかった分は、無駄になりますか。</h3>
+  <p>無駄にはなりません。その年度に控除しきれなかった分は、一定期間繰り越すことができます。利益が少ない年に賃上げをしても、切り捨てにならない仕組みです。</p>
+</section>
 </article>
 
 

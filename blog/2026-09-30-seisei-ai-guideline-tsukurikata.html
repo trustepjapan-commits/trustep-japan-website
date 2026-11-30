@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"生成AIは、社内で全面禁止にすればよいのではありませんか。","acceptedAnswer":{"@type":"Answer","text":"おすすめしません。不安だからと全面禁止にすると、業務効率化の機会を逃すうえ、かえって隠れて使う「シャドーAI」を生みかねません。禁止のためではなく、安全に使うためのルールを作る方向で考えてください。"}},{"@type":"Question","name":"ルールが無いと、どんなことが起きますか。","acceptedAnswer":{"@type":"Answer","text":"記事では主なリスクを挙げています。顧客名や取引条件、社員の個人情報などを、設定を確認しないまま入力してしまうこと。AIがもっともらしく出した誤った内容を、確認せずにお客様向けの資料やメールに使ってしまうことなどです。"}},{"@type":"Question","name":"ガイドラインには、何を書けばよいですか。","acceptedAnswer":{"@type":"Answer","text":"記事では4つの項目を挙げています。使ってよいツール、入力してはいけない情報、出力の確認責任、そして相談・報告の窓口です。まずはこの4つを決めるところから始められます。"}},{"@type":"Question","name":"入力してはいけない情報とは、何ですか。","acceptedAnswer":{"@type":"Answer","text":"個人情報、顧客の機密、未公開の社内情報です。これらを線引きしておかないと、担当者ごとの判断にゆだねられてしまいます。"}},{"@type":"Question","name":"作って配れば、それで定着しますか。","acceptedAnswer":{"@type":"Answer","text":"しません。作って配るだけでは定着しないため、運用しながら見直していく前提で考えてください。記事では、半年ごとの見直しを勧めています。なお法令やツールの利用規約、公的な指針は改定されることがあるため、最新は各公式情報でご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -206,6 +216,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>生成AIは、社内で全面禁止にすればよいのではありませんか。</h3>
+  <p>おすすめしません。不安だからと全面禁止にすると、業務効率化の機会を逃すうえ、かえって隠れて使う「シャドーAI」を生みかねません。禁止のためではなく、安全に使うためのルールを作る方向で考えてください。</p>
+  <h3>ルールが無いと、どんなことが起きますか。</h3>
+  <p>記事では主なリスクを挙げています。顧客名や取引条件、社員の個人情報などを、設定を確認しないまま入力してしまうこと。AIがもっともらしく出した誤った内容を、確認せずにお客様向けの資料やメールに使ってしまうことなどです。</p>
+  <h3>ガイドラインには、何を書けばよいですか。</h3>
+  <p>記事では4つの項目を挙げています。使ってよいツール、入力してはいけない情報、出力の確認責任、そして相談・報告の窓口です。まずはこの4つを決めるところから始められます。</p>
+  <h3>入力してはいけない情報とは、何ですか。</h3>
+  <p>個人情報、顧客の機密、未公開の社内情報です。これらを線引きしておかないと、担当者ごとの判断にゆだねられてしまいます。</p>
+  <h3>作って配れば、それで定着しますか。</h3>
+  <p>しません。作って配るだけでは定着しないため、運用しながら見直していく前提で考えてください。記事では、半年ごとの見直しを勧めています。なお法令やツールの利用規約、公的な指針は改定されることがあるため、最新は各公式情報でご確認ください。</p>
+</section>
 </article>
 
 

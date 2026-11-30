@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-08-jigyo-shokei-junbi.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"事業承継は、いつから準備すればよいですか。","acceptedAnswer":{"@type":"Answer","text":"早すぎるくらいでちょうどよい、というのが現場の教訓です。5〜10年かかることもある長期のテーマで、「まだ元気だから、もう少し先でいい」と考えているうちに準備が間に合わなくなります。"}},{"@type":"Question","name":"なぜ、そんなに時間がかかるのですか。","acceptedAnswer":{"@type":"Answer","text":"後継者の育成だけでも数年かかります。加えて、株式の集約、個人保証の扱い、取引先・金融機関との関係の引き継ぎなど、やることが多岐にわたるためです。"}},{"@type":"Question","name":"後継者がいない場合は、どうなりますか。","acceptedAnswer":{"@type":"Answer","text":"近年は後継者不在から、従業員への承継やM&Aを選ぶ企業も増えています。どのパターンでも、早めに方向性を決めることで打ち手が広がります。"}},{"@type":"Question","name":"準備すべきことは、大きく分けて何ですか。","acceptedAnswer":{"@type":"Answer","text":"経営の引き継ぎ（経営判断・数字・人脈）、資産の整理（株式の集約、個人資産と会社資産の切り分け）、そして税金対策（贈与・相続の税負担をどう抑えるか）の3つです。"}},{"@type":"Question","name":"国の支援はありますか。","acceptedAnswer":{"@type":"Answer","text":"あります。税負担を猶予・軽減する制度や、承継・M&Aを後押しする補助金があります。ただし制度には期限や要件があるため、早めの確認が重要です。適用できるかどうかは、必ず公式情報と顧問税理士等の専門家にご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -164,6 +177,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>事業承継は、いつから準備すればよいですか。</h3>
+  <p>早すぎるくらいでちょうどよい、というのが現場の教訓です。5〜10年かかることもある長期のテーマで、「まだ元気だから、もう少し先でいい」と考えているうちに準備が間に合わなくなります。</p>
+  <h3>なぜ、そんなに時間がかかるのですか。</h3>
+  <p>後継者の育成だけでも数年かかります。加えて、株式の集約、個人保証の扱い、取引先・金融機関との関係の引き継ぎなど、やることが多岐にわたるためです。</p>
+  <h3>後継者がいない場合は、どうなりますか。</h3>
+  <p>近年は後継者不在から、従業員への承継やM&amp;Aを選ぶ企業も増えています。どのパターンでも、早めに方向性を決めることで打ち手が広がります。</p>
+  <h3>準備すべきことは、大きく分けて何ですか。</h3>
+  <p>経営の引き継ぎ（経営判断・数字・人脈）、資産の整理（株式の集約、個人資産と会社資産の切り分け）、そして税金対策（贈与・相続の税負担をどう抑えるか）の3つです。</p>
+  <h3>国の支援はありますか。</h3>
+  <p>あります。税負担を猶予・軽減する制度や、承継・M&amp;Aを後押しする補助金があります。ただし制度には期限や要件があるため、早めの確認が重要です。適用できるかどうかは、必ず公式情報と顧問税理士等の専門家にご確認ください。</p>
+</section>
 </article>
 
 

@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"早期経営改善計画とは、どういうものですか。","acceptedAnswer":{"@type":"Answer","text":"資金繰りが悪化する前の段階で、自社の経営課題を整理し、改善の道筋を立てる計画です。中小企業庁の「早期経営改善計画策定支援事業」に基づき、認定経営革新等支援機関と連携して作ります。"}},{"@type":"Question","name":"ふつうの経営改善計画とは、何が違いますか。","acceptedAnswer":{"@type":"Answer","text":"早期経営改善計画は、資金繰りに深刻な問題が生じる前の「予防」の段階のもので、金融機関への返済条件の変更は不要です。一方、経営改善計画はすでに返済が難しくなっている段階のもので、金融機関との調整が必要になります。問題が深刻になる前に手を打つほうが、金融機関からの信頼も保てます。"}},{"@type":"Question","name":"作るのに、どのくらい時間がかかりますか。","acceptedAnswer":{"@type":"Answer","text":"多くの中小企業で3〜4ヶ月を要しています。記事では、生成AIを使うことで約1.5〜2ヶ月まで短縮する方法を紹介しています。"}},{"@type":"Question","name":"なぜ、そんなに時間がかかるのですか。","acceptedAnswer":{"@type":"Answer","text":"記事では主な原因を挙げています。ひとつは財務データの整理と分析で、過去3期分の決算書・試算表から指標を取り出す作業の負担が大きいことです。月次試算表が整っていない会社では、データ整理だけで数週間かかります。もうひとつは将来予測の試算で、売上・原価率・人件費などを複数の筋書きで計算し直す手間です。"}},{"@type":"Question","name":"計画には、何を書くのですか。","acceptedAnswer":{"@type":"Answer","text":"資金繰り表、損益のシミュレーション、そしてアクションプラン（具体的な施策と数値目標）が中心になります。数字だけでなく、何をいつまでにやるかまで落とし込むことが求められます。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -302,6 +312,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>早期経営改善計画とは、どういうものですか。</h3>
+  <p>資金繰りが悪化する前の段階で、自社の経営課題を整理し、改善の道筋を立てる計画です。中小企業庁の「早期経営改善計画策定支援事業」に基づき、認定経営革新等支援機関と連携して作ります。</p>
+  <h3>ふつうの経営改善計画とは、何が違いますか。</h3>
+  <p>早期経営改善計画は、資金繰りに深刻な問題が生じる前の「予防」の段階のもので、金融機関への返済条件の変更は不要です。一方、経営改善計画はすでに返済が難しくなっている段階のもので、金融機関との調整が必要になります。問題が深刻になる前に手を打つほうが、金融機関からの信頼も保てます。</p>
+  <h3>作るのに、どのくらい時間がかかりますか。</h3>
+  <p>多くの中小企業で3〜4ヶ月を要しています。記事では、生成AIを使うことで約1.5〜2ヶ月まで短縮する方法を紹介しています。</p>
+  <h3>なぜ、そんなに時間がかかるのですか。</h3>
+  <p>記事では主な原因を挙げています。ひとつは財務データの整理と分析で、過去3期分の決算書・試算表から指標を取り出す作業の負担が大きいことです。月次試算表が整っていない会社では、データ整理だけで数週間かかります。もうひとつは将来予測の試算で、売上・原価率・人件費などを複数の筋書きで計算し直す手間です。</p>
+  <h3>計画には、何を書くのですか。</h3>
+  <p>資金繰り表、損益のシミュレーション、そしてアクションプラン（具体的な施策と数値目標）が中心になります。数字だけでなく、何をいつまでにやるかまで落とし込むことが求められます。</p>
+</section>
 </article>
 
 

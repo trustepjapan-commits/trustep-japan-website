@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-08-25-kessansho-yomikata-nyumon.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"決算書は、税理士に任せていれば読めなくてよいですか。","acceptedAnswer":{"@type":"Answer","text":"読めるようになることをおすすめします。資金繰りの不安を先回りでき、金融機関との交渉も有利になります。数字が読めると、経営の会話そのものが変わります。"}},{"@type":"Question","name":"最低限、どの3つを押さえればよいですか。","acceptedAnswer":{"@type":"Answer","text":"損益計算書（PL）、貸借対照表（BS）、キャッシュフロー（CF）の3つです。それぞれ、もうけ、財産と借金、お金の流れを見るためのものです。"}},{"@type":"Question","name":"損益計算書では、何を見ればよいですか。","acceptedAnswer":{"@type":"Answer","text":"一定期間に「いくら売れて、いくら使って、いくら残ったか」を示す表です。まず見るべきものの1つが粗利益で、売上から原価を引いた、商売の基礎体力にあたる数字です。"}},{"@type":"Question","name":"会社の安定性は、どこで分かりますか。","acceptedAnswer":{"@type":"Answer","text":"貸借対照表の自己資本比率（純資産 ÷ 総資産）が目安になります。高いほど倒れにくい会社です。貸借対照表は、ある時点で何を持っていて、いくら借りていて、自分の元手がいくらかを示します。"}},{"@type":"Question","name":"黒字なのにお金がないのは、なぜですか。","acceptedAnswer":{"@type":"Answer","text":"利益とお金の動きがずれるためです。売掛金、在庫、借入の返済などでずれが生じます。損益計算書だけを見ていると気づけません。お金の増減を追うキャッシュフローに、資金繰りの実態が出ます。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -165,6 +178,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>決算書は、税理士に任せていれば読めなくてよいですか。</h3>
+  <p>読めるようになることをおすすめします。資金繰りの不安を先回りでき、金融機関との交渉も有利になります。数字が読めると、経営の会話そのものが変わります。</p>
+  <h3>最低限、どの3つを押さえればよいですか。</h3>
+  <p>損益計算書（PL）、貸借対照表（BS）、キャッシュフロー（CF）の3つです。それぞれ、もうけ、財産と借金、お金の流れを見るためのものです。</p>
+  <h3>損益計算書では、何を見ればよいですか。</h3>
+  <p>一定期間に「いくら売れて、いくら使って、いくら残ったか」を示す表です。まず見るべきものの1つが粗利益で、売上から原価を引いた、商売の基礎体力にあたる数字です。</p>
+  <h3>会社の安定性は、どこで分かりますか。</h3>
+  <p>貸借対照表の自己資本比率（純資産 ÷ 総資産）が目安になります。高いほど倒れにくい会社です。貸借対照表は、ある時点で何を持っていて、いくら借りていて、自分の元手がいくらかを示します。</p>
+  <h3>黒字なのにお金がないのは、なぜですか。</h3>
+  <p>利益とお金の動きがずれるためです。売掛金、在庫、借入の返済などでずれが生じます。損益計算書だけを見ていると気づけません。お金の増減を追うキャッシュフローに、資金繰りの実態が出ます。</p>
+</section>
 </article>
 
 

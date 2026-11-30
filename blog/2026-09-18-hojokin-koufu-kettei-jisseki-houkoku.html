@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"採択されたら、お金は自動的に振り込まれますか。","acceptedAnswer":{"@type":"Answer","text":"振り込まれません。補助金は、申請して採択されれば自動的に入金される制度ではありません。採択後の進め方を間違えると、採択されたのに1円も受け取れないという事態も起こり得ます。"}},{"@type":"Question","name":"採択から入金まで、どんな流れですか。","acceptedAnswer":{"@type":"Answer","text":"おおむね5つの段階に分かれます。採択（審査を通過した段階で、まだ補助金を出すと確定したわけではありません）、交付申請・交付決定（経費の内訳や見積内容が精査され、補助対象と金額が確定します）、事業の実施、実績報告、そして検査を経ての入金です。"}},{"@type":"Question","name":"採択が決まったら、すぐ発注してよいですか。","acceptedAnswer":{"@type":"Answer","text":"いけません。交付決定前の発注・契約・支払いは補助対象外になります。採択の通知を受け取った時点で動き出してしまい、対象外になる例があるため、必ず交付決定を待ってください。"}},{"@type":"Question","name":"お金は先に受け取れますか。","acceptedAnswer":{"@type":"Answer","text":"受け取れません。全額をいったん自社で立て替えることになり、入金は事業完了・実績報告・検査のあとです。資金繰りの計画を立てるときは、この立替期間を見込んでおく必要があります。"}},{"@type":"Question","name":"制度ごとに違いはありますか。","acceptedAnswer":{"@type":"Answer","text":"あります。名称や取扱いは制度によって異なり、骨格は共通していますが細部は違います。要件や期限は、必ず各補助金の公募要領や交付規程などの公式情報で、最新のものをご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -200,6 +213,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>採択されたら、お金は自動的に振り込まれますか。</h3>
+  <p>振り込まれません。補助金は、申請して採択されれば自動的に入金される制度ではありません。採択後の進め方を間違えると、採択されたのに1円も受け取れないという事態も起こり得ます。</p>
+  <h3>採択から入金まで、どんな流れですか。</h3>
+  <p>おおむね5つの段階に分かれます。採択（審査を通過した段階で、まだ補助金を出すと確定したわけではありません）、交付申請・交付決定（経費の内訳や見積内容が精査され、補助対象と金額が確定します）、事業の実施、実績報告、そして検査を経ての入金です。</p>
+  <h3>採択が決まったら、すぐ発注してよいですか。</h3>
+  <p>いけません。交付決定前の発注・契約・支払いは補助対象外になります。採択の通知を受け取った時点で動き出してしまい、対象外になる例があるため、必ず交付決定を待ってください。</p>
+  <h3>お金は先に受け取れますか。</h3>
+  <p>受け取れません。全額をいったん自社で立て替えることになり、入金は事業完了・実績報告・検査のあとです。資金繰りの計画を立てるときは、この立替期間を見込んでおく必要があります。</p>
+  <h3>制度ごとに違いはありますか。</h3>
+  <p>あります。名称や取扱いは制度によって異なり、骨格は共通していますが細部は違います。要件や期限は、必ず各補助金の公募要領や交付規程などの公式情報で、最新のものをご確認ください。</p>
+</section>
 </article>
 
 

@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"最低賃金とは、どういうものですか。","acceptedAnswer":{"@type":"Answer","text":"最低賃金法にもとづいて国が定める賃金の下限です。使用者は、これを下回る賃金で労働者を働かせることはできません。仮に労使で合意していても、最低賃金を下回る部分は無効となり、差額の支払い義務が生じます。"}},{"@type":"Question","name":"パートやアルバイトにも適用されますか。","acceptedAnswer":{"@type":"Answer","text":"適用されます。地域別最低賃金は都道府県ごとに定められ、正社員・パート・アルバイト・学生アルバイトなど、雇用形態を問わず適用されます。"}},{"@type":"Question","name":"本社と支店が別の県にある場合は、どうなりますか。","acceptedAnswer":{"@type":"Answer","text":"最低賃金は都道府県ごとに金額も発効日も異なります。本社と異なる県に支店・工場・店舗がある場合は、それぞれの事業所の所在地の額を確認する必要があります。"}},{"@type":"Question","name":"比較するとき、手当は含めてよいですか。","acceptedAnswer":{"@type":"Answer","text":"通勤手当・皆勤手当・残業代などは、最低賃金との比較には含めません。含めて計算してしまうと、実際には下回っているのに足りていると誤解する原因になります。"}},{"@type":"Question","name":"影響を受けるのは、最低賃金ぎりぎりの人だけですか。","acceptedAnswer":{"@type":"Answer","text":"それだけではありません。ぎりぎりの人を引き上げると、その上の層との差が縮まるため、賃金の体系全体に影響が及びます。記事では、賃上げを採用・定着の武器に変える発想が大切だとしています。なお金額・発効日や助成金・税制の要件は年度ごとに変わるため、最新は厚生労働省や各都道府県労働局の公式情報でご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -197,6 +207,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>最低賃金とは、どういうものですか。</h3>
+  <p>最低賃金法にもとづいて国が定める賃金の下限です。使用者は、これを下回る賃金で労働者を働かせることはできません。仮に労使で合意していても、最低賃金を下回る部分は無効となり、差額の支払い義務が生じます。</p>
+  <h3>パートやアルバイトにも適用されますか。</h3>
+  <p>適用されます。地域別最低賃金は都道府県ごとに定められ、正社員・パート・アルバイト・学生アルバイトなど、雇用形態を問わず適用されます。</p>
+  <h3>本社と支店が別の県にある場合は、どうなりますか。</h3>
+  <p>最低賃金は都道府県ごとに金額も発効日も異なります。本社と異なる県に支店・工場・店舗がある場合は、それぞれの事業所の所在地の額を確認する必要があります。</p>
+  <h3>比較するとき、手当は含めてよいですか。</h3>
+  <p>通勤手当・皆勤手当・残業代などは、最低賃金との比較には含めません。含めて計算してしまうと、実際には下回っているのに足りていると誤解する原因になります。</p>
+  <h3>影響を受けるのは、最低賃金ぎりぎりの人だけですか。</h3>
+  <p>それだけではありません。ぎりぎりの人を引き上げると、その上の層との差が縮まるため、賃金の体系全体に影響が及びます。記事では、賃上げを採用・定着の武器に変える発想が大切だとしています。なお金額・発効日や助成金・税制の要件は年度ごとに変わるため、最新は厚生労働省や各都道府県労働局の公式情報でご確認ください。</p>
+</section>
 </article>
 
 

@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"予実管理とは、何ですか。","acceptedAnswer":{"@type":"Answer","text":"予算と実績を並べて比べ、ずれ（差異）の原因を確かめて手を打つ管理の方法です。決算書が1年の成績表だとすれば、予実管理は月々の経過を見る仕組みにあたります。"}},{"@type":"Question","name":"中小企業にも必要ですか。","acceptedAnswer":{"@type":"Answer","text":"必要です。中小企業では、決算が締まってから初めて「今期は利益が出ていなかった」と分かることが少なくありません。1年後に分かっても打てる手は限られますが、月ごとに差異に気づければ、値上げ・経費の見直し・営業の重点先の変更などを期の途中で実行できます。"}},{"@type":"Question","name":"どういう手順で進めるのですか。","acceptedAnswer":{"@type":"Answer","text":"「予算を立てる→実績を集める→差異を読む→打ち手を決める」の流れです。数字を並べて終わりではなく、記録に残し、翌月の行動まで決めて初めて意味があります。"}},{"@type":"Question","name":"予実管理をすると、どんなよいことがありますか。","acceptedAnswer":{"@type":"Answer","text":"期末を待たずに今期の着地見込みを経営判断に使えること、損益の予実と資金繰り表をつなげることで資金不足を早めに察知できること、計画と実績と差異の理由を説明できるため金融機関との対話がしやすくなること、部門や担当ごとの目標と実績が見えて行動が変わりやすくなることです。"}},{"@type":"Question","name":"専任の経理担当がいなくても、できますか。","acceptedAnswer":{"@type":"Answer","text":"できます。記事では、専任の経理部門がなくても回せる現実的な始め方を整理しています。なお会計処理・税務の取り扱いについては、顧問税理士や国税庁などの公式情報で最新をご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -207,6 +217,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>予実管理とは、何ですか。</h3>
+  <p>予算と実績を並べて比べ、ずれ（差異）の原因を確かめて手を打つ管理の方法です。決算書が1年の成績表だとすれば、予実管理は月々の経過を見る仕組みにあたります。</p>
+  <h3>中小企業にも必要ですか。</h3>
+  <p>必要です。中小企業では、決算が締まってから初めて「今期は利益が出ていなかった」と分かることが少なくありません。1年後に分かっても打てる手は限られますが、月ごとに差異に気づければ、値上げ・経費の見直し・営業の重点先の変更などを期の途中で実行できます。</p>
+  <h3>どういう手順で進めるのですか。</h3>
+  <p>「予算を立てる→実績を集める→差異を読む→打ち手を決める」の流れです。数字を並べて終わりではなく、記録に残し、翌月の行動まで決めて初めて意味があります。</p>
+  <h3>予実管理をすると、どんなよいことがありますか。</h3>
+  <p>期末を待たずに今期の着地見込みを経営判断に使えること、損益の予実と資金繰り表をつなげることで資金不足を早めに察知できること、計画と実績と差異の理由を説明できるため金融機関との対話がしやすくなること、部門や担当ごとの目標と実績が見えて行動が変わりやすくなることです。</p>
+  <h3>専任の経理担当がいなくても、できますか。</h3>
+  <p>できます。記事では、専任の経理部門がなくても回せる現実的な始め方を整理しています。なお会計処理・税務の取り扱いについては、顧問税理士や国税庁などの公式情報で最新をご確認ください。</p>
+</section>
 </article>
 
 

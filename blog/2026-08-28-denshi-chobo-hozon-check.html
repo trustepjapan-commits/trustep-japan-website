@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-08-28-denshi-chobo-hozon-check.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"電子帳簿保存法で、対象になるのは何ですか。","acceptedAnswer":{"@type":"Answer","text":"電子取引のデータです。メールに添付されて届いた、あるいはWebサイトからダウンロードした請求書・領収書・注文書などが該当します。"}},{"@type":"Question","name":"紙に印刷して保管していれば大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"大丈夫ではありません。電子で受け取ったものは、電子のまま一定のルールで保存する必要があり、紙に印刷しただけでは要件を満たしません。一方、紙で受け取った書類は、これまでどおり紙で保存してかまいません。"}},{"@type":"Question","name":"保存するときに満たすべき要件は何ですか。","acceptedAnswer":{"@type":"Answer","text":"改ざんを防ぐ措置と、検索できる状態にすることです。改ざん防止は、タイムスタンプ、訂正削除の記録が残るシステム、または事務処理規程の整備などで対応します。検索は「取引年月日」「金額」「取引先」で探せる状態にします。"}},{"@type":"Question","name":"最低限、何をすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"記事では4つを挙げています。メール等で受け取る請求書・領収書を洗い出すこと、保存場所（フォルダ・クラウド・会計ソフト）を決めること、日付・金額・取引先で検索できる状態にすること、改ざん防止の方法を決めることです。"}},{"@type":"Question","name":"手作業で管理しても構いませんか。","acceptedAnswer":{"@type":"Answer","text":"手作業のファイル管理は、命名ルールの崩れや保存漏れが起きがちです。会計ソフトや専用の保存の仕組みを使えば、検索の要件と改ざん防止をまとめて満たせるため、結局そのほうが楽になります。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -169,6 +182,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>電子帳簿保存法で、対象になるのは何ですか。</h3>
+  <p>電子取引のデータです。メールに添付されて届いた、あるいはWebサイトからダウンロードした請求書・領収書・注文書などが該当します。</p>
+  <h3>紙に印刷して保管していれば大丈夫ですか。</h3>
+  <p>大丈夫ではありません。電子で受け取ったものは、電子のまま一定のルールで保存する必要があり、紙に印刷しただけでは要件を満たしません。一方、紙で受け取った書類は、これまでどおり紙で保存してかまいません。</p>
+  <h3>保存するときに満たすべき要件は何ですか。</h3>
+  <p>改ざんを防ぐ措置と、検索できる状態にすることです。改ざん防止は、タイムスタンプ、訂正削除の記録が残るシステム、または事務処理規程の整備などで対応します。検索は「取引年月日」「金額」「取引先」で探せる状態にします。</p>
+  <h3>最低限、何をすればよいですか。</h3>
+  <p>記事では4つを挙げています。メール等で受け取る請求書・領収書を洗い出すこと、保存場所（フォルダ・クラウド・会計ソフト）を決めること、日付・金額・取引先で検索できる状態にすること、改ざん防止の方法を決めることです。</p>
+  <h3>手作業で管理しても構いませんか。</h3>
+  <p>手作業のファイル管理は、命名ルールの崩れや保存漏れが起きがちです。会計ソフトや専用の保存の仕組みを使えば、検索の要件と改ざん防止をまとめて満たせるため、結局そのほうが楽になります。</p>
+</section>
 </article>
 
 

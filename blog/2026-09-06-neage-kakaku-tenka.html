@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-06-neage-kakaku-tenka.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"値上げを取引先に切り出せません。どう伝えればよいですか。","acceptedAnswer":{"@type":"Answer","text":"お願いではなく、根拠の説明として伝えます。「なんとかお願いします」では通りません。原材料がどれだけ上がり、このままでは適正な品質を維持できない、と事実と数字で説明することが基本です。相手も同じコスト高に直面しているため、根拠があれば理解は得られやすくなります。"}},{"@type":"Question","name":"交渉の前に、何を準備すればよいですか。","acceptedAnswer":{"@type":"Answer","text":"自社の原価が、いつ・何が・どれだけ上がったかを整理し、見える化することです。ここが曖昧だと、交渉に説得力が出ません。"}},{"@type":"Question","name":"取引先が多いのですが、どこから話せばよいですか。","acceptedAnswer":{"@type":"Answer","text":"取引先ごとに関係性・利益率・依存度は異なります。影響の大きい取引先から優先順位をつけて、丁寧に対話してください。一斉に同じ話をする進め方は向きません。"}},{"@type":"Question","name":"値上げの話だけをすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"値上げと同時に、提供している価値（品質・納期・サポート）を改めて伝えることが有効です。価格の話だけになると、比較の土俵が金額だけになってしまいます。"}},{"@type":"Question","name":"国の後押しはありますか。","acceptedAnswer":{"@type":"Answer","text":"あります。近年、国は下請事業者の価格転嫁を促す指針や相談窓口を整備しています。価格転嫁は、事業を続けるために避けて通れない経営判断として位置づけられています。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -163,6 +176,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>値上げを取引先に切り出せません。どう伝えればよいですか。</h3>
+  <p>お願いではなく、根拠の説明として伝えます。「なんとかお願いします」では通りません。原材料がどれだけ上がり、このままでは適正な品質を維持できない、と事実と数字で説明することが基本です。相手も同じコスト高に直面しているため、根拠があれば理解は得られやすくなります。</p>
+  <h3>交渉の前に、何を準備すればよいですか。</h3>
+  <p>自社の原価が、いつ・何が・どれだけ上がったかを整理し、見える化することです。ここが曖昧だと、交渉に説得力が出ません。</p>
+  <h3>取引先が多いのですが、どこから話せばよいですか。</h3>
+  <p>取引先ごとに関係性・利益率・依存度は異なります。影響の大きい取引先から優先順位をつけて、丁寧に対話してください。一斉に同じ話をする進め方は向きません。</p>
+  <h3>値上げの話だけをすればよいですか。</h3>
+  <p>値上げと同時に、提供している価値（品質・納期・サポート）を改めて伝えることが有効です。価格の話だけになると、比較の土俵が金額だけになってしまいます。</p>
+  <h3>国の後押しはありますか。</h3>
+  <p>あります。近年、国は下請事業者の価格転嫁を促す指針や相談窓口を整備しています。価格転嫁は、事業を続けるために避けて通れない経営判断として位置づけられています。</p>
+</section>
 </article>
 
 

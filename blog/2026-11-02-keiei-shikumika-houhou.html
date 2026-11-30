@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -113,6 +113,15 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
   </head>
 
 <body class="noise">
@@ -221,6 +230,49 @@
   <li><strong>人の育成</strong>：OJT任せだった教育を、手順書とチェックリストにし、教える人が変わっても同じ水準で育つようにする。</li>
 </ul>
 <p>どれも「できる人の頭の中」を外に出し、道具に埋め込むのが共通点です。利益改善や営業・組織づくりまで含めた全体設計は、<a href="../advisory-and-outside-director-consulting.html" style="color:var(--gold-a);text-decoration:underline;">経営顧問・経営コンサルティング</a>でご一緒できます。</p>
+
+<!-- ★2026-11-28 追加：上の5つを表にしたもの。
+     　 中身は上の本文と同じで、新しいことは書いていません。
+     　 AIによる概要は表をそのまま引用するため、同じ内容を表の形でも置いています。 -->
+<figure style="margin:26px 0;overflow-x:auto;">
+  <figcaption style="font-size:14.6px;font-weight:700;color:#eaf0f8;margin:0 0 10px;">業務別・属人化している状態と、仕組みにしたあと</figcaption>
+  <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.85;min-width:560px;background:#fff;color:#3a4a60;">
+    <thead>
+      <tr style="background:#071a35;color:#fff;">
+        <th style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;white-space:nowrap;">業務</th>
+        <th style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;">属人化している状態</th>
+        <th style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;">仕組みにすると</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;background:#f4f7fb;color:#071a35;font-weight:700;white-space:nowrap;">営業</th>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">トップ営業の勘に頼っている</td>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">商談の進め方・トークの型・案件の管理表に落とし、新人でも一定の成果が出る</td>
+      </tr>
+      <tr>
+        <th scope="row" style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;background:#f4f7fb;color:#071a35;font-weight:700;white-space:nowrap;">見積・受発注</th>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">担当者ごとに見積がバラバラ</td>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">単価と条件のルールとテンプレートで統一し、転記ミスが減る</td>
+      </tr>
+      <tr>
+        <th scope="row" style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;background:#f4f7fb;color:#071a35;font-weight:700;white-space:nowrap;">原価・利益管理</th>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">月末まで原価が分からない</td>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">日々の入力で見えるようにし、赤字の芽を早くつかめる</td>
+      </tr>
+      <tr>
+        <th scope="row" style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;background:#f4f7fb;color:#071a35;font-weight:700;white-space:nowrap;">報告・日報</th>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">人によって書く粒度が違う</td>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">入力フォームと必須項目でそろえ、後から検索・集計できる</td>
+      </tr>
+      <tr>
+        <th scope="row" style="padding:10px 12px;text-align:left;border:1px solid #dce3ec;background:#f4f7fb;color:#071a35;font-weight:700;white-space:nowrap;">人の育成</th>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">教え方が人それぞれ</td>
+        <td style="padding:10px 12px;border:1px solid #dce3ec;color:#3a4a60;background:#fff;">手順書とチェックリストにし、教える人が変わっても同じ水準で育つ</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
 
 <h2>5. 仕組みづくりがうまい人・会社の共通点</h2>
 <p>「仕組み化がうまい人」には、はっきりした共通点があります。</p>

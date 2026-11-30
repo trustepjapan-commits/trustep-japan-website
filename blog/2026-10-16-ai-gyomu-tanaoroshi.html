@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI導入で、最初に決めるべきことは何ですか。","acceptedAnswer":{"@type":"Answer","text":"ツール選びではありません。「どの業務に使うか」を決める業務の洗い出しです。AI導入の成否は、ここで決まります。"}},{"@type":"Question","name":"業務の洗い出しは、どうやるのですか。","acceptedAnswer":{"@type":"Answer","text":"業務名、担当者、頻度、1回の所要時間、使うデータ、判断の有無を一覧にする「業務棚卸しシート」で行います。感覚で選ばず、まず全体を書き出してから選びます。"}},{"@type":"Question","name":"AIに向いている業務は、どんなものですか。","acceptedAnswer":{"@type":"Answer","text":"繰り返しが多く、手順やひな形があり、文章やデータを扱う業務です。逆に、最終判断や責任を伴う業務は人が担います。"}},{"@type":"Question","name":"どれから着手するか、どう決めればよいですか。","acceptedAnswer":{"@type":"Answer","text":"「削減できる時間（効果）」と「始めやすさ（手間）」の2つで決めます。最初は1〜2業務に絞って、小さく試してください。一度に広げないことが大切です。"}},{"@type":"Question","name":"ツールを契約したのに、一部の社員しか使っていません。","acceptedAnswer":{"@type":"Answer","text":"これはツール選びより手前の問題です。どの業務に使うかが決まっていないまま契約すると、使う場面が定まらず広がりません。業務の洗い出しに戻って、使う業務を決めることから始めてください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -214,6 +224,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>AI導入で、最初に決めるべきことは何ですか。</h3>
+  <p>ツール選びではありません。「どの業務に使うか」を決める業務の洗い出しです。AI導入の成否は、ここで決まります。</p>
+  <h3>業務の洗い出しは、どうやるのですか。</h3>
+  <p>業務名、担当者、頻度、1回の所要時間、使うデータ、判断の有無を一覧にする「業務棚卸しシート」で行います。感覚で選ばず、まず全体を書き出してから選びます。</p>
+  <h3>AIに向いている業務は、どんなものですか。</h3>
+  <p>繰り返しが多く、手順やひな形があり、文章やデータを扱う業務です。逆に、最終判断や責任を伴う業務は人が担います。</p>
+  <h3>どれから着手するか、どう決めればよいですか。</h3>
+  <p>「削減できる時間（効果）」と「始めやすさ（手間）」の2つで決めます。最初は1〜2業務に絞って、小さく試してください。一度に広げないことが大切です。</p>
+  <h3>ツールを契約したのに、一部の社員しか使っていません。</h3>
+  <p>これはツール選びより手前の問題です。どの業務に使うかが決まっていないまま契約すると、使う場面が定まらず広がりません。業務の洗い出しに戻って、使う業務を決めることから始めてください。</p>
+</section>
 </article>
 
 

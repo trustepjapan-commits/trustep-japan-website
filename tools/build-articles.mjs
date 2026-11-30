@@ -122,6 +122,66 @@ const escBr = (s) => esc(s).replace(/&lt;br\s*\/?&gt;/g, '<br>');
 
 const jsonld = (obj) => JSON.stringify(obj, null, 0).replace(/</g, '\\u003c');
 
+/* ---------------------------------------------------------------------------
+ * 節の中に置く表（2026-11-28 追加）
+ *
+ * なぜ要るか:
+ *   Googleの「AIによる概要」やChatGPTの回答は、比べる表と数字の表を
+ *   そのまま引用しやすい。サイト全体の点検で「表がある」が173本中140本で
+ *   不足しており、AI向けの点数が47%にとどまる最大の原因になっていた。
+ *   これまで記事データに表を書く場所そのものが無かった。
+ *
+ * 記事データでの書き方（sections の中に table を足す。無くてもよい）:
+ *   "table": {
+ *     "caption": "社外顧問と社外取締役の違い",
+ *     "head": ["", "社外顧問", "社外取締役"],
+ *     "rows": [
+ *       ["登記", "不要", "必要"],
+ *       ["法的責任", "負わない", "負う"]
+ *     ]
+ *   }
+ *
+ * 決まり:
+ *   ・各行の1つめは項目名として th にする（読み上げでも列と行が対応する）
+ *   ・画面が狭いときは列名が消えるので、各マスに列名を持たせておく
+ *   ・行の列数が head と合わないものは、作る前に止めて知らせる
+ * ------------------------------------------------------------------------- */
+function tableHtml(t) {
+  if (!t || !Array.isArray(t.rows) || !t.rows.length) return '';
+  const head = Array.isArray(t.head) ? t.head : [];
+
+  if (head.length) {
+    const bad = t.rows.findIndex((r) => !Array.isArray(r) || r.length !== head.length);
+    if (bad >= 0) {
+      throw new Error(
+        `表の列数が合いません（${bad + 1}行目は${t.rows[bad] ? t.rows[bad].length : 0}列、` +
+        `見出しは${head.length}列）: ${t.caption || '(表題なし)'}`
+      );
+    }
+  }
+
+  const thead = head.length
+    ? `  <thead><tr>${head.map((h) => `<th scope="col">${rich(h)}</th>`).join('')}</tr></thead>\n`
+    : '';
+
+  const tbody = t.rows.map((r) => {
+    const cells = r.map((c, i) =>
+      i === 0
+        ? `<th scope="row">${rich(c)}</th>`
+        : `<td${head[i] ? ` data-th="${esc(head[i])}"` : ''}>${rich(c)}</td>`
+    ).join('');
+    return `    <tr>${cells}</tr>`;
+  }).join('\n');
+
+  return `<div class="tbl-wrap">
+<table>
+${t.caption ? `  <caption>${rich(t.caption)}</caption>\n` : ''}${thead}  <tbody>
+${tbody}
+  </tbody>
+</table>
+</div>`;
+}
+
 /* ------------------------------------------------------------------------- *
  *  読み込み
  * ------------------------------------------------------------------------- */
@@ -283,7 +343,8 @@ function buildArticle(d, others) {
       ...(s.paragraphs || []).map((p) => `<p>${rich(p)}</p>`),
       (s.list && s.list.length)
         ? `<ul>\n${s.list.map((li) => `  <li>${rich(li)}</li>`).join('\n')}\n</ul>`
-        : ''
+        : '',
+      tableHtml(s.table)
     ].filter(Boolean).join('\n');
 
     const midCta = (i === midAt) ? `

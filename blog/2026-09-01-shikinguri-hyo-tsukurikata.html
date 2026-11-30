@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,18 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html" />
   </head>
 
 <body class="noise">
@@ -165,6 +177,83 @@
   <a href="https://timeline.line.me/social-plugin/share?url=https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html" target="_blank" rel="noopener">LINE</a>
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
+
+<h2 id="faq">よくある質問</h2>
+
+<h3>資金繰り表と決算書は、何が違いますか。</h3>
+<p>見ているものが違います。決算書は「儲かったか」を、終わった期間について表します。資金繰り表は「お金が足りるか」を、これからについて表します。利益が出ていても手元のお金が足りなくなることはあるので、両方が要ります。</p>
+
+<h3>どのくらい先まで作ればよいですか。</h3>
+<p>まずは3か月先までで十分です。慣れてきたら6か月に伸ばしてください。1年先まで作ろうとすると、分からない数字が多くなって続きません。先の数字は粗くてよいので、直近1か月を正確にするほうが役に立ちます。</p>
+
+<h3>エクセルで作れますか。</h3>
+<p>作れます。むしろ最初はエクセルで十分です。入金、出金、残高の3つの固まりがあれば形になります。会計ソフトの資金繰り機能もありますが、自社の入出金の癖に合わないことがあるので、まず手で作って形を決めてから移すほうが失敗しません。</p>
+
+<h3>見落としやすい出金は何ですか。</h3>
+<p>毎月ではない支払いです。税金、社会保険の年度更新、賞与、保険料の年払い、車検や更新料など。月々の支払いは覚えていても、年に1〜2回のものは抜けがちです。カレンダーに書き出してから表に入れてください。</p>
+
+<h3>毎月作るのが大変です。</h3>
+<p>毎月ゼロから作らないでください。一度作った表の数字を、実績で上書きしていく形にします。予定と実績の差を見れば、どこの読みが甘かったかも分かります。更新は月に一度、30分ほどで終わる形を目指してください。</p>
+
+<h3>銀行に出す資金繰り表は、何が違いますか。</h3>
+<p>基本の形は同じですが、根拠を聞かれます。「この売上の予定はどこから来ているか」「この支払いは契約済みか」。社内用より一段細かく、数字の出どころを言えるようにしておいてください。なお、融資の可否や条件は金融機関の判断によります。</p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "資金繰り表と決算書は、何が違いますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "見ているものが違います。決算書は「儲かったか」を、終わった期間について表します。資金繰り表は「お金が足りるか」を、これからについて表します。利益が出ていても手元のお金が足りなくなることはあるので、両方が要ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのくらい先まで作ればよいですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まずは3か月先までで十分です。慣れてきたら6か月に伸ばしてください。1年先まで作ろうとすると、分からない数字が多くなって続きません。先の数字は粗くてよいので、直近1か月を正確にするほうが役に立ちます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "エクセルで作れますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "作れます。むしろ最初はエクセルで十分です。入金、出金、残高の3つの固まりがあれば形になります。会計ソフトの資金繰り機能もありますが、自社の入出金の癖に合わないことがあるので、まず手で作って形を決めてから移すほうが失敗しません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "見落としやすい出金は何ですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "毎月ではない支払いです。税金、社会保険の年度更新、賞与、保険料の年払い、車検や更新料など。月々の支払いは覚えていても、年に1〜2回のものは抜けがちです。カレンダーに書き出してから表に入れてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "毎月作るのが大変です。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "毎月ゼロから作らないでください。一度作った表の数字を、実績で上書きしていく形にします。予定と実績の差を見れば、どこの読みが甘かったかも分かります。更新は月に一度、30分ほどで終わる形を目指してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "銀行に出す資金繰り表は、何が違いますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "基本の形は同じですが、根拠を聞かれます。「この売上の予定はどこから来ているか」「この支払いは契約済みか」。社内用より一段細かく、数字の出どころを言えるようにしておいてください。なお、融資の可否や条件は金融機関の判断によります。"
+      }
+    }
+  ]
+}
+</script>
 
 </article>
 

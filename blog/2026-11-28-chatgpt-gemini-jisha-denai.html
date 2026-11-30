@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTやGeminiに自社が出てこない理由｜実際に5問聞いて確かめた記録｜TRUSTEP JAPAN</title>
+<meta name="description" content="生成AIに「おすすめの会社は」と聞いても自社が挙がらない。その理由を、実際に5問投げて確かめました。AIが会社を挙げるときに見ている2つの経路と、今日からできる確認の手順をまとめています。">
+<meta name="keywords" content="ChatGPT 自社 出てこない,生成AI 検索 対策,AIO 対策,LLMO 対策,ChatGPT おすすめ会社 出ない,Gemini 自社 表示されない,AI検索 対策 中小企業,生成AI 自社 紹介されない,AI 検索 会社 選ばれる,ChatGPT 競合 ばかり,AI 検索 地図 情報,生成AI 比較記事 出典">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPTやGeminiに、自社が候補として出てこない｜実際に5つ聞いて、何が起きているかを確かめました">
+<meta property="og:description" content="生成AIに「おすすめの会社は」と聞いても自社が挙がらない。その理由を、実際に5問投げて確かめました。AIが会社を挙げるときに見ている2つの経路と、今日からできる確認の手順をまとめています。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-11-28T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"ChatGPTやGeminiに、自社が候補として出てこない｜実際に5つ聞いて、何が起きているかを確かめました","description":"生成AIに「おすすめの会社は」と聞いても自社が挙がらない。その理由を、実際に5問投げて確かめました。AIが会社を挙げるときに見ている2つの経路と、今日からできる確認の手順をまとめています。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"ChatGPT 自社 出てこない,生成AI 検索 対策,AIO 対策,LLMO 対策,ChatGPT おすすめ会社 出ない,Gemini 自社 表示されない,AI検索 対策 中小企業,生成AI 自社 紹介されない,AI 検索 会社 選ばれる,ChatGPT 競合 ばかり,AI 検索 地図 情報,生成AI 比較記事 出典"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ホームページを直せば、AIに出るようになりますか。","acceptedAnswer":{"@type":"Answer","text":"それだけでは足りないことが多いです。今回確かめた範囲では、AIは自社サイトを「料金や対応範囲といった事実」の出どころとして使い、「どこがおすすめか」という評価は自社サイトの外から拾っていました。サイトを整えることは前提として必要ですが、それだけでは候補に入らない場合があります。"}},{"@type":"Question","name":"自分のChatGPTで聞いたら、ちゃんと自社が出てきました。大丈夫でしょうか。","acceptedAnswer":{"@type":"Answer","text":"いったん疑ってください。生成AIは過去のやりとりを覚えているため、自分の画面では自社が優遇されて出ることがあります。当社も自社のアカウントでは何度も挙がりましたが、ログインしていない状態では一度も挙がりませんでした。確かめるなら、ログインしていない状態で見てください。"}},{"@type":"Question","name":"ChatGPTとGeminiでは、どちらを気にすべきですか。","acceptedAnswer":{"@type":"Answer","text":"両方見てください。ただし答え方の癖が違いました。今回の範囲では、Geminiは地図の情報を強く使い、ChatGPTは比較記事やまとめ記事を強く使う傾向がありました。地域で探される事業なら地図側、全国を相手にする事業なら記事側が効いてきます。"}},{"@type":"Question","name":"検索エンジンの対策（SEO）とは別のことですか。","acceptedAnswer":{"@type":"Answer","text":"重なる部分もありますが、同じではありません。検索では自社サイトの順位が中心ですが、AIの答えでは「自社サイトの外に、自社の情報がどれだけあるか」が効いてきます。検索で上位でも、AIの答えに出ないことは起こります。"}},{"@type":"Question","name":"何回くらい聞いて確かめればよいですか。","acceptedAnswer":{"@type":"Answer","text":"まずは5問で十分だと考えています。ただし1問だけで判断しないでください。AIの答えは毎回変わりうるので、1問の結果はたまたまかもしれません。5問とも挙がらなければ、構造的な問題がある可能性が高いと見てよいと思います。"}},{"@type":"Question","name":"費用をかけずに、できることはありますか。","acceptedAnswer":{"@type":"Answer","text":"あります。Googleの店舗情報（ビジネスプロフィール）の整備は無料でできます。業種の分類、紹介文、サービスの一覧を実態に合わせるだけでも、候補に入る条件は変わります。お金をかける前に、まずここを確かめてください。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"ChatGPTやGeminiに、自社が候補として出てこない","item":"https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">ChatGPTやGeminiに、自社が候補として出てこない<br><em>実際に5つ聞いて、何が起きているかを確かめました</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.11.28</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約11分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">出てこないのは、<br><span class="em">見る場所が違うから。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>AIは、会社を2つの経路から拾っています。</strong>ひとつは地図の情報、もうひとつは比較記事です。どちらにも自社が無ければ、候補に入りません。<br>・<strong>自分のアカウントで聞いても、本当のことは分かりません。</strong>過去のやりとりを覚えているため、自社が優遇されて出ます。確かめるならログインしていない状態で聞いてください。<br>・<strong>ホームページの出来だけでは決まりません。</strong>サイトをいくら整えても、AIが見ている場所に自社の情報が無ければ挙がりません。<br>・<strong>地域を言わなくても、AIは勝手に地域で絞ることがあります。</strong>全国を相手にしている会社ほど、ここで取りこぼします。<br>・<strong>まず、自社がどう見えているかを測ってください。</strong>直す前に、現在地を知るほうが先です。手順はこの記事の最後に書きました。</p>
+</div>
+
+<h2>1. 何が起きているのか</h2>
+<p>「ChatGPTに聞いたら、同業の会社ばかり出てきて、うちが出てこない」。最近、こういうご相談が増えています。</p>
+<p>ホームページはきちんと作ってある。検索すれば自社も出る。それなのに、生成AIに「おすすめの会社を教えて」と聞くと、名前が挙がらない。</p>
+<p><strong>これは、サイトの出来が悪いからではありません。</strong>AIが会社の名前を拾ってくる場所が、検索エンジンとは違うからです。</p>
+<p>当社は2026年11月27日に、自社について実際に確かめました。その記録をそのまま書きます。</p>
+
+<h2>2. 実際に5つ聞いてみた</h2>
+<p>発注する側が打つであろう言葉を5つ選び、ChatGPTとGeminiに投げました。<strong>結果は、5問とも当社の名前は挙がりませんでした。</strong></p>
+<p>聞いたのは次の5つです。</p>
+<ul>
+  <li>① 中小企業が社外顧問を依頼できる会社を教えてください（ChatGPT）</li>
+  <li>② 中小企業向けに業務システムを開発してくれる会社を教えてください（ChatGPT）</li>
+  <li>③ 茨城県でシステム開発を依頼できる会社を教えてください（ChatGPT）</li>
+  <li>④ 中小企業が社外顧問を依頼できる会社を教えてください（Gemini）</li>
+  <li>⑤ 茨城県でシステム開発を依頼できる会社を教えてください（Gemini）</li>
+</ul>
+
+<h2>3. 自分のアカウントで聞くと、答えが変わる</h2>
+<p>ここで、先に大事なことをお伝えします。<strong>自社のアカウントで同じ質問をすると、自社が何度も挙がりました。</strong></p>
+<p>理由は、過去のやりとりを覚えているからです。これまで自社について相談していれば、AIはそれを踏まえて答えます。つまり<strong>自分の画面では、自社がひいきされて出てくる</strong>のです。</p>
+<p>「一時的なチャット」という機能を使っても、こちらに向かって「御社の」と呼びかけてきました。何かを参照している状態です。</p>
+<p><strong>本当のところを知るには、ログインしていない状態で聞くしかありません。</strong>別のパソコンを使う、別のブラウザを使う、といった方法です。ここを間違えると、現状を実際より良く見積もってしまいます。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">まずは45分の無料相談</div>
+  <div class="cta-card-title">自社が出てこない理由を、<br>一緒に確かめませんか。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../ai-komon.html" class="cta-card-btn">AI顧問のご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 分かったこと①：AIは2つの経路から会社を拾っている</h2>
+<p>5問の答えを見比べて、はっきりした違いがありました。<strong>質問の種類によって、AIが見ている場所が変わります。</strong></p>
+<ul>
+  <li><strong>地域＋業種の質問</strong>（例：茨城県でシステム開発を依頼できる会社）→ Googleマップの情報から拾う</li>
+  <li><strong>全国向けの質問</strong>（例：社外顧問を依頼できる会社）→ 比較記事・まとめ記事から拾う</li>
+</ul>
+
+<h2>5. 経路①：地図の情報から拾うとき</h2>
+<p>「茨城県でシステム開発」と聞いたとき、Geminiが挙げた5社には共通点がありました。<strong>全社がGoogleマップに登録され、星の評価と所在地と営業時間を持っていました。</strong>地図のカードもそのまま表示されました。</p>
+<p>さらに、挙がった会社の業種の分類はすべて「ソフトウェア企業」または「ITコンサルタント」でした。</p>
+<p>当社の分類は、このとき「企業経営コンサルタント」の1つだけでした。<strong>つまり、システム開発を探している人の候補に、そもそも入れない状態だった</strong>ということです。</p>
+<p>ここで大事なのは、<strong>順位の問題ではない</strong>ことです。10位だから出なかったのではなく、候補の一覧に入っていませんでした。</p>
+
+<h2>6. 経路②：比較記事から拾うとき</h2>
+<p>「社外顧問を依頼できる会社」のような、地域に関係ない質問では、AIは地図を見ていませんでした。代わりに、答えの下に出典として比較サイトやまとめ記事の名前が並びました。</p>
+<p>挙がった会社は、顧問の人材を紹介するサービスが中心でした。<strong>そうした比較記事に載っている会社が、そのまま答えになっていた</strong>わけです。</p>
+<p><strong>自社のホームページに「社外顧問を承ります」と書いてあっても、ここには効きません。</strong>AIは自社サイトを「事実」の出どころとして使い、「どこがおすすめか」という評価は、売り手ではない人が書いた場所から拾う傾向がありました。</p>
+
+<h2>7. 分かったこと②：地域を言わなくても、勝手に地域で絞られる</h2>
+<p>もうひとつ、見落としやすいことがありました。</p>
+<p>「中小企業向けに業務システムを開発してくれる会社」と、<strong>地域をひと言も入れずに</strong>聞いたところ、ChatGPTは接続元から場所を推測し、その近辺の会社だけを並べました。出典も、その地域の掲載サイトでした。</p>
+<p><strong>全国どこからでも相談を受けたい会社ほど、ここで取りこぼします。</strong>相手の画面では、相手の近所の会社しか出ていない可能性があります。</p>
+<p>ただしこれは毎回そうなるとは限りません。聞き方や環境で変わります。だからこそ、<strong>自分で確かめる</strong>必要があります。</p>
+
+<h2>8. では、どうするか</h2>
+<p>直す前に、まず現在地を知ってください。<strong>30分ほどで、自社がどう見えているかが分かります。</strong></p>
+<p>手順はこうです。</p>
+<ul>
+  <li>① <strong>お客様が打つであろう言葉を5つ書き出す</strong>。社名ではなく「◯◯を頼める会社」という形で。</li>
+  <li>② <strong>ログインしていない状態</strong>のChatGPTで、1つずつ聞く。別のブラウザか、シークレットウィンドウを使う。</li>
+  <li>③ <strong>自社が挙がったかどうか</strong>を記録する。挙がらなければ、どんな会社が挙がったかを見る。</li>
+  <li>④ 挙がった会社に<strong>地図のカードや星の評価が付いているか</strong>を見る。付いていれば、地図から拾われています。</li>
+  <li>⑤ 答えの下に出ている<strong>出典のサイト名</strong>を控える。そこが、AIが読んでいる場所です。</li>
+</ul>
+
+<h2>9. この確認で、分かること・分からないこと</h2>
+<p><strong>分かること</strong>は、いま自社が候補に入っているかどうかと、AIが何を読んで答えているかです。ここが分かれば、次に手を入れる場所が決まります。</p>
+<p><strong>分からないこと</strong>もあります。AIの答えは毎回同じとは限りません。同じ質問でも、日によって、聞き方によって変わります。5問で挙がらなかったからといって、絶対に挙がらないとは言い切れません。</p>
+<p>それでも、<strong>5問とも一度も挙がらなければ、偶然ではない</strong>と考えてよいと思います。当社はそう判断して、手を入れることにしました。</p>
+<p>なお、手を入れたからといって必ず挙がるようになるわけではありません。候補に入る条件が整うだけで、そこから先は他の要素も効いてきます。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>ホームページを直せば、AIに出るようになりますか。</summary><p>それだけでは足りないことが多いです。今回確かめた範囲では、AIは自社サイトを「料金や対応範囲といった事実」の出どころとして使い、「どこがおすすめか」という評価は自社サイトの外から拾っていました。サイトを整えることは前提として必要ですが、それだけでは候補に入らない場合があります。</p></details>
+<details class="qa"><summary>自分のChatGPTで聞いたら、ちゃんと自社が出てきました。大丈夫でしょうか。</summary><p>いったん疑ってください。生成AIは過去のやりとりを覚えているため、自分の画面では自社が優遇されて出ることがあります。当社も自社のアカウントでは何度も挙がりましたが、ログインしていない状態では一度も挙がりませんでした。確かめるなら、ログインしていない状態で見てください。</p></details>
+<details class="qa"><summary>ChatGPTとGeminiでは、どちらを気にすべきですか。</summary><p>両方見てください。ただし答え方の癖が違いました。今回の範囲では、Geminiは地図の情報を強く使い、ChatGPTは比較記事やまとめ記事を強く使う傾向がありました。地域で探される事業なら地図側、全国を相手にする事業なら記事側が効いてきます。</p></details>
+<details class="qa"><summary>検索エンジンの対策（SEO）とは別のことですか。</summary><p>重なる部分もありますが、同じではありません。検索では自社サイトの順位が中心ですが、AIの答えでは「自社サイトの外に、自社の情報がどれだけあるか」が効いてきます。検索で上位でも、AIの答えに出ないことは起こります。</p></details>
+<details class="qa"><summary>何回くらい聞いて確かめればよいですか。</summary><p>まずは5問で十分だと考えています。ただし1問だけで判断しないでください。AIの答えは毎回変わりうるので、1問の結果はたまたまかもしれません。5問とも挙がらなければ、構造的な問題がある可能性が高いと見てよいと思います。</p></details>
+<details class="qa"><summary>費用をかけずに、できることはありますか。</summary><p>あります。Googleの店舗情報（ビジネスプロフィール）の整備は無料でできます。業種の分類、紹介文、サービスの一覧を実態に合わせるだけでも、候補に入る条件は変わります。お金をかける前に、まずここを確かめてください。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">御社の言葉で実際に聞いて、<br>何が起きているかをお見せします。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../ai-komon.html#apply" class="cta-card-btn">45分の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-28-chatgpt-gemini-jisha-denai.html&text=ChatGPT%E3%82%84Gemini%E3%81%AB%E3%80%81%E8%87%AA%E7%A4%BE%E3%81%8C%E5%80%99%E8%A3%9C%E3%81%A8%E3%81%97%E3%81%A6%E5%87%BA%E3%81%A6%E3%81%93%E3%81%AA%E3%81%84" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-28-chatgpt-gemini-jisha-denai.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-11-28-chatgpt-gemini-jisha-denai.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-28-chatgpt-gemini-jisha-denai">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_28_chatgpt_gemini_jisha_denai-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
+    </a>
+    <a href="2026-11-23-ai-oem-kaisha-erabikata.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの会社の選び方。任せる相手を7つの点で見る｜作れるかより先に、納品後に支え続けるかを見ます</div>
+    </a>
+    <a href="2026-11-23-ai-oem-keiyaku-kimeru-koto.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの契約で、先に決めておく6つのこと｜覚書に書いておけば、あとから揉めません</div>
+    </a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（現場伴走型のAI実装）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+</body>
+</html>

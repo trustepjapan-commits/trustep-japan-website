@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"生成AIで成果が出る会社と出ない会社の差は、何ですか。","acceptedAnswer":{"@type":"Answer","text":"ツールの優劣ではありません。「どの業務に、どう組み込むか」の設計の差です。高機能なものを選べば成果が出るわけではない、というのが記事の立場です。"}},{"@type":"Question","name":"最初に何から始めるとよいですか。","acceptedAnswer":{"@type":"Answer","text":"いきなり大きなシステムを作る必要はありません。毎日・毎週やっている手間を減らすところから始めるのが定石です。記事では、議事録や打ち合わせメモの自動要約を、効果がもっとも分かりやすい最初の一歩として挙げています。"}},{"@type":"Question","name":"議事録には、どう使いますか。","acceptedAnswer":{"@type":"Answer","text":"会議の録音や文字起こしを渡すだけで、要点・決定事項・やることに整理できます。議事録の作成にかけていた時間を大きく減らせます。"}},{"@type":"Question","name":"メールや提案書にも使えますか。","acceptedAnswer":{"@type":"Answer","text":"使えます。「この条件で、丁寧なお断りメールを」「展示会の来場お礼メールを3パターン」といった形で、たたき台を数秒で作れます。提案書も、要点を箇条書きで渡せば構成のある下書きになり、担当者ごとの品質のばらつきを抑えられます。"}},{"@type":"Question","name":"調べものに使うとき、注意することはありますか。","acceptedAnswer":{"@type":"Answer","text":"数字や固有名詞は必ず一次情報で裏取りすることです。AIは誤ることがあります。業界動向・競合・制度の下調べを速くする使い方は有効ですが、裏取りを前提とした運用にしてください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -225,6 +238,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>生成AIで成果が出る会社と出ない会社の差は、何ですか。</h3>
+  <p>ツールの優劣ではありません。「どの業務に、どう組み込むか」の設計の差です。高機能なものを選べば成果が出るわけではない、というのが記事の立場です。</p>
+  <h3>最初に何から始めるとよいですか。</h3>
+  <p>いきなり大きなシステムを作る必要はありません。毎日・毎週やっている手間を減らすところから始めるのが定石です。記事では、議事録や打ち合わせメモの自動要約を、効果がもっとも分かりやすい最初の一歩として挙げています。</p>
+  <h3>議事録には、どう使いますか。</h3>
+  <p>会議の録音や文字起こしを渡すだけで、要点・決定事項・やることに整理できます。議事録の作成にかけていた時間を大きく減らせます。</p>
+  <h3>メールや提案書にも使えますか。</h3>
+  <p>使えます。「この条件で、丁寧なお断りメールを」「展示会の来場お礼メールを3パターン」といった形で、たたき台を数秒で作れます。提案書も、要点を箇条書きで渡せば構成のある下書きになり、担当者ごとの品質のばらつきを抑えられます。</p>
+  <h3>調べものに使うとき、注意することはありますか。</h3>
+  <p>数字や固有名詞は必ず一次情報で裏取りすることです。AIは誤ることがあります。業界動向・競合・制度の下調べを速くする使い方は有効ですが、裏取りを前提とした運用にしてください。</p>
+</section>
 </article>
 
 

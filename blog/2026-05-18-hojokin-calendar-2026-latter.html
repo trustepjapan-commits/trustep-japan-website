@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026年後半は、どの補助金が使えますか。","acceptedAnswer":{"@type":"Answer","text":"記事では7月から12月の主要なものを整理しています。事業再構築補助金、IT導入補助金（通常枠・セキュリティ対策推進枠）、人材開発支援助成金、小規模事業者持続化補助金、ものづくり補助金です。いずれも公募の時期が分かれているため、年間で見て計画することが大切です。"}},{"@type":"Question","name":"記事に書かれている締切の日程は、そのまま信じてよいですか。","acceptedAnswer":{"@type":"Answer","text":"見込みとしてお読みください。公募スケジュールは変更される場合があるため、申請をお考えのときは、必ず各制度の公式サイトで最新の情報をご確認ください。"}},{"@type":"Question","name":"事業再構築補助金は、どんなときに使えますか。","acceptedAnswer":{"@type":"Answer","text":"新規事業への進出、業態転換、事業再編が対象です。補助額は従業員数により100万円から1億円、補助率は中小企業で3分の2、中堅企業で2分の1です。建物費、機械装置費、システム構築費、技術導入費、専門家経費、広告宣伝費などが対象経費になります。"}},{"@type":"Question","name":"申請に、事前に準備しておくものはありますか。","acceptedAnswer":{"@type":"Answer","text":"事業再構築補助金は電子申請で、GビズIDプライムが必須です。この取得には時間がかかるため、公募が始まってから動くのでは間に合わないことがあります。使う可能性があるなら、先に取得しておくことをおすすめします。"}},{"@type":"Question","name":"採択されるために、いちばん大事なことは何ですか。","acceptedAnswer":{"@type":"Answer","text":"事業再構築補助金では、「事業再構築指針」に沿った計画であることを計画書の中ではっきり示すことです。制度が何を支援したいのかという軸に、自社の計画を合わせて書く必要があります。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -323,6 +333,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>2026年後半は、どの補助金が使えますか。</h3>
+  <p>記事では7月から12月の主要なものを整理しています。事業再構築補助金、IT導入補助金（通常枠・セキュリティ対策推進枠）、人材開発支援助成金、小規模事業者持続化補助金、ものづくり補助金です。いずれも公募の時期が分かれているため、年間で見て計画することが大切です。</p>
+  <h3>記事に書かれている締切の日程は、そのまま信じてよいですか。</h3>
+  <p>見込みとしてお読みください。公募スケジュールは変更される場合があるため、申請をお考えのときは、必ず各制度の公式サイトで最新の情報をご確認ください。</p>
+  <h3>事業再構築補助金は、どんなときに使えますか。</h3>
+  <p>新規事業への進出、業態転換、事業再編が対象です。補助額は従業員数により100万円から1億円、補助率は中小企業で3分の2、中堅企業で2分の1です。建物費、機械装置費、システム構築費、技術導入費、専門家経費、広告宣伝費などが対象経費になります。</p>
+  <h3>申請に、事前に準備しておくものはありますか。</h3>
+  <p>事業再構築補助金は電子申請で、GビズIDプライムが必須です。この取得には時間がかかるため、公募が始まってから動くのでは間に合わないことがあります。使う可能性があるなら、先に取得しておくことをおすすめします。</p>
+  <h3>採択されるために、いちばん大事なことは何ですか。</h3>
+  <p>事業再構築補助金では、「事業再構築指針」に沿った計画であることを計画書の中ではっきり示すことです。制度が何を支援したいのかという軸に、自社の計画を合わせて書く必要があります。</p>
+</section>
 </article>
 
 

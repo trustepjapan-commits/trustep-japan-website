@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-08-18-invoice-jitsumu-matome.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"インボイスとして認められるには、何を書く必要がありますか。","acceptedAnswer":{"@type":"Answer","text":"登録番号、取引年月日、取引内容（軽減税率の対象ならその旨）などの記載が必要です。1つでも欠けると、受け取った側が仕入税額控除を受けられない恐れがあります。"}},{"@type":"Question","name":"消費税の端数処理は、どうすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"1つのインボイスにつき、税率ごとに1回だけ端数処理を行います。商品明細の1行ごとに端数処理をして積み上げる方法は認められません。実務でもっとも間違えやすいところです。"}},{"@type":"Question","name":"免税事業者から仕入れた場合は、どうなりますか。","acceptedAnswer":{"@type":"Answer","text":"原則として仕入税額控除ができません。ただし激変緩和のための経過措置があり、一定割合を段階的に控除できる期間が設けられています。取引先が課税事業者か免税事業者かを把握し、価格や契約条件を含めて対応方針を決めておくことが大切です。"}},{"@type":"Question","name":"免税事業者に、取引条件の見直しを求めてもよいですか。","acceptedAnswer":{"@type":"Answer","text":"一方的に不利な条件を強いることは、下請法・独占禁止法上の問題になり得ます。控除できない分をそのまま相手に負わせるような進め方は避け、話し合いのうえで決めてください。"}},{"@type":"Question","name":"ミスを減らすには、どうすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"手作業の請求書は、登録番号の記載漏れ、端数処理のミス、保存漏れが起きがちです。請求書の発行から税率別の集計、電子保存までを仕組みにすると、ミスと手間の両方を減らせます。電子帳簿保存法への対応も同時に整えると、二度手間になりません。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -167,6 +180,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>インボイスとして認められるには、何を書く必要がありますか。</h3>
+  <p>登録番号、取引年月日、取引内容（軽減税率の対象ならその旨）などの記載が必要です。1つでも欠けると、受け取った側が仕入税額控除を受けられない恐れがあります。</p>
+  <h3>消費税の端数処理は、どうすればよいですか。</h3>
+  <p>1つのインボイスにつき、税率ごとに1回だけ端数処理を行います。商品明細の1行ごとに端数処理をして積み上げる方法は認められません。実務でもっとも間違えやすいところです。</p>
+  <h3>免税事業者から仕入れた場合は、どうなりますか。</h3>
+  <p>原則として仕入税額控除ができません。ただし激変緩和のための経過措置があり、一定割合を段階的に控除できる期間が設けられています。取引先が課税事業者か免税事業者かを把握し、価格や契約条件を含めて対応方針を決めておくことが大切です。</p>
+  <h3>免税事業者に、取引条件の見直しを求めてもよいですか。</h3>
+  <p>一方的に不利な条件を強いることは、下請法・独占禁止法上の問題になり得ます。控除できない分をそのまま相手に負わせるような進め方は避け、話し合いのうえで決めてください。</p>
+  <h3>ミスを減らすには、どうすればよいですか。</h3>
+  <p>手作業の請求書は、登録番号の記載漏れ、端数処理のミス、保存漏れが起きがちです。請求書の発行から税率別の集計、電子保存までを仕組みにすると、ミスと手間の両方を減らせます。電子帳簿保存法への対応も同時に整えると、二度手間になりません。</p>
+</section>
 </article>
 
 

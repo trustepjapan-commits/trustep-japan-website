@@ -130,7 +130,17 @@ function collectPages() {
  *    印（?v=…）が付いていてもいなくても拾う。
  *    書かれているパスの形はそのまま残し、印の部分だけ入れ替える。
  * ------------------------------------------------------------------------- */
-const REF_RE = /(src|href)=(["'])((?:\.\.\/|\.\/|\/)*assets\/[^"'?<>\s]+?\.([A-Za-z0-9]+))(\?[^"'<>\s]*)?\2/g;
+/* ★2026-11-28 修正：assets/ の下だけを見ていた。
+   記事の見た目を決める blog/_blog-article.css は blog/ の下にあり、
+   印が付かないまま1週間ブラウザに残っていた。
+   実際に、記事へ表を足してCSSを更新したのに本番で枠線も背景も出ず、
+   古いCSSが使われ続けていた。assets/ と blog/ の両方を見る。
+
+   記事の参照は href="_blog-article.css" のようにフォルダ名が付かない
+   書き方だった。パスの形で絞ると拾えないため、
+   「よそのサイトではない参照」を広く拾い、
+   行き先が assets/ か blog/ の中かどうかで判断する（下の toAssetRelPath）。 */
+const REF_RE = /(src|href)=(["'])((?!https?:|\/\/|data:|mailto:|tel:|#)[^"'?<>\s]+?\.([A-Za-z0-9]+))(\?[^"'<>\s]*)?\2/g;
 
 /* 印を付ける対象の拡張子。
    JavaScript と CSS は 1週間保存されるので必ず対象。
@@ -168,7 +178,12 @@ function toAssetRelPath(writtenPath, pagePath) {
   const rel = relative(ROOT, abs);
   if (rel.startsWith('..')) return null;
   const unix = rel.split(sep).join('/');
-  return unix.startsWith('assets/') ? unix : null;
+  /* assets/ の下は従来どおり全部。
+     blog/ の下は、見た目や動きを決めるファイル（css / js）だけを対象にする。
+     記事のHTMLそのものに印を付けてしまわないため。 */
+  if (unix.startsWith('assets/')) return unix;
+  if (unix.startsWith('blog/') && /\.(css|js)$/i.test(unix)) return unix;
+  return null;
 }
 
 /* ---------------------------------------------------------------------------

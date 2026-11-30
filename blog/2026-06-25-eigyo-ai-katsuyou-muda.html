@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-06-25-eigyo-ai-katsuyou-muda.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"営業の時間は、何に使われているのですか。","acceptedAnswer":{"@type":"Answer","text":"ある調査では、営業担当の労働時間のうち、実際にお客様と接している時間はごく一部とされています。残りは資料作成、移動、報告、情報検索などの作業です。この作業の時間を圧縮できれば、同じ人数でも商談数と受注を増やせます。"}},{"@type":"Question","name":"生成AIは、営業のどの場面で使えますか。","acceptedAnswer":{"@type":"Answer","text":"記事では3つの場面を挙げています。商談の準備、見積もり・提案書の下書き、そして追客です。いずれもお客様と話す前後の作業で、人がやらなくても成果が変わらない部分です。"}},{"@type":"Question","name":"商談の準備には、どう使いますか。","acceptedAnswer":{"@type":"Answer","text":"訪問先の企業情報の下調べ、想定される質問と回答の準備、提案の切り口出しをAIに手伝わせます。「この業界のこの規模の会社に、うちの商品を提案するときの想定問答を作って」といった使い方が有効です。"}},{"@type":"Question","name":"失注を減らすには、どう使えばよいですか。","acceptedAnswer":{"@type":"Answer","text":"失注の多くは追客の抜け漏れから起きます。商談後のお礼メール、検討状況の確認、再提案の連絡といった文面をAIで素早く作れば、フォローが後回しになりにくくなります。営業支援ツールと組み合わせると、抜け漏れを仕組みで防げます。"}},{"@type":"Question","name":"できる営業担当のやり方を、他の人にも広げられますか。","acceptedAnswer":{"@type":"Answer","text":"広げられます。成果を出す担当者のやり方は本人の頭の中にあることが多いのですが、生成AIを使うと、その勝ちパターンを型として言葉にし、共有できます。トップ営業のやり方を組織の資産に変えることが、営業力を底上げする近道です。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -178,6 +191,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>営業の時間は、何に使われているのですか。</h3>
+  <p>ある調査では、営業担当の労働時間のうち、実際にお客様と接している時間はごく一部とされています。残りは資料作成、移動、報告、情報検索などの作業です。この作業の時間を圧縮できれば、同じ人数でも商談数と受注を増やせます。</p>
+  <h3>生成AIは、営業のどの場面で使えますか。</h3>
+  <p>記事では3つの場面を挙げています。商談の準備、見積もり・提案書の下書き、そして追客です。いずれもお客様と話す前後の作業で、人がやらなくても成果が変わらない部分です。</p>
+  <h3>商談の準備には、どう使いますか。</h3>
+  <p>訪問先の企業情報の下調べ、想定される質問と回答の準備、提案の切り口出しをAIに手伝わせます。「この業界のこの規模の会社に、うちの商品を提案するときの想定問答を作って」といった使い方が有効です。</p>
+  <h3>失注を減らすには、どう使えばよいですか。</h3>
+  <p>失注の多くは追客の抜け漏れから起きます。商談後のお礼メール、検討状況の確認、再提案の連絡といった文面をAIで素早く作れば、フォローが後回しになりにくくなります。営業支援ツールと組み合わせると、抜け漏れを仕組みで防げます。</p>
+  <h3>できる営業担当のやり方を、他の人にも広げられますか。</h3>
+  <p>広げられます。成果を出す担当者のやり方は本人の頭の中にあることが多いのですが、生成AIを使うと、その勝ちパターンを型として言葉にし、共有できます。トップ営業のやり方を組織の資産に変えることが、営業力を底上げする近道です。</p>
+</section>
 </article>
 
 

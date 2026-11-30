@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SFAを入れたのに使われなくなるのは、なぜですか。","acceptedAnswer":{"@type":"Answer","text":"ほとんどの場合、ツールの問題ではなく、運用設計と組織文化の問題です。記事では4つの失敗の型を挙げています。管理が目的になっている、入力項目が多すぎる、上の人がデータを見ない、機能を使いこなせていない、の4つです。"}},{"@type":"Question","name":"「見える化して管理したい」という目的ではいけませんか。","acceptedAnswer":{"@type":"Answer","text":"その目的だけで入れると、現場は監視されていると感じ、入力をしなくなります。SFAは管理のための道具ではなく、営業の武器として設計する必要がある、というのが記事の立場です。"}},{"@type":"Question","name":"入力項目は、どのくらいに絞るべきですか。","acceptedAnswer":{"@type":"Answer","text":"「あれも、これも記録したい」と項目を増やすと入力の負担が重くなり、敬遠されます。中小企業では、使う機能を絞り込み、最小構成から始めることをおすすめしています。高機能なものを入れても、実際に使われる機能が1割以下ということもあります。"}},{"@type":"Question","name":"上司が見ないと、何が起きますか。","acceptedAnswer":{"@type":"Answer","text":"現場が入力しても、マネージャーがそのデータを見て判断に使わなければ、現場のやる気は続きません。入力を続けてもらうには、入れた情報が意思決定に使われている実感が要ります。"}},{"@type":"Question","name":"中小企業は、どんな基準でSFAを選べばよいですか。","acceptedAnswer":{"@type":"Answer","text":"記事では「価格 × 入力負荷 × 拡張性」の3点を選定の軸として挙げています。大事なのはツール選定そのものより運用設計で、ここを設計できていれば定着率も成果も大きく変わります。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -259,6 +269,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>SFAを入れたのに使われなくなるのは、なぜですか。</h3>
+  <p>ほとんどの場合、ツールの問題ではなく、運用設計と組織文化の問題です。記事では4つの失敗の型を挙げています。管理が目的になっている、入力項目が多すぎる、上の人がデータを見ない、機能を使いこなせていない、の4つです。</p>
+  <h3>「見える化して管理したい」という目的ではいけませんか。</h3>
+  <p>その目的だけで入れると、現場は監視されていると感じ、入力をしなくなります。SFAは管理のための道具ではなく、営業の武器として設計する必要がある、というのが記事の立場です。</p>
+  <h3>入力項目は、どのくらいに絞るべきですか。</h3>
+  <p>「あれも、これも記録したい」と項目を増やすと入力の負担が重くなり、敬遠されます。中小企業では、使う機能を絞り込み、最小構成から始めることをおすすめしています。高機能なものを入れても、実際に使われる機能が1割以下ということもあります。</p>
+  <h3>上司が見ないと、何が起きますか。</h3>
+  <p>現場が入力しても、マネージャーがそのデータを見て判断に使わなければ、現場のやる気は続きません。入力を続けてもらうには、入れた情報が意思決定に使われている実感が要ります。</p>
+  <h3>中小企業は、どんな基準でSFAを選べばよいですか。</h3>
+  <p>記事では「価格 × 入力負荷 × 拡張性」の3点を選定の軸として挙げています。大事なのはツール選定そのものより運用設計で、ここを設計できていれば定着率も成果も大きく変わります。</p>
+</section>
 </article>
 
 

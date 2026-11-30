@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,6 +63,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <!-- AIに読ませるための下ごしらえ。tools/add-aio-basics.mjs が入れています。
+       手で消さないでください。消すと公開が止まります（deploy.sh が node tools/add-aio-basics.mjs --check で確かめています）。 -->
+  <meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-09-03-chusho-dx-5step.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DXとは、大きなシステムを入れることですか。","acceptedAnswer":{"@type":"Answer","text":"違います。身近な業務のデジタル化から始めて、少しずつ会社の仕組みを変えていく取り組みです。大規模なシステム刷新を指す言葉ではありません。"}},{"@type":"Question","name":"何から手をつければよいですか。","acceptedAnswer":{"@type":"Answer","text":"いちばん困っている業務を1つ選ぶところからです。請求業務に時間がかかる、在庫が合わない、情報が紙で埋もれている——そうした、もっとも痛い業務を1つだけ選びます。欲張らないことが成功の秘訣です。"}},{"@type":"Question","name":"選んだあとは、何をしますか。","acceptedAnswer":{"@type":"Answer","text":"その業務を「誰が・いつ・何を・どうやっているか」書き出します。ムダな転記、二重入力、探す時間が見えてきます。非効率が見えれば、デジタル化すべき箇所も見えてきます。"}},{"@type":"Question","name":"最初から完璧な仕組みを作るべきですか。","acceptedAnswer":{"@type":"Answer","text":"作らないでください。まず小さく導入して現場で試します。議事録の要約など、効果の出やすい業務から始められます。小さく始めて成功体験を作り、隣の業務へ広げていく繰り返しが、結局いちばん速い道です。"}},{"@type":"Question","name":"DXでいちばん大きな壁は何ですか。","acceptedAnswer":{"@type":"Answer","text":"導入したのに使われないことです。社内に推進役を置き、うまくいったやり方を型として共有することが欠かせません。デモ止まりにしないことが肝心です。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -165,6 +178,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>DXとは、大きなシステムを入れることですか。</h3>
+  <p>違います。身近な業務のデジタル化から始めて、少しずつ会社の仕組みを変えていく取り組みです。大規模なシステム刷新を指す言葉ではありません。</p>
+  <h3>何から手をつければよいですか。</h3>
+  <p>いちばん困っている業務を1つ選ぶところからです。請求業務に時間がかかる、在庫が合わない、情報が紙で埋もれている——そうした、もっとも痛い業務を1つだけ選びます。欲張らないことが成功の秘訣です。</p>
+  <h3>選んだあとは、何をしますか。</h3>
+  <p>その業務を「誰が・いつ・何を・どうやっているか」書き出します。ムダな転記、二重入力、探す時間が見えてきます。非効率が見えれば、デジタル化すべき箇所も見えてきます。</p>
+  <h3>最初から完璧な仕組みを作るべきですか。</h3>
+  <p>作らないでください。まず小さく導入して現場で試します。議事録の要約など、効果の出やすい業務から始められます。小さく始めて成功体験を作り、隣の業務へ広げていく繰り返しが、結局いちばん速い道です。</p>
+  <h3>DXでいちばん大きな壁は何ですか。</h3>
+  <p>導入したのに使われないことです。社内に推進役を置き、うまくいったやり方を型として共有することが欠かせません。デモ止まりにしないことが肝心です。</p>
+</section>
 </article>
 
 

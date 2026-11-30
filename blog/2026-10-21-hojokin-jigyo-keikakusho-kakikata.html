@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +65,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"事業計画書とは、どういう文書ですか。","acceptedAnswer":{"@type":"Answer","text":"書類を埋める作業ではありません。なぜこの投資が必要で、何が良くなるのかを審査員に伝える文書です。この性格を取り違えると、様式は埋まっていても伝わらない計画書になります。"}},{"@type":"Question","name":"どういう構成で書けばよいですか。","acceptedAnswer":{"@type":"Answer","text":"5つの流れで書きます。現状、課題、取組み（補助事業）、効果、実施体制とスケジュールです。この5つが一本の筋でつながっていることが、もっとも重要です。"}},{"@type":"Question","name":"数値計画の根拠は、どう示せばよいですか。","acceptedAnswer":{"@type":"Answer","text":"過去の決算と自社の実績データを起点に積み上げます。そのうえで、売上・付加価値・人件費などの伸びに根拠を添えます。希望的な数字を置くのではなく、自社の実績から説明できる形にしてください。"}},{"@type":"Question","name":"不採択になりやすいのは、どんな計画書ですか。","acceptedAnswer":{"@type":"Answer","text":"記事では4つを挙げています。設備の説明だけになっているもの、課題と取組みがずれているもの、数字の根拠がないもの、そして公募要領の審査項目に答えていないものです。"}},{"@type":"Question","name":"いつから準備を始めればよいですか。","acceptedAnswer":{"@type":"Answer","text":"公募開始から締切までは短いことが多いため、年内に現状分析と数値の下準備を済ませておくことをおすすめします。なお審査項目・様式・要件は補助金や公募回ごとに異なるため、最新は各補助金の公募要領・公式情報でご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -199,6 +209,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>事業計画書とは、どういう文書ですか。</h3>
+  <p>書類を埋める作業ではありません。なぜこの投資が必要で、何が良くなるのかを審査員に伝える文書です。この性格を取り違えると、様式は埋まっていても伝わらない計画書になります。</p>
+  <h3>どういう構成で書けばよいですか。</h3>
+  <p>5つの流れで書きます。現状、課題、取組み（補助事業）、効果、実施体制とスケジュールです。この5つが一本の筋でつながっていることが、もっとも重要です。</p>
+  <h3>数値計画の根拠は、どう示せばよいですか。</h3>
+  <p>過去の決算と自社の実績データを起点に積み上げます。そのうえで、売上・付加価値・人件費などの伸びに根拠を添えます。希望的な数字を置くのではなく、自社の実績から説明できる形にしてください。</p>
+  <h3>不採択になりやすいのは、どんな計画書ですか。</h3>
+  <p>記事では4つを挙げています。設備の説明だけになっているもの、課題と取組みがずれているもの、数字の根拠がないもの、そして公募要領の審査項目に答えていないものです。</p>
+  <h3>いつから準備を始めればよいですか。</h3>
+  <p>公募開始から締切までは短いことが多いため、年内に現状分析と数値の下準備を済ませておくことをおすすめします。なお審査項目・様式・要件は補助金や公募回ごとに異なるため、最新は各補助金の公募要領・公式情報でご確認ください。</p>
+</section>
 </article>
 
 

@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css">
+<link rel="stylesheet" href="_blog-article.css?v=ed34dcdfef">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,16 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
+  <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+       このページが何回見られ、どのボタン・リンク・電話・フォームが
+       押されたかを数えるために入れている。
+       ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+       ・Cookie は使わない。入力内容・個人情報は送らない。
+       ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+       ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+       ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+  <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IT導入補助金とは、どういう制度ですか。","acceptedAnswer":{"@type":"Answer","text":"中小企業・小規模事業者が業務効率化やDXのためにITツールを導入するとき、その費用の一部を国が補助する制度です。中小企業庁が運営し、独立行政法人中小企業基盤整備機構が事務局を担っています。"}},{"@type":"Question","name":"自分で好きなITツールを選んで申請できますか。","acceptedAnswer":{"@type":"Answer","text":"できません。事務局に登録された「IT導入支援事業者」を介して申請する必要があり、導入するITツールも、事務局に登録された対象ツールの中から選ぶ必要があります。手続きの負担を軽くするための仕組みです。"}},{"@type":"Question","name":"枠はいくつあって、どう違いますか。","acceptedAnswer":{"@type":"Answer","text":"2026年度は通常枠・インボイス枠・セキュリティ対策推進枠などが用意されています。通常枠はSFA・CRM・人事労務・在庫管理などの汎用業務システム、インボイス枠は会計・受発注・決済などのインボイス制度対応ツール、セキュリティ対策推進枠はサイバーセキュリティお助け隊サービス等が対象です。"}},{"@type":"Question","name":"パソコンやタブレットも補助の対象になりますか。","acceptedAnswer":{"@type":"Answer","text":"インボイス枠では、ハードウェア（PC・タブレット・レジ等）も補助対象に含まれます。補助率も最大3/4と高めに設定されており、小規模事業者の導入を後押しする設計になっています。"}},{"@type":"Question","name":"補助率や上限額は、いつも同じですか。","acceptedAnswer":{"@type":"Answer","text":"同じではありません。実際の補助率・上限額は公募回ごとに変動します。申請をお考えのときは、必ずそのときの最新の公募要領をご確認ください。"}}]}</script>
   </head>
 
 <body class="noise">
@@ -270,6 +280,20 @@
   <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
 </div>
 
+
+<section class="article-faq">
+  <h2>よくあるご質問</h2>
+  <h3>IT導入補助金とは、どういう制度ですか。</h3>
+  <p>中小企業・小規模事業者が業務効率化やDXのためにITツールを導入するとき、その費用の一部を国が補助する制度です。中小企業庁が運営し、独立行政法人中小企業基盤整備機構が事務局を担っています。</p>
+  <h3>自分で好きなITツールを選んで申請できますか。</h3>
+  <p>できません。事務局に登録された「IT導入支援事業者」を介して申請する必要があり、導入するITツールも、事務局に登録された対象ツールの中から選ぶ必要があります。手続きの負担を軽くするための仕組みです。</p>
+  <h3>枠はいくつあって、どう違いますか。</h3>
+  <p>2026年度は通常枠・インボイス枠・セキュリティ対策推進枠などが用意されています。通常枠はSFA・CRM・人事労務・在庫管理などの汎用業務システム、インボイス枠は会計・受発注・決済などのインボイス制度対応ツール、セキュリティ対策推進枠はサイバーセキュリティお助け隊サービス等が対象です。</p>
+  <h3>パソコンやタブレットも補助の対象になりますか。</h3>
+  <p>インボイス枠では、ハードウェア（PC・タブレット・レジ等）も補助対象に含まれます。補助率も最大3/4と高めに設定されており、小規模事業者の導入を後押しする設計になっています。</p>
+  <h3>補助率や上限額は、いつも同じですか。</h3>
+  <p>同じではありません。実際の補助率・上限額は公募回ごとに変動します。申請をお考えのときは、必ずそのときの最新の公募要領をご確認ください。</p>
+</section>
 </article>
 
 
