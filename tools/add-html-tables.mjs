@@ -8,15 +8,22 @@
  *  著作権はお客様（TRUSTEP JAPAN株式会社）に帰属します。
  *  当社のテンプレート等に相当する部分の権利は当社に留保されます。
  * ----------------------------------------------------------------------------
- *  ★この道具と add-komon-tables.mjs の違い（まちがえないこと）
+ *  ★なぜ「公開済みの記事を作り直さない」のか（2026-12-01 に考え直した点）
  *    記事には2通りあります。
  *      ① 記事データ（tools/article-data/*.json）から作る記事
- *         → 表は記事データに足し、build-articles.mjs で作り直す。
- *           HTMLを直接いじると、次に作り直したとき消えます。
- *           道具は add-komon-tables.mjs です。
  *      ② 手書きの記事（記事データが無い）
- *         → HTMLを直接いじるしかない。それがこの道具です。
- *    2026-12-01 の時点で、表が無い記事99本のうち、手書きは半分ほどです。
+ *    はじめ、①は記事データに足して build-articles.mjs で作り直すつもりでした。
+ *    ところが build-articles.mjs のはじめに、次の警告があります。
+ *      「すでに公開した記事を作り直さないこと（2026-11-22 に実際に壊した）」
+ *      作り直すと、相談フォームと追従ボタンが丸ごと消える。
+ *      公開済みの記事に何かを足したいときは、作り直すのではなく足す道具を作ること。
+ *    そこで、①も②もこの道具でHTMLに直接足すことにしました。
+ *
+ *    ただし①は、記事データのほうにも同じ表を入れておきます
+ *    （tools/add-data-tables.mjs）。入れておかないと、いつか記事を
+ *    作り直したときに表だけ消えるためです。
+ *    中身は tools/data-tables.mjs の1か所に書き、この道具と
+ *    add-data-tables.mjs の両方が同じものを読みます。
  *
  *  ★表の体裁について
  *    すべての記事が blog/_blog-article.css を読んでいるので、
@@ -38,11 +45,31 @@
  *    何度流しても結果は同じです。
  * ==========================================================================*/
 
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
 import process from 'node:process';
-import { TABLES } from './html-tables.mjs';
+import { TABLES as HAND } from './html-tables.mjs';
+import { TABLES as FROM_DATA } from './data-tables.mjs';
 
 const DRY = process.argv.includes('--dry');
+
+/* ---- 記事データ側の指定を、この道具の形にそろえる ----------------------
+   data-tables.mjs は slug（日付の無い名前）で記事を指しています。
+   実際のファイル名には日付が付くので、blog の中から探します。 */
+const blogFiles = readdirSync('blog').filter((f) => /^\d{4}-\d{2}-\d{2}-.*\.html$/.test(f));
+const fromData = [];
+for (const j of FROM_DATA) {
+  const f = blogFiles.find((f) => f.replace(/^\d{4}-\d{2}-\d{2}-/, '') === j.slug + '.html');
+  if (!f) { console.log(`  ✗ ${j.slug} … blog の中に記事が見つかりません`); continue; }
+  fromData.push({
+    file: `blog/${f}`,
+    heading: j.expect,          /* 見出しには番号が付くので、含まれる語で探す */
+    why: j.why,
+    caption: j.table.caption,
+    head: j.table.head,
+    rows: j.table.rows
+  });
+}
+const TABLES = [...HAND, ...fromData];
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -89,16 +116,22 @@ for (const [file, jobs] of byFile) {
   const added = [];
 
   for (const t of jobs) {
-    /* ---- 見出しを探す ------------------------------------------------- */
-    const hAt = s.indexOf(t.heading);
-    if (hAt < 0) {
+    /* ---- 見出しを探す -------------------------------------------------
+       ★ただの文字列として探さないこと。本文や目次に同じ言い回しがあると、
+         見出しではない場所を節の先頭と取り違えます。
+         必ず <h2> の中で探します。見出しには番号（「2. 」など）が
+         付くので、指定した語が含まれていれば当たりとします。 */
+    const esc2 = t.heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hm = new RegExp(`<h2[^>]*>[^<]*${esc2}[^<]*</h2>`).exec(s);
+    if (!hm) {
       L(`  ✗ ${file.replace('blog/', '')}`);
       L(`     見出しが見つかりません: ${t.heading}`);
       fail++; continue;
     }
+    const hAt = hm.index;
 
     /* ---- その節の終わり（次の h2 まで）を出す ------------------------- */
-    const nextH2 = s.indexOf('<h2', hAt + t.heading.length);
+    const nextH2 = s.indexOf('<h2', hAt + hm[0].length);
     const sectionEnd = nextH2 < 0 ? s.length : nextH2;
 
     /* すでに表があれば触らない */
