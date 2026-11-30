@@ -36,6 +36,33 @@ RedirectMatch 404 ^/access-log(/.*)?$
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.trustep-japan\.co\.jp$ [NC]
   RewriteRule ^(.*)$ https://trustep-japan.co.jp/$1 [R=301,L]
+
+  # ------------------------------------------------------------------
+  # 旧サイトの「仕組み化」のページを、中身の合う記事へ送る（2026-11-30）
+  #
+  #   ★なぜ要るか
+  #     /jigyoushien/?page_id=314 は旧サイト(WordPress)の「仕組み化」の
+  #     ページで、いまも検索に出ている。3か月で723回表示され、
+  #     「仕組み化」「仕組み化とは」「経営 仕組み化」など50語で
+  #     8.7〜26位に並んでいる。ところがクリックは1回しかない。
+  #     下の RedirectMatch で /services.html へ送っていたが、
+  #     そのページには「仕組み化」が一度も出てこない。
+  #     押した人が求めていたものに辿りつけないので、戻られていた。
+  #
+  #   ★なぜ RewriteRule を使うか
+  #     RedirectMatch は、URLの「?」より後ろ（page_id=314）を見られない。
+  #     どの page_id でも同じ行き先になってしまう。
+  #     番号ごとに行き先を変えるには、この書き方が要る。
+  #
+  #   末尾の「?」は、引き継いだ page_id=314 を落とすために付けている。
+  #   これが無いと /blog/....html?page_id=314 という形で届く。
+  #
+  #   page_id=176（27回表示）は、どの語で出ているか分かるだけの
+  #   表示回数が無いため、従来どおり下の RedirectMatch で
+  #   /services.html へ送る。
+  # ------------------------------------------------------------------
+  RewriteCond %{QUERY_STRING} (^|&)page_id=314(&|$)
+  RewriteRule ^jigyoushien/?$ /blog/2026-11-02-keiei-shikumika-houhou.html? [R=301,L]
 </IfModule>
 
 # ------------------------------------------------------------------
