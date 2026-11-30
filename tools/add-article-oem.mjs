@@ -22,6 +22,23 @@
  *    本文や相談フォームより前に置くと、自社で使うつもりで来た方が
  *    「売る話か」と離れてしまう。全部を読み終えた一番下に置く。
  *
+ *  ★2026-12-01：2つ（OEM・GROW）から3つ（FDE・OEM・GROW）に変えた
+ *    もとは「御社の商材にしませんか」というパートナー向けだけの区画で、
+ *    大元のサービスであるFDEへの出口がありませんでした。
+ *    実際、記事122本のうち22本にはFDEのページへのリンクが1つも無く、
+ *    残りも本文の途中に紛れている状態でした。
+ *
+ *    上の「読み手が別人」という考え方は変えていません。むしろ3つを
+ *    並べることで、読んでいる方が自分の立場を選べるようにしています。
+ *      ① 自社で使いたい → FDE（いちばん上に置く）
+ *      ② 自社の名前で売りたい → AI OEM
+ *      ③ 自分の事業にしたい → TRUSTEP GROW
+ *    自社で使うつもりで来た方の目に、最初に入るのが①になります。
+ *
+ *    この変更にともない、目印を partner-invite-v3 に変えました。
+ *    古い2つ版（partner-invite）と、さらに古いOEM単独版（oem-invite）は、
+ *    見つけたら外して新しい区画に入れ替えます。
+ *
  *  ★見た目を自前で持っている理由:
  *    記事には2つの形があり、industry.css を読む記事（109本）と
  *    読まない記事（13本・2026-11-20以降の新しい形）が混ざっている。
@@ -59,10 +76,16 @@ const BACKUP = join(__dirname, '.backups', 'article-oem');
 const DRY = process.argv.includes('--dry');
 const CHECK = process.argv.includes('--check');
 
+const FDE_PAGE = '/fde-lp.html';
 const OEM_PAGE = '/fde-oem-lp.html';
 const GROW_PAGE = '/grow/';
-const MARK = '<!-- partner-invite -->';        /* 入っているかどうかの目印 */
-const OLD_MARK = '<!-- oem-invite -->';          /* 前の版（OEM単独）の目印。見つけたら外して入れ替える */
+const MARK = '<!-- partner-invite-v3 -->';     /* いまの版（FDE・OEM・GROWの3つ）の目印 */
+/* 古い版の目印。見つけたら、その区画ごと外して新しい区画に入れ替える。
+   新しい順に並べること（後ろのものほど古い）。 */
+const OLD_MARKS = [
+  { mark: '<!-- partner-invite -->', box: /<!-- partner-invite -->[\s\S]*?<\/section>\n*/, name: '2つ版' },
+  { mark: '<!-- oem-invite -->', box: /<!-- oem-invite -->[\s\S]*?<\/section>\n*/, name: 'OEM単独版' }
+];
 const ANCHOR = '<footer class="site-footer">'; /* この直前に差し込む */
 
 /* ------------------------------------------------------------------ *
@@ -76,25 +99,30 @@ const ANCHOR = '<footer class="site-footer">'; /* この直前に差し込む */
 const BLOCK = `${MARK}
 <section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
   <div style="max-width:1024px;margin:0 auto;">
-    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">PARTNER</p>
-    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">この仕組みを、御社の商材や御社の事業にしませんか</h2>
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">SERVICE</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">当社との関わり方は、3つあります</h2>
     <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
-      当社が開発するAI業務システムには、御社側で扱っていただく形があります。設計・開発・納品後の保守は当社が担当するため、社内に技術者を置いていただく必要はありません。代表的な2つをご案内します。
+      当社が開発するAI業務システムには、御社で使っていただく形と、御社側で扱っていただく形があります。設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:16px;">
-      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+      <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">FDE（現場伴走型AI実装）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを、当社が作る形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="margin:0;"><a href="${FDE_PAGE}" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
         <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
         <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
-        <p style="margin:0;"><a href="${OEM_PAGE}" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+        <p style="margin:0;"><a href="${OEM_PAGE}" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
       </div>
-      <div style="flex:1 1 300px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
         <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
         <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
         <p style="margin:0;"><a href="${GROW_PAGE}" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
       </div>
     </div>
     <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
-      ※ お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
+      ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
     </p>
   </div>
 </section>
@@ -111,7 +139,7 @@ const MONEY_NG = [
 ];
 
 const fatal = [];
-for (const [page, file] of [[OEM_PAGE, 'fde-oem-lp.html'], [GROW_PAGE, 'grow/index.html']]) {
+for (const [page, file] of [[FDE_PAGE, 'fde-lp.html'], [OEM_PAGE, 'fde-oem-lp.html'], [GROW_PAGE, 'grow/index.html']]) {
   if (!existsSync(join(ROOT, file))) fatal.push(`リンク先がありません: ${page}`);
 }
 for (const g of MONEY_NG) {
@@ -152,10 +180,14 @@ for (const name of files) {
     continue;
   }
 
-  /* 前の版（OEM単独）の区画が入っていれば、外してから新しい区画に入れ替える */
-  const OLD_BOX = /<!-- oem-invite -->[\s\S]*?<\/section>\n*/;
-  const hadOld = html.includes(OLD_MARK);
-  const base = hadOld ? html.replace(OLD_BOX, '') : html;
+  /* 古い版の区画が入っていれば、外してから新しい区画に入れ替える。
+     古い版は順に全部見る（2つ版とOEM単独版が両方残っている記事があり得るため）。 */
+  let base = html;
+  const replaced = [];
+  for (const old of OLD_MARKS) {
+    if (base.includes(old.mark)) { base = base.replace(old.box, ''); replaced.push(old.name); }
+  }
+  const hadOld = replaced.length > 0;
 
   const at = base.indexOf(ANCHOR);
   if (at < 0) {
@@ -169,7 +201,7 @@ for (const name of files) {
   if (CHECK) continue;
 
   if (DRY) {
-    console.log(`  （予定）blog/${name}${hadOld ? '（前の版を入れ替え）' : ''}`);
+    console.log(`  （予定）blog/${name}${hadOld ? `（${replaced.join('・')}を入れ替え）` : ''}`);
     added++;
     continue;
   }
