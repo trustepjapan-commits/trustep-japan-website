@@ -95,9 +95,14 @@ const same = (a, b) => {
   return n / Math.min(A.size, B.size) >= 0.5;
 };
 
-/* 画面に出ている問の数（書き方が3通りある。faq-publish.mjs と同じ数え方） */
+/* 画面に出ている問の数（書き方が4通りある）
+   ★2026-12-02 に「印の付いた h3」を足した
+     18本の記事は <h3 class="qa-q">Q. 問</h3> という形で、
+     飾りの無い <h3> だけを数えていたため、足した問が
+     「画面に増えていない」と判定されて18本すべてが中止になった。 */
 const countScreen = (s) =>
   (s.match(/<h3>/g) || []).length +
+  (s.match(/<h3 class="qa-q">/g) || []).length +
   (s.match(/<details class="qa">/g) || []).length +
   (s.match(/<strong>\s*Q[.．]/g) || []).length;
 
@@ -148,8 +153,16 @@ for (const [file, extra] of adds) {
        を拾い、問が関連記事のうしろに並んだ。
        いまは問答の書き方ごとに、その形の最後の1つだけを正確に探す。
        閉じタグを種類で混ぜて「いちばん後ろ」を取ってはいけない。 */
+  /* ★3度目の作り直し（2026-12-02）
+       見出しを「h2 のすぐ後ろが『よくある』で始まる」形だけで探していた。
+       ところが11月以降の記事は見出しに通し番号が付いていて、
+         <h2>8. よくある質問（FAQ）</h2>
+       という形だった。これを見つけられないため、18本では
+       節の終わりを探す方へ落ちてしまい、関連記事の後ろに問が並ぶ
+       恐れがあった（12月1日に実際に起きた事故と同じ形）。
+       いまは見出しの中に「よくある」が入っていれば拾う。 */
   const findInsertAt = (t) => {
-    const h = t.search(/<h2[^>]*>\s*よくある(ご)?質問/);
+    const h = t.search(/<h2[^>]*>[^<]*よくある(ご)?質問/);
     if (h >= 0) {
       const nextH2 = t.indexOf('<h2', h + 4);
       const seg = t.slice(h, nextH2 < 0 ? t.length : nextH2);
@@ -206,11 +219,24 @@ for (const [file, extra] of adds) {
   }
 
   /* ---- 書き方をその記事に合わせる ---------------------------------------
-     details を使っている記事に <h3> で足すと、見た目が揃わない。 */
+     details を使っている記事に <h3> で足すと、見た目が揃わない。
+     ★2026-12-02 に3つ目の形を足した
+       18本の記事は、問に印と「Q.」が付いた形で書かれていた。
+         <div class="faq-block">
+           <h3 class="qa-q">Q. 問</h3>
+           <p>A. 答</p>
+       そこへ飾りの無い <h3>問</h3> で足したところ、同じ節の中で
+       「Q.」が付く問と付かない問が並び、画面で見てすぐ分かるほど
+       見た目がばらけた。足す前の控えから戻して、入れ直した。 */
   const useDetails = /<details class="qa">/.test(s);
+  const useQaBlock = /<h3 class="qa-q">\s*Q[.．]/.test(s);
   const block = useDetails
     ? '\n<!-- faq-appended -->\n' +
       keep.map((x) => `<details class="qa"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n') +
+      '\n'
+    : useQaBlock
+    ? '\n  <!-- faq-appended -->\n' +
+      keep.map((x) => `  <h3 class="qa-q">Q. ${esc(x.q)}</h3>\n  <p>A. ${esc(x.a)}</p>`).join('\n') +
       '\n'
     : '\n  <!-- faq-appended -->\n' +
       keep.map((x) => `  <h3>${esc(x.q)}</h3>\n  <p>${esc(x.a)}</p>`).join('\n') +

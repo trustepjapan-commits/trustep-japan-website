@@ -119,9 +119,16 @@ for (const f of files) {
   const s = readFileSync(`blog/${f}`, 'utf8');
 
   /* 「よくある質問」の節の範囲 */
-  const h = s.search(/<h2[^>]*>\s*よくある(ご)?質問/);
+  /* ★見出しの探し方を直した（2026-12-02・3度目）
+       はじめは「見出しのすぐ後ろが『よくある』で始まる」形だけを探していた。
+       ところが11月以降の記事は見出しに通し番号が付いていて、
+         <h2>8. よくある質問（FAQ）</h2>
+       という形だった。そのため18本が「一問一答が無い」と出て、
+       実際には5問ずつ持っているのに足そうとしてしまった。
+       いまは見出しの中に「よくある」が入っていれば拾う。 */
+  const h = s.search(/<h2[^>]*>[^<]*よくある(ご)?質問/);
   if (h < 0) { noFaq++; continue; }
-  const nextH2 = s.indexOf('<h2', h + 4);
+  const nextH2 = s.indexOf("<h2", h + 4);
   const segEnd = nextH2 < 0 ? s.length : nextH2;
 
   const all = findQuestions(s);
