@@ -129,35 +129,137 @@ for (const [file, extra] of adds) {
   }
   if (!keep.length) { L(`  － ${file.replace('blog/', '')} … 足す問がありません（${dropped.length}問すべて重なり）`); skipped++; continue; }
 
-  /* ---- 差し込む位置：</article> の直前にある、最後の </section> の前 ---- */
-  const artAt = s.lastIndexOf('</article>');
-  if (artAt < 0) { L(`  ✗ ${file.replace('blog/', '')} … </article> がありません（中止）`); fail++; continue; }
-  const secAt = s.lastIndexOf('</section>', artAt);
-  if (secAt < 0) { L(`  ✗ ${file.replace('blog/', '')} … 節の終わりが見つかりません（中止）`); fail++; continue; }
+  /* ---- 差し込む位置を決める ---------------------------------------------
+     ★2026-12-01 に作り直した箇所（直すまで、記事の冒頭に問が入っていた）
+       もとは「</article> の直前にある、最後の </section> の前」に入れていた。
+       手書きの記事では正しく末尾に入る。ところが記事データから作る記事は
+       「よくある質問」の節が <section> で囲まれておらず、
+         <h2>よくある質問</h2>
+         <details class="qa">…</details>
+       という並びだけでできている。この形だと、記事のいちばん上にある
+       ヘッダーの </section> が「最後の </section>」になってしまい、
+       題名のすぐ下に問が3つ並んだ。2026-12-01 に実際にそうなり、
+       画面を見て気づいた（数える確かめでは気づけなかった）。
+       いまは「よくある質問」の節を探し、その中の最後の問答の後ろに入れる。 */
+  /* ★2回目の作り直し（2026-12-01）
+       1回目は「よくある質問の見出しから次の h2 までの中で、最後に閉じた
+       タグ」を探した。ところがその範囲には、問答のあとに置かれている
+       相談のご案内と関連記事も入っていた。そのため最後の </p> や </div>
+       を拾い、問が関連記事のうしろに並んだ。
+       いまは問答の書き方ごとに、その形の最後の1つだけを正確に探す。
+       閉じタグを種類で混ぜて「いちばん後ろ」を取ってはいけない。 */
+  const findInsertAt = (t) => {
+    const h = t.search(/<h2[^>]*>\s*よくある(ご)?質問/);
+    if (h >= 0) {
+      const nextH2 = t.indexOf('<h2', h + 4);
+      const seg = t.slice(h, nextH2 < 0 ? t.length : nextH2);
+      let m;
 
-  const block =
-    '  <!-- faq-appended -->\n' +
-    keep.map((x) => `  <h3>${esc(x.q)}</h3>\n  <p>${esc(x.a)}</p>`).join('\n') +
-    '\n';
+      /* ① <details class="qa"> の形 … 最後の </details> の直後 */
+      let p = -1;
+      const reD = /<\/details>/g;
+      while ((m = reD.exec(seg))) p = m.index + m[0].length;
+      if (p > 0) return h + p;
 
-  let next = s.slice(0, secAt) + block + s.slice(secAt);
+      /* ② <h3>問</h3><p>答</p> の形 … 最後の <h3> のあとに来る最初の </p> の直後 */
+      let lastH3 = -1;
+      const reH = /<h3[\s>]/g;
+      while ((m = reH.exec(seg))) lastH3 = m.index;
+      if (lastH3 >= 0) {
+        const pEnd = seg.indexOf('</p>', lastH3);
+        if (pEnd > 0) return h + pEnd + 4;
+      }
 
-  /* ---- 記しを「もとの問＋足した問」に書き換える ------------------------ */
+      /* ③ <strong>Q. 問</strong> の形 … 最後の Q のあとに来る最初の </p> の直後 */
+      let lastQ = -1;
+      const reQ = /<strong>\s*Q[.．]/g;
+      while ((m = reQ.exec(seg))) lastQ = m.index;
+      if (lastQ >= 0) {
+        const pEnd = seg.indexOf('</p>', lastQ);
+        if (pEnd > 0) return h + pEnd + 4;
+      }
+    }
+    /* 見出しが見つからない記事は、これまでどおり節の終わりの前に入れる */
+    const artAt = t.lastIndexOf('</article>');
+    if (artAt < 0) return -1;
+    return t.lastIndexOf('</section>', artAt);
+  };
+
+  const at = findInsertAt(s);
+  if (at < 0) { L(`  ✗ ${file.replace('blog/', '')} … 入れる場所が見つかりません（中止）`); fail++; continue; }
+
+  /* ★入れる場所が記事の前半だったら中止する。
+     上の事故は「場所が前すぎた」ことが原因で、数を数える確かめでは
+     気づけなかった。位置そのものを見張る。 */
+  if (at < s.length * 0.4) {
+    L(`  ✗ ${file.replace('blog/', '')} … 入れる場所が記事の${Math.round(at / s.length * 100)}%の位置で、前すぎます（中止）`);
+    fail++; continue;
+  }
+
+  /* ★入れる場所より後ろに、まだ問答が残っていないか確かめる。
+     残っていれば、問答の並びの途中か、別の節に入れようとしている。
+     2026-12-01 に2度やり直したので、位置そのものを2つの目で見張る。 */
+  const leftOver = countScreen(s.slice(at));
+  if (leftOver > 0) {
+    L(`  ✗ ${file.replace('blog/', '')} … 入れる場所より後ろに、まだ問が${leftOver}個あります（中止）`);
+    fail++; continue;
+  }
+
+  /* ---- 書き方をその記事に合わせる ---------------------------------------
+     details を使っている記事に <h3> で足すと、見た目が揃わない。 */
+  const useDetails = /<details class="qa">/.test(s);
+  const block = useDetails
+    ? '\n<!-- faq-appended -->\n' +
+      keep.map((x) => `<details class="qa"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n') +
+      '\n'
+    : '\n  <!-- faq-appended -->\n' +
+      keep.map((x) => `  <h3>${esc(x.q)}</h3>\n  <p>${esc(x.a)}</p>`).join('\n') +
+      '\n';
+
+  let next = s.slice(0, at) + block + s.slice(at);
+
+  /* ---- 記しを「もとの問＋足した問」に書き換える ------------------------
+     ★2026-12-01 に直した点（直すまで、ここで記事が壊れかけていた）
+       記しの書き方は3通りある。
+         ① 一問一答だけが単体で入っている
+         ② 配列の中に、記事・一問一答・パンくずが並んでいる
+         ③ @graph の中に同じものが入っている
+       はじめは、一問一答を含むかたまりを「一問一答だけ」で丸ごと
+       置き換えていた。①なら正しいが、②と③では同じかたまりに入っている
+       記事の情報とパンくずが一緒に消える。
+       実際 2026-11-22 の記事（②の形）で消えかけ、下の数える確かめが
+       気づいて止めた。いまは②③では中の一問一答だけを入れ替える。 */
   const all = [...base, ...keep];
-  const ldJson = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: all.map((x) => ({
-      '@type': 'Question',
-      name: x.q,
-      acceptedAnswer: { '@type': 'Answer', text: x.a }
-    }))
-  });
+  const mainEntity = all.map((x) => ({
+    '@type': 'Question',
+    name: x.q,
+    acceptedAnswer: { '@type': 'Answer', text: x.a }
+  }));
   let replaced = false;
   next = next.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, inner) => {
-    if (replaced || !/"@type"\s*:\s*"FAQPage"/.test(inner)) return whole;
-    replaced = true;
-    return `<script type="application/ld+json">${ldJson}</script>`;
+    if (replaced) return whole;
+    let d;
+    try { d = JSON.parse(inner); } catch { return whole; }
+
+    /* ②配列・③@graph … 中の一問一答だけを入れ替える */
+    const nodes = Array.isArray(d) ? d : (d['@graph'] || null);
+    if (nodes) {
+      let hit = false;
+      for (const n of nodes) {
+        if (n && n['@type'] === 'FAQPage') { n.mainEntity = mainEntity; hit = true; }
+      }
+      if (!hit) return whole;
+      replaced = true;
+      return `<script type="application/ld+json">${JSON.stringify(d)}</script>`;
+    }
+
+    /* ①単体 */
+    if (d && d['@type'] === 'FAQPage') {
+      d.mainEntity = mainEntity;
+      replaced = true;
+      return `<script type="application/ld+json">${JSON.stringify(d)}</script>`;
+    }
+    return whole;
   });
   if (!replaced) { L(`  ✗ ${file.replace('blog/', '')} … 記しを差し替えられませんでした（中止）`); fail++; continue; }
 
