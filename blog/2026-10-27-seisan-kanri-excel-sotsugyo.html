@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -121,6 +122,14 @@
   <p>・Excelが悪いのではなく、同じ数字を何度も書き写す手順が原因である。まず <strong>転記の回数</strong> を数える。<br>・台帳の正本を一つに決めるだけで精度は上がる。品番・工程・単位の <strong>呼び方を先に統一</strong> してから直す。<br>・限界は人ではなく件数で来る。多品種化、短納期、担当者の交代が重なった時点が切り替えの合図になる。<br>・法令で求められる記録は後回しにできない。定期自主検査や検査記録、電子取引の保存は仕組みの中に置く。<br>・システム化は全部同時ではなく <strong>製造指図と工程実績</strong> の入口から始める。原価と分析は後から乗る。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">生産管理がエクセルで限界になる原因とは、台帳が複数あって、同じことを何度も書き写していることです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">製造指図と工程進捗、材料の引当、ロットの記録、原価の集計を、転記なしでつなぐ考え方を書いています。今のやり方でも今日からできること、システム化するときの順番も整理しています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. よくある状態：板書と転記で回る一日</h2>
 <p>朝礼でホワイトボードに今日の段取りを書く。急ぎの差し込みが入ると、マグネットを動かす。現場は紙の作業日報に数量と時間を書き、事務所がそれをExcelに打ち直す。月末に原価の表を作るため、同じ数字をもう一度別の表へ写す。多くの製造現場で、これが毎日の標準の姿になっています。悪いのは人ではありません。情報の置き場所が別々なので、人が運ぶしかない構造になっているだけです。</p>
 <p>この状態で一番の負担になるのは、作業そのものではなく <strong>確認</strong> です。客先から納期を聞かれると、ホワイトボードを見て、現場に電話して、仕掛の山を数えに行く。在庫があるかを聞かれると、現品を見に行く。帳簿に引当の記録がないため、現場を歩かないと答えが出ません。結果として答えを出せる人が一人か二人に限られ、その人が休むと会社の判断が止まります。</p>
@@ -195,11 +204,11 @@
 <p>この順番を守ると、システムを入れたのに現場が使わないという失敗が起きにくくなります。逆に、呼び方が揃っていないまま道具だけ入れると、Excelのときと同じ混乱がそのまま移るだけです。<strong>先に整えるのは言葉と台帳、後から入れるのが道具</strong>。この一点を覚えておけば、検討の順番を間違えません。自社の手順に合わせた形を具体的に見たい場合は、製造・加工業の業務システムの設計の考え方をまとめたページもあわせてご覧ください。</p>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>Excelでの生産管理は、どれくらいの規模まで持ちますか</summary><p>規模の数字では決まりません。判断の目安は、同じ数字を何回書き写しているか、納期と在庫をすぐ答えられる人が何人いるか、の二つです。転記が三回以上あり、答えられる人が一人か二人なら、件数が増えた時点で止まります。品番数や社員数よりも、この二つを先に見てください。</p></details>
-<details class="qa"><summary>システムを入れると、現場の入力が増えて反発されませんか</summary><p>入力項目を絞れば増えません。最初は指図番号、品番、良品数、不良数、不良の理由、作業時間、作業者だけで始めます。紙の日報に書いていた内容とほぼ同じなので、書く場所が紙から端末に変わるだけです。項目を増やしたいという要望は、最初の運用が定着してから検討してください。</p></details>
-<details class="qa"><summary>ロットの追跡は、過去の分までさかのぼれますか</summary><p>さかのぼれません。追跡は、材料の受け入れと使用の記録を結びつけることで成り立つため、記録がない期間は再現できません。日報が残っていれば手作業で一部たどれることもありますが、求められた期間に間に合う方法ではありません。だからこそ、必要になる前に始める価値があります。</p></details>
-<details class="qa"><summary>法令で求められる記録は、システムに入れないといけませんか</summary><p>義務は記録と保存であり、紙でも成立します。ただし労働安全衛生法の定期自主検査のように、検査と記録が定められているものは、思い出したときに作る形だと抜けます。電子でやり取りした注文書や請求書は電子帳簿保存法の電子取引の保存の対象です。日常の記録と同じ場所に置くほうが確実です。</p></details>
-<details class="qa"><summary>既製のパッケージと自社専用、どちらを選ぶべきですか</summary><p>先に転記の棚卸しをしてから決めてください。棚卸しの結果が一般的な受注生産の流れに収まるなら、パッケージで足ります。多品種少量で工程の組み替えが多い、客先ごとに検査や帳票の様式が違うといった事情があると、合わせ込みの費用が積み上がります。比較できる材料を自分で持つことが先です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">Excelでの生産管理は、どれくらいの規模まで持ちますか</h3></summary><p>規模の数字では決まりません。判断の目安は、同じ数字を何回書き写しているか、納期と在庫をすぐ答えられる人が何人いるか、の二つです。転記が三回以上あり、答えられる人が一人か二人なら、件数が増えた時点で止まります。品番数や社員数よりも、この二つを先に見てください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">システムを入れると、現場の入力が増えて反発されませんか</h3></summary><p>入力項目を絞れば増えません。最初は指図番号、品番、良品数、不良数、不良の理由、作業時間、作業者だけで始めます。紙の日報に書いていた内容とほぼ同じなので、書く場所が紙から端末に変わるだけです。項目を増やしたいという要望は、最初の運用が定着してから検討してください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">ロットの追跡は、過去の分までさかのぼれますか</h3></summary><p>さかのぼれません。追跡は、材料の受け入れと使用の記録を結びつけることで成り立つため、記録がない期間は再現できません。日報が残っていれば手作業で一部たどれることもありますが、求められた期間に間に合う方法ではありません。だからこそ、必要になる前に始める価値があります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">法令で求められる記録は、システムに入れないといけませんか</h3></summary><p>義務は記録と保存であり、紙でも成立します。ただし労働安全衛生法の定期自主検査のように、検査と記録が定められているものは、思い出したときに作る形だと抜けます。電子でやり取りした注文書や請求書は電子帳簿保存法の電子取引の保存の対象です。日常の記録と同じ場所に置くほうが確実です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">既製のパッケージと自社専用、どちらを選ぶべきですか</h3></summary><p>先に転記の棚卸しをしてから決めてください。棚卸しの結果が一般的な受注生産の流れに収まるなら、パッケージで足ります。多品種少量で工程の組み替えが多い、客先ごとに検査や帳票の様式が違うといった事情があると、合わせ込みの費用が積み上がります。比較できる材料を自分で持つことが先です。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

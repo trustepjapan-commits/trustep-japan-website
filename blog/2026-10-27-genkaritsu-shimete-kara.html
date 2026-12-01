@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -121,6 +122,14 @@
   <p>・原価率が月末まで分からない原因は、在庫を月に1回しか数えていないことにあります。棚卸の回数が、原価率の細かさをそのまま決めます。<br>・主要な食材だけを週に1回数える。それだけで原価率は週単位で出ます。全品目を数えようとすると、二週目で止まります。<br>・人件費率は勤怠を日次で確定すれば週で出ます。労働時間の記録は労働基準法で必要なものなので、新しく増える手間ではありません。<br>・週に見る数字は、売上・原価率・人件費率・人時売上高の4つで足ります。項目を増やすほど、誰も見なくなります。<br>・手計算の限界は、仕入単価が動いたときにメニュー別の原価を引き直せなくなる場面で来ます。そこが仕組みにする入口です。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">原価率が月末まで分からない理由とは、腕の問題ではなく、在庫を数える回数が月1回しかないことです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">主要な食材だけの週次棚卸と、勤怠の日次確定に切り替えれば、今のやり方のままで週単位に変えられます。測る回数が、打てる手の回数になります。限界が来る場面と、仕組みにするときの順番も書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 月初の試算表で、先月の悪さを知る</h2>
 <p>月が明けて10日ほど経ち、試算表が出てきます。原価率が前の月より上がっている。見た瞬間に思い出すのは、たしかにあの食材が値上がりしていたこと。けれど値上がりが起きたのは先月の仕入のときで、気づいたのは1か月以上あとです。この時点で打てる手は「今月から気をつける」しかありません。先月の分は、もう取り返せません。</p>
 <p>人件費率も同じ構図です。シフトは組んだときの人数でしか見ていません。実際に何時間働いたかと、その週にいくら売れたかが並ぶのは、給与計算を終えたあと。忙しかった週に人が足りず、暇だった週に人が余っていたとしても、その差は数字として残りません。翌月のシフトを組むときに参照できるのは、やはり店長の記憶だけになります。同じことが、翌月も繰り返されます。</p>
@@ -203,11 +212,11 @@
 <p>紙とExcelのままでも、週次までは届きます。仕組みが必要になるのは、仕入単価が動くたびに全メニューの原価を引き直す段階、店舗が増えて数え方を揃える段階、そして衛生記録やアレルゲン表示と同じデータを使い回したい段階です。今週の棚卸を主要食材だけに絞ってみて、週次の4項目が埋まるかを試すところから始めれば足ります。</p>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>週次で棚卸をすると、現場の負担が増えませんか。</summary><p>対象を絞れば増えません。全品目を月1回数えるのをやめ、金額の大きい20〜30品目だけを週1回数える形にします。閉店後15分ほどで終わる量です。残りの品目は従来どおり月末にまとめて数えれば足ります。全部を週次にしようとした店が続かないのは、たいてい品目を絞らなかったためです。</p></details>
-<details class="qa"><summary>原価率の目安はどれくらいで見ればよいですか。</summary><p>一般的な目安として、原価率3割前後、人件費率3割前後、合わせて6割以内という話がよく語られます。ただ業態による差が大きいので、他店の目安と比べるより、自店の先週・先々週と並べて動きを見るほうが実務では役に立ちます。目安は入口の確認に使い、判断は自店の推移で行うのが現実的です。</p></details>
-<details class="qa"><summary>人時売上高はどう計算して、何に使うのですか。</summary><p>売上を総労働時間で割った数字です。1人が1時間働いていくら売ったかを示します。曜日や時間帯ごとに出すと、人が余っていた時間と足りなかった時間が見えるので、翌週のシフトを組む材料になります。勤怠を日次で締めていれば、週単位で出すことは十分に可能です。</p></details>
-<details class="qa"><summary>衛生管理の記録は、原価管理と一緒にできますか。</summary><p>食品衛生法では、原則すべての食品等事業者に、危害要因を踏まえた衛生管理計画の作成と、実施した記録の作成・保存が求められます。扱う食材マスタは原価管理と重なるため、同じ台帳を元にすれば同じ情報を二度書く必要がなくなります。アレルゲンの情報も、同じ食材マスタに持たせられます。</p></details>
-<details class="qa"><summary>POSを変えずに原価管理だけ始められますか。</summary><p>できます。まず既存のPOSからCSVやAPIで売上と客数が取り出せるかを確認します。取り出せれば自動で取り込み、取り出せない項目だけ手入力の画面を用意します。POSの入れ替えを前提にする必要はありません。入れ替えを先に決めると、費用も停止期間も大きくなってしまいます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">週次で棚卸をすると、現場の負担が増えませんか。</h3></summary><p>対象を絞れば増えません。全品目を月1回数えるのをやめ、金額の大きい20〜30品目だけを週1回数える形にします。閉店後15分ほどで終わる量です。残りの品目は従来どおり月末にまとめて数えれば足ります。全部を週次にしようとした店が続かないのは、たいてい品目を絞らなかったためです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">原価率の目安はどれくらいで見ればよいですか。</h3></summary><p>一般的な目安として、原価率3割前後、人件費率3割前後、合わせて6割以内という話がよく語られます。ただ業態による差が大きいので、他店の目安と比べるより、自店の先週・先々週と並べて動きを見るほうが実務では役に立ちます。目安は入口の確認に使い、判断は自店の推移で行うのが現実的です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">人時売上高はどう計算して、何に使うのですか。</h3></summary><p>売上を総労働時間で割った数字です。1人が1時間働いていくら売ったかを示します。曜日や時間帯ごとに出すと、人が余っていた時間と足りなかった時間が見えるので、翌週のシフトを組む材料になります。勤怠を日次で締めていれば、週単位で出すことは十分に可能です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">衛生管理の記録は、原価管理と一緒にできますか。</h3></summary><p>食品衛生法では、原則すべての食品等事業者に、危害要因を踏まえた衛生管理計画の作成と、実施した記録の作成・保存が求められます。扱う食材マスタは原価管理と重なるため、同じ台帳を元にすれば同じ情報を二度書く必要がなくなります。アレルゲンの情報も、同じ食材マスタに持たせられます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">POSを変えずに原価管理だけ始められますか。</h3></summary><p>できます。まず既存のPOSからCSVやAPIで売上と客数が取り出せるかを確認します。取り出せれば自動で取り込み、取り出せない項目だけ手入力の画面を用意します。POSの入れ替えを前提にする必要はありません。入れ替えを先に決めると、費用も停止期間も大きくなってしまいます。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

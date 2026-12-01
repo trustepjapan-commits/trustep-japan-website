@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -61,6 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 </head>
 
 <body class="noise">
@@ -120,6 +122,14 @@
   <p>・FDEに国家資格や公的な認定はありません。取れば名乗れる、という仕組みは存在しません。<br>・代わりに要るのは3つです。業務を聞き取る力、作る力、現場に入って使ってもらう力。<br>・この3つのうち、未経験の方が最初に伸ばすべきなのは「作る力」ではなく「聞き取る力」です。<br>・技術は、中小企業の業務システムであれば、思われているほど深くは要りません。<br>・ただし独学だけでは越えにくい壁があります。顧客の前に立って決める経験が、本か動画では手に入らないためです。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">FDE になるのに必要なものとは、資格ではなく、業務を聞き取る力・作る力・現場で使ってもらう力の3つです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">FDE に国家資格も公的な認定もありません。「FDE認定」「FDE検定」という言葉を見かけたときの見方も書いています。学校で教わる順番とは逆で、聞き取る力から始まります。未経験から始めるときの順番まで整理しています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 先に結論——FDEに資格はありません</h2>
 <p>FDEになるために取らなければならない資格は、日本にも海外にもありません。医師や弁護士のように、資格が無ければ名乗れない仕事ではありません。明日から「FDEです」と名乗ることは、制度上は誰にでもできます。</p>
 <p>そもそも<strong>FDEとは Forward Deployed Engineer（フォワード・デプロイド・エンジニア）の略で、お客様の現場に入り、その会社のために直接システムを作る技術者</strong>のことです。この仕事に就くために何が要るのかを、順に見ていきます。</p>
@@ -244,11 +254,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>FDEになるのに資格は必要ですか。</summary><p>必要ありません。FDEに国家資格や公的な認定は存在せず、資格が無ければ名乗れない仕事でもありません。判断されるのは、引き受けた会社の業務が実際に回るようになったかどうかだけです。民間の検定や認定を見かけることがありますが、それらは団体や会社が独自に作っているもので、取得すれば仕事が来るという性質のものではありません。</p></details>
-<details class="qa"><summary>プログラミング未経験・文系でもFDEになれますか。</summary><p>なれます。中小企業の業務システムに限れば、求められる技術はそれほど深くありません。むしろ、業務を聞き取る力と筋道を整理する力のほうが重要で、これは営業や事務の経験がある方のほうが強いことが多いです。当社の次世代型FDE養成講座も、プログラミング未経験の方を前提にしています。</p></details>
-<details class="qa"><summary>FDEに必要なスキルを教えてください。</summary><p>大きく3つです。業務を聞き取る力、作る力、現場に入って使ってもらう力。このうち未経験の方が最初に伸ばすべきなのは、作る力ではなく聞き取る力です。何を作ればよいかが決まっていない状態で作る力だけが付くと、動くけれど誰も使わないものができあがります。3つめの使ってもらう力は見落とされがちですが、ここで一番差が出ます。</p></details>
-<details class="qa"><summary>FDEのスクールにはどんな種類がありますか。</summary><p>大きく4つに分かれます。数ヶ月かけて講師が付く長期マンツーマン型、運営会社の実際の案件に伴走付きで入る実案件参画型、1〜2日で体系的に扱う短期の集合講座・法人研修、そして費用の低い動画教材です。現場の経験が目的なら実案件参画型が近道になります。当社の養成講座はこの形で、12週間、実際の案件のなかで要件を決めるところから現場への定着までを通します。</p></details>
-<details class="qa"><summary>独学だけでFDEになれますか。</summary><p>3つの力のうち「作る力」は独学で十分伸ばせます。ただし「聞き取る力」と「使ってもらう力」は相手がいないと練習できないため、独学だけでは越えにくい壁があります。作る力だけが付いた状態だと、「作れます」とは言えるのに「何を作ればいいですか」と聞く側になってしまいます。独学で進める場合も、どこかの段階で実際の会社の話を聞ける場所を作ってください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEになるのに資格は必要ですか。</h3></summary><p>必要ありません。FDEに国家資格や公的な認定は存在せず、資格が無ければ名乗れない仕事でもありません。判断されるのは、引き受けた会社の業務が実際に回るようになったかどうかだけです。民間の検定や認定を見かけることがありますが、それらは団体や会社が独自に作っているもので、取得すれば仕事が来るという性質のものではありません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">プログラミング未経験・文系でもFDEになれますか。</h3></summary><p>なれます。中小企業の業務システムに限れば、求められる技術はそれほど深くありません。むしろ、業務を聞き取る力と筋道を整理する力のほうが重要で、これは営業や事務の経験がある方のほうが強いことが多いです。当社の次世代型FDE養成講座も、プログラミング未経験の方を前提にしています。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEに必要なスキルを教えてください。</h3></summary><p>大きく3つです。業務を聞き取る力、作る力、現場に入って使ってもらう力。このうち未経験の方が最初に伸ばすべきなのは、作る力ではなく聞き取る力です。何を作ればよいかが決まっていない状態で作る力だけが付くと、動くけれど誰も使わないものができあがります。3つめの使ってもらう力は見落とされがちですが、ここで一番差が出ます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEのスクールにはどんな種類がありますか。</h3></summary><p>大きく4つに分かれます。数ヶ月かけて講師が付く長期マンツーマン型、運営会社の実際の案件に伴走付きで入る実案件参画型、1〜2日で体系的に扱う短期の集合講座・法人研修、そして費用の低い動画教材です。現場の経験が目的なら実案件参画型が近道になります。当社の養成講座はこの形で、12週間、実際の案件のなかで要件を決めるところから現場への定着までを通します。</p></details>
+<details class="qa"><summary><h3 class="qa-q">独学だけでFDEになれますか。</h3></summary><p>3つの力のうち「作る力」は独学で十分伸ばせます。ただし「聞き取る力」と「使ってもらう力」は相手がいないと練習できないため、独学だけでは越えにくい壁があります。作る力だけが付いた状態だと、「作れます」とは言えるのに「何を作ればいいですか」と聞く側になってしまいます。独学で進める場合も、どこかの段階で実際の会社の話を聞ける場所を作ってください。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
@@ -267,6 +277,126 @@
 
 
 </article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_23_fde_ni_naru_niwa" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-23-fde-ni-naru-niwa">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_fde_ni_naru_niwa-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_fde_ni_naru_niwa-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_23_fde_ni_naru_niwa-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_23_fde_ni_naru_niwa-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_fde_ni_naru_niwa-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_fde_ni_naru_niwa-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_23_fde_ni_naru_niwa-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_23_fde_ni_naru_niwa-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
@@ -331,5 +461,20 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

@@ -65,6 +65,55 @@ const DEFS = [
   }
 ];
 
+/* ------------------------------------------------------------------ *
+ *  2026-12-01 追加：台帳（data/page-definitions.json）からも読む
+ *
+ *  上の DEFS は手書きで、ページごとに目印を書いていました。
+ *  ところが 2026-12-01 の点検で、定義文の無いページが135本あることが
+ *  分かりました。135本ぶんの目印を手で書くのは現実的でないため、
+ *  台帳に文章だけを書き、差し込む場所は「最初の中見出しの前」を
+ *  既定にする形にしました。目印を指定したいページだけ anchor を書きます。
+ *
+ *  台帳の形:
+ *    {
+ *      "definitions": {
+ *        "blog/xxx.html": { "lead": "…とは、…です。",
+ *                           "body": "補いの1〜2文",
+ *                           "why":  "なぜこの語で定義するのか",
+ *                           "anchor": "（任意）この文字列の直前に入れる" }
+ *      },
+ *      "skipped": {
+ *        "contact.html": "書かない理由（例：申込みの画面で、定義を置くと埋め草になる）"
+ *      }
+ *    }
+ *
+ *  「書かない」も台帳に残します。点検でずっと赤のまま残るページについて、
+ *  見落としなのか、わざと置かないのかを、後から見分けられるようにするためです。
+ * ------------------------------------------------------------------ */
+const LEDGER = join(ROOT, 'data', 'page-definitions.json');
+let SKIPPED = {};
+if (existsSync(LEDGER)) {
+  const t = JSON.parse(readFileSync(LEDGER, 'utf8'));
+  const defs = t.definitions || t;
+  SKIPPED = t.skipped || {};
+  for (const [file, v] of Object.entries(defs)) {
+    if (DEFS.some((d) => d.file === file)) continue; /* 手書きが優先 */
+    DEFS.push({ file, ...v });
+  }
+}
+
+/* 入れる場所を決めます。
+   目印が書いてあればその直前。無ければ「最初の中見出しの前」。 */
+function insertAt(src, d) {
+  if (d.anchor) {
+    const i = src.indexOf(d.anchor);
+    return i < 0 ? { i: -1, why: `目印が見つかりません（${d.anchor.slice(0, 30)}）` } : { i, why: '目印の直前' };
+  }
+  const m = src.match(/<h2[\s>]/);
+  if (!m) return { i: -1, why: '中見出し（h2）が無いため、目印の指定が必要です' };
+  return { i: m.index, why: '最初の中見出しの前' };
+}
+
 /* 差し込む見た目。ページごとに読み込んでいるCSSが違うため、
    どのページでも同じに見えるよう、その場に書く形にしています。 */
 const END_MARK = '<!-- /aio-def -->';
@@ -101,8 +150,8 @@ for (const d of DEFS) {
     replaced = true;
   }
   const s2 = base;
-  const at = s2.indexOf(d.anchor);
-  if (at < 0) { console.log(`  ✗ ${d.file} … 差し込む目印が見つかりません（${d.anchor.slice(0, 30)}）`); fail++; continue; }
+  const { i: at, why: where } = insertAt(s2, d);
+  if (at < 0) { console.log(`  ✗ ${d.file} … ${where}`); fail++; continue; }
 
   const next = s2.slice(0, at) + blockOf(d) + s2.slice(at);
 
@@ -120,6 +169,13 @@ for (const d of DEFS) {
   console.log(`       ${d.lead.slice(0, 54)}…`);
   console.log(`       \x1b[2m理由: ${d.why}\x1b[0m`);
   done++;
+}
+
+const nSkip = Object.keys(SKIPPED).length;
+if (nSkip) {
+  console.log('');
+  console.log(`  わざと置かないページ: ${nSkip} 件（data/page-definitions.json の skipped）`);
+  for (const [f, why] of Object.entries(SKIPPED)) console.log(`     ・${f} … ${why}`);
 }
 
 console.log('');

@@ -111,6 +111,74 @@ export const targets = [
       'fde-lp.html',
       'fde-compare.html'
     ]
+  },
+  {
+    /* ------------------------------------------------------------------ *
+     *  AI開発エンジニアの業務委託募集（2026-12-01 追加）
+     *
+     *  ★なぜ台帳に載せるか
+     *    募集ページを会社のホームページ側へ移したあと、
+     *    採用情報とトップページからの導線が無いままでした。
+     *    導線が無いと、検索会社から見て「サイトの中で大事なページ」に
+     *    見えません。載せた導線が、あとの作業で黙って消えるのを防ぐため、
+     *    公開前に機械で見張る形にしています（欠けたら公開が止まります）。
+     *
+     *  ★狙いは「登録が増えること」です。順位そのものは検索会社が決めます。
+     * ------------------------------------------------------------------ */
+    q: 'FDEパートナー',
+    page: 'fde-engineer-lp.html',
+    url: 'https://trustep-japan.co.jp/fde-engineer-lp.html',
+    /* 競い合う相手は、同じ呼び名では存在しません（当社が使っている呼び名のため）。
+       実際に競うのは「業務委託 エンジニア 完全在宅」などの一般的な言い方で、
+       そちらは求人サイトが上位を占めます。
+       そのため、求人情報（JobPosting）を入れて検索の求人枠に出すことと、
+       言葉の定義を渡して AI の回答に出ることの2つで取りに行きます。 */
+    rivals: [],
+    needTitle: true,
+    needH1: false,          /* 大見出しは読み手に向けた一文を優先する */
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 7,
+    /* ★2026-12-02 追加：支える記事2本も、リンク元として見張ります。
+         記事は作り直すと、データに入っていないものが全部消えます
+         （2026-11-22 に実際に消えました）。
+         そこで、この2本から募集ページへのリンクが消えたら
+         公開が止まるようにしています。
+         記事の本文のリンクは「/」から始める形で書いてください
+         （../ で書くと、この点検が見つけられません）。 */
+    inboundFrom: [
+      'index.html',
+      'recruit.html',
+      'blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html',
+      'blog/2026-12-02-eigyo-shinakutemo-anken.html'
+    ]
+  },
+  {
+    q: 'AI開発エンジニア',
+    page: 'fde-engineer-lp.html',
+    url: 'https://trustep-japan.co.jp/fde-engineer-lp.html',
+    /* ★検索する人の数が多い言い方です。
+         相手は求人サイト（Indeed・求人ボックス・レバテックなど）で、
+         1位は簡単ではありません。
+         それでも、求人情報を入れたページは検索の求人枠に出る見込みがあり、
+         そこは求人サイトと別の枠です。 */
+    rivals: [],
+    needTitle: true,
+    needH1: false,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    /* ★2026-12-02 追加：上の「FDEパートナー」と同じ理由で、支える記事2本も見張ります。 */
+    inboundFrom: [
+      'index.html',
+      'recruit.html',
+      'blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html',
+      'blog/2026-12-02-eigyo-shinakutemo-anken.html'
+    ]
   }
 ];
 

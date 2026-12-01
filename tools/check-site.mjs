@@ -53,9 +53,18 @@ const LOOK_IN = ['blog', 'industries', 'grow'];
      Google から渡されたとおりに置くものです。題名も説明文も大見出しも
      入れてはいけません。入れると所有の確認が通らなくなります。
      直せないものを毎回「直してください」と出し続けると、
-     本当に直すべきものが埋もれるため、見ないことにします。 */
+     本当に直すべきものが埋もれるため、見ないことにします。
+   ★fde-entry.html は「転送だけのページ」です（2026-12-01 追加）
+     中身は、ご登録の置き場へ送り出すだけの1枚で、
+     サイトマップにも載せていません（検索に出す気のないページです）。
+     検索に出さないページに正規のURLの指定を付ける意味がないため、
+     見ないことにします。付け方を変えるときは
+     tools/switch-fde-entry.mjs の側を直してください。
+   ★段階別到達表.html は社内用の作業の記録です（2026-12-01 追加）
+     品質証明書・セキュリティ診断報告書と同じ扱いで、本番には送っていません。
+   ★外したページは、下で名前を出しています。黙って消えることはありません。 */
 const SKIP =
-  /(^|\/)(_|admin\.html|404\.html|google[0-9a-f]+\.html|品質証明書|セキュリティ診断報告書|TRUSTEP_GROW_|suguruma-flyer)/;
+  /(^|\/)(_|admin\.html|404\.html|google[0-9a-f]+\.html|fde-entry\.html|段階別到達表|品質証明書|セキュリティ診断報告書|TRUSTEP_GROW_|suguruma-flyer)/;
 const isBak = (f) => /\.bak|~\.html$|trustep-backup/.test(f);
 
 /** 決めたフォルダの中だけ、.html を集める */
@@ -75,6 +84,13 @@ function collect(dir, out = []) {
 const rootPages = readdirSync(ROOT).filter(
   (e) => e.endsWith('.html') && !SKIP.test(e) && !isBak(e)
 );
+/* 点検から外したページ。
+   ★黙って外すと、誰も気づかないまま見張りの外に置かれてしまう。
+     外した分は必ず名前を出して、目に触れるようにしておく。 */
+const skippedRoot = readdirSync(ROOT)
+  .filter((e) => e.endsWith('.html') && !isBak(e) && SKIP.test(e))
+  .sort();
+
 const files = [...rootPages, ...LOOK_IN.flatMap((d) => collect(join(ROOT, d)))]
   .filter((f) => !ONLY || f.startsWith(ONLY))
   .sort();
@@ -186,6 +202,10 @@ if (existsSync(smPath) && !ONLY) {
  *  ご報告
  * ------------------------------------------------------------------ */
 console.log(`  調べたページ: ${files.length}本`);
+if (skippedRoot.length) {
+  console.log(`  点検から外したページ: ${skippedRoot.length}本（社内用・転送用・所有確認用のため）`);
+  for (const f of skippedRoot) console.log(`     - ${f}`);
+}
 console.log('');
 if (!found.length) {
   console.log('  見つかった不具合: ありません');

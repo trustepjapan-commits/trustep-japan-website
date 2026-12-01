@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -52,7 +53,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
      このページが何回見られ、どのボタン・リンク・電話・フォームが
      押されたかを数えるために入れている。
@@ -223,12 +224,12 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>業務システムは、何から作ればよいですか。</summary><p>3つのものさしで並べ替えてください。毎日使うか、間違いが損に直結するか、二重入力が多いか。3つとも当てはまるものがあれば、迷わずそれです。2つなら十分、1つなら他と比べてください。逆に「経営者が見たい集計画面」から入るのはおすすめしません。元のデータが正しく入るようになってからでないと、きれいな画面に間違った数字が並びます。</p></details>
-<details class="qa"><summary>全部まとめて作ったほうが、結局は安く済みませんか。</summary><p>多くの場合、逆になります。範囲が大きいほど費用も期間も膨らみ、さらに使い始める前に現場が疲れます。作っている間、現場の方は何度も確認に付き合うことになり、それが半年続くと「もういい」になります。途中で止まる案件はだいたいこの形です。小さく1つ作って、楽になったことを実感してから次に進むほうが早く進みます。</p></details>
-<details class="qa"><summary>作らないほうがよい業務は、どう見分けますか。</summary><p>3つあります。やめられる業務（誰も見ていない資料は驚くほどあります）、減らせる業務（承認を3段階から2段階に、毎日の報告を週1回に、など運用の決まりで済むもの）、既製品で足りる業務（会計・勤怠・給与・名刺管理・経費精算）。この3つを候補から外してから並べ替えると、本当に作る価値のあるものが残ります。</p></details>
-<details class="qa"><summary>1つ目を作るとき、どこまでの範囲で切ればよいですか。</summary><p>機能ではなく流れで切ってください。「入力画面だけ」「一覧だけ」と機能で切ると、どこかで必ず紙かエクセルに戻り、二重入力が復活します。「受け付けてから請求するまで」のように端から端まで1本通すと、その業務だけは完結します。例外処理やめったに使わない帳票は、後回しで構いません。</p></details>
-<details class="qa"><summary>順番は、開発会社に決めてもらえますか。</summary><p>いいえ。どちらの数字を正とするか、例外のときどうするか、どの業務を優先するか。これらは御社の業務の話で、開発会社には決められません。一緒に整理することはできますが、最後に決めるのは頼む側です。週に1回30分、画面を見て「ここが違う」と言える方を1人決めてください。技術の知識は要りません。</p></details>
-<details class="qa"><summary>そもそも、いまシステムにすべきか分かりません。</summary><p>急がなくてよいのは、件数が増えていない、入力する人がほとんど1人、業務のやり方がまだ固まっていない場合です。考えてよい時期なのは、最新版がどれか分からない、同じ数字を2回打っている、作った人しか直せない、締めるまで数字が出てこない、エクセルを守る作業が増えている——このうち2つ以上に当てはまるときです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">業務システムは、何から作ればよいですか。</h3></summary><p>3つのものさしで並べ替えてください。毎日使うか、間違いが損に直結するか、二重入力が多いか。3つとも当てはまるものがあれば、迷わずそれです。2つなら十分、1つなら他と比べてください。逆に「経営者が見たい集計画面」から入るのはおすすめしません。元のデータが正しく入るようになってからでないと、きれいな画面に間違った数字が並びます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">全部まとめて作ったほうが、結局は安く済みませんか。</h3></summary><p>多くの場合、逆になります。範囲が大きいほど費用も期間も膨らみ、さらに使い始める前に現場が疲れます。作っている間、現場の方は何度も確認に付き合うことになり、それが半年続くと「もういい」になります。途中で止まる案件はだいたいこの形です。小さく1つ作って、楽になったことを実感してから次に進むほうが早く進みます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">作らないほうがよい業務は、どう見分けますか。</h3></summary><p>3つあります。やめられる業務（誰も見ていない資料は驚くほどあります）、減らせる業務（承認を3段階から2段階に、毎日の報告を週1回に、など運用の決まりで済むもの）、既製品で足りる業務（会計・勤怠・給与・名刺管理・経費精算）。この3つを候補から外してから並べ替えると、本当に作る価値のあるものが残ります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">1つ目を作るとき、どこまでの範囲で切ればよいですか。</h3></summary><p>機能ではなく流れで切ってください。「入力画面だけ」「一覧だけ」と機能で切ると、どこかで必ず紙かエクセルに戻り、二重入力が復活します。「受け付けてから請求するまで」のように端から端まで1本通すと、その業務だけは完結します。例外処理やめったに使わない帳票は、後回しで構いません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">順番は、開発会社に決めてもらえますか。</h3></summary><p>いいえ。どちらの数字を正とするか、例外のときどうするか、どの業務を優先するか。これらは御社の業務の話で、開発会社には決められません。一緒に整理することはできますが、最後に決めるのは頼む側です。週に1回30分、画面を見て「ここが違う」と言える方を1人決めてください。技術の知識は要りません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">そもそも、いまシステムにすべきか分かりません。</h3></summary><p>急がなくてよいのは、件数が増えていない、入力する人がほとんど1人、業務のやり方がまだ固まっていない場合です。考えてよい時期なのは、最新版がどれか分からない、同じ数字を2回打っている、作った人しか直せない、締めるまで数字が出てこない、エクセルを守る作業が増えている——このうち2つ以上に当てはまるときです。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

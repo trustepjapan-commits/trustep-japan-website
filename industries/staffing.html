@@ -39,13 +39,141 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
     <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-    <link rel="stylesheet" href="/assets/css/industry.css" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
     <script>document.documentElement.className += ' js-rv';</script>
 
-    <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"人材・派遣・SES向け 業務システム開発","serviceType":"業務システム開発・受託開発","description":"人材派遣・人材紹介・SES企業の業務システムを開発。求職者と案件のマッチング、スタッフの稼働と勤怠、抵触日と派遣元・派遣先管理台帳、精算幅の請求とスタッフ給与の対応、SESの稼働表と単価管理までを一つに。月額制・最短2週間で第一弾。","provider":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp","telephone":"+81-3-6869-5250","email":"info@trustep-japan.co.jp","address":{"@type":"PostalAddress","postalCode":"102-0074","addressRegion":"東京都","addressLocality":"千代田区","streetAddress":"九段南1-5-6 りそな九段ビル5F","addressCountry":"JP"}},"areaServed":{"@type":"Country","name":"日本"},"audience":{"@type":"BusinessAudience","name":"人材・派遣・SES"},"url":"https://trustep-japan.co.jp/industries/staffing.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"費用はどれくらいかかりますか","acceptedAnswer":{"@type":"Answer","text":"月額制（月30万円〜）と一括の受託の両方でお受けします。最初から全部を作らず、抵触日の管理や請求など、いま一番手が取られているところだけで始める会社が多いです。業務をうかがったうえで、作る範囲と金額をお見積りします。"}},{"@type":"Question","name":"どれくらいの期間で使えるようになりますか","acceptedAnswer":{"@type":"Answer","text":"範囲を絞れば最短2週間で第一弾をお渡しし、実際の案件で使いながら広げます。全体を一度に移す場合は、契約の形と精算方式の洗い出しに時間をいただきます。月初の締めや契約更新の時期を避けた切り替えもご相談ください。稼働中の案件を止めずに移す段取りも一緒に組みます。"}},{"@type":"Question","name":"いまの給与ソフトや会計ソフトはどうなりますか","acceptedAnswer":{"@type":"Answer","text":"入れ替えません。給与計算と会計は今のソフトのままで、勤怠の集計結果と請求のデータを受け渡す形が基本です。CSVの取り込みと書き出しに対応し、相手側にAPIがあれば自動の連携も作れます。どこまでつなぐかは、転記の二度手間が起きている箇所から順に決めていきます。"}},{"@type":"Question","name":"求職者やスタッフの個人情報が心配です","acceptedAnswer":{"@type":"Answer","text":"担当者ごとに見られる範囲を分け、誰がいつどの情報を開いたかの記録を標準で残します。通信と保存の暗号化も標準です。取引先へ出すスキルシートは氏名を伏せた版を既定にでき、本人の同意の記録も台帳に残します。"}},{"@type":"Question","name":"派遣とSESの両方をやっていますが、一つのシステムで足りますか","acceptedAnswer":{"@type":"Answer","text":"足ります。ただし契約の形ごとに画面と帳票を分けます。派遣には抵触日と法定の管理台帳、SESには稼働表と単価の管理が必要で、求められる記録が違うためです。紹介を併せて行う場合も、同じ台帳の上で分けて扱えます。"}},{"@type":"Question","name":"法令への対応は任せられるのですか","acceptedAnswer":{"@type":"Answer","text":"当社が作るのは、法令が求める台帳と期日を漏らさず記録する仕組みです。制度の解釈や個別の可否の判断は、社会保険労務士や労働局など専門の立場で行っていただきます。設計の段階で、御社の顧問の先生に内容を確認いただく進め方をおすすめしています。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"業種から探す","item":"https://trustep-japan.co.jp/industries/"},{"@type":"ListItem","position":3,"name":"人材・派遣・SES","item":"https://trustep-japan.co.jp/industries/staffing.html"}]}]</script>
+    <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "人材・派遣・SES向け 業務システム開発",
+  "serviceType": "業務システム開発・受託開発",
+  "description": "人材派遣・人材紹介・SES企業の業務システムを開発。求職者と案件のマッチング、スタッフの稼働と勤怠、抵触日と派遣元・派遣先管理台帳、精算幅の請求とスタッフ給与の対応、SESの稼働表と単価管理までを一つに。月額制・最短2週間で第一弾。",
+  "provider": {
+   "@type": "Organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp",
+   "telephone": "+81-3-6869-5250",
+   "email": "info@trustep-japan.co.jp",
+   "address": {
+    "@type": "PostalAddress",
+    "postalCode": "102-0074",
+    "addressRegion": "東京都",
+    "addressLocality": "千代田区",
+    "streetAddress": "九段南1-5-6 りそな九段ビル5F",
+    "addressCountry": "JP"
+   }
+  },
+  "areaServed": {
+   "@type": "Country",
+   "name": "日本"
+  },
+  "audience": {
+   "@type": "BusinessAudience",
+   "name": "人材・派遣・SES"
+  },
+  "url": "https://trustep-japan.co.jp/industries/staffing.html"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "費用はどれくらいかかりますか",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "月額制（月30万円〜）と一括の受託の両方でお受けします。最初から全部を作らず、抵触日の管理や請求など、いま一番手が取られているところだけで始める会社が多いです。業務をうかがったうえで、作る範囲と金額をお見積りします。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "どれくらいの期間で使えるようになりますか",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "範囲を絞れば最短2週間で第一弾をお渡しし、実際の案件で使いながら広げます。全体を一度に移す場合は、契約の形と精算方式の洗い出しに時間をいただきます。月初の締めや契約更新の時期を避けた切り替えもご相談ください。稼働中の案件を止めずに移す段取りも一緒に組みます。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "いまの給与ソフトや会計ソフトはどうなりますか",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "入れ替えません。給与計算と会計は今のソフトのままで、勤怠の集計結果と請求のデータを受け渡す形が基本です。CSVの取り込みと書き出しに対応し、相手側にAPIがあれば自動の連携も作れます。どこまでつなぐかは、転記の二度手間が起きている箇所から順に決めていきます。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "求職者やスタッフの個人情報が心配です",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "担当者ごとに見られる範囲を分け、誰がいつどの情報を開いたかの記録を標準で残します。通信と保存の暗号化も標準です。取引先へ出すスキルシートは氏名を伏せた版を既定にでき、本人の同意の記録も台帳に残します。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "派遣とSESの両方をやっていますが、一つのシステムで足りますか",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "足ります。ただし契約の形ごとに画面と帳票を分けます。派遣には抵触日と法定の管理台帳、SESには稼働表と単価の管理が必要で、求められる記録が違うためです。紹介を併せて行う場合も、同じ台帳の上で分けて扱えます。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "法令への対応は任せられるのですか",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "当社が作るのは、法令が求める台帳と期日を漏らさず記録する仕組みです。制度の解釈や個別の可否の判断は、社会保険労務士や労働局など専門の立場で行っていただきます。設計の段階で、御社の顧問の先生に内容を確認いただく進め方をおすすめしています。"
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "ホーム",
+    "item": "https://trustep-japan.co.jp/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "業種から探す",
+    "item": "https://trustep-japan.co.jp/industries/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "人材・派遣・SES",
+    "item": "https://trustep-japan.co.jp/industries/staffing.html"
+   }
+  ]
+ },
+ {
+  "@type": "WebPage",
+  "@id": "https://trustep-japan.co.jp/industries/staffing.html#webpage",
+  "url": "https://trustep-japan.co.jp/industries/staffing.html",
+  "name": "人材派遣・SESの業務システム開発",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-01",
+  "isPartOf": {
+   "@type": "WebSite",
+   "@id": "https://trustep-japan.co.jp/#website"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#org"
+  }
+ }
+]
+</script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
        押されたかを数えるために入れている。
@@ -120,7 +248,15 @@
     <section class="tj-sec" id="pains">
       <div class="tj-wrap">
         <p class="tj-eyebrow">Pain</p>
-        <h2 class="tj-h2">人材・派遣・SESで、よく伺う困りごと</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">人材派遣・SESの業務システムとは、求職者と案件のマッチング、スタッフの稼働と勤怠、抵触日と派遣元・派遣先管理台帳、精算幅の請求とスタッフ給与の対応、SESの稼働表と単価管理までを一つにした自社専用のシステムです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">人材派遣・人材紹介・SES企業を想定しています。月額制で、第一弾の納品は最短2週間です。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 class="tj-h2">人材・派遣・SESで、よく伺う困りごと</h2>
         <p class="tj-lead">どれか1つでも当てはまれば、お話を伺う価値があります。すべてを一度に解決する必要はありません。</p>
         <div class="tj-grid tj-grid--3">
           <div class="tj-card tj-pain tj-rv">
@@ -219,28 +355,31 @@
           削減できる時間は会社ごとに違うため、数字での保証はいたしません。
           代わりに、手順そのものがどう変わるかをお示しします。
         </p>
-        <div class="tj-change">
-          <div class="tj-change-row tj-rv">
-            <div class="tj-change-b"><small>いま</small>スタッフ探しは営業の記憶とExcel</div>
-            <div class="tj-change-arrow">→</div>
-            <div class="tj-change-a"><small>導入後</small>条件で絞り、待機中の人が先に出る</div>
-          </div>
-          <div class="tj-change-row tj-rv">
-            <div class="tj-change-b"><small>いま</small>抵触日は契約書を見て都度確認</div>
-            <div class="tj-change-arrow">→</div>
-            <div class="tj-change-a"><small>導入後</small>開始日から自動算定し、準備の時期に通知</div>
-          </div>
-          <div class="tj-change-row tj-rv">
-            <div class="tj-change-b"><small>いま</small>管理台帳は月末に転記して作成</div>
-            <div class="tj-change-arrow">→</div>
-            <div class="tj-change-a"><small>導入後</small>契約と勤怠から埋まり、3年分が残る</div>
-          </div>
-          <div class="tj-change-row tj-rv">
-            <div class="tj-change-b"><small>いま</small>請求と給与は別のExcelで突合</div>
-            <div class="tj-change-arrow">→</div>
-            <div class="tj-change-a"><small>導入後</small>一人ごとに請求と支払が並んで見える</div>
-          </div>
-        </div>
+        <table class="tj-change" role="table">
+          <caption>いまの手順と、導入後の手順の比べ</caption>
+          <tbody>
+          <tr class="tj-change-row tj-rv" role="row">
+            <td class="tj-change-b" role="cell"><small>いま</small>スタッフ探しは営業の記憶とExcel</td>
+            <td class="tj-change-arrow" role="cell">→</td>
+            <td class="tj-change-a" role="cell"><small>導入後</small>条件で絞り、待機中の人が先に出る</td>
+          </tr>
+          <tr class="tj-change-row tj-rv" role="row">
+            <td class="tj-change-b" role="cell"><small>いま</small>抵触日は契約書を見て都度確認</td>
+            <td class="tj-change-arrow" role="cell">→</td>
+            <td class="tj-change-a" role="cell"><small>導入後</small>開始日から自動算定し、準備の時期に通知</td>
+          </tr>
+          <tr class="tj-change-row tj-rv" role="row">
+            <td class="tj-change-b" role="cell"><small>いま</small>管理台帳は月末に転記して作成</td>
+            <td class="tj-change-arrow" role="cell">→</td>
+            <td class="tj-change-a" role="cell"><small>導入後</small>契約と勤怠から埋まり、3年分が残る</td>
+          </tr>
+          <tr class="tj-change-row tj-rv" role="row">
+            <td class="tj-change-b" role="cell"><small>いま</small>請求と給与は別のExcelで突合</td>
+            <td class="tj-change-arrow" role="cell">→</td>
+            <td class="tj-change-a" role="cell"><small>導入後</small>一人ごとに請求と支払が並んで見える</td>
+          </tr>
+          </tbody>
+        </table>
       </div>
     </section>
     <!-- 進め方 -->
@@ -540,27 +679,27 @@
         <h2 class="tj-h2">よくあるご質問</h2>
         <div class="tj-faq">
           <details>
-            <summary>費用はどれくらいかかりますか</summary>
+            <summary><h3 class="qa-q">費用はどれくらいかかりますか</h3></summary>
             <div class="tj-faq-a">月額制（月30万円〜）と一括の受託の両方でお受けします。最初から全部を作らず、抵触日の管理や請求など、いま一番手が取られているところだけで始める会社が多いです。業務をうかがったうえで、作る範囲と金額をお見積りします。</div>
           </details>
           <details>
-            <summary>どれくらいの期間で使えるようになりますか</summary>
+            <summary><h3 class="qa-q">どれくらいの期間で使えるようになりますか</h3></summary>
             <div class="tj-faq-a">範囲を絞れば最短2週間で第一弾をお渡しし、実際の案件で使いながら広げます。全体を一度に移す場合は、契約の形と精算方式の洗い出しに時間をいただきます。月初の締めや契約更新の時期を避けた切り替えもご相談ください。稼働中の案件を止めずに移す段取りも一緒に組みます。</div>
           </details>
           <details>
-            <summary>いまの給与ソフトや会計ソフトはどうなりますか</summary>
+            <summary><h3 class="qa-q">いまの給与ソフトや会計ソフトはどうなりますか</h3></summary>
             <div class="tj-faq-a">入れ替えません。給与計算と会計は今のソフトのままで、勤怠の集計結果と請求のデータを受け渡す形が基本です。CSVの取り込みと書き出しに対応し、相手側にAPIがあれば自動の連携も作れます。どこまでつなぐかは、転記の二度手間が起きている箇所から順に決めていきます。</div>
           </details>
           <details>
-            <summary>求職者やスタッフの個人情報が心配です</summary>
+            <summary><h3 class="qa-q">求職者やスタッフの個人情報が心配です</h3></summary>
             <div class="tj-faq-a">担当者ごとに見られる範囲を分け、誰がいつどの情報を開いたかの記録を標準で残します。通信と保存の暗号化も標準です。取引先へ出すスキルシートは氏名を伏せた版を既定にでき、本人の同意の記録も台帳に残します。</div>
           </details>
           <details>
-            <summary>派遣とSESの両方をやっていますが、一つのシステムで足りますか</summary>
+            <summary><h3 class="qa-q">派遣とSESの両方をやっていますが、一つのシステムで足りますか</h3></summary>
             <div class="tj-faq-a">足ります。ただし契約の形ごとに画面と帳票を分けます。派遣には抵触日と法定の管理台帳、SESには稼働表と単価の管理が必要で、求められる記録が違うためです。紹介を併せて行う場合も、同じ台帳の上で分けて扱えます。</div>
           </details>
           <details>
-            <summary>法令への対応は任せられるのですか</summary>
+            <summary><h3 class="qa-q">法令への対応は任せられるのですか</h3></summary>
             <div class="tj-faq-a">当社が作るのは、法令が求める台帳と期日を漏らさず記録する仕組みです。制度の解釈や個別の可否の判断は、社会保険労務士や労働局など専門の立場で行っていただきます。設計の段階で、御社の顧問の先生に内容を確認いただく進め方をおすすめしています。</div>
           </details>
         </div>
@@ -810,7 +949,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js" defer></script>
+    <script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {

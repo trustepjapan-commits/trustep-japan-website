@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -61,6 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 </head>
 
 <body class="noise">
@@ -120,6 +122,14 @@
   <p>・<strong>エクセルのままでよい場合があります。</strong>件数が増えず、入力する人が1人なら、作る理由はほとんどありません。<br>・限界のサインは5つ。<strong>最新版が分からない／同じ数字を2回打っている／作った人しか直せない／締めるまで数字が出ない／エクセルを守る作業が増えている。</strong><br>・サインが出ても、<strong>全部を一度にシステムにしないでください。</strong>一番痛い1つだけを切り出すのが先です。<br>・<strong>いまのエクセルをそのまま画面にすると、たいてい失敗します。</strong>不要な項目や二重入力まで作り直すことになるためです。<br>・会計・勤怠・給与・名刺管理は既製品が整っています。<strong>作るのは、その会社だけの流れを扱う業務だけで足ります。</strong></p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">エクセル管理が限界になるサインとは、決まって現れる5つの状態のことです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">先に、エクセルのままでよい場合も書いています。サインが出たときに何から手をつけるか、業種・業務別の進め方、既製のサービスで足りるか作るべきか、費用と期間までを順番に扱います。いまのエクセルをそのまま画面にしてはいけません。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 先に：エクセルのままでよい場合</h2>
 <p>「脱エクセル」という言葉をよく見かけますが、<strong>エクセルが悪いわけではありません。</strong>実際、当社にご相談いただいた中にも、お話を伺った結果「いまはエクセルのままで足ります」とお伝えしたことがあります。</p>
 <p>次のどれかに当てはまるなら、急いで作る必要はありません。</p>
@@ -277,12 +287,12 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>エクセル管理は、いつシステムにすべきですか。</summary><p>決まった件数や人数の線引きはありません。判断に使えるのは5つのサインです。最新版がどれか分からない、同じ数字を2回以上打っている、作った人しか直せない、締めるまで数字が出てこない、エクセルを守る作業が増えている。2つ以上当てはまるなら、一度考えてよい時期だと思います。1つだけなら、運用の決まりで片付かないかを先に検討してください。</p></details>
-<details class="qa"><summary>エクセルのままでも問題ない場合はありますか。</summary><p>あります。扱う件数が増えていない、入力する人がほとんど1人、業務のやり方がまだ固まっていない。このどれかに当てはまるなら、急いで作る必要はありません。特にやり方が固まっていない段階では、エクセルの融通の利きかたのほうが合います。固めてから作るほうが、作り直しが減ります。</p></details>
-<details class="qa"><summary>いまのエクセルと同じものを作ってもらえますか。</summary><p>作ることはできますが、おすすめしていません。そのまま作ると、いまは使っていない項目や二重入力まで作り直すことになり、費用をかけて手間をそのまま移すことになります。先に項目の棚卸しをして、使っている項目・誰も見ていない項目・他にも同じものがある項目に分けてください。この作業は費用をかけずに今日からできます。</p></details>
-<details class="qa"><summary>全部をまとめてシステムにしたほうが、結局は安く済みませんか。</summary><p>多くの場合、逆になります。範囲が大きいほど費用も期間も膨らみ、使い始める前に現場が疲れます。途中で止まってしまう案件は、だいたいこの形です。毎日使っていて、間違いが損に直結して、二重入力が多いものを1つ選んで切り出すほうが、結果として早く進みます。残りはエクセルのままで構いません。</p></details>
-<details class="qa"><summary>市販のクラウドサービスでは足りませんか。</summary><p>足りるなら、そのほうが安く済みます。会計・勤怠・給与・名刺管理・経費精算は既製のサービスが整っているため、当社からも既製品をおすすめします。作る検討に入るのは、自社だけの流れを扱う業務（日報の形、得意先ごとの単価の決め方、工程と在庫のつなぎ方など）で、既製品に合わせると業務のほうを変えることになる場合です。</p></details>
-<details class="qa"><summary>費用はいくらかかりますか。期間はどのくらいですか。</summary><p>当社の場合は月額30万円（税別）、初期費用と着手金は0円、最低契約期間は1ヶ月です。3ヶ月の開発であれば90万円（税別）が目安で、納品後の保守は月額5万円〜（税別）です。期間は画面数が少なければ最短1〜2週間、実績では13画面の予実管理システムを約0.5〜1ヶ月、46〜50画面の基幹システムを約1〜4ヶ月で納めています。契約前のご相談・デモの作成・お見積りは無料です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">エクセル管理は、いつシステムにすべきですか。</h3></summary><p>決まった件数や人数の線引きはありません。判断に使えるのは5つのサインです。最新版がどれか分からない、同じ数字を2回以上打っている、作った人しか直せない、締めるまで数字が出てこない、エクセルを守る作業が増えている。2つ以上当てはまるなら、一度考えてよい時期だと思います。1つだけなら、運用の決まりで片付かないかを先に検討してください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">エクセルのままでも問題ない場合はありますか。</h3></summary><p>あります。扱う件数が増えていない、入力する人がほとんど1人、業務のやり方がまだ固まっていない。このどれかに当てはまるなら、急いで作る必要はありません。特にやり方が固まっていない段階では、エクセルの融通の利きかたのほうが合います。固めてから作るほうが、作り直しが減ります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">いまのエクセルと同じものを作ってもらえますか。</h3></summary><p>作ることはできますが、おすすめしていません。そのまま作ると、いまは使っていない項目や二重入力まで作り直すことになり、費用をかけて手間をそのまま移すことになります。先に項目の棚卸しをして、使っている項目・誰も見ていない項目・他にも同じものがある項目に分けてください。この作業は費用をかけずに今日からできます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">全部をまとめてシステムにしたほうが、結局は安く済みませんか。</h3></summary><p>多くの場合、逆になります。範囲が大きいほど費用も期間も膨らみ、使い始める前に現場が疲れます。途中で止まってしまう案件は、だいたいこの形です。毎日使っていて、間違いが損に直結して、二重入力が多いものを1つ選んで切り出すほうが、結果として早く進みます。残りはエクセルのままで構いません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">市販のクラウドサービスでは足りませんか。</h3></summary><p>足りるなら、そのほうが安く済みます。会計・勤怠・給与・名刺管理・経費精算は既製のサービスが整っているため、当社からも既製品をおすすめします。作る検討に入るのは、自社だけの流れを扱う業務（日報の形、得意先ごとの単価の決め方、工程と在庫のつなぎ方など）で、既製品に合わせると業務のほうを変えることになる場合です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">費用はいくらかかりますか。期間はどのくらいですか。</h3></summary><p>当社の場合は月額30万円（税別）、初期費用と着手金は0円、最低契約期間は1ヶ月です。3ヶ月の開発であれば90万円（税別）が目安で、納品後の保守は月額5万円〜（税別）です。期間は画面数が少なければ最短1〜2週間、実績では13画面の予実管理システムを約0.5〜1ヶ月、46〜50画面の基幹システムを約1〜4ヶ月で納めています。契約前のご相談・デモの作成・お見積りは無料です。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
@@ -301,6 +311,126 @@
 
 
 </article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_22_excel_kanri_genkai_sign" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-22-excel-kanri-genkai-sign">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_22_excel_kanri_genkai_sign-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_22_excel_kanri_genkai_sign-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
@@ -365,5 +495,20 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

@@ -72,54 +72,148 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://trustep-japan.co.jp/ai-talent-development-consulting.html#service",
+   "name": "人材育成・AI人材育成コンサルティング",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "serviceType": "人材育成・AI人材育成コンサルティング",
+   "areaServed": "JP",
+   "url": "https://trustep-japan.co.jp/ai-talent-development-consulting.html",
+   "description": "人が育ち、AIが活きる組織をつくる。社員教育・管理職育成から生成AI活用・DX推進まで、現場定着まで一体で伴走する人材育成・AI人材育成コンサルティング。",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "支援内容",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "社員教育（基礎力・ビジネスマナー・思考力）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "管理職育成・リーダー育成プログラム"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "組織内コミュニケーション改善"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "定着率向上・離職防止支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "業務の標準化・仕組み化"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "AI基礎教育・AIリテラシー向上"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "業務に活かすAI活用研修"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "ChatGPT・生成AIの実務活用"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "部門別AI活用プログラム"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "DX推進の土台づくり"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "補助金・助成金活用サポート"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://trustep-japan.co.jp/ai-talent-development-consulting.html#service",
-          "name": "人材育成・AI人材育成コンサルティング",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "serviceType": "人材育成・AI人材育成コンサルティング",
-          "areaServed": "JP",
-          "url": "https://trustep-japan.co.jp/ai-talent-development-consulting.html",
-          "description": "人が育ち、AIが活きる組織をつくる。社員教育・管理職育成から生成AI活用・DX推進まで、現場定着まで一体で伴走する人材育成・AI人材育成コンサルティング。",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "支援内容",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "社員教育（基礎力・ビジネスマナー・思考力）" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "管理職育成・リーダー育成プログラム" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "組織内コミュニケーション改善" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "定着率向上・離職防止支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "業務の標準化・仕組み化" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI基礎教育・AIリテラシー向上" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "業務に活かすAI活用研修" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ChatGPT・生成AIの実務活用" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "部門別AI活用プログラム" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DX推進の土台づくり" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "補助金・助成金活用サポート" } }
-            ]
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "人材育成・AI人材育成コンサルティング", "item": "https://trustep-japan.co.jp/ai-talent-development-consulting.html" }
-          ]
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "人材育成・AI人材育成コンサルティング",
+     "item": "https://trustep-japan.co.jp/ai-talent-development-consulting.html"
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/ai-talent-development-consulting.html#webpage",
+   "url": "https://trustep-japan.co.jp/ai-talent-development-consulting.html",
+   "name": "人材育成・AI人材育成コンサルティング",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -2191,7 +2285,7 @@
       }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2316,7 +2410,15 @@
       <div class="container">
         <span class="hero-subtitle-small">HR × AI consulting</span>
         <h1 data-split>人材育成・AI人材育成コンサルティング</h1>
-        <h2>人が育ち、AIが活きる組織をつくる。</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">人材育成・AI人材育成コンサルティングとは、社員教育・管理職育成と、生成AIの活用・DX推進を一体で進める支援です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">人が育たない、AIが活きない、というねじれを両輪で解きます。研修で終わらせず、現場に定着するところまで伴走します。一般的な研修やAI導入との違いは、育てる側と使う側を切り離さずに設計することです。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>人が育ち、AIが活きる組織をつくる。</h2>
         <div class="hero-text">
           <p>人材育成だけでは、これからの時代に勝ち切れない。</p>
           <p>AI導入だけでは、現場で成果につながらない。</p>

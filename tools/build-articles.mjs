@@ -71,7 +71,15 @@ const SITE = 'https://trustep-japan.co.jp';
  *     その記事だけを書き出す（ほかの記事に触れない）。
  *     記事を足すたびに過去の12本まで書き直すと、
  *     別の作業で直した内容を巻き戻してしまうため。 */
+/*  ★2026-12-01 修正：--only=slug の書き方（＝でつなぐ形）が無視されていた。
+ *    無視されると --only が空になり、記事を全部作り直します。
+ *    作り直すと、相談フォーム・追従ボタン・OEMのご案内が全部消えます
+ *    （上の注意書きのとおり、2026-11-22 に実際に消えました）。
+ *    気づけたのは、たまたま題名のかぶりの点検が止めてくれたからです。
+ *    そこで、空白でつなぐ形と＝でつなぐ形の両方を受け取るようにしました。 */
 const argOf = (name) => {
+  const eq = process.argv.find((a) => a.startsWith('--' + name + '='));
+  if (eq) return eq.slice(name.length + 3);
   const i = process.argv.indexOf('--' + name);
   return i >= 0 ? process.argv[i + 1] : null;
 };
@@ -332,6 +340,56 @@ if (!process.argv.includes('--allow-dup')) {
 }
 
 /* ------------------------------------------------------------------------- *
+ *  言葉の定義と手順の点検（2026-12-01 追加）
+ *  ★なぜ要るか
+ *    定義や手順の記しは、AIが答えを作るときにそのまま抜き出して使います。
+ *    だからこそ、本文に書いていないことを記してしまうと、
+ *    引用された先に中身が無く、読んだ方はすぐ離れます。逆効果です。
+ *    ここで、定義した言葉と手順の名前が、本文のどこかに実際に出ているかを
+ *    確かめます。1つでも出ていなければ、1本も書き出しません。
+ * ------------------------------------------------------------------------- */
+const ldProblems = [];
+for (const d of targets) {
+  const bodyText = [
+    d.title, d.title_sub, d.excerpt,
+    ...(d.conclusion || []),
+    ...(d.sections || []).flatMap((s) => [
+      s.h2,
+      ...(s.paragraphs || []),
+      ...(s.list || []),
+      ...((s.table && s.table.rows) ? s.table.rows.flat() : [])
+    ]),
+    ...(d.faqs || []).flatMap((f) => [f.q, f.a])
+  ].join('\n');
+  for (const t of d.defined_terms || []) {
+    if (!t.term || !t.definition) {
+      ldProblems.push(`${d.slug}: 言葉の定義に term か definition がありません`);
+    } else if (!bodyText.includes(t.term)) {
+      ldProblems.push(`${d.slug}: 「${t.term}」を定義していますが、本文のどこにも出てきません`);
+    }
+  }
+  if (d.howto) {
+    if (!d.howto.name || !Array.isArray(d.howto.steps) || !d.howto.steps.length) {
+      ldProblems.push(`${d.slug}: 手順（howto）に name か steps がありません`);
+    } else {
+      for (const s of d.howto.steps) {
+        if (!s.name || !s.text) ldProblems.push(`${d.slug}: 手順の一つに name か text がありません`);
+      }
+    }
+  }
+}
+if (ldProblems.length) {
+  console.error('');
+  console.error('  ★AI向けの記しの点検で問題が見つかりました。記事を書き出していません:');
+  ldProblems.forEach((p) => console.error(`    ・${p}`));
+  console.error('');
+  console.error('  本文に書いていないことを、定義や手順として記さないでください。');
+  console.error('  引用された先に中身が無いと、読んだ方はすぐ離れます。');
+  console.error('');
+  process.exit(1);
+}
+
+/* ------------------------------------------------------------------------- *
  *  記事1本のHTML
  * ------------------------------------------------------------------------- */
 function buildArticle(d, others) {
@@ -393,6 +451,54 @@ function buildArticle(d, others) {
       ]
     }
   ];
+
+  /* ------------------------------------------------------------------ *
+   *  AIの答えに出るための、言葉の定義と手順の記し（2026-12-01 追加）
+   * ------------------------------------------------------------------ *
+   *  ★なぜ足すか
+   *    ChatGPT や Google の「AIによる概要」は、
+   *    「〇〇とは、……です」という言い切りの一文と、
+   *    「①→②→③」という手順を、そのまま抜き出して答えに使います。
+   *    本文に書いてあっても、どれが定義でどれが手順かを
+   *    機械が見分けられないと、拾われにくくなります。
+   *    記しを付けると、そこが定義・そこが手順だと分かります。
+   *
+   *  ★書いてあることしか記さないこと
+   *    本文に無いことを定義に書くと、引用されても中身が無く、
+   *    読んだ方はすぐ離れます。かえって損をします。
+   *    そのため下の点検で、定義した言葉が本文に出ているかを確かめ、
+   *    出ていなければ、その記事を書き出さずに止めます。
+   *
+   *  ★どちらも、記事データに書いたときだけ出ます。
+   *    書いていない記事（これまでの117本）は、何も変わりません。
+   * ------------------------------------------------------------------ */
+  if (Array.isArray(d.defined_terms) && d.defined_terms.length) {
+    ld.push({
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      name: d.title,
+      hasDefinedTerm: d.defined_terms.map((t) => ({
+        '@type': 'DefinedTerm',
+        name: t.term,
+        description: t.definition,
+        inDefinedTermSet: url
+      }))
+    });
+  }
+  if (d.howto && Array.isArray(d.howto.steps) && d.howto.steps.length) {
+    ld.push({
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: d.howto.name,
+      description: d.howto.description,
+      step: d.howto.steps.map((s, i) => ({
+        '@type': 'HowToStep',
+        position: i + 1,
+        name: s.name,
+        text: s.text
+      }))
+    });
+  }
 
   /* 本文の節。真ん中あたりに1回だけ途中CTAを挟む */
   const secs = d.sections || [];

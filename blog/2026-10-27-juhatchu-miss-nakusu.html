@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -61,6 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 </head>
 
 <body class="noise">
@@ -120,6 +122,14 @@
   <p>・受発注のミスは担当者の注意不足ではなく、注文の入口が分かれていることが原因である。入口を一本にするだけで減る。<br>・在庫のズレは、物が動いた事実と台帳の更新がずれた時間に生まれる。出荷したその日のうちに数を戻す形にする。<br>・紙とExcelのままでも、受注の受付台帳と在庫の引当のルールを決めれば今日から改善できる。<br>・得意先ごとの単価や掛率が人の記憶に残っていると、請求の訂正が増える。単価は人から台帳に移す。<br>・システム化は在庫の見える化から入るのが順序である。受注と在庫を別々に入れると二重入力が残る。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">受発注のミスが起きる原因とは、人の注意力ではなく、注文の入口がFAX・電話・メールなどに分かれ、在庫の数が台帳に戻らない業務の形です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">紙と Excel のままできる手当てが5つあります。手作業で追いつかなくなる境目と、システムを入れる順番も書いています。明日の朝、最初にやることまで整理しています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 受注の入口が5つに分かれている</h2>
 <p>卸売や商社の受注は、ひとつの窓口にまとまっていないことが多い。ある得意先は今もFAXで注文書を送ってくる。別の得意先は営業担当の携帯に電話をかける。さらに別の得意先はメールで「いつものを三箱」と書いてくる。大手の得意先だけはEDIで届く。そのうえ、展示会で受けた口頭の注文がメモ帳に残っている。入口が五つに分かれていると、注文を集める作業そのものが仕事になる。誰かが各入口を回って拾い、ひとつの表に書き写す。<strong>この書き写しの回数が、そのままミスの回数になる。</strong></p>
 <p>ズレが表に出るのは、たいてい出荷の直前である。在庫表には十箱あるはずなのに、棚には六箱しかない。慌てて他の倉庫に電話をかけ、見つからなければ得意先に謝りの連絡を入れる。あるいは逆に、在庫がないと思って断った商品が、翌日の棚卸で見つかる。どちらも「数が合っていない」というひとつの問題である。現場では欠品と過剰在庫は別の話として扱われがちだが、原因は同じところにある。</p>
@@ -214,11 +224,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>FAXの注文をなくしたいが、得意先が応じてくれない。</summary><p>無理になくさなくてよい。FAXを入口として残したまま、届いた注文に受付番号を振り、受注台帳に一度だけ転記する形にすれば、ミスの原因である二度手間は消える。得意先に変更を求めるより、自社の側で受付の道を一本にするほうが早く効く。応じてくれる得意先から順に、メールや専用の注文画面へ移していけばよい。</p></details>
-<details class="qa"><summary>在庫が合わない原因は、どう調べればよいか。</summary><p>まず期間を区切る。前回の棚卸から今日までのあいだで、物が動いたのに記録が残っていない場面を探す。多いのは、サンプル出荷、社内使用、返品の戻し、倉庫間の移動である。この四つは伝票が起きないまま物が動きやすい。ここに記録の欄をつくるだけで、ズレの大半は説明がつくようになる。</p></details>
-<details class="qa"><summary>在庫管理システムは、どこから始めればよいのか。</summary><p>金額より先に、どこまでを対象にするかを決めたほうがよい。在庫の記録だけを一本化する範囲なら小さく始められるが、受注、締め請求、入金の照合まで含めると規模が変わる。複数の提案を比べるときは、機能の数ではなく、自社の受注の入口がいくつ扱えるか、得意先ごとの締め日の違いを扱えるかで比べると差が分かる。</p></details>
-<details class="qa"><summary>インボイス制度や電子帳簿保存法への対応は、システムなしでも可能か。</summary><p>可能である。ただし適格請求書には登録番号や税率ごとに区分した消費税額などの記載が必要で、得意先ごとに締めて合計請求書を出す卸売では手作業の負担が大きい。また、注文書や請求書を電子データで受け取った場合は、電子帳簿保存法の電子取引の保存要件に沿った保存が求められる。件数が多いほど仕組み側で担保したほうが安全である。</p></details>
-<details class="qa"><summary>現場が新しい仕組みを嫌がる。どう進めるか。</summary><p>入力を増やす提案は必ず嫌がられる。順番を逆にして、現場が今いちばん困っていることから始める。多くの場合それは「在庫を聞かれてすぐ答えられない」ことである。在庫の数が即座に見える状態を先に渡すと、そのために入力が必要だという話は通りやすくなる。管理のための入力から始めると、まず続かない。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FAXの注文をなくしたいが、得意先が応じてくれない。</h3></summary><p>無理になくさなくてよい。FAXを入口として残したまま、届いた注文に受付番号を振り、受注台帳に一度だけ転記する形にすれば、ミスの原因である二度手間は消える。得意先に変更を求めるより、自社の側で受付の道を一本にするほうが早く効く。応じてくれる得意先から順に、メールや専用の注文画面へ移していけばよい。</p></details>
+<details class="qa"><summary><h3 class="qa-q">在庫が合わない原因は、どう調べればよいか。</h3></summary><p>まず期間を区切る。前回の棚卸から今日までのあいだで、物が動いたのに記録が残っていない場面を探す。多いのは、サンプル出荷、社内使用、返品の戻し、倉庫間の移動である。この四つは伝票が起きないまま物が動きやすい。ここに記録の欄をつくるだけで、ズレの大半は説明がつくようになる。</p></details>
+<details class="qa"><summary><h3 class="qa-q">在庫管理システムは、どこから始めればよいのか。</h3></summary><p>金額より先に、どこまでを対象にするかを決めたほうがよい。在庫の記録だけを一本化する範囲なら小さく始められるが、受注、締め請求、入金の照合まで含めると規模が変わる。複数の提案を比べるときは、機能の数ではなく、自社の受注の入口がいくつ扱えるか、得意先ごとの締め日の違いを扱えるかで比べると差が分かる。</p></details>
+<details class="qa"><summary><h3 class="qa-q">インボイス制度や電子帳簿保存法への対応は、システムなしでも可能か。</h3></summary><p>可能である。ただし適格請求書には登録番号や税率ごとに区分した消費税額などの記載が必要で、得意先ごとに締めて合計請求書を出す卸売では手作業の負担が大きい。また、注文書や請求書を電子データで受け取った場合は、電子帳簿保存法の電子取引の保存要件に沿った保存が求められる。件数が多いほど仕組み側で担保したほうが安全である。</p></details>
+<details class="qa"><summary><h3 class="qa-q">現場が新しい仕組みを嫌がる。どう進めるか。</h3></summary><p>入力を増やす提案は必ず嫌がられる。順番を逆にして、現場が今いちばん困っていることから始める。多くの場合それは「在庫を聞かれてすぐ答えられない」ことである。在庫の数が即座に見える状態を先に渡すと、そのために入力が必要だという話は通りやすくなる。管理のための入力から始めると、まず続かない。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
@@ -237,6 +247,126 @@
 
 
 </article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_10_27_juhatchu_miss_nakusu" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-10-27-juhatchu-miss-nakusu">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_10_27_juhatchu_miss_nakusu-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_10_27_juhatchu_miss_nakusu-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
@@ -301,5 +431,20 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

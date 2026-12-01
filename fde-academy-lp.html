@@ -73,7 +73,7 @@
     />
 
     <!-- 共通スタイル（既存LPと同じ色・書体・フォーム部品） -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74" />
 
     <style>
       /* ★2026-11-24：このページの地だけを青寄りにします（飛田様のご指示）。
@@ -688,38 +688,59 @@
 
     <!-- 構造化データ（講座） -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "次世代型FDE養成講座",
-        "description": "中小企業の業務システムを、経営と営業がわかるエンジニアとしてつくり、現場に定着させる仕事（次世代型FDE）を学ぶ12週間の養成講座。要件のヒアリングからAIを使った実装、納品・定着、受注までを当社の実案件で学ぶ。",
-        "inLanguage": "ja",
-        "url": "https://trustep-japan.co.jp/fde-academy-lp.html",
-        "provider": {
-          "@type": "Organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "telephone": "+81-3-6869-5250",
-          "email": "info@trustep-japan.co.jp"
-        },
-        "teaches": [
-          "業務ヒアリングと課題の言語化",
-          "業務システムの設計と実装",
-          "AI開発ツールを使った開発",
-          "納品後の運用設計と社内定着支援",
-          "提案・見積・受注の進め方"
-        ],
-        "hasCourseInstance": {
-          "@type": "CourseInstance",
-          "courseMode": "online",
-          "courseWorkload": "P12W",
-          "location": {
-            "@type": "VirtualLocation",
-            "url": "https://trustep-japan.co.jp/fde-academy-lp.html"
-          }
-        }
-      }
-    </script>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Course",
+   "name": "次世代型FDE養成講座",
+   "description": "中小企業の業務システムを、経営と営業がわかるエンジニアとしてつくり、現場に定着させる仕事（次世代型FDE）を学ぶ12週間の養成講座。要件のヒアリングからAIを使った実装、納品・定着、受注までを当社の実案件で学ぶ。",
+   "inLanguage": "ja",
+   "url": "https://trustep-japan.co.jp/fde-academy-lp.html",
+   "provider": {
+    "@type": "Organization",
+    "name": "TRUSTEP JAPAN株式会社",
+    "url": "https://trustep-japan.co.jp/",
+    "telephone": "+81-3-6869-5250",
+    "email": "info@trustep-japan.co.jp"
+   },
+   "teaches": [
+    "業務ヒアリングと課題の言語化",
+    "業務システムの設計と実装",
+    "AI開発ツールを使った開発",
+    "納品後の運用設計と社内定着支援",
+    "提案・見積・受注の進め方"
+   ],
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "P12W",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://trustep-japan.co.jp/fde-academy-lp.html"
+    }
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/fde-academy-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/fde-academy-lp.html",
+   "name": "次世代型FDE養成講座",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-01",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1212,7 +1233,7 @@
             登録先はこちらです。どんな案件があるか、どんな条件かを、いまご覧いただけます。
           </p>
           <p style="margin-top:10px">
-            <a href="https://trustep-fde-partner.vercel.app/" target="_blank" rel="noopener">
+            <a href="https://trustep-japan.co.jp/fde-engineer-lp.html" target="_blank" rel="noopener">
               FDEパートナー募集ページを見る（完全在宅・週1日から・登録無料）
             </a>
           </p>

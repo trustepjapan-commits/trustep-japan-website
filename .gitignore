@@ -64,3 +64,6 @@ bungelingbay-reservation/
 # 記事を書き換える前の控え（tools/add-article-oem.mjs などが作る）
 # 中身は blog/ の記事と同じものなので、記録には残さない。
 tools/.backups/
+
+# 公開前に取る本番の控え（backup-live.sh が作ります。端末の外へ出さないでください）
+backups/

@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -52,7 +53,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
      このページが何回見られ、どのボタン・リンク・電話・フォームが
      押されたかを数えるために入れている。
@@ -121,6 +122,14 @@
   <p>・<strong>AIは、会社を2つの経路から拾っています。</strong>ひとつは地図の情報、もうひとつは比較記事です。どちらにも自社が無ければ、候補に入りません。<br>・<strong>自分のアカウントで聞いても、本当のことは分かりません。</strong>過去のやりとりを覚えているため、自社が優遇されて出ます。確かめるならログインしていない状態で聞いてください。<br>・<strong>ホームページの出来だけでは決まりません。</strong>サイトをいくら整えても、AIが見ている場所に自社の情報が無ければ挙がりません。<br>・<strong>地域を言わなくても、AIは勝手に地域で絞ることがあります。</strong>全国を相手にしている会社ほど、ここで取りこぼします。<br>・<strong>まず、自社がどう見えているかを測ってください。</strong>直す前に、現在地を知るほうが先です。手順はこの記事の最後に書きました。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">生成AIが会社を挙げるときに見ている経路とは、地図の情報から拾う道と、比較記事から拾う道の2つです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">実際に5つ質問を投げて確かめた記録です。自分のアカウントで聞くと答えが変わります。地域を言わなくても、勝手に地域で絞られることも分かりました。この確認で分かること・分からないことも書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 何が起きているのか</h2>
 <p>「ChatGPTに聞いたら、同業の会社ばかり出てきて、うちが出てこない」。最近、こういうご相談が増えています。</p>
 <p>ホームページはきちんと作ってある。検索すれば自社も出る。それなのに、生成AIに「おすすめの会社を教えて」と聞くと、名前が挙がらない。</p>
@@ -193,12 +202,12 @@
 <p>なお、手を入れたからといって必ず挙がるようになるわけではありません。候補に入る条件が整うだけで、そこから先は他の要素も効いてきます。</p>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>ホームページを直せば、AIに出るようになりますか。</summary><p>それだけでは足りないことが多いです。今回確かめた範囲では、AIは自社サイトを「料金や対応範囲といった事実」の出どころとして使い、「どこがおすすめか」という評価は自社サイトの外から拾っていました。サイトを整えることは前提として必要ですが、それだけでは候補に入らない場合があります。</p></details>
-<details class="qa"><summary>自分のChatGPTで聞いたら、ちゃんと自社が出てきました。大丈夫でしょうか。</summary><p>いったん疑ってください。生成AIは過去のやりとりを覚えているため、自分の画面では自社が優遇されて出ることがあります。当社も自社のアカウントでは何度も挙がりましたが、ログインしていない状態では一度も挙がりませんでした。確かめるなら、ログインしていない状態で見てください。</p></details>
-<details class="qa"><summary>ChatGPTとGeminiでは、どちらを気にすべきですか。</summary><p>両方見てください。ただし答え方の癖が違いました。今回の範囲では、Geminiは地図の情報を強く使い、ChatGPTは比較記事やまとめ記事を強く使う傾向がありました。地域で探される事業なら地図側、全国を相手にする事業なら記事側が効いてきます。</p></details>
-<details class="qa"><summary>検索エンジンの対策（SEO）とは別のことですか。</summary><p>重なる部分もありますが、同じではありません。検索では自社サイトの順位が中心ですが、AIの答えでは「自社サイトの外に、自社の情報がどれだけあるか」が効いてきます。検索で上位でも、AIの答えに出ないことは起こります。</p></details>
-<details class="qa"><summary>何回くらい聞いて確かめればよいですか。</summary><p>まずは5問で十分だと考えています。ただし1問だけで判断しないでください。AIの答えは毎回変わりうるので、1問の結果はたまたまかもしれません。5問とも挙がらなければ、構造的な問題がある可能性が高いと見てよいと思います。</p></details>
-<details class="qa"><summary>費用をかけずに、できることはありますか。</summary><p>あります。Googleの店舗情報（ビジネスプロフィール）の整備は無料でできます。業種の分類、紹介文、サービスの一覧を実態に合わせるだけでも、候補に入る条件は変わります。お金をかける前に、まずここを確かめてください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">ホームページを直せば、AIに出るようになりますか。</h3></summary><p>それだけでは足りないことが多いです。今回確かめた範囲では、AIは自社サイトを「料金や対応範囲といった事実」の出どころとして使い、「どこがおすすめか」という評価は自社サイトの外から拾っていました。サイトを整えることは前提として必要ですが、それだけでは候補に入らない場合があります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">自分のChatGPTで聞いたら、ちゃんと自社が出てきました。大丈夫でしょうか。</h3></summary><p>いったん疑ってください。生成AIは過去のやりとりを覚えているため、自分の画面では自社が優遇されて出ることがあります。当社も自社のアカウントでは何度も挙がりましたが、ログインしていない状態では一度も挙がりませんでした。確かめるなら、ログインしていない状態で見てください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">ChatGPTとGeminiでは、どちらを気にすべきですか。</h3></summary><p>両方見てください。ただし答え方の癖が違いました。今回の範囲では、Geminiは地図の情報を強く使い、ChatGPTは比較記事やまとめ記事を強く使う傾向がありました。地域で探される事業なら地図側、全国を相手にする事業なら記事側が効いてきます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">検索エンジンの対策（SEO）とは別のことですか。</h3></summary><p>重なる部分もありますが、同じではありません。検索では自社サイトの順位が中心ですが、AIの答えでは「自社サイトの外に、自社の情報がどれだけあるか」が効いてきます。検索で上位でも、AIの答えに出ないことは起こります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">何回くらい聞いて確かめればよいですか。</h3></summary><p>まずは5問で十分だと考えています。ただし1問だけで判断しないでください。AIの答えは毎回変わりうるので、1問の結果はたまたまかもしれません。5問とも挙がらなければ、構造的な問題がある可能性が高いと見てよいと思います。</p></details>
+<details class="qa"><summary><h3 class="qa-q">費用をかけずに、できることはありますか。</h3></summary><p>あります。Googleの店舗情報（ビジネスプロフィール）の整備は無料でできます。業種の分類、紹介文、サービスの一覧を実態に合わせるだけでも、候補に入る条件は変わります。お金をかける前に、まずここを確かめてください。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

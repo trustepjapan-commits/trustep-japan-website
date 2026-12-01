@@ -154,12 +154,43 @@ body,body.noise{background:#0A0A0A!important;color:#F0EDE6!important;color-schem
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "サービス一覧", "item": "https://trustep-japan.co.jp/services.html" }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "サービス一覧",
+     "item": "https://trustep-japan.co.jp/services.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/services.html#webpage",
+   "url": "https://trustep-japan.co.jp/services.html",
+   "name": "中小企業向けサービス一覧",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
@@ -228,7 +259,7 @@ body,body.noise{background:#0A0A0A!important;color:#F0EDE6!important;color-schem
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -488,7 +519,15 @@ body,body.noise{background:#0A0A0A!important;color:#F0EDE6!important;color-schem
     <div class="text-center" style="margin-bottom:46px;">
       <p class="section-num reveal">2 — Industries</p>
       <p class="section-kicker reveal delay-1">業種別の業務システム開発</p>
-      <h2 class="section-title center reveal delay-2">御社の業種のページから、お探しください。</h2>
+      <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN のサービスとは、経営顧問、FDE（現場に入っての実装支援）、AI研修・人材育成、AIX PROGRAM、AIシステム開発、営業改革、補助金活用など10のサービスです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">経営の課題に合わせて組み合わせます。業種ごとのページからもお探しいただけます。どれを選べばよいか分からない段階でも、無料相談で一緒に決められます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 class="section-title center reveal delay-2">御社の業種のページから、お探しください。</h2>
       <p class="section-lead reveal delay-3" style="margin:24px auto 0;">
         業種ごとに、書く帳票も、守る制度も、呼び方すら違います。<br>
         社内のプロのエンジニアが、その業種の業務に合わせた自社専用システムをお作りします。全国オンライン対応です。

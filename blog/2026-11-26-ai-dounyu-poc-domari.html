@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -52,7 +53,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
      このページが何回見られ、どのボタン・リンク・電話・フォームが
      押されたかを数えるために入れている。
@@ -121,6 +122,14 @@
   <p>・<strong>PoCで止まるのは、精度が足りないからではありません。</strong>「動くことは分かったが、この先どうするか決めていない」から止まります。<br>・止まる場所は4つ。<strong>運用する人／合格ライン／本番のデータ／業務の変更。</strong>どれも技術の話ではありません。<br>・<strong>試す前に決めるのは4つ。</strong>合格ライン・期間・判断する人・やめる基準。これを決めずに始めると、結果を見ても判断できません。<br>・<strong>PoCで使うきれいなデータは、本番には存在しません。</strong>ここで差が出ます。<br>・<strong>そもそもPoCを別立てにしない</strong>という選び方もあります。当社は、契約前に動く画面をお見せする形をとっています。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">AI導入が試験導入（PoC）で止まる理由とは、AIの精度ではなく、試す前に決めていないことがあるからです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">止まる場所は4つあります。試す前に決めておくことも4つです。きれいなデータをそろえてから始めようとすると、かえって止まります。試験導入を別立てにせずに進める選び方もあります。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 止まるのは、精度のせいではありません</h2>
 <p>「試してみたが、本番には進まなかった」。AI導入でよく聞く話です。そして多くの場合、<strong>理由は精度ではありません。</strong></p>
 <p>実際に止まった案件を聞いていくと、出てくるのはこういう言葉です。<strong>「動くことは分かったんですが、誰が運用するか決まっていなくて」。</strong></p>
@@ -227,12 +236,12 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>AI導入がPoCで止まるのは、なぜですか。</summary><p>精度が足りないからではないことがほとんどです。止まるのは4か所。動かなくなったとき誰が見るのかが決まっていない、合格ラインが無いので結果を見ても判断できない、試したデータが担当者の整えたきれいなもので本番と違う、AIを入れると変わる業務の手順を検証項目に入れていない。4つとも技術の話ではありません。</p></details>
-<details class="qa"><summary>試す前に、何を決めておけばよいですか。</summary><p>4つです。合格ライン（「作業時間が半分になったら」など、時間と品質の両方で）、期間（いつまで試すか）、判断する人（1人。合議にすると決まりません）、やめる基準（どうなったら撤退するか）。やめる基準を先に決めておくと、やめることが失敗ではなくなります。決めていないと引くに引けなくなります。</p></details>
-<details class="qa"><summary>試すときのデータは、何を使えばよいですか。</summary><p>直近1ヶ月の、手を入れていないデータをそのまま入れてください。きれいに整えたデータでうまくいくのは当たり前で、本番の予想になりません。本番のデータは、同じ取引先が3通りに書かれていたり、単位が混ざっていたり、備考欄に大事なことが書いてあったりします。データの整理そのものが、作るより大きな仕事になることもあります。</p></details>
-<details class="qa"><summary>PoCは、やらないほうがよいのですか。</summary><p>いいえ。必要な場合があります。社内の承認に数字が要るとき、技術的に本当に未知のとき、使う人が多い（50人・100人規模）ときです。ただし、PoCが独立した工程になると、報告書と会議が増えるだけで現場が変わらないことがあります。小さくても最初から本番で使うものを作る、という順番も検討してください。</p></details>
-<details class="qa"><summary>「PoC疲れ」になってしまいました。どうすればよいですか。</summary><p>繰り返す回数を増やしても答えは出ません。足りないのは試行回数ではなく決めごとだからです。一度止めて、合格ライン・期間・判断する人・やめる基準の4つを紙1枚に書いてください。そのうえで、対象を1つの業務・1本の流れに絞り、小さく本番で使ってみるほうが前に進みます。</p></details>
-<details class="qa"><summary>御社ではPoCをやりますか。</summary><p>別立ての工程としては行っていません。ご契約の前に、御社専用の動くデモを無料でお作りし、それを見ていただいてから費用と期間をお出しします。検証のための試作ではなく、そのまま育てられる形でお作りします。この段階でお断りいただいても、費用は一切かかりません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">AI導入がPoCで止まるのは、なぜですか。</h3></summary><p>精度が足りないからではないことがほとんどです。止まるのは4か所。動かなくなったとき誰が見るのかが決まっていない、合格ラインが無いので結果を見ても判断できない、試したデータが担当者の整えたきれいなもので本番と違う、AIを入れると変わる業務の手順を検証項目に入れていない。4つとも技術の話ではありません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">試す前に、何を決めておけばよいですか。</h3></summary><p>4つです。合格ライン（「作業時間が半分になったら」など、時間と品質の両方で）、期間（いつまで試すか）、判断する人（1人。合議にすると決まりません）、やめる基準（どうなったら撤退するか）。やめる基準を先に決めておくと、やめることが失敗ではなくなります。決めていないと引くに引けなくなります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">試すときのデータは、何を使えばよいですか。</h3></summary><p>直近1ヶ月の、手を入れていないデータをそのまま入れてください。きれいに整えたデータでうまくいくのは当たり前で、本番の予想になりません。本番のデータは、同じ取引先が3通りに書かれていたり、単位が混ざっていたり、備考欄に大事なことが書いてあったりします。データの整理そのものが、作るより大きな仕事になることもあります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">PoCは、やらないほうがよいのですか。</h3></summary><p>いいえ。必要な場合があります。社内の承認に数字が要るとき、技術的に本当に未知のとき、使う人が多い（50人・100人規模）ときです。ただし、PoCが独立した工程になると、報告書と会議が増えるだけで現場が変わらないことがあります。小さくても最初から本番で使うものを作る、という順番も検討してください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">「PoC疲れ」になってしまいました。どうすればよいですか。</h3></summary><p>繰り返す回数を増やしても答えは出ません。足りないのは試行回数ではなく決めごとだからです。一度止めて、合格ライン・期間・判断する人・やめる基準の4つを紙1枚に書いてください。そのうえで、対象を1つの業務・1本の流れに絞り、小さく本番で使ってみるほうが前に進みます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">御社ではPoCをやりますか。</h3></summary><p>別立ての工程としては行っていません。ご契約の前に、御社専用の動くデモを無料でお作りし、それを見ていただいてから費用と期間をお出しします。検証のための試作ではなく、そのまま育てられる形でお作りします。この段階でお断りいただいても、費用は一切かかりません。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

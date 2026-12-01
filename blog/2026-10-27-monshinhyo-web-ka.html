@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -121,6 +122,14 @@
   <p>・問診票のWeb化で最初に減るのは、患者さんが書く時間ではなく<strong>受付が打ち直す時間</strong>です。目的をそこに置くと、作るべき画面が決まります。<br>・紙のままでも改善できます。問診票の項目を数え、カルテに打ち直している項目だけを残す。誰も見ていない欄を削るだけで受付の負担は変わります。<br>・問診票の中身は病歴を含むため、個人情報保護法の<strong>要配慮個人情報</strong>にあたります。取得にあたっては本人の同意が必要で、院内の誰が見られるかも決めておきます。<br>・電話予約を全部やめなくてかまいません。Webで受ける枠と電話で受ける枠を分け、電話は<strong>変更と相談だけ</strong>に寄せるのが現実的な第一歩です。<br>・問診票の回答から重症度を判定する、受診科を提示する。これは診療の判断です。事務の仕組みは<strong>集める・集計する・印刷する</strong>までで線を引きます。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">クリニックの問診票のWeb化とは、患者さんに来院前に入力していただき、受付での転記をなくす仕組みです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">問診票は要配慮個人情報にあたります。医療情報システムの安全管理に関するガイドラインを踏まえた順番で進めます。紙のままでも今日からできる改善から書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 受付でよく起きている三つの詰まり</h2>
 <p>朝の受付で最初に起きるのは、紙の往復です。来院した方に問診票を渡し、待合で書いてもらい、受付が回収する。書き終わるまで呼べないので、診察の順番は問診票の記入速度に引っぱられます。字が読み取れない欄があれば、もう一度声をかけに行く。アレルギーや服用中の薬のように、空欄のまま出てくる項目は毎日ほぼ同じです。ここで<strong>待たせているのは診察ではなく紙の受け渡し</strong>であることが多いのですが、待合から見ると区別がつきません。</p>
 <p>次が電話です。診療時間中の電話は、ほとんどが予約の取得と変更、それに診療時間と持ち物の確認に集中します。受付が電話を取っている間、窓口の列は止まります。取り次ぎのために診察室へ入ることもあります。そして電話には記録が残りません。誰がいつどの枠を受けたのかを後から確かめられないので、二重予約が起きたときに原因をたどれない。結果として、台帳に鉛筆で書いて消すという運用が続きます。</p>
@@ -203,11 +212,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>電子カルテを入れ替えないと、Web問診は使えませんか。</summary><p>入れ替えは必要ありません。問診票の回答を受付の画面で一覧にし、印刷してカルテに綴じるだけでも転記は減ります。CSVの取り込みができる院内システムであれば、書き出したファイルを渡す形でつなげます。まず問診票だけを独立して動かし、連携は後から足すほうが、受付の混乱が小さくて済みます。</p></details>
-<details class="qa"><summary>高齢の患者さんが多く、スマートフォンでの入力は難しそうです。</summary><p>全員にWebで入力していただく前提にしないことです。窓口にタブレットを置いて受付が横で手伝う、紙に書いていただいて受付が代わりに入力する、紙のまま綴じる。この三つを並行して残します。どの経路でも同じ項目がそろうようにしておけば集計は崩れません。大事なのは、二つの受付手順を文章にして全員で共有することです。</p></details>
-<details class="qa"><summary>問診票の回答を外部のサービスに保存しても問題ありませんか。</summary><p>病歴を含むため要配慮個人情報として扱う必要があり、保存場所や見られる人の範囲、閲覧記録の残し方を決めておきます。判断のよりどころは厚生労働省の医療情報システムの安全管理に関するガイドラインです。改定されるため、契約前に最新版の版数で確認してください。外部に預けても、委託先を監督する義務は医院側に残ります。</p></details>
-<details class="qa"><summary>記入済みの問診票は何年保存すればよいですか。</summary><p>医師法では診療録の保存期間が五年と定められています。紙の問診票をカルテに綴じて診療録の一部として扱っている場合は、それに合わせて保存している医院が多いです。別の書類として扱う場合の期間は院内規程で決めることになります。どちらの扱いにするかは自院の運用に応じた判断が必要で、この点は要検証としてください。</p></details>
-<details class="qa"><summary>問診の回答から、受診科や急ぎ具合を振り分けることはできますか。</summary><p>事務の仕組みとしては行いません。問診票の内容から重症度を判定したり受診すべき科を示したりする機能は、診療の判断に関わるため、薬機法のプログラム医療機器の領域に踏み込みます。当社が作るのは、回答を集めて一覧にし、印刷や書き出しで院内に渡すところまでです。判断は医師が行い、仕組みは材料を並べる役に徹します。</p></details>
+<details class="qa"><summary><h3 class="qa-q">電子カルテを入れ替えないと、Web問診は使えませんか。</h3></summary><p>入れ替えは必要ありません。問診票の回答を受付の画面で一覧にし、印刷してカルテに綴じるだけでも転記は減ります。CSVの取り込みができる院内システムであれば、書き出したファイルを渡す形でつなげます。まず問診票だけを独立して動かし、連携は後から足すほうが、受付の混乱が小さくて済みます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">高齢の患者さんが多く、スマートフォンでの入力は難しそうです。</h3></summary><p>全員にWebで入力していただく前提にしないことです。窓口にタブレットを置いて受付が横で手伝う、紙に書いていただいて受付が代わりに入力する、紙のまま綴じる。この三つを並行して残します。どの経路でも同じ項目がそろうようにしておけば集計は崩れません。大事なのは、二つの受付手順を文章にして全員で共有することです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">問診票の回答を外部のサービスに保存しても問題ありませんか。</h3></summary><p>病歴を含むため要配慮個人情報として扱う必要があり、保存場所や見られる人の範囲、閲覧記録の残し方を決めておきます。判断のよりどころは厚生労働省の医療情報システムの安全管理に関するガイドラインです。改定されるため、契約前に最新版の版数で確認してください。外部に預けても、委託先を監督する義務は医院側に残ります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">記入済みの問診票は何年保存すればよいですか。</h3></summary><p>医師法では診療録の保存期間が五年と定められています。紙の問診票をカルテに綴じて診療録の一部として扱っている場合は、それに合わせて保存している医院が多いです。別の書類として扱う場合の期間は院内規程で決めることになります。どちらの扱いにするかは自院の運用に応じた判断が必要で、この点は要検証としてください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">問診の回答から、受診科や急ぎ具合を振り分けることはできますか。</h3></summary><p>事務の仕組みとしては行いません。問診票の内容から重症度を判定したり受診すべき科を示したりする機能は、診療の判断に関わるため、薬機法のプログラム医療機器の領域に踏み込みます。当社が作るのは、回答を集めて一覧にし、印刷や書き出しで院内に渡すところまでです。判断は医師が行い、仕組みは材料を並べる役に徹します。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

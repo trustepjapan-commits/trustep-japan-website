@@ -127,12 +127,43 @@
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://trustep-japan.co.jp/contact.html" }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "お問い合わせ",
+     "item": "https://trustep-japan.co.jp/contact.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/contact.html#webpage",
+   "url": "https://trustep-japan.co.jp/contact.html",
+   "name": "お問い合わせ・無料相談 | TRUSTEP JAPAN",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-01",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
@@ -285,7 +316,15 @@
             <input type="hidden" name="entry" value="" />
             <input type="text" name="_honey" style="display:none;">
 
-            <h2 style="font-size:24px;margin-bottom:8px;color:#fff;font-weight:600;">お問い合わせフォーム</h2>
+            <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN の無料相談とは、経営課題・AI活用・補助金・人材育成について、費用をいただかずにお話を伺う場です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">全国47都道府県にオンライン（Google Meet／Zoom）で対応し、訪問は必要なときだけ伺います。フォームからのお問い合わせには原則1営業日以内にご返信します。お電話（03-6869-5250／平日9:00〜18:00）でも承ります。その場でのご契約をお願いすることはありません。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 style="font-size:24px;margin-bottom:8px;color:#fff;font-weight:600;">お問い合わせフォーム</h2>
             <p style="color:var(--muted);font-size:13px;margin-bottom:32px;">必要項目をご入力ください。<span style="color:var(--pink-a);">*</span> は必須項目です。</p>
 
             <div class="form-row">

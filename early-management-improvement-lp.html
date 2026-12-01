@@ -48,66 +48,84 @@
     />
 
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://trustep-japan.co.jp/early-management-improvement-lp.html#service",
+   "name": "早期経営改善計画策定支援",
+   "serviceType": "経営改善計画策定・伴走支援",
+   "description": "認定経営革新等支援機関として、経営改善計画の策定から3年間の伴走支援まで一貫対応。最大80万円の支援を活用できます。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/early-management-improvement-lp.html",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "Service",
-          "@id": "https://trustep-japan.co.jp/early-management-improvement-lp.html#service",
-          "name": "早期経営改善計画策定支援",
-          "serviceType": "経営改善計画策定・伴走支援",
-          "description": "認定経営革新等支援機関として、経営改善計画の策定から3年間の伴走支援まで一貫対応。最大80万円の支援を活用できます。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/early-management-improvement-lp.html",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "黒字でも使えますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。赤字企業限定ではありません。黒字企業でも、資金繰り・採算管理・借入返済・成長投資に向けた計画が必要な場合は活用できる可能性があります。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "どの企業でも使えますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "無条件で利用できる制度ではありません。中小企業・小規模事業者であり、経営改善の必要性があることが前提です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "補助金は会社に振り込まれますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "いいえ。お客様が直接受け取る制度ではなく、専門家費用の一部を協議会が負担する仕組みです。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "いくらかかりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "一例として、合計120万円税込の支援に対して、協議会負担80万円、事業者負担40万円となります。"
-              }
-            }
-          ]
-        }
-      ]
+     "@type": "Question",
+     "name": "黒字でも使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。赤字企業限定ではありません。黒字企業でも、資金繰り・採算管理・借入返済・成長投資に向けた計画が必要な場合は活用できる可能性があります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どの企業でも使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "無条件で利用できる制度ではありません。中小企業・小規模事業者であり、経営改善の必要性があることが前提です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "補助金は会社に振り込まれますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。お客様が直接受け取る制度ではなく、専門家費用の一部を協議会が負担する仕組みです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "いくらかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "一例として、合計120万円税込の支援に対して、協議会負担80万円、事業者負担40万円となります。"
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/early-management-improvement-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/early-management-improvement-lp.html",
+   "name": "早期経営改善計画策定支援",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -2349,7 +2367,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -2495,7 +2513,15 @@
             </div>
             <div class="hero-subtitle-small">Early Management Improvement</div>
             <h1><span class="hl">早めの対策</span>が、<br>会社を強くする。</h1>
-            <h2>早期経営改善計画策定支援</h2>
+            <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">早期経営改善計画策定支援とは、黒字のうちに経営改善の計画を立て、認定経営革新等支援機関と一緒に進める国の制度です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">最大80万円の支援を活用できます。TRUSTEP JAPAN は計画の策定から3年間の伴走支援まで一貫してお請けします。お客様の作業の負担は最小限にしています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>早期経営改善計画策定支援</h2>
             <div class="hero-text">
               <p>認定経営革新等支援機関であるTRUSTEP JAPAN株式会社が、<br>計画策定から3年間の伴走支援まで一貫対応。<br>
               <strong style="color:rgba(255,255,255,0.95)">補助金・融資・成長投資まで見据えた経営改善計画を作ります。</strong></p>

@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -52,7 +53,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
 <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
      このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -122,6 +123,14 @@
   <p>・求人サイトで「FDE」と検索しても、ほとんど出てきません。募集が無いからではなく、呼び名が定まっていないためです。<br>・同じ仕事は「ソリューションエンジニア」「カスタマーエンジニア」「導入コンサルタント」などの名前で募集されています。<br>・未経験を名指しで募集するFDEの求人は、ほぼありません。経験者向けの募集が中心です。<br>・そのため未経験の方は、求人を待つより先に、現場に入る経験を自分で作るほうが早くなります。<br>・転職で見られるのは資格ではなく、「誰の、どの業務を、どう変えたか」を具体的に説明できるかどうかです。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">FDE（Forward Deployed Engineer）の求人が見つからない理由とは、日本ではまだ呼び名が定まらず、同じ仕事が別の名前で募集されているからです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">どんな言葉で探せば見つかるかを言い換えの一覧にしています。この役割を募集している会社の特徴、未経験の求人の有無、職務経歴書に何を書くか、求人を待たずに始める道まで書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 先に結論——「FDE」で検索しても、ほとんど出てこない</h2>
 <p>求人サイトで「FDE」と入れて探した方は、件数の少なさに驚かれたと思います。数件しか出てこない、あるいは関係のない求人が並ぶ、ということが起きます。</p>
 <p>これは、この役割の募集が無いという意味ではありません。日本ではまだ「FDE」という呼び名が人事の現場に広がっておらず、同じ内容の仕事が別の名前で出ているためです。</p>
@@ -218,11 +227,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>FDEの求人はどこで探せばよいですか。</summary><p>「FDE」という職種名ではほとんど見つかりません。「ソリューションエンジニア」「セールスエンジニア」「カスタマーエンジニア」「導入支援エンジニア」「業務コンサルタント（開発あり）」といった言い換えで探してください。より確実なのは、職種名ではなく業務内容で絞る方法です。ひとつの募集の中に「顧客先」「業務ヒアリング」「要件定義」「開発」「定着」が並んでいれば、呼び名が何であれFDEの仕事です。</p></details>
-<details class="qa"><summary>未経験でもFDEの求人に応募できますか。</summary><p>未経験を名指しで募集するFDEの求人は、ほぼありません。顧客の前に一人で立つ責任を前提にした仕事のため、育てながら前に出せる会社が限られるためです。実際に多い入り口は、営業・事務・サポートなど別の職種で入ってから移る形か、工程が分かれていない小規模な会社に入る形です。求人が出るのを待つより、先に経験を作るほうが早くなります。</p></details>
-<details class="qa"><summary>日本でFDEを募集しているのはどんな会社ですか。</summary><p>大きく4つです。外資系ソフトウェア会社（待遇は高いが英語と大規模データの経験が前提になりやすい）、国内のSIer・開発会社（一気通貫の部署が実質FDE）、事業会社の社内部門（社内の各部署が顧客）、そして中小企業向けの小規模開発会社です。最後の形は一人で全部を通して担当するのが普通で、FDEの仕事をまるごと経験できます。当社もここに入ります。</p></details>
-<details class="qa"><summary>職務経歴書には何を書けばよいですか。</summary><p>使える技術の一覧ではなく、「誰の、どの業務を、どう変えたか」を書いてください。元の状態、やったこと、結果、現場に定着したかどうか、の順です。数字が無くても、前と後が分かれば伝わります。技術の経験が浅い方は、聞き取りと業務の整理の経験を厚く書いてください。営業で困りごとを整理した経験や、事務で手順を作り直した経験は、そのまま材料になります。</p></details>
-<details class="qa"><summary>FDEへの転職に資格は要りますか。</summary><p>要りません。FDEに国家資格や公的な認定は存在しません。選考で見られるのは資格ではなく、顧客の業務を実際に変えた経験を具体的に説明できるかどうかです。基本情報技術者などの国家試験は言葉を知るうえで役に立ちますが、持っていることが応募の条件になることはまずありません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEの求人はどこで探せばよいですか。</h3></summary><p>「FDE」という職種名ではほとんど見つかりません。「ソリューションエンジニア」「セールスエンジニア」「カスタマーエンジニア」「導入支援エンジニア」「業務コンサルタント（開発あり）」といった言い換えで探してください。より確実なのは、職種名ではなく業務内容で絞る方法です。ひとつの募集の中に「顧客先」「業務ヒアリング」「要件定義」「開発」「定着」が並んでいれば、呼び名が何であれFDEの仕事です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">未経験でもFDEの求人に応募できますか。</h3></summary><p>未経験を名指しで募集するFDEの求人は、ほぼありません。顧客の前に一人で立つ責任を前提にした仕事のため、育てながら前に出せる会社が限られるためです。実際に多い入り口は、営業・事務・サポートなど別の職種で入ってから移る形か、工程が分かれていない小規模な会社に入る形です。求人が出るのを待つより、先に経験を作るほうが早くなります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">日本でFDEを募集しているのはどんな会社ですか。</h3></summary><p>大きく4つです。外資系ソフトウェア会社（待遇は高いが英語と大規模データの経験が前提になりやすい）、国内のSIer・開発会社（一気通貫の部署が実質FDE）、事業会社の社内部門（社内の各部署が顧客）、そして中小企業向けの小規模開発会社です。最後の形は一人で全部を通して担当するのが普通で、FDEの仕事をまるごと経験できます。当社もここに入ります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">職務経歴書には何を書けばよいですか。</h3></summary><p>使える技術の一覧ではなく、「誰の、どの業務を、どう変えたか」を書いてください。元の状態、やったこと、結果、現場に定着したかどうか、の順です。数字が無くても、前と後が分かれば伝わります。技術の経験が浅い方は、聞き取りと業務の整理の経験を厚く書いてください。営業で困りごとを整理した経験や、事務で手順を作り直した経験は、そのまま材料になります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEへの転職に資格は要りますか。</h3></summary><p>要りません。FDEに国家資格や公的な認定は存在しません。選考で見られるのは資格ではなく、顧客の業務を実際に変えた経験を具体的に説明できるかどうかです。基本情報技術者などの国家試験は言葉を知るうえで役に立ちますが、持っていることが応募の条件になることはまずありません。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

@@ -89,198 +89,247 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "telephone": "+81-3-6869-5250",
+   "email": "info@trustep-japan.co.jp",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#webpage",
+   "url": "https://trustep-japan.co.jp/trust-forge-mitsumori.html",
+   "name": "業務システム開発の費用｜5問でわかる見積診断",
+   "description": "業務システムの開発費用がいくらかかるのか、5問に答えるだけで費用と期間の目安が分かる診断ページです。中小企業向けの受託開発を10万円台〜・最短2週間のスモールスタートから承っています。",
+   "inLanguage": "ja",
+   "isPartOf": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "about": {
+    "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service"
+   },
+   "publisher": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "primaryImageOfPage": "https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png",
+   "mainEntity": {
+    "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands",
+   "name": "業務システム開発の費用と期間の目安（全5パターン）",
+   "description": "見積診断がお見せする費用と期間の目安。5問の答えの合計点で、この5通りのいずれかに当てはめています。",
+   "numberOfItems": 5,
+   "itemListOrder": "https://schema.org/ItemListOrderAscending",
+   "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "telephone": "+81-3-6869-5250",
-          "email": "info@trustep-japan.co.jp",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#webpage",
-          "url": "https://trustep-japan.co.jp/trust-forge-mitsumori.html",
-          "name": "業務システム開発の費用｜5問でわかる見積診断",
-          "description": "業務システムの開発費用がいくらかかるのか、5問に答えるだけで費用と期間の目安が分かる診断ページです。中小企業向けの受託開発を10万円台〜・最短2週間のスモールスタートから承っています。",
-          "inLanguage": "ja",
-          "isPartOf": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "about": { "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service" },
-          "publisher": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "primaryImageOfPage": "https://trustep-japan.co.jp/assets/images/ogp-trust-forge.png",
-          "mainEntity": { "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands" }
-        },
-        {
-          "@type": "ItemList",
-          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#bands",
-          "name": "業務システム開発の費用と期間の目安（全5パターン）",
-          "description": "見積診断がお見せする費用と期間の目安。5問の答えの合計点で、この5通りのいずれかに当てはめています。",
-          "numberOfItems": 5,
-          "itemListOrder": "https://schema.org/ItemListOrderAscending",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "item": {
-                "@type": "Offer",
-                "name": "プランA スモールスタート",
-                "description": "診断の合計点 0〜2点。期間の目安は2〜3週間ほど。",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "priceCurrency": "JPY",
-                  "minPrice": 100000,
-                  "maxPrice": 200000,
-                  "valueAddedTaxIncluded": false
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "item": {
-                "@type": "Offer",
-                "name": "プランA スモールスタート（やや広め）",
-                "description": "診断の合計点 3〜4点。期間の目安は3〜5週間ほど。",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "priceCurrency": "JPY",
-                  "minPrice": 200000,
-                  "maxPrice": 400000,
-                  "valueAddedTaxIncluded": false
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "item": {
-                "@type": "Offer",
-                "name": "プランA の上限〜プランB の入口",
-                "description": "診断の合計点 5〜6点。期間の目安は1.5〜2ヶ月ほど。",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "priceCurrency": "JPY",
-                  "minPrice": 400000,
-                  "maxPrice": 600000,
-                  "valueAddedTaxIncluded": false
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "item": {
-                "@type": "Offer",
-                "name": "プランB スタンダード開発",
-                "description": "診断の合計点 7〜8点。期間の目安は2〜2.5ヶ月ほど。",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "priceCurrency": "JPY",
-                  "minPrice": 500000,
-                  "maxPrice": 1000000,
-                  "valueAddedTaxIncluded": false
-                }
-              }
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "item": {
-                "@type": "Offer",
-                "name": "プランC エンタープライズ",
-                "description": "診断の合計点 9点以上。個別にお見積りします。期間の目安は3ヶ月以上。",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://trustep-japan.co.jp/#organization" },
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "priceCurrency": "JPY",
-                  "minPrice": 1000000,
-                  "valueAddedTaxIncluded": false
-                }
-              }
-            }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "業務システムの開発費用は、いくらくらいかかりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "当社の場合、単機能のMVP（最小限の動くもの）から始めるプランAが10万円〜、複数機能の本格システムを作るプランBが50万円〜です。複数システムの連携や全社で使う基盤はプランCとして個別にお見積りします。このページの5問の診断で、御社の場合の目安をお出しします。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "この診断で出た金額は、そのままの見積もりになりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "いいえ、目安です。5問しか伺っていないため、扱うデータの量・いまお使いのソフト・社内の決まりごとによって金額は前後します。正式なお見積りは、45分のご相談で業務を伺ったうえでお出しします。ご相談・お見積りは無料です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "システム開発の期間はどれくらいですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "単機能のMVPであれば最短2週間で第一弾を納品できます。複数機能の本格システムの場合は2〜2.5ヶ月で本番運用の開始を目指します。お急ぎの場合は、いちばん効く1機能だけを先にお渡しし、残りを後から足す進め方もできます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "何を作るべきか決まっていなくても診断できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "できます。「わからない」「まだ決めていない」をお選びいただいても、必ず費用と期間の目安が出ます。何を作るべきかが決まっていない段階のご相談のほうが、むしろ多くいただいています。要件定義書をご用意いただく必要はありません。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "診断したら、営業の電話がかかってきますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "診断だけなら、ご連絡先の入力は不要です。結果をご覧いただくだけで、何も送られません。ご相談のフォームを送っていただいた場合のみ、担当者より原則1営業日以内にご返信します。その時点でご契約をお願いすることはありません。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "IT導入補助金などは使えますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "要件によっては、IT導入補助金等の活用のご相談が可能です。認定経営革新等支援機関としての知見を活かし、適用できるかどうかの診断から申請の伴走までご相談いただけます。適用の可否は制度の要件によりますので、ご相談時に確認します。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "TRUST FORGE｜中小企業向けAIシステム開発", "item": "https://trustep-japan.co.jp/trust-forge-lp.html" },
-            { "@type": "ListItem", "position": 3, "name": "かんたん見積診断｜業務システム開発の費用", "item": "https://trustep-japan.co.jp/trust-forge-mitsumori.html" }
-          ]
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "Offer",
+      "name": "プランA スモールスタート",
+      "description": "診断の合計点 0〜2点。期間の目安は2〜3週間ほど。",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+       "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "JPY",
+       "minPrice": 100000,
+       "maxPrice": 200000,
+       "valueAddedTaxIncluded": false
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "Offer",
+      "name": "プランA スモールスタート（やや広め）",
+      "description": "診断の合計点 3〜4点。期間の目安は3〜5週間ほど。",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+       "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "JPY",
+       "minPrice": 200000,
+       "maxPrice": 400000,
+       "valueAddedTaxIncluded": false
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "Offer",
+      "name": "プランA の上限〜プランB の入口",
+      "description": "診断の合計点 5〜6点。期間の目安は1.5〜2ヶ月ほど。",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+       "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "JPY",
+       "minPrice": 400000,
+       "maxPrice": 600000,
+       "valueAddedTaxIncluded": false
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "Offer",
+      "name": "プランB スタンダード開発",
+      "description": "診断の合計点 7〜8点。期間の目安は2〜2.5ヶ月ほど。",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+       "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "JPY",
+       "minPrice": 500000,
+       "maxPrice": 1000000,
+       "valueAddedTaxIncluded": false
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "Offer",
+      "name": "プランC エンタープライズ",
+      "description": "診断の合計点 9点以上。個別にお見積りします。期間の目安は3ヶ月以上。",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+       "@id": "https://trustep-japan.co.jp/#organization"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "priceCurrency": "JPY",
+       "minPrice": 1000000,
+       "valueAddedTaxIncluded": false
+      }
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "業務システムの開発費用は、いくらくらいかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "当社の場合、単機能のMVP（最小限の動くもの）から始めるプランAが10万円〜、複数機能の本格システムを作るプランBが50万円〜です。複数システムの連携や全社で使う基盤はプランCとして個別にお見積りします。このページの5問の診断で、御社の場合の目安をお出しします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "この診断で出た金額は、そのままの見積もりになりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ、目安です。5問しか伺っていないため、扱うデータの量・いまお使いのソフト・社内の決まりごとによって金額は前後します。正式なお見積りは、45分のご相談で業務を伺ったうえでお出しします。ご相談・お見積りは無料です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "システム開発の期間はどれくらいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "単機能のMVPであれば最短2週間で第一弾を納品できます。複数機能の本格システムの場合は2〜2.5ヶ月で本番運用の開始を目指します。お急ぎの場合は、いちばん効く1機能だけを先にお渡しし、残りを後から足す進め方もできます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "何を作るべきか決まっていなくても診断できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "できます。「わからない」「まだ決めていない」をお選びいただいても、必ず費用と期間の目安が出ます。何を作るべきかが決まっていない段階のご相談のほうが、むしろ多くいただいています。要件定義書をご用意いただく必要はありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "診断したら、営業の電話がかかってきますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "診断だけなら、ご連絡先の入力は不要です。結果をご覧いただくだけで、何も送られません。ご相談のフォームを送っていただいた場合のみ、担当者より原則1営業日以内にご返信します。その時点でご契約をお願いすることはありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "IT導入補助金などは使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "要件によっては、IT導入補助金等の活用のご相談が可能です。認定経営革新等支援機関としての知見を活かし、適用できるかどうかの診断から申請の伴走までご相談いただけます。適用の可否は制度の要件によりますので、ご相談時に確認します。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "TRUST FORGE｜中小企業向けAIシステム開発",
+     "item": "https://trustep-japan.co.jp/trust-forge-lp.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "かんたん見積診断｜業務システム開発の費用",
+     "item": "https://trustep-japan.co.jp/trust-forge-mitsumori.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/trust-forge-mitsumori.html#webpage",
+   "url": "https://trustep-japan.co.jp/trust-forge-mitsumori.html",
+   "name": "業務システム開発の費用",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
-    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74" />
     <link rel="stylesheet" href="/assets/css/mitsumori.css?v=9ce19f5843" />
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -346,7 +395,15 @@
             <!-- ここに質問・結果が入る（JavaScript が描画する） -->
             <div data-ms-stage>
               <noscript>
-                <h2 class="ms-q-legend">恐れ入ります。この診断は JavaScript が必要です。</h2>
+                <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">業務システム開発の見積診断とは、5つの質問に答えると、費用と期間の目安が分かる仕組みです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">費用と期間の目安は5つのパターンでご案内しています。中小企業向けの受託開発を、10万円台から・最短2週間のスモールスタートでお請けしています。ご相談・お見積りは費用をいただきません。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 class="ms-q-legend">恐れ入ります。この診断は JavaScript が必要です。</h2>
                 <p class="ms-q-hint">
                   ブラウザの設定で JavaScript を有効にしていただくか、
                   お電話（<a href="tel:0368695250">03-6869-5250</a>・平日 9:00〜18:00）または

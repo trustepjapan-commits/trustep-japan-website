@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -61,6 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 </head>
 
 <body class="noise">
@@ -120,6 +122,14 @@
   <p>・在庫のズレは、物が動いたのに記録が残らない場面に集中して発生する。原因は数え間違いよりそこにある。<br>・店舗とネットで在庫を別に持つと、片方が売れた瞬間にもう片方が嘘になる。在庫は一つの数に寄せる。<br>・棚卸でまとめて実数に書き換える運用は、ズレの原因まで消してしまう。差異は理由ごとに記録する。<br>・全商品を毎回数える必要はない。動きが多い商品だけを高い頻度で数えるほうが早く合うようになる。<br>・システム化は在庫の一元化から始める。在庫が合うようになる前に販促や需要予測を入れても効かない。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">在庫がずれる原因とは、数え間違いや盗難だけでなく、記録されない物の動きと、実店舗とネットで在庫を別々に持っていることです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">ずれが生まれる場所は6つあります。今の道具のままできる手当てから書いています。店舗とネットの在庫をひとつにすることから始める理由、来週の棚卸でやってみることまで整理しています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 数字が合わない日が、月末に来る</h2>
 <p>小売の現場で在庫が合わないと分かるのは、たいてい月末の棚卸である。レジのデータでは二十個売れて、入荷は三十個だったのに、棚には七個しかない。三個足りない。原因を探す余裕はないので、実際の数に書き換えて締める。翌月も同じことが起きる。数え直すたびに差が出るので、やがて「在庫表はだいたいの目安」という扱いになる。この状態になると、在庫表を見て発注を決めることができなくなり、<strong>発注は担当者の勘に戻る。</strong></p>
 <p>ネット販売を始めると、ズレの現れ方が変わる。店舗の棚から売れた商品が、ネットの在庫数に反映されるのは翌朝である。その夜のあいだに注文が入れば、売る物がない注文を受けてしまう。謝って取り消す連絡を入れる。これが続くと、ネット側の在庫を実際より少なく登録して安全を取るようになる。すると、本当は売れた商品が「在庫なし」で表示され、売上の機会だけが静かに消えていく。</p>
@@ -215,11 +225,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>棚卸で毎回差が出る。何件までなら許容してよいのか。</summary><p>許容できる件数を先に決めるより、差の理由が説明できる割合を見たほうがよい。理由が分かる差は対策が打てるが、理由不明の差は次も同じだけ出る。まず理由不明の割合を下げることを目標にする。そのためには、差異の理由を選択式で記録し、月ごとに内訳を並べる。内訳が見えれば、どこに手を打つかは自然に決まる。</p></details>
-<details class="qa"><summary>店舗とネットの在庫を一つにすると、店頭で売る分がなくなりそうで不安である。</summary><p>在庫を一つにすることと、全部をネットに出すことは別の話である。在庫数はひとつに持ちながら、そこからネットに出す数を商品ごとに決めればよい。店頭の見栄えに必要な分を確保したうえで、残りをネットに回す。分けて持つより、一つに持って配分を決めるほうが、欠品と機会損失のどちらの事故も減る。</p></details>
-<details class="qa"><summary>循環棚卸は、どの商品から数えればよいのか。</summary><p>直近の一定期間の出荷金額で商品を並べ、金額の大きいほうから区分するのが一般的である。上位の商品は数える頻度を上げ、下位は下げる。並べ替えの結果は季節で変わるので、定期的にやり直す。はじめは上位の商品群だけを決めて週に一度数え、慣れてから中位に広げるとよい。最初から全区分を作り込む必要はない。</p></details>
-<details class="qa"><summary>在庫が合わない原因に、盗難はどのくらい含まれるのか。</summary><p>含まれるが、最初に疑う対象としては適切でない。記録されない動きのうち、試用、店内使用、破損、返品の戻し、店舗間移動の五つを記録の網に入れてから、それでも残る差を見るほうが順序としてよい。先に盗難を前提にすると、現場が疑われていると感じ、記録の協力が得られなくなる。残った差を見てから打つ手を決める。</p></details>
-<details class="qa"><summary>在庫の表示や価格の見せ方で、気をつけることはあるか。</summary><p>景品表示法では、実際より著しく優れていると誤認させる表示や、取引条件を著しく有利に見せる表示が禁じられている。在庫が十分あるのに残りわずかと書く、実際に販売していない価格を比較対照にする、といった見せ方は避ける。通信販売では特定商取引法により、販売価格、送料などの負担、引渡しの時期、返品の可否と条件などを広告に表示する義務がある。</p></details>
+<details class="qa"><summary><h3 class="qa-q">棚卸で毎回差が出る。何件までなら許容してよいのか。</h3></summary><p>許容できる件数を先に決めるより、差の理由が説明できる割合を見たほうがよい。理由が分かる差は対策が打てるが、理由不明の差は次も同じだけ出る。まず理由不明の割合を下げることを目標にする。そのためには、差異の理由を選択式で記録し、月ごとに内訳を並べる。内訳が見えれば、どこに手を打つかは自然に決まる。</p></details>
+<details class="qa"><summary><h3 class="qa-q">店舗とネットの在庫を一つにすると、店頭で売る分がなくなりそうで不安である。</h3></summary><p>在庫を一つにすることと、全部をネットに出すことは別の話である。在庫数はひとつに持ちながら、そこからネットに出す数を商品ごとに決めればよい。店頭の見栄えに必要な分を確保したうえで、残りをネットに回す。分けて持つより、一つに持って配分を決めるほうが、欠品と機会損失のどちらの事故も減る。</p></details>
+<details class="qa"><summary><h3 class="qa-q">循環棚卸は、どの商品から数えればよいのか。</h3></summary><p>直近の一定期間の出荷金額で商品を並べ、金額の大きいほうから区分するのが一般的である。上位の商品は数える頻度を上げ、下位は下げる。並べ替えの結果は季節で変わるので、定期的にやり直す。はじめは上位の商品群だけを決めて週に一度数え、慣れてから中位に広げるとよい。最初から全区分を作り込む必要はない。</p></details>
+<details class="qa"><summary><h3 class="qa-q">在庫が合わない原因に、盗難はどのくらい含まれるのか。</h3></summary><p>含まれるが、最初に疑う対象としては適切でない。記録されない動きのうち、試用、店内使用、破損、返品の戻し、店舗間移動の五つを記録の網に入れてから、それでも残る差を見るほうが順序としてよい。先に盗難を前提にすると、現場が疑われていると感じ、記録の協力が得られなくなる。残った差を見てから打つ手を決める。</p></details>
+<details class="qa"><summary><h3 class="qa-q">在庫の表示や価格の見せ方で、気をつけることはあるか。</h3></summary><p>景品表示法では、実際より著しく優れていると誤認させる表示や、取引条件を著しく有利に見せる表示が禁じられている。在庫が十分あるのに残りわずかと書く、実際に販売していない価格を比較対照にする、といった見せ方は避ける。通信販売では特定商取引法により、販売価格、送料などの負担、引渡しの時期、返品の可否と条件などを広告に表示する義務がある。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
@@ -238,6 +248,126 @@
 
 
 </article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_10_27_zaiko_zure_genin" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-10-27-zaiko-zure-genin">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_27_zaiko_zure_genin-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_10_27_zaiko_zure_genin-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_10_27_zaiko_zure_genin-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_10_27_zaiko_zure_genin-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_27_zaiko_zure_genin-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_10_27_zaiko_zure_genin-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_10_27_zaiko_zure_genin-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_10_27_zaiko_zure_genin-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_10_27_zaiko_zure_genin-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
@@ -302,5 +432,20 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

@@ -6,8 +6,113 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>フルリモート・週1日から、完全在宅で開発の仕事を受ける</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html</guid>
+      <description>完全在宅・フルリモートで、週1日から開発の仕事を受けられるのか。募集の文面に書かれていない出社の有無、打ち合わせの時間帯、受けられる仕事と受けられない仕事の違い、始める前に確かめる6点を整理しました。</description>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業しなくても案件が来る働き方は、本当にあるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-02-eigyo-shinakutemo-anken.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-02-eigyo-shinakutemo-anken.html</guid>
+      <description>営業しないで案件を受け続けられるのか。直接受注・紹介会社を通す形・会社のパートナーになる形の3つを、営業の手間、断れるかどうか、途切れたときに何が起きるかで並べて比べ、確かめる点を整理しました。</description>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業の経営顧問に、何を頼めるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-chusho-keiei-komon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-chusho-keiei-komon.html</guid>
+      <description>経営顧問とは何をする人なのかを、税理士・経営コンサル・商工会議所と並べて整理しました。中小企業こそ外の相談相手が要る理由、合わない顧問の見分け方、費用のかかり方、頼む前に確かめる4点まで。社外取締役との違いにも触れています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>資金繰り表の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-chusho-shikinguri-hyo.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-chusho-shikinguri-hyo.html</guid>
+      <description>資金繰り表とは何かを、損益計算書との違いから整理しました。利益が出ているのに現金が足りなくなる理由、表を作る5つの手順、エクセルで作るときのコツとよくある失敗、何ヶ月先まで読むべきか、作っても使われないときの対処まで。中小企業向けに書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Claude Codeの法人研修とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-claude-code-houjin-kenshu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-claude-code-houjin-kenshu.html</guid>
+      <description>Claude（クロード）の法人研修で「受けたのに誰も使っていない」が起きる理由と、実務で使えるようになる研修との違いを整理しました。研修の3つの型の比較、プログラミング知識がなくても大丈夫な理由、何人から頼めるか、費用のかかり方まで書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業の属人化をなくすには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-eigyo-zokujinka-nakusu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-eigyo-zokujinka-nakusu.html</guid>
+      <description>営業の属人化とは何か、なぜ危ないのかを整理し、売れている人のやり方を誰でも使える形にする5つの手順を書きました。属人化した営業と仕組み化した営業の違い、全部を標準化してはいけない理由、費用のかかり方、始める前に確かめる4点まで。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ChatGPT・Claude・Geminiを実務で使いこなす講座はあるか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-seisei-ai-tsukaikonasu-kenshu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-seisei-ai-tsukaikonasu-kenshu.html</guid>
+      <description>ChatGPT・Claude・Geminiを実務で使い分けて使いこなす講座はあるのか、という問いに答えます。3つのAIが実務で何が得意かを表で比べ、道具より場面で選ぶ考え方、1つに絞るべきか使い分けるべきか、独学と講座の違い、費用のかかり方まで。中小企業向けに書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内AIの作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-shanai-ai-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-shanai-ai-tsukurikata.html</guid>
+      <description>社内AIとは何か、どう作るのかを4段階で整理しました。自社の書類を読ませる仕組みの選び方、うまくいかない原因、作らずに済む場合の見分け方まで。作る側である当社が「多くの会社には要らない」と考える理由も書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>業務システムのデモで確かめる6つ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html</guid>
+      <description>業務システムのデモは3種類あり、確かめられることが違います。自社のデータを入れられるか、例外の処理を見せてもらえるかなど、見る前に決めておく6点と、デモでは絶対に分からない4つを、デモをしている側から書きました。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>いまのシステム会社から乗り換えるとき</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-system-norikae-tejun.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-system-norikae-tejun.html</guid>
+      <description>使っているシステムをやめたいが、データを引き取れるか分からない。解約の前に確かめる6点と、移す手順を5段階で整理しました。乗り換えないほうがよい場合の見分け方も、乗り換え先になる側から正直に書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDE OEMとは何か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-fde-oem-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-fde-oem-toha.html</guid>
+      <description>FDE OEMとは、お客様の現場に入ってその場で作る進め方を、売る会社の名前でご提供いただく形です。ふつうのOEM・ODM・受託開発との違い、御社と当社の役割分担、当社の技術者をどこまで表に出すか、向いている会社様までを整理しました。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>「どこが作っているんですか」と聞かれたら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-kaihatsumoto-kikaretara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-kaihatsumoto-kikaretara.html</guid>
+      <description>御社の名前でシステムをご提供するとき、お客様から開発元を聞かれることがあります。嘘をつかずに答える言い方、聞かれる場面の見分け方、画面やファイルに残りがちな痕跡、情シスや監査から踏み込まれたときの備えを整理しました。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>名前を出さずに作ってもらうとき、つまずく5つの場面</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-namae-dasazu-tsumazuki.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-namae-dasazu-tsumazuki.html</guid>
+      <description>御社の名前でシステムを売る形は、うまくいかないときの型が決まっています。1件目の選び方、納品後に支えてもらえない、直しが伝言で遅れる、権利を決めずに始める、言いすぎる。5つの場面と、先に防ぐ手立てを整理しました。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ODMとOEMは何が違うのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-odm-oem-chigai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-odm-oem-chigai.html</guid>
+      <description>OEM・ODM・ホワイトラベル・受託開発・再委託・代理店。似た言葉が6つあり、商談の場で噛み合わないことがあります。製造業での元の意味と、システム開発で使われるときの意味を並べ、どの言葉で話すべきかを整理しました。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>御社の名前で売るシステムができるまで</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-01-oem-nouhin-made-no-michi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-01-oem-nouhin-made-no-michi.html</guid>
+      <description>OEMで業務システムを扱い始めたとき、最初の1件がどう進むのかを7つの段に分けて並べました。どこで費用が発生するか、どこで御社が動くか、どこが当社の受け持ちか。期間の目安と、途中でやめられる場所も書いています。</description>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>人材育成を外に頼むとき、どう選ぶか</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-28-jinzai-ikusei-gaibu-erabikata.html</link>

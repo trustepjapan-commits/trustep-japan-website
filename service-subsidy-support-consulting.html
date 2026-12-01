@@ -72,50 +72,120 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html#service",
+   "name": "自社サービス×補助金 0to1 Service",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "serviceType": "補助金を活用した自社サービス開発支援",
+   "areaServed": "JP",
+   "url": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html",
+   "description": "貴社サービスと補助金・助成金を結びつけ、新たな売上と成長を実現するコンサルティングサービス。",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "支援内容",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "補助金・助成金マッチング"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "戦略設計サポート"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "仕組み構築コンサルティング"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "申請骨格構築"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "カリキュラム制作支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "実績づくり支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "専門家紹介"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html#service",
-          "name": "自社サービス×補助金 0to1 Service",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "serviceType": "補助金を活用した自社サービス開発支援",
-          "areaServed": "JP",
-          "url": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html",
-          "description": "貴社サービスと補助金・助成金を結びつけ、新たな売上と成長を実現するコンサルティングサービス。",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "支援内容",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "補助金・助成金マッチング" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "戦略設計サポート" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "仕組み構築コンサルティング" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "申請骨格構築" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "カリキュラム制作支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "実績づくり支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "専門家紹介" } }
-            ]
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "自社サービス×補助金 0to1 Service", "item": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html" }
-          ]
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "自社サービス×補助金 0to1 Service",
+     "item": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html"
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html#webpage",
+   "url": "https://trustep-japan.co.jp/service-subsidy-support-consulting.html",
+   "name": "自社サービス×補助金 0to1 Service",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -775,7 +845,7 @@
       }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -900,7 +970,15 @@
       <div class="container">
         <span class="hero-subtitle-small">subsidy support consulting</span>
         <h1 data-split>自社サービス×補助金 0to1 Service</h1>
-        <h2>貴社サービスの価値を最大限に引き出し、補助金・助成金で新たな成長を実現する。</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">0 to 1 Service とは、御社のサービスと補助金・助成金を結びつけて、新規事業の立ち上げと新しい売上をつくるコンサルティングです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">400社以上の支援の実績があります。申請を代行するだけの一般的な補助金支援とは違い、御社のサービスの価値をどう制度に結びつけるかから一緒に設計します。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>貴社サービスの価値を最大限に引き出し、補助金・助成金で新たな成長を実現する。</h2>
         <div class="hero-text">
           <p>自社のサービスをもっと広げたい。新しい収益の柱をつくりたい。</p>
           <p>でも初期コストが重い、補助金は複雑でよくわからない。</p>

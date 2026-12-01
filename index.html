@@ -42,181 +42,411 @@
 <!-- Structured data: Organization / Service / FAQ / Breadcrumb -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "alternateName": "TRUSTEP JAPAN",
+   "url": "https://trustep-japan.co.jp/",
+   "logo": "https://trustep-japan.co.jp/assets/trustep-logo-white.png",
+   "description": "中小企業の経営課題を、顧問・社外取締役コンサルティング、AIシステム開発、人材育成、営業支援、補助金活用まで一気通貫で解決する経営パートナー。400社以上の支援実績、認定経営革新等支援機関。",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
+    "addressLocality": "千代田区",
+    "addressRegion": "東京都",
+    "postalCode": "102-0074",
+    "addressCountry": "JP"
+   },
+   "telephone": "+81-3-6869-5250",
+   "email": "info@trustep-japan.co.jp",
+   "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+   "founder": {
+    "@type": "Person",
+    "name": "飛田 昌邦"
+   },
+   "foundingDate": "2020",
+   "numberOfEmployees": {
+    "@type": "QuantitativeValue",
+    "value": 32
+   },
+   "areaServed": [
     {
-      "@type": "Organization",
-      "@id": "https://trustep-japan.co.jp/#organization",
-      "name": "TRUSTEP JAPAN株式会社",
-      "alternateName": "TRUSTEP JAPAN",
-      "url": "https://trustep-japan.co.jp/",
-      "logo": "https://trustep-japan.co.jp/assets/trustep-logo-white.png",
-      "description": "中小企業の経営課題を、顧問・社外取締役コンサルティング、AIシステム開発、人材育成、営業支援、補助金活用まで一気通貫で解決する経営パートナー。400社以上の支援実績、認定経営革新等支援機関。",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
-        "addressLocality": "千代田区",
-        "addressRegion": "東京都",
-        "postalCode": "102-0074",
-        "addressCountry": "JP"
-      },
-      "telephone": "+81-3-6869-5250",
-      "email": "info@trustep-japan.co.jp",
-      "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
-      "founder": { "@type": "Person", "name": "飛田 昌邦" },
-      "foundingDate": "2020",
-      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 32 },
-      "areaServed": [
-        { "@type": "Country", "name": "Japan" },
-        { "@type": "AdministrativeArea", "name": "東京都" },
-        { "@type": "AdministrativeArea", "name": "茨城県" },
-        { "@type": "City", "name": "龍ケ崎市" },
-        { "@type": "City", "name": "つくば市" },
-        { "@type": "City", "name": "土浦市" },
-        { "@type": "City", "name": "取手市" },
-        { "@type": "City", "name": "牛久市" },
-        { "@type": "City", "name": "守谷市" }
-      ],
-      "department": {
-        "@type": "LocalBusiness",
-        "@id": "https://trustep-japan.co.jp/#ibaraki-office",
-        "name": "TRUSTEP JAPAN株式会社 茨城営業所",
-        "parentOrganization": { "@id": "https://trustep-japan.co.jp/#organization" },
-        "url": "https://trustep-japan.co.jp/",
-        "telephone": "+81-50-3718-5250",
-        "email": "info@trustep-japan.co.jp",
-        "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
-        "priceRange": "10万円〜",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "下町 4872-11 3F",
-          "addressLocality": "龍ケ崎市",
-          "addressRegion": "茨城県",
-          "postalCode": "301-0824",
-          "addressCountry": "JP"
-        },
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "茨城県" },
-          { "@type": "City", "name": "龍ケ崎市" },
-          { "@type": "City", "name": "つくば市" },
-          { "@type": "City", "name": "土浦市" },
-          { "@type": "City", "name": "取手市" },
-          { "@type": "City", "name": "牛久市" },
-          { "@type": "City", "name": "守谷市" }
-        ],
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+81-3-6869-5250",
-        "email": "info@trustep-japan.co.jp",
-        "contactType": "customer service",
-        "areaServed": "JP",
-        "availableLanguage": ["Japanese"],
-        "hoursAvailable": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      },
-      "knowsAbout": [
-        "経営コンサルティング", "社外取締役", "AIシステム開発", "業務システム開発", "生成AI研修",
-        "営業改革", "補助金活用支援", "補助金申請支援", "事業計画書作成支援", "人材育成",
-        "中小企業支援", "DX推進", "フォワードデプロイドエンジニア"
-      ],
-      "sameAs": []
+     "@type": "Country",
+     "name": "Japan"
     },
     {
-      "@type": "WebSite",
-      "@id": "https://trustep-japan.co.jp/#website",
-      "url": "https://trustep-japan.co.jp/",
-      "name": "TRUSTEP JAPAN",
-      "publisher": { "@id": "https://trustep-japan.co.jp/#organization" },
-      "inLanguage": "ja-JP"
+     "@type": "AdministrativeArea",
+     "name": "東京都"
     },
     {
-      "@type": "ProfessionalService",
-      "@id": "https://trustep-japan.co.jp/#service",
-      "name": "TRUSTEP JAPAN — 中小企業の経営パートナー",
-      "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-      "url": "https://trustep-japan.co.jp/",
-      "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
-      "telephone": "+81-3-6869-5250",
-      "email": "info@trustep-japan.co.jp",
-      "priceRange": "10万円〜",
-      "currenciesAccepted": "JPY",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
-        "addressLocality": "千代田区",
-        "addressRegion": "東京都",
-        "postalCode": "102-0074",
-        "addressCountry": "JP"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
-      },
-      "areaServed": [
-        { "@type": "Country", "name": "Japan" },
-        { "@type": "AdministrativeArea", "name": "東京都" },
-        { "@type": "AdministrativeArea", "name": "茨城県" },
-        { "@type": "City", "name": "龍ケ崎市" },
-        { "@type": "City", "name": "つくば市" },
-        { "@type": "City", "name": "土浦市" },
-        { "@type": "City", "name": "取手市" },
-        { "@type": "City", "name": "牛久市" },
-        { "@type": "City", "name": "守谷市" }
-      ],
-      "serviceType": ["経営コンサルティング", "AIシステム開発", "補助金活用支援", "営業コンサルティング", "人材育成", "社外取締役"],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "サービス一覧",
-        "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "顧問・社外取締役コンサルティング", "url": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "人材育成 × AI コンサル", "url": "https://trustep-japan.co.jp/ai-talent-development-consulting.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "法人向けオーダーメイド AI 研修", "url": "https://trustep-japan.co.jp/corporate-custom-ai-training.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "TRUST FORGE — AI システム開発", "url": "https://trustep-japan.co.jp/trust-forge-lp.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Top Seller Advance — 営業コンサルティング", "url": "https://trustep-japan.co.jp/top-seller-advance-lp.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ミタス・コンサル — 補助金活用", "url": "https://trustep-japan.co.jp/mitasu-consul.html" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Claude Training Program — 生成AI研修", "url": "https://trustep-japan.co.jp/claude-training-lp.html" } }
-        ]
-      }
+     "@type": "AdministrativeArea",
+     "name": "茨城県"
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://trustep-japan.co.jp/#faq",
-      "mainEntity": [
-        { "@type": "Question", "name": "料金はどれくらいかかりますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "サービスにより異なりますが、月額制 + 段階導入を基本とし、初期費用を抑えて検証しながら拡張する形が多いです。補助金や助成金の活用で実質負担を 1/2〜2/3 に抑えるご提案も可能です。まずは無料相談で課題を整理させてください。" } },
-        { "@type": "Question", "name": "支援期間はどのくらいですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "TRUST FORGE は最短 2 週間〜、顧問・社外取締役コンサルは月次伴走、補助金活用は年間伴走型が基本です。ご希望や経営状況に合わせて柔軟に設計します。" } },
-        { "@type": "Question", "name": "対応エリアは？リモートでも大丈夫ですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "全国対応しています。オンライン／対面どちらも可能で、初期は対面、定着後はオンラインなど組み合わせもよくご利用いただいています。" } },
-        { "@type": "Question", "name": "どんな業種・規模の会社が利用していますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "従業員 5 名〜数百名規模の中小企業様が中心です。製造、小売・EC、飲食、建設・不動産、物流、医療・介護、教育、人材・士業、IT・SaaS、BtoB卸 など、幅広い業種で 400社以上の支援実績があります。" } },
-        { "@type": "Question", "name": "AI に詳しくない／ITが苦手でも大丈夫？",
-          "acceptedAnswer": { "@type": "Answer", "text": "問題ありません。「現場で使いこなせるところまで定着させる」のが私たちの仕事です。専門用語を排除し、経営者・現場社員それぞれの目線で必要なだけお伝えします。生成AI の研修プログラムも併せてご用意しています。" } },
-        { "@type": "Question", "name": "無料相談は本当に無料ですか？売り込みはありますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "完全無料です。強引な営業は一切行いません。30 分〜1 時間で課題を整理し、TRUSTEP として支援できる範囲・できない範囲を率直にお伝えします。" } }
-      ]
+     "@type": "City",
+     "name": "龍ケ崎市"
     },
     {
-      "@type": "BreadcrumbList",
-      "@id": "https://trustep-japan.co.jp/#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" }
-      ]
+     "@type": "City",
+     "name": "つくば市"
+    },
+    {
+     "@type": "City",
+     "name": "土浦市"
+    },
+    {
+     "@type": "City",
+     "name": "取手市"
+    },
+    {
+     "@type": "City",
+     "name": "牛久市"
+    },
+    {
+     "@type": "City",
+     "name": "守谷市"
     }
-  ]
+   ],
+   "department": {
+    "@type": "LocalBusiness",
+    "@id": "https://trustep-japan.co.jp/#ibaraki-office",
+    "name": "TRUSTEP JAPAN株式会社 茨城営業所",
+    "parentOrganization": {
+     "@id": "https://trustep-japan.co.jp/#organization"
+    },
+    "url": "https://trustep-japan.co.jp/",
+    "telephone": "+81-50-3718-5250",
+    "email": "info@trustep-japan.co.jp",
+    "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+    "priceRange": "10万円〜",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "下町 4872-11 3F",
+     "addressLocality": "龍ケ崎市",
+     "addressRegion": "茨城県",
+     "postalCode": "301-0824",
+     "addressCountry": "JP"
+    },
+    "areaServed": [
+     {
+      "@type": "AdministrativeArea",
+      "name": "茨城県"
+     },
+     {
+      "@type": "City",
+      "name": "龍ケ崎市"
+     },
+     {
+      "@type": "City",
+      "name": "つくば市"
+     },
+     {
+      "@type": "City",
+      "name": "土浦市"
+     },
+     {
+      "@type": "City",
+      "name": "取手市"
+     },
+     {
+      "@type": "City",
+      "name": "牛久市"
+     },
+     {
+      "@type": "City",
+      "name": "守谷市"
+     }
+    ],
+    "openingHoursSpecification": {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "09:00",
+     "closes": "18:00"
+    }
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+81-3-6869-5250",
+    "email": "info@trustep-japan.co.jp",
+    "contactType": "customer service",
+    "areaServed": "JP",
+    "availableLanguage": [
+     "Japanese"
+    ],
+    "hoursAvailable": {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "09:00",
+     "closes": "18:00"
+    }
+   },
+   "knowsAbout": [
+    "経営コンサルティング",
+    "社外取締役",
+    "AIシステム開発",
+    "業務システム開発",
+    "生成AI研修",
+    "営業改革",
+    "補助金活用支援",
+    "補助金申請支援",
+    "事業計画書作成支援",
+    "人材育成",
+    "中小企業支援",
+    "DX推進",
+    "フォワードデプロイドエンジニア"
+   ],
+   "sameAs": []
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://trustep-japan.co.jp/#website",
+   "url": "https://trustep-japan.co.jp/",
+   "name": "TRUSTEP JAPAN",
+   "publisher": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "inLanguage": "ja-JP"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://trustep-japan.co.jp/#service",
+   "name": "TRUSTEP JAPAN — 中小企業の経営パートナー",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/",
+   "image": "https://trustep-japan.co.jp/assets/images/og-image.png",
+   "telephone": "+81-3-6869-5250",
+   "email": "info@trustep-japan.co.jp",
+   "priceRange": "10万円〜",
+   "currenciesAccepted": "JPY",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "九段南 1-5-6 りそな九段ビル 5F",
+    "addressLocality": "千代田区",
+    "addressRegion": "東京都",
+    "postalCode": "102-0074",
+    "addressCountry": "JP"
+   },
+   "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Japan"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "東京都"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "茨城県"
+    },
+    {
+     "@type": "City",
+     "name": "龍ケ崎市"
+    },
+    {
+     "@type": "City",
+     "name": "つくば市"
+    },
+    {
+     "@type": "City",
+     "name": "土浦市"
+    },
+    {
+     "@type": "City",
+     "name": "取手市"
+    },
+    {
+     "@type": "City",
+     "name": "牛久市"
+    },
+    {
+     "@type": "City",
+     "name": "守谷市"
+    }
+   ],
+   "serviceType": [
+    "経営コンサルティング",
+    "AIシステム開発",
+    "補助金活用支援",
+    "営業コンサルティング",
+    "人材育成",
+    "社外取締役"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "サービス一覧",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "顧問・社外取締役コンサルティング",
+       "url": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "人材育成 × AI コンサル",
+       "url": "https://trustep-japan.co.jp/ai-talent-development-consulting.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "法人向けオーダーメイド AI 研修",
+       "url": "https://trustep-japan.co.jp/corporate-custom-ai-training.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "TRUST FORGE — AI システム開発",
+       "url": "https://trustep-japan.co.jp/trust-forge-lp.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Top Seller Advance — 営業コンサルティング",
+       "url": "https://trustep-japan.co.jp/top-seller-advance-lp.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "ミタス・コンサル — 補助金活用",
+       "url": "https://trustep-japan.co.jp/mitasu-consul.html"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Claude Training Program — 生成AI研修",
+       "url": "https://trustep-japan.co.jp/claude-training-lp.html"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://trustep-japan.co.jp/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "料金はどれくらいかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "サービスにより異なりますが、月額制 + 段階導入を基本とし、初期費用を抑えて検証しながら拡張する形が多いです。補助金や助成金の活用で実質負担を 1/2〜2/3 に抑えるご提案も可能です。まずは無料相談で課題を整理させてください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "支援期間はどのくらいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TRUST FORGE は最短 2 週間〜、顧問・社外取締役コンサルは月次伴走、補助金活用は年間伴走型が基本です。ご希望や経営状況に合わせて柔軟に設計します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "対応エリアは？リモートでも大丈夫ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "全国対応しています。オンライン／対面どちらも可能で、初期は対面、定着後はオンラインなど組み合わせもよくご利用いただいています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どんな業種・規模の会社が利用していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "従業員 5 名〜数百名規模の中小企業様が中心です。製造、小売・EC、飲食、建設・不動産、物流、医療・介護、教育、人材・士業、IT・SaaS、BtoB卸 など、幅広い業種で 400社以上の支援実績があります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI に詳しくない／ITが苦手でも大丈夫？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "問題ありません。「現場で使いこなせるところまで定着させる」のが私たちの仕事です。専門用語を排除し、経営者・現場社員それぞれの目線で必要なだけお伝えします。生成AI の研修プログラムも併せてご用意しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "無料相談は本当に無料ですか？売り込みはありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "完全無料です。強引な営業は一切行いません。30 分〜1 時間で課題を整理し、TRUSTEP として支援できる範囲・できない範囲を率直にお伝えします。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://trustep-japan.co.jp/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/#webpage",
+   "url": "https://trustep-japan.co.jp/",
+   "name": "中小企業のAI開発・経営コンサル・補助金支援",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-01",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
 }
 </script>
 
@@ -226,7 +456,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -545,7 +775,15 @@
     <div class="md:col-span-4 reveal">
       <p class="section-num">01 — Message</p>
       <p class="section-kicker mt-4">代表メッセージ</p>
-      <h2 class="section-title mt-4">心の繋がりを、<br>事業成長に。</h2>
+      <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN とは、顧問・社外取締役コンサルティング、人材育成×AI、AIシステム開発、営業コンサルティング、補助金活用支援までを1社で請け負う経営パートナーです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">助言で終わらせず、現場に入って一緒に作る伴走型です。経営の入口から成長までを、同じチームが担当します。システムは最短2週間で現場が動き出す形から始められます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 class="section-title mt-4">心の繋がりを、<br>事業成長に。</h2>
     </div>
     <div class="md:col-span-8 reveal reveal-delay-1">
       <p class="text-muted text-[15px] md:text-[16px] leading-[2]">
@@ -1792,6 +2030,10 @@
         <li><a href="/grow/">TRUSTEP GROW（新FDE支援FC・加盟募集）</a></li>
         <li><a href="fde-oem-lp.html">AI OEM・FDE OEM提供（御社ブランドでのご提供）</a></li>
         <li><a href="fde-partner-lp.html">紹介代理店の募集</a></li>
+        <!-- ★業務委託（FDEパートナー）の募集への導線。
+             リンクの文字を変えないこと。「AI開発エンジニア」と「FDEパートナー」が
+             入っていないと、公開前の点検（node tools/check-seo.mjs）が公開を止めます。 -->
+        <li><a href="fde-engineer-lp.html">AI開発エンジニアの業務委託募集（FDEパートナー）</a></li>
         <li><a href="fde-compare.html">加盟・OEM・紹介代理店の選び方</a></li>
         <li><a href="claude-training-lp.html">AI研修・人材育成プログラム</a></li>
         <li><a href="aix-program.html">AIX PROGRAM（生成AI研修）</a></li>

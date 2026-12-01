@@ -135,12 +135,43 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "導入事例", "item": "https://trustep-japan.co.jp/case-studies.html" }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "導入事例",
+     "item": "https://trustep-japan.co.jp/case-studies.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/case-studies.html#webpage",
+   "url": "https://trustep-japan.co.jp/case-studies.html",
+   "name": "導入事例・支援実績",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-01",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
@@ -198,7 +229,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが

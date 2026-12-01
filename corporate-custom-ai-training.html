@@ -72,86 +72,117 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "Course",
+   "@id": "https://trustep-japan.co.jp/corporate-custom-ai-training.html#course",
+   "name": "法人向けオーダーメイドAI研修",
+   "description": "業種・部署・対象者・現場課題・経営課題に合わせて完全カスタマイズで設計する、法人向けAI研修。基礎×実践×定着の3フェーズ構成で、現場で本当に使えるAI活用力を組織にインストールします。助成金活用の相談も可能。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/corporate-custom-ai-training.html",
+   "courseMode": [
+    "onsite",
+    "online"
+   ],
+   "educationalLevel": "Professional",
+   "inLanguage": "ja",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Blended"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "Course",
-          "@id": "https://trustep-japan.co.jp/corporate-custom-ai-training.html#course",
-          "name": "法人向けオーダーメイドAI研修",
-          "description": "業種・部署・対象者・現場課題・経営課題に合わせて完全カスタマイズで設計する、法人向けAI研修。基礎×実践×定着の3フェーズ構成で、現場で本当に使えるAI活用力を組織にインストールします。助成金活用の相談も可能。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/corporate-custom-ai-training.html",
-          "courseMode": ["onsite", "online"],
-          "educationalLevel": "Professional",
-          "inLanguage": "ja",
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "Blended"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "研修内容はオーダーメイドで設計できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、可能です。業種・部署・対象者・目的・課題に応じて、御社の業務に合わせて完全オーダーメイドで設計します。貴社で実際に使われている資料・テンプレートを演習に組み込むなど、「市販の研修パッケージ」とは違う内容でご提案いたします。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "どんな職種・部署が対象になりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "営業・事務・管理部門・経営層など、職種や部署を問わず対象にできます。全社一律ではなく、職種別・部署別にカリキュラムを分けて設計することも可能です。まずは対象者と業務内容を伺い、最適な構成をご提案します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "オンラインでも受講できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、全国どこからでもオンラインで受講いただけます。対面・オンライン・両者を組み合わせたブレンディッド型にも対応します。拠点が分散している企業様でも、集合の負担なく実施できます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "最低人数や実施期間はどう考えればよいですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "人数や期間に固定の下限は設けておらず、御社の目的と対象者に合わせて設計します。少人数の特定部署向けから全社向けまで対応し、研修の狙いや業務の繁忙に合わせて回数・期間を調整します。最適な進め方は無料相談で一緒に整理します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "費用はどのくらいかかりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "完全カスタマイズ型のため、一律料金ではなく内容により異なります。研修対象人数・実施時間数・実施形式（対面／オンライン）・カリキュラム内容によって変動します。無料相談で要件を伺ったうえで、最適な内容と費用をご提示します。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "法人向けオーダーメイドAI研修", "item": "https://trustep-japan.co.jp/corporate-custom-ai-training.html" }
-          ]
-        }
-      ]
+     "@type": "Question",
+     "name": "研修内容はオーダーメイドで設計できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、可能です。業種・部署・対象者・目的・課題に応じて、御社の業務に合わせて完全オーダーメイドで設計します。貴社で実際に使われている資料・テンプレートを演習に組み込むなど、「市販の研修パッケージ」とは違う内容でご提案いたします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どんな職種・部署が対象になりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "営業・事務・管理部門・経営層など、職種や部署を問わず対象にできます。全社一律ではなく、職種別・部署別にカリキュラムを分けて設計することも可能です。まずは対象者と業務内容を伺い、最適な構成をご提案します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "オンラインでも受講できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、全国どこからでもオンラインで受講いただけます。対面・オンライン・両者を組み合わせたブレンディッド型にも対応します。拠点が分散している企業様でも、集合の負担なく実施できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "最低人数や実施期間はどう考えればよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "人数や期間に固定の下限は設けておらず、御社の目的と対象者に合わせて設計します。少人数の特定部署向けから全社向けまで対応し、研修の狙いや業務の繁忙に合わせて回数・期間を調整します。最適な進め方は無料相談で一緒に整理します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "費用はどのくらいかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "完全カスタマイズ型のため、一律料金ではなく内容により異なります。研修対象人数・実施時間数・実施形式（対面／オンライン）・カリキュラム内容によって変動します。無料相談で要件を伺ったうえで、最適な内容と費用をご提示します。"
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "法人向けオーダーメイドAI研修",
+     "item": "https://trustep-japan.co.jp/corporate-custom-ai-training.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/corporate-custom-ai-training.html#webpage",
+   "url": "https://trustep-japan.co.jp/corporate-custom-ai-training.html",
+   "name": "法人向けオーダーメイドAI研修",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1977,7 +2008,7 @@
       }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -2063,7 +2094,15 @@
         <div class="hero-badge"><span class="dot"></span>Custom AI Training｜助成金活用のご相談可能</div>
         <span class="hero-subtitle-small">Corporate Custom AI Training</span>
         <h1 data-split>一律のAI研修では、<br /><span class="hl">会社は変わらない</span>。</h1>
-        <h2>業種・部署・現場課題・対象者レベルに合わせた、<strong>完全オーダーメイドAI研修</strong>。</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">法人向けオーダーメイドAI研修とは、業種・部署・職種・対象者のレベルに合わせて、内容を一から設計する企業向けのAI研修です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">基礎・実践・定着の3編で構成し、時間数もあわせて調整します。一律のAI研修と違い、自社の実際の業務を題材にします。全国にオンラインで対応し、助成金の活用もご相談いただけます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>業種・部署・現場課題・対象者レベルに合わせた、<strong>完全オーダーメイドAI研修</strong>。</h2>
         <div class="hero-text">
           <p>「学んでも自社業務にどう活かせばいいか分からない」<br />「現場社員が自分ごとにできず、結局使われない」——<br />そんな"投資したのに成果が見えない"AI研修を、終わりにしませんか。</p>
           <p>事前ヒアリングで貴社固有の課題・業務・対象者を明確化し、<strong>明日から使える</strong>状態まで設計。<br />業務効率化だけでなく、<strong>売上アップ・利益向上</strong>まで見据えた"本当に使えるAI活用"を支援します。</p>

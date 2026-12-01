@@ -39,12 +39,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -61,6 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 </head>
 
 <body class="noise">
@@ -120,6 +122,14 @@
   <p>・日本のFDEには、まだ年収の相場表がありません。求人の数が統計を作れる水準に達していないためです。<br>・そのため「平均年収◯◯万円」という数字を見かけたら、何件の求人から計算したのかを確かめてください。<br>・相場表の代わりに使えるのが単価です。FDEの仕事は1社あたりいくら、という形で値段が付きます。<br>・当社の場合、業務システムの開発は月額30万円（税別）です。1社を1年担当すると360万円になります。<br>・ここから先の収入は、担当した社数ではなく「一人でどこまで完結できるか」で決まります。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">FDE の年収とは、日本ではまだ相場表が作れていないもので、求人票の数字ではなく1社からいくら受け取るかという単価から組み立てるものです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">求人が少なく、統計が作れないためです。1社を担当したときの1年の金額、会社に勤めてFDEをする場合、収入を決めるのは担当した社数ではなく一人で完結できる範囲であることを書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 先に結論——日本のFDEには、まだ年収の相場表がありません</h2>
 <p>FDEの年収を調べると、はっきりした数字が出てきません。これは調べ方が悪いのではなく、まだ数字が作れないからです。年収の相場表は、同じ職種の求人や登録者がある程度の数そろって初めて作れます。FDEという呼び方が日本で使われ始めたのは最近で、その数に達していません。</p>
 <p>そもそも<strong>FDEとは Forward Deployed Engineer（フォワード・デプロイド・エンジニア）の略で、お客様の現場に入り、そこで使うものをその場で作る技術者</strong>のことです。その年収を、相場表ではなく単価から考えていきます。</p>
@@ -238,11 +248,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>FDEの平均年収はいくらですか。</summary><p>日本では、まだ平均年収と呼べる数字が出せる状態にありません。FDEという呼び方が使われ始めたのが最近で、統計を作れるほど求人がそろっていないためです。また、同じFDEでも会社によって仕事の中身が大きく違うため、平均を取っても実態を表しません。収入を考えるときは、平均年収ではなく「1社からいくら受け取る仕事か」という単価から組み立てることをおすすめします。</p></details>
-<details class="qa"><summary>FDEは稼げる仕事ですか。</summary><p>単価から見ると、当社の場合は1社あたり月額30万円（税別）です。1社を1年担当して360万円、10社で3,600万円という計算になります。ただしこれは売上であって、手元に残る金額ではありません。税金・社会保険・実費が引かれます。また、担当できる社数は「一人でどこまで完結できるか」で決まるため、始めてすぐにこの金額になるわけではありません。</p></details>
-<details class="qa"><summary>未経験から始めて、どのくらいで収入になりますか。</summary><p>期間には個人差がありますが、最初の数ヶ月で収入が大きく変わることは期待しないほうが現実に合っています。顧客の業務が止まる責任を負う仕事のため、最初から1社を丸ごと任されることはありません。まず他の人の案件に入って聞き取りと確認を行い、次に小さい範囲を一人で納め、その次に1社を担当する、という順番になります。当社の養成講座が12週間を実際の案件のなかで過ごす形にしているのは、この順番を飛ばせないためです。</p></details>
-<details class="qa"><summary>会社に勤めるのと、独立するのと、どちらが収入は多いですか。</summary><p>手元に残る金額だけを比べると独立のほうが大きく見えますが、営業・契約・請求・督促を自分で行うことになり、仕事が途切れたときの空白も自分で引き受けます。勤める場合は、その手間と空白を会社が引き受けている分が、単価と給与の差に入っています。どちらが良いという話ではなく、何を自分で引き受けるかの違いです。</p></details>
-<details class="qa"><summary>海外のFDEは高収入だと聞きましたが、日本でも同じですか。</summary><p>同じにはなりません。海外で高い待遇が知られているのは、扱う案件の規模が大きく、求められる経験も異なる環境です。日本の中小企業の現場でFDEとして働く場合、案件の規模が違うため、そのまま当てはめると判断を誤ります。日本での収入を考えるときは、国内で実際に動いている単価を基準にしてください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEの平均年収はいくらですか。</h3></summary><p>日本では、まだ平均年収と呼べる数字が出せる状態にありません。FDEという呼び方が使われ始めたのが最近で、統計を作れるほど求人がそろっていないためです。また、同じFDEでも会社によって仕事の中身が大きく違うため、平均を取っても実態を表しません。収入を考えるときは、平均年収ではなく「1社からいくら受け取る仕事か」という単価から組み立てることをおすすめします。</p></details>
+<details class="qa"><summary><h3 class="qa-q">FDEは稼げる仕事ですか。</h3></summary><p>単価から見ると、当社の場合は1社あたり月額30万円（税別）です。1社を1年担当して360万円、10社で3,600万円という計算になります。ただしこれは売上であって、手元に残る金額ではありません。税金・社会保険・実費が引かれます。また、担当できる社数は「一人でどこまで完結できるか」で決まるため、始めてすぐにこの金額になるわけではありません。</p></details>
+<details class="qa"><summary><h3 class="qa-q">未経験から始めて、どのくらいで収入になりますか。</h3></summary><p>期間には個人差がありますが、最初の数ヶ月で収入が大きく変わることは期待しないほうが現実に合っています。顧客の業務が止まる責任を負う仕事のため、最初から1社を丸ごと任されることはありません。まず他の人の案件に入って聞き取りと確認を行い、次に小さい範囲を一人で納め、その次に1社を担当する、という順番になります。当社の養成講座が12週間を実際の案件のなかで過ごす形にしているのは、この順番を飛ばせないためです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">会社に勤めるのと、独立するのと、どちらが収入は多いですか。</h3></summary><p>手元に残る金額だけを比べると独立のほうが大きく見えますが、営業・契約・請求・督促を自分で行うことになり、仕事が途切れたときの空白も自分で引き受けます。勤める場合は、その手間と空白を会社が引き受けている分が、単価と給与の差に入っています。どちらが良いという話ではなく、何を自分で引き受けるかの違いです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">海外のFDEは高収入だと聞きましたが、日本でも同じですか。</h3></summary><p>同じにはなりません。海外で高い待遇が知られているのは、扱う案件の規模が大きく、求められる経験も異なる環境です。日本の中小企業の現場でFDEとして働く場合、案件の規模が違うため、そのまま当てはめると判断を誤ります。日本での収入を考えるときは、国内で実際に動いている単価を基準にしてください。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
@@ -261,6 +271,126 @@
 
 
 </article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_11_23_fde_nenshu" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-11-23-fde-nenshu">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_fde_nenshu-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_11_23_fde_nenshu-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_11_23_fde_nenshu-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_11_23_fde_nenshu-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_fde_nenshu-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_11_23_fde_nenshu-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_11_23_fde_nenshu-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_11_23_fde_nenshu-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_11_23_fde_nenshu-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
@@ -325,5 +455,20 @@
 
 <script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
 
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
 </body>
 </html>

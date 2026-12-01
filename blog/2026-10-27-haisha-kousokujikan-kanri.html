@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -121,6 +122,14 @@
   <p>・配車が属人化する原因は担当者の能力ではない。配車の判断に必要な数字が、判断する場所に置かれていないことにある。<br>・拘束時間が月末までわからないのは、出庫と帰庫の時刻が集計されるまで数字にならないから。日報を出す順番を変えれば当日に動かせる。<br>・改善基準告示は1日の拘束時間を原則13時間以内・最大15時間、休息期間は継続11時間以上を基本とし9時間を下回らないと定めている。<br>・紙とエクセルのままでも、配車判断に使う項目を4つに絞って1か所に並べれば、別の人が同じ配車を組めるようになる。<br>・システム化は配車表の電子化より、点呼と日報の入口を一本化して拘束時間を自動計算させるほうが先に効く。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">配車が属人化する原因とは、担当者の能力ではなく、情報の置き場がホワイトボードと記憶しかないことです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">やり方を変えずに今日からできる整理があります。改善基準告示の拘束時間と休息期間の考え方、拘束時間が月末までわからない状態を当日に変える手順、システム化の着手順まで書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 配車がホワイトボードで回る会社の朝</h2>
 <p>朝の事務所に入ると、壁のホワイトボードにマグネットが並んでいる。左が車番、右がドライバー名。荷主から電話が入るたびに、配車担当がマグネットを動かす。誰がどこへ行くかは、そのボードにしか書かれていない。そして、そのボードを正しく読めるのは配車担当ひとりだけ、という会社は珍しくない。これは悪いやり方ではない。電話一本で行き先が変わる仕事に、ボードは速くてよく合っている。問題はやり方ではなく、<strong>その情報がボードの外に出ていかない</strong>ことにある。</p>
 <p>困るのは配車担当が休んだ日だ。社長や別の社員が代わりに入ると、まず「この車は何時に戻るのか」が分からない。次に「この人は今月あと何時間走らせていいのか」が分からない。ボードには行き先しか書いていないからだ。結局、休んでいる配車担当に電話して聞くことになる。休みの日に電話が鳴る。これが続けば配車担当は休めなくなり、いざ辞めるときには引き継ぎが成立しない。属人化の代償は、辞める日にまとめて請求される。</p>
@@ -201,11 +210,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>配車担当が休むと業務が止まります。何から直せばよいですか。</summary><p>配車の判断材料を4項目に絞り、1か所に書き出すところから始めます。ドライバー名、前の運行の帰庫時刻、今日の予定出庫時刻、今月の拘束時間の累計です。行き先の管理は今のホワイトボードのままで構いません。この4項目が並んでいれば、別の人でも休息期間が足りているかを確認してから配車を組めます。</p></details>
-<details class="qa"><summary>拘束時間が月末までわかりません。集計を早める方法はありますか。</summary><p>日報の提出を月末からその日に変えるだけで変わります。帰庫したドライバーに出庫時刻と帰庫時刻を書いてもらい、事務がその日のうちに拘束時間を1行だけ記録します。1人1日1行なら負担はほとんど増えません。1行が積み上がれば、月の累計はいつ聞かれても答えられる状態になります。</p></details>
-<details class="qa"><summary>改善基準告示では1日の拘束時間はどう定められていますか。</summary><p>1日の拘束時間は原則13時間以内、最大でも15時間までと定められています。休息期間は継続11時間以上与えるよう努めることを基本とし、9時間を下回らないこととされています。連続運転は4時間以内で、運転の中断は1回おおむね連続10分以上、合計30分以上の確保が必要です。社内の目安は上限より手前に置くことをおすすめします。</p></details>
-<details class="qa"><summary>点呼やアルコールチェックの記録は、紙のままでも問題ないですか。</summary><p>記録を作成し、定められた期間を保存していれば、紙であること自体が問題になるわけではありません。実務で困るのは、監査や巡回指導で特定の日の記録を求められたときに束をめくって探すことです。日付とドライバー名で引ける形にしておくと、探す時間がなくなり、日報や配車記録との突き合わせも楽になります。</p></details>
-<details class="qa"><summary>システム化はどこから始めると失敗しにくいですか。</summary><p>配車表の電子化より先に、点呼と日報の入口を一本にすることをおすすめします。アルコールチェックの結果と出庫・帰庫の時刻を同じ画面で記録すれば、1日の拘束時間、休息期間、月の累計が自動で計算できます。配車画面に残り時間を表示するのはその後です。順番を守れば小さく始められます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">配車担当が休むと業務が止まります。何から直せばよいですか。</h3></summary><p>配車の判断材料を4項目に絞り、1か所に書き出すところから始めます。ドライバー名、前の運行の帰庫時刻、今日の予定出庫時刻、今月の拘束時間の累計です。行き先の管理は今のホワイトボードのままで構いません。この4項目が並んでいれば、別の人でも休息期間が足りているかを確認してから配車を組めます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">拘束時間が月末までわかりません。集計を早める方法はありますか。</h3></summary><p>日報の提出を月末からその日に変えるだけで変わります。帰庫したドライバーに出庫時刻と帰庫時刻を書いてもらい、事務がその日のうちに拘束時間を1行だけ記録します。1人1日1行なら負担はほとんど増えません。1行が積み上がれば、月の累計はいつ聞かれても答えられる状態になります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">改善基準告示では1日の拘束時間はどう定められていますか。</h3></summary><p>1日の拘束時間は原則13時間以内、最大でも15時間までと定められています。休息期間は継続11時間以上与えるよう努めることを基本とし、9時間を下回らないこととされています。連続運転は4時間以内で、運転の中断は1回おおむね連続10分以上、合計30分以上の確保が必要です。社内の目安は上限より手前に置くことをおすすめします。</p></details>
+<details class="qa"><summary><h3 class="qa-q">点呼やアルコールチェックの記録は、紙のままでも問題ないですか。</h3></summary><p>記録を作成し、定められた期間を保存していれば、紙であること自体が問題になるわけではありません。実務で困るのは、監査や巡回指導で特定の日の記録を求められたときに束をめくって探すことです。日付とドライバー名で引ける形にしておくと、探す時間がなくなり、日報や配車記録との突き合わせも楽になります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">システム化はどこから始めると失敗しにくいですか。</h3></summary><p>配車表の電子化より先に、点呼と日報の入口を一本にすることをおすすめします。アルコールチェックの結果と出庫・帰庫の時刻を同じ画面で記録すれば、1日の拘束時間、休息期間、月の累計が自動で計算できます。配車画面に残り時間を表示するのはその後です。順番を守れば小さく始められます。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

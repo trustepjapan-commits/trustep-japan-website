@@ -95,7 +95,12 @@ for (const [k, arr] of groups) {
   else arr.sort((a, b) => a.url.localeCompare(b.url));
 }
 
-const today = new Date().toISOString().slice(0, 10);
+/* ★2026-12-02 修正：日付が1日前になっていました。
+     toISOString() は世界標準時で返すため、日本時間の 0時〜9時に動かすと
+     前の日の日付が入ります（2026-12-02 の 0時54分に動かして、
+     実際に「2026-12-01 時点」と書き出されました）。
+     日本時間で数えるようにしました。 */
+const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 let out = [];
 out.push(BEGIN);
 out.push('');

@@ -73,120 +73,190 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://trustep-japan.co.jp/top-seller-advance-lp.html#service",
+   "name": "Top Seller Advance｜次世代型営業コンサルティング",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "serviceType": "営業コンサルティング・営業DX・営業組織変革",
+   "areaServed": "JP",
+   "url": "https://trustep-japan.co.jp/top-seller-advance-lp.html",
+   "description": "「人・AI・組織」を同時に変える次世代型営業コンサルティング。戦略立案から現場実行、定着まで一貫支援する営業変革プログラム。",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "支援内容",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "販売戦略構築・営業プロセス設計"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "営業資料・スクリプト・トークコンテンツ制作"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "生成AIによる営業業務の自動化・効率化"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "実践型営業研修・ロープレ・OJT設計"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "DEKISUGIKUN（営業支援ツール）導入支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "KPI／KGI設計・営業ダッシュボード構築"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "マネジメント変革・管理職育成"
+      }
+     }
+    ]
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "営業構造可視化診断",
+    "description": "先着5社限定キャンペーン",
+    "price": "100000",
+    "priceCurrency": "JPY",
+    "availability": "https://schema.org/LimitedAvailability",
+    "priceValidUntil": "2026-12-31"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://trustep-japan.co.jp/top-seller-advance-lp.html#service",
-          "name": "Top Seller Advance｜次世代型営業コンサルティング",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "serviceType": "営業コンサルティング・営業DX・営業組織変革",
-          "areaServed": "JP",
-          "url": "https://trustep-japan.co.jp/top-seller-advance-lp.html",
-          "description": "「人・AI・組織」を同時に変える次世代型営業コンサルティング。戦略立案から現場実行、定着まで一貫支援する営業変革プログラム。",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "支援内容",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "販売戦略構築・営業プロセス設計" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "営業資料・スクリプト・トークコンテンツ制作" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "生成AIによる営業業務の自動化・効率化" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "実践型営業研修・ロープレ・OJT設計" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "DEKISUGIKUN（営業支援ツール）導入支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "KPI／KGI設計・営業ダッシュボード構築" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "マネジメント変革・管理職育成" } }
-            ]
-          },
-          "offers": {
-            "@type": "Offer",
-            "name": "営業構造可視化診断",
-            "description": "先着5社限定キャンペーン",
-            "price": "100000",
-            "priceCurrency": "JPY",
-            "availability": "https://schema.org/LimitedAvailability",
-            "priceValidUntil": "2026-12-31"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "他の営業コンサル会社と何が違いますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "「戦略を渡して終わり」「研修をして終わり」ではなく、現場の行動が変わり、数字で結果が出るところまで伴走します。さらに「人・AI・組織」を同じロードマップで同時に変えるのが特長です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "成果が出るまでどのくらいかかりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "平均3ヶ月で初期成果（商談数・成約率・業務時間など）に変化が出はじめます。6〜12ヶ月で仕組みとして定着することを想定しています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "小さな会社・少人数営業でも相談できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "可能です。少人数・一人営業だからこそ、戦略とAIで武装する効果は大きく、プログラムも規模に合わせてカスタマイズします。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "AIに詳しくない社員でも活用できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。ITリテラシーに自信がない方でも日常的に使えるよう、業務フローに沿ったプロンプト設計と運用ルールを整備します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "営業構造可視化診断だけ受けることもできますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "可能です。診断単体でもボトルネック特定と改善ロードマップをお渡しします。診断後のコンサル契約は任意です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "対応業種に制限はありますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "IT/SaaS、人材、不動産、製造業、保険金融、建設、卸売など、特にBtoB領域で多数の実績があります。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "料金体系を教えてください。",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "支援範囲・期間によって変動するため、無料相談で課題をヒアリングした上で個別に提示します。営業構造可視化診断のみ定額（通常¥300,000／先着5社¥100,000）です。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "Top Seller Advance｜次世代型営業コンサルティング", "item": "https://trustep-japan.co.jp/top-seller-advance-lp.html" }
-          ]
-        }
-      ]
+     "@type": "Question",
+     "name": "他の営業コンサル会社と何が違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "「戦略を渡して終わり」「研修をして終わり」ではなく、現場の行動が変わり、数字で結果が出るところまで伴走します。さらに「人・AI・組織」を同じロードマップで同時に変えるのが特長です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "成果が出るまでどのくらいかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "平均3ヶ月で初期成果（商談数・成約率・業務時間など）に変化が出はじめます。6〜12ヶ月で仕組みとして定着することを想定しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "小さな会社・少人数営業でも相談できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可能です。少人数・一人営業だからこそ、戦略とAIで武装する効果は大きく、プログラムも規模に合わせてカスタマイズします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AIに詳しくない社員でも活用できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。ITリテラシーに自信がない方でも日常的に使えるよう、業務フローに沿ったプロンプト設計と運用ルールを整備します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "営業構造可視化診断だけ受けることもできますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可能です。診断単体でもボトルネック特定と改善ロードマップをお渡しします。診断後のコンサル契約は任意です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "対応業種に制限はありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "IT/SaaS、人材、不動産、製造業、保険金融、建設、卸売など、特にBtoB領域で多数の実績があります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "料金体系を教えてください。",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "支援範囲・期間によって変動するため、無料相談で課題をヒアリングした上で個別に提示します。営業構造可視化診断のみ定額（通常¥300,000／先着5社¥100,000）です。"
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Top Seller Advance｜次世代型営業コンサルティング",
+     "item": "https://trustep-japan.co.jp/top-seller-advance-lp.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/top-seller-advance-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/top-seller-advance-lp.html",
+   "name": "Top Seller Advance",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -3123,7 +3193,7 @@
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="dns-prefetch" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -3226,7 +3296,15 @@
         <div class="hero-badge"><span class="dot"></span>営業コンサル × 自社専用AIシステム開発｜国内唯一</div>
         <span class="hero-subtitle-small">The Only One in Japan</span>
         <h1 data-split>「売れない」は、<br><span class="hl">仕組み</span>で解決できる。</h1>
-        <h2 style="font-size:clamp(16px,2.2vw,22px);max-width:700px;margin-left:auto;margin-right:auto;">
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">Top Seller Advance とは、戦略・現場での実行・定着までを一社で担う、次世代型の営業コンサルティングです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">人・AI・組織を同時に変えます。事務作業80%削減、成約率1.8倍、顧客継続率95%の実績があります。御社だけの営業システムの開発まで含みます。属人化した営業を、仕組みの営業に変えます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 style="font-size:clamp(16px,2.2vw,22px);max-width:700px;margin-left:auto;margin-right:auto;">
           戦略も、育成も、AIシステムも、全部うちがやる。<br>
           だから<strong style="color:var(--accent-glow);">成約率1.8倍</strong>、<strong style="color:var(--accent-glow);">事務80%削減</strong>、<strong style="color:var(--accent-glow);">継続率95%</strong>。
         </h2>

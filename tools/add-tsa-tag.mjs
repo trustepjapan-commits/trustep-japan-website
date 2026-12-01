@@ -76,6 +76,11 @@ const SKIP_FILES = [
   'TRUSTEP_GROW_名刺.html',
   'TRUSTEP_GROW_事前予約台帳.html',
   'suguruma-flyer-a4.html',
+  /* ★2026-12-01 追加。社内用の作業の記録（進み具合をまとめた表）です。
+       本番には送っていないページなので、訪問者を数える必要がありません。
+       ここに入れておかないと、公開のたびに
+       「計測タグが入っていない」と出て、公開そのものが止まります。 */
+  '段階別到達表.html',
 ];
 const SKIP_PREFIX = ['_reference-', '_preview-', 'trustep-backup-'];
 

@@ -89,12 +89,43 @@
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-    { "@type": "ListItem", "position": 2, "name": "採用情報", "item": "https://trustep-japan.co.jp/recruit.html" }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "採用情報",
+     "item": "https://trustep-japan.co.jp/recruit.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/recruit.html#webpage",
+   "url": "https://trustep-japan.co.jp/recruit.html",
+   "name": "採用情報 | TRUSTEP JAPAN",
+   "inLanguage": "ja",
+   "dateModified": "2026-12-01",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
@@ -162,7 +193,15 @@
     <div class="text-center" style="margin-bottom:50px;">
       <p class="section-num reveal">01 — Culture</p>
       <p class="section-kicker reveal delay-1">わたしたちのカルチャー</p>
-      <h2 class="section-title center reveal delay-2">本気で困っている人と、<br>本気で向き合う仕事を。</h2>
+      <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN の採用で募集している職種とは、コンサルタント・AIエンジニア・カスタマーサクセス・業務委託の4つです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">アドバイスだけで終わらせず、経営者の右腕として現場まで踏み込んで結果を出す仕事です。本質課題に向き合う、仕組みで結果を出す、AIを当たり前に使う、という3つを組織の文化にしています。まずはカジュアル面談から承ります。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2 class="section-title center reveal delay-2">本気で困っている人と、<br>本気で向き合う仕事を。</h2>
     </div>
 
     <div class="culture-grid reveal-stagger">
@@ -201,6 +240,21 @@
     </div>
 
     <div class="reveal-stagger">
+
+      <!-- ★業務委託（FDEパートナー）の募集。
+           専用の募集ページを会社のホームページ側に用意しているので、
+           ここからそのページへお送りしている（2026-12-01）。
+           ★このリンクを外さないこと。外すと、採用情報のページから
+             業務委託の募集ページへの道が無くなる。 -->
+      <a href="fde-engineer-lp.html" class="card job-card card-glow">
+        <div class="role-no">業務委託</div>
+        <div>
+          <div class="job-title">AI開発エンジニア（業務委託・FDEパートナー）</div>
+          <div class="job-tags"><span class="tag tag-gold">業務委託</span><span class="tag">フルリモート</span><span class="tag">週1日から</span><span class="tag">副業可</span></div>
+          <p class="job-desc">当社が受注した案件を、業務委託でご一緒いただく形です。完全在宅のフルリモート、週1日から、本業をお持ちの方の副業も歓迎。営業は不要で、案件の獲得は当社が行います。顧客対応FDE・開発エンジニア・技術リード／PMの3職種。募集要項と登録は専用ページをご覧ください。</p>
+        </div>
+        <span class="job-apply">→</span>
+      </a>
 
       <a href="contact.html" class="card job-card card-glow">
         <div class="role-no">No.01</div>

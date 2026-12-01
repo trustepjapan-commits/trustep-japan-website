@@ -67,119 +67,147 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "email": "info@trustep-japan.co.jp",
-          "telephone": "+81-3-6869-5250",
-          "address": {
-            "@type": "PostalAddress",
-            "postalCode": "102-0074",
-            "addressRegion": "東京都",
-            "addressLocality": "千代田区",
-            "streetAddress": "九段南1-5-6 りそな九段ビル5F",
-            "addressCountry": "JP"
-          },
-          "areaServed": "JP"
-        },
-        {
-          "@type": "Course",
-          "@id": "https://trustep-japan.co.jp/aix-program.html#course",
-          "name": "AIX PROGRAM",
-          "alternateName": "AIX プログラム｜職種別・業種別 特化型 生成AI研修",
-          "description": "生成AI導入による業務革新・DX推進の次なる一手を身につける全11時間のe-Learning研修。営業職向け・事務職向けなど職種別に特化した専用プログラムと、製造業向け・建設業向けなど業種別に特化した専用プログラムをご用意しています。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/aix-program.html",
-          "courseMode": "online",
-          "educationalLevel": "Professional",
-          "inLanguage": "ja",
-          "isAccessibleForFree": false,
-          "teaches": [
-            "生成AIの基礎理解とAIX（AI Transformation）の全体像",
-            "業務で成果を出すプロンプト設計",
-            "業種別特化プログラム（製造業・建設業・不動産業・医療・介護・士業ほか）",
-            "職種別特化プログラム（営業職・事務職・企画職・人事・経理・技術職ほか）",
-            "生成AI活用時の情報セキュリティと社内ルール整備"
-          ],
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "online",
-            "courseWorkload": "PT11H",
-            "inLanguage": "ja",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://trustep-japan.co.jp/aix-program.html"
-            }
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "どのような方が受講できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "営業職向け・事務職向け・企画職向け・人事向け・経理向け・技術職向け・カスタマーサポート向け・管理職向けなど、職種ごとに特化した専用プログラムをご用意しています。受講者ご自身の職種に対応するプログラムをお選びいただき、あわせて業種別の特化プログラムも選択できます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "生成AIを使ったことがなくても受講できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。第1章でアカウントの考え方・基本操作・生成AIの仕組みから解説するため、生成AIに初めて触れる方でもご受講いただけます。前提となるプログラミング知識も不要です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "研修時間と実施方法を教えてください。",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "研修時間は合計11時間、実施方法はe-Learning（オンライン映像講座）です。インターネット環境があれば、PC・タブレット・スマートフォンから受講いただけます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "自分の業種・職種に合った内容になっていますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。汎用的な内容を一律にお伝えする研修ではなく、業種別・職種別に内容を分けた特化プログラムをご用意しています。業種別では製造業向け・建設業向け・不動産業向け・医療向け・介護向け・士業向けなど、職種別では営業職向け・事務職向け・企画職向け・人事向け・経理向けなどをご用意し、お申し込み時にご自身に該当するプログラムをお選びいただきます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "申込受付はいつまでですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "通年で随時お申し込みを受け付けています。e-Learning形式のため開講日を待つ必要はなく、お申し込み手続き完了後に受講を開始いただけます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "受講料はいくらですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "受講人数・お申し込み形態により異なります。お問い合わせいただければお見積りをご提示いたします。TEL 03-6869-5250 / info@trustep-japan.co.jp までご連絡ください。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "AIX PROGRAM 受講者募集", "item": "https://trustep-japan.co.jp/aix-program.html" }
-          ]
-        }
-      ]
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "email": "info@trustep-japan.co.jp",
+   "telephone": "+81-3-6869-5250",
+   "address": {
+    "@type": "PostalAddress",
+    "postalCode": "102-0074",
+    "addressRegion": "東京都",
+    "addressLocality": "千代田区",
+    "streetAddress": "九段南1-5-6 りそな九段ビル5F",
+    "addressCountry": "JP"
+   },
+   "areaServed": "JP"
+  },
+  {
+   "@type": "Course",
+   "@id": "https://trustep-japan.co.jp/aix-program.html#course",
+   "name": "AIX PROGRAM",
+   "alternateName": "AIX プログラム｜職種別・業種別 特化型 生成AI研修",
+   "description": "生成AI導入による業務革新・DX推進の次なる一手を身につける全11時間のe-Learning研修。営業職向け・事務職向けなど職種別に特化した専用プログラムと、製造業向け・建設業向けなど業種別に特化した専用プログラムをご用意しています。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/aix-program.html",
+   "courseMode": "online",
+   "educationalLevel": "Professional",
+   "inLanguage": "ja",
+   "isAccessibleForFree": false,
+   "teaches": [
+    "生成AIの基礎理解とAIX（AI Transformation）の全体像",
+    "業務で成果を出すプロンプト設計",
+    "業種別特化プログラム（製造業・建設業・不動産業・医療・介護・士業ほか）",
+    "職種別特化プログラム（営業職・事務職・企画職・人事・経理・技術職ほか）",
+    "生成AI活用時の情報セキュリティと社内ルール整備"
+   ],
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "PT11H",
+    "inLanguage": "ja",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://trustep-japan.co.jp/aix-program.html"
     }
-    </script>
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "どのような方が受講できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "営業職向け・事務職向け・企画職向け・人事向け・経理向け・技術職向け・カスタマーサポート向け・管理職向けなど、職種ごとに特化した専用プログラムをご用意しています。受講者ご自身の職種に対応するプログラムをお選びいただき、あわせて業種別の特化プログラムも選択できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "生成AIを使ったことがなくても受講できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。第1章でアカウントの考え方・基本操作・生成AIの仕組みから解説するため、生成AIに初めて触れる方でもご受講いただけます。前提となるプログラミング知識も不要です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "研修時間と実施方法を教えてください。",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "研修時間は合計11時間、実施方法はe-Learning（オンライン映像講座）です。インターネット環境があれば、PC・タブレット・スマートフォンから受講いただけます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "自分の業種・職種に合った内容になっていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。汎用的な内容を一律にお伝えする研修ではなく、業種別・職種別に内容を分けた特化プログラムをご用意しています。業種別では製造業向け・建設業向け・不動産業向け・医療向け・介護向け・士業向けなど、職種別では営業職向け・事務職向け・企画職向け・人事向け・経理向けなどをご用意し、お申し込み時にご自身に該当するプログラムをお選びいただきます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "申込受付はいつまでですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "通年で随時お申し込みを受け付けています。e-Learning形式のため開講日を待つ必要はなく、お申し込み手続き完了後に受講を開始いただけます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "受講料はいくらですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "受講人数・お申し込み形態により異なります。お問い合わせいただければお見積りをご提示いたします。TEL 03-6869-5250 / info@trustep-japan.co.jp までご連絡ください。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "AIX PROGRAM 受講者募集",
+     "item": "https://trustep-japan.co.jp/aix-program.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/aix-program.html#webpage",
+   "url": "https://trustep-japan.co.jp/aix-program.html",
+   "name": "AIX PROGRAM 受講者募集",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <style>
       :root {
@@ -652,7 +680,7 @@
         .reveal.pending { transform: translateY(14px); }
       }
     </style>
-  <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+  <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -744,7 +772,15 @@
         <div class="container">
           <div class="sec-title reveal">
             <span class="sec-index">01 &nbsp;Application Guidelines</span>
-            <h2>募集要項<span class="accent">（受講者募集のご案内）</span></h2>
+            <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">AIX PROGRAM とは、生成AIによる業務改善を身につける、全11時間のe-Learning研修です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">全7章で構成しています。営業職・事務職などの職種別に10プログラム、製造業・建設業などの業種別に27プログラムをご用意し、通年で受講者を募集しています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>募集要項<span class="accent">（受講者募集のご案内）</span></h2>
             <p class="sec-lead">
               本プログラムは、特定の企業・団体に限定せず、<strong>広く一般の企業・個人の皆さまから受講者を募集</strong>しています。
               下記の内容をご確認のうえ、お申し込みください。

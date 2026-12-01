@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務システムのデモで確かめる6つ｜デモで分かること・分からないこと｜TRUSTEP JAPAN</title>
+<meta name="description" content="業務システムのデモは3種類あり、確かめられることが違います。自社のデータを入れられるか、例外の処理を見せてもらえるかなど、見る前に決めておく6点と、デモでは絶対に分からない4つを、デモをしている側から書きました。">
+<meta name="keywords" content="業務システム デモ,基幹システム デモ,システム開発 デモ,業務システム 開発 費用,システム 比較 確かめること,業務システム 選び方,システム導入 失敗,例外処理 システム,業務システム 乗り換え,システム デモ 質問,中小企業 業務システム,FDE 無料デモ">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="業務システムのデモで確かめる6つ｜デモで分かること、デモでは分からないこと">
+<meta property="og:description" content="業務システムのデモは3種類あり、確かめられることが違います。自社のデータを入れられるか、例外の処理を見せてもらえるかなど、見る前に決めておく6点と、デモでは絶対に分からない4つを、デモをしている側から書きました。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-12-01T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"業務システムのデモで確かめる6つ｜デモで分かること、デモでは分からないこと","description":"業務システムのデモは3種類あり、確かめられることが違います。自社のデータを入れられるか、例外の処理を見せてもらえるかなど、見る前に決めておく6点と、デモでは絶対に分からない4つを、デモをしている側から書きました。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"業務システム デモ,基幹システム デモ,システム開発 デモ,業務システム 開発 費用,システム 比較 確かめること,業務システム 選び方,システム導入 失敗,例外処理 システム,業務システム 乗り換え,システム デモ 質問,中小企業 業務システム,FDE 無料デモ"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"業務システムのデモで、まず何を確かめればよいですか。","acceptedAnswer":{"@type":"Answer","text":"自社の実際のデータを1件、その場で入れてもらってください。これがいちばん効きます。デモに入っている整ったサンプルデータは、どのシステムでもきれいに動くため差が出ません。実データを入れると、項目が足りない、入力の順番が業務と逆、といったことがその場で分かります。次に、いちばん面倒な例外を1つ出して、画面を動かして見せてもらってください。"}},{"@type":"Question","name":"デモで「それは運用でカバーしていただく形になります」と言われました。どう受け取ればよいですか。","acceptedAnswer":{"@type":"Answer","text":"その部分は手作業のまま残るという意味です。それ自体が悪いわけではなく、すべてをシステムに載せる必要はありません。ただ、残る作業がどれだけの量になるかを、始める前に数えておいてください。月に何回発生する処理なのか、1回にどれだけ時間がかかるのかを聞けば、見当がつきます。"}},{"@type":"Question","name":"デモを見れば、失敗を避けられますか。","acceptedAnswer":{"@type":"Answer","text":"避けられないことが4つあります。3年後の使い勝手、担当者が替わったあとのこと、繁忙期にデータが増えたときの速さ、作った会社が続くかどうかです。これらはデモでは分かりません。代わりに、項目を1つ足すときの手順と費用、やめたときにデータをどの形で受け取れるかを、先に聞いておいてください。"}},{"@type":"Question","name":"デモは無料ですか。費用がかかることもありますか。","acceptedAnswer":{"@type":"Answer","text":"会社によって違います。既製品の標準画面を見せるだけなら、ほとんどの会社が無料です。自社用に作った画面を見せる場合は、作る手間がかかるため有料のこともあります。当社は、御社のいちばん重い業務を1つ選んで動く画面を作り、契約前に費用なしでお見せしています。"}},{"@type":"Question","name":"複数の会社のデモを比べるとき、どう記録すればよいですか。","acceptedAnswer":{"@type":"Answer","text":"この記事の6点を表にして、会社ごとに同じ項目で埋めてください。感想ではなく、同じ質問への答えを並べると差が見えます。とくに「項目を1つ足すと誰がいくらで何日でやるか」と「やめたときにデータをどの形で受け取れるか」は、答え方そのものに姿勢が出ます。はっきり数字で答える会社は、後で揉めにくいです。"}},{"@type":"Question","name":"デモの前に、社内で何を決めておけばよいですか。","acceptedAnswer":{"@type":"Answer","text":"どの業務から作るかを1つ決めておいてください。これが決まっていないと、デモで何を見ればよいかが絞れず、機能の多さで印象が決まってしまいます。選ぶ基準は、毎日または毎週やっている業務、人によってやり方が違う業務、間違えると後が面倒な業務の3つが重なるところです。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"業務システムのデモで確かめる6つ","item":"https://trustep-japan.co.jp/blog/2026-12-01-system-demo-tashikameru.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">業務システムのデモで確かめる6つ<br><em>デモで分かること、デモでは分からないこと</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.12.01</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約11分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">きれいな画面は、<br><span class="em">だいたい、よく見えます。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>業務システムのデモとは、売り手が用意した条件のもとで画面を動かして見せる場です。</strong>御社の条件で動く保証ではありません。<br>・デモは3種類あります。既製品の標準画面、他社向けに作ったものの画面、御社用に作った画面。確かめられる範囲がまったく違います。<br>・いちばん大事な確かめ方は、<strong>自社の実際のデータを1件入れてもらうこと</strong>です。きれいなサンプルデータは、どのシステムでもきれいに動きます。<br>・<strong>例外の処理を見せてもらってください。</strong>日々の業務が重いのは、ふつうの処理ではなく例外です。ここを見せられないデモは、判断の材料になりません。<br>・デモでは分からないことが4つあります。3年後の使い勝手、担当者が替わったあと、繁忙期の速さ、作った会社が続くか。これは別の方法で確かめます。<br>・当社も契約前に無料デモをしています。だからこそ、<strong>デモで分からないことを先に書いておきます。</strong></p>
+</div>
+
+<h2>1. なぜ「よさそうだった」しか残らないのか</h2>
+<p>業務システムを検討していると、何社かのデモを見ることになります。そして見終わったあと、社内で「どうだった？」と聞かれて、<strong>「よさそうだった」以上のことが言えない。</strong>これはよくあることです。</p>
+<p>理由は単純で、デモは売り手が用意した条件で動いているからです。入っているのは整ったサンプルデータ、見せられるのは想定どおりに進む処理です。<strong>うまく動くように用意された場で、うまく動いているのを見ている</strong>だけなので、差がつきません。</p>
+<p><strong>当社も契約前に無料デモをしています。</strong>売り手の側です。それでもこの記事を書くのは、デモの見方が分かっている会社と話すほうが、後で揉めないからです。曖昧なまま始めた案件は、必ずどこかで止まります。</p>
+<p>ですので、<strong>デモで分かることと、デモでは分からないこと</strong>を分けて書きます。</p>
+<ul>
+  <li>デモは売り手が用意した条件で動いている。差はつきにくい</li>
+  <li>整ったサンプルデータは、どのシステムでもきれいに動く</li>
+  <li>見る側が確かめる項目を持っていないと、感想しか残らない</li>
+</ul>
+
+<h2>2. デモには3種類あります</h2>
+<p>同じ「デモ」という言葉で呼ばれていますが、中身は3つに分かれます。どれを見せられているかによって、確かめられることが変わります。<strong>最初にどれなのかを聞いてください。</strong></p>
+<ul>
+  <li>既製品の標準画面＝「機能はある」までしか分からない</li>
+  <li>他社向けの画面＝作り手の腕は分かるが、自社に当てはまるとは限らない</li>
+  <li>御社用に作った画面＝いちばん分かる。ただし作ってもらう手間と日数が要る</li>
+</ul>
+<div class="tbl-wrap">
+<table>
+  <caption>デモの3種類と、確かめられること</caption>
+  <thead><tr><th scope="col">種類</th><th scope="col">何を見ているか</th><th scope="col">確かめられること</th><th scope="col">確かめられないこと</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">既製品の標準画面</th><td data-th="何を見ているか">そのサービスの出荷状態</td><td data-th="確かめられること">機能があるかどうか</td><td data-th="確かめられないこと">御社の業務に合うか。合わせる作業がどれだけ要るか</td></tr>
+    <tr><th scope="row">他社向けに作った画面</th><td data-th="何を見ているか">よその会社のために作ったもの</td><td data-th="確かめられること">作れる範囲と作り手の腕</td><td data-th="確かめられないこと">御社の業務に同じ形が当てはまるか</td></tr>
+    <tr><th scope="row">御社用に作った画面</th><td data-th="何を見ているか">御社の業務を見てから作ったもの</td><td data-th="確かめられること">御社の業務で動くか。合わないところも分かる</td><td data-th="確かめられないこと">長く使ったときの具合（これは何を見ても分からない）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. デモの前に決めておく6つ</h2>
+<p>見る前に、これを決めてから行ってください。<strong>デモの場で思いつきで質問すると、だいたい聞き忘れます。</strong></p>
+<ul>
+  <li>①の「実データ1件」が、いちばん効きます。きれいなサンプルでは差が出ない</li>
+  <li>⑤と⑥を聞くと、相手の姿勢が分かります。はっきり答える会社は信用できます</li>
+  <li>⑥をいま使っているシステムに対して確かめる手順は<a href="./2026-12-01-system-norikae-tejun.html">いまのシステム会社から乗り換えるとき</a>に書きました</li>
+  <li>どの業務から作るかを先に決めておくと、デモで見るところが絞れます。順番の決め方は<a href="./2026-11-26-system-ka-yusenjuni.html">業務システムは何から作るか</a>に書きました</li>
+</ul>
+<div class="tbl-wrap">
+<table>
+  <caption>デモの前に決めておく6点</caption>
+  <thead><tr><th scope="col">確かめること</th><th scope="col">具体的に何をするか</th><th scope="col">ここが曖昧なまま進むと</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">① 自社のデータを入れられるか</th><td data-th="具体的に何をするか">実際の案件を1件、その場で入れてもらう</td><td data-th="ここが曖昧なまま進むと">後で自社のデータを入れたら、項目が足りないことに気づく</td></tr>
+    <tr><th scope="row">② 例外の処理</th><td data-th="具体的に何をするか">いちばん面倒な例外を1つ挙げ、どう扱うか見せてもらう</td><td data-th="ここが曖昧なまま進むと">日々の業務の大半が例外。そこで手作業が残る</td></tr>
+    <tr><th scope="row">③ 誰が入力するか</th><td data-th="具体的に何をするか">入力する人の画面を、その人に見せる</td><td data-th="ここが曖昧なまま進むと">決めた人は使えるが、現場が入力できず続かない</td></tr>
+    <tr><th scope="row">④ 出す帳票・データ</th><td data-th="具体的に何をするか">いま使っている帳票を渡し、同じものが出るか見る</td><td data-th="ここが曖昧なまま進むと">毎月、人がエクセルに写す作業が残る</td></tr>
+    <tr><th scope="row">⑤ 直したいときの手順と費用</th><td data-th="具体的に何をするか">項目を1つ足すと、誰がいくらで何日でやるか聞く</td><td data-th="ここが曖昧なまま進むと">小さな変更ごとに見積りと待ち時間が発生する</td></tr>
+    <tr><th scope="row">⑥ やめたいときに何が残るか</th><td data-th="具体的に何をするか">解約したらデータをどの形で受け取れるか聞く</td><td data-th="ここが曖昧なまま進むと">やめられない。乗り換えの見積りが高くつく</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">契約前の無料デモ</div>
+  <div class="cta-card-title">いちばん重い業務を1つ、<br>動く画面にしてお見せします。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../fde-lp.html" class="cta-card-btn">無料デモのご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 例外の処理を見せてもらってください</h2>
+<p>6つの中でも、②の例外はとくに大事なので、分けて書きます。</p>
+<p>業務システムの検討で、ふつうの処理ができるかを心配する方は多いのですが、<strong>実際に現場を重くしているのは例外です。</strong>途中で数量が変わった注文、月をまたいだ請求、途中でやめた案件、一度締めたあとに来た修正。こうしたものが、毎日の手作業になっています。</p>
+<p>ですから、デモの前に<strong>御社でいちばん面倒な例外を1つ</strong>決めておいて、それをその場で出してください。「こういうときはどうなりますか」と聞くのではなく、<strong>その場で画面を動かして見せてもらう</strong>のが確かめ方です。</p>
+<p>ここで「それは運用でカバーしていただく形になります」と返ってきたら、<strong>その部分は手作業のまま残るということです。</strong>それ自体は悪いことではありません。ただ、残る作業の量を分かったうえで決めるのと、始めてから気づくのとでは、まったく違います。</p>
+<ul>
+  <li>現場を重くしているのは、ふつうの処理ではなく例外</li>
+  <li>「どうなりますか」と聞かず、その場で画面を動かしてもらう</li>
+  <li>「運用でカバー」は、その部分が手作業のまま残るという意味</li>
+</ul>
+
+<h2>5. デモでは分からない4つ</h2>
+<p>ここが、売り手として正直に書いておきたいところです。<strong>どれだけ丁寧なデモを見ても、分からないことが4つあります。</strong></p>
+<p><strong>1つめは、3年後の使い勝手です。</strong>商品も客層も担当者も変わります。いまの業務にぴったり合う画面は、3年後には合わなくなります。分かるのは「直せるかどうか」だけで、それも⑤で手順と費用を聞いておくしかありません。</p>
+<p><strong>2つめは、担当者が替わったあとです。</strong>デモに出てきた人が担当を続けるとは限りません。引き継ぎの形を聞いておくことはできますが、実際にうまく引き継がれるかは、始めてからしか分かりません。</p>
+<p><strong>3つめは、繁忙期の速さです。</strong>デモのデータは数十件、本番は数万件ということがあります。「件数が増えたときの動きを試したことはありますか」と聞いて、試していなければ「分かりません」と答える会社のほうが、むしろ信用できます。</p>
+<p><strong>4つめは、作った会社が続くかです。</strong>これはどのシステムでも同じ心配があります。だから⑥の「やめたいときに何が残るか」を、最初に聞いておく意味があります。データを自分で持ち出せる形なら、相手が続かなくても次に移れます。</p>
+<ul>
+  <li>3年後の使い勝手は分からない。分かるのは「直せるか」だけ</li>
+  <li>担当者が替わったあとは、始めてからしか分からない</li>
+  <li>繁忙期の速さは、試していない会社がほとんど。正直に言う会社を選ぶ</li>
+  <li>作った会社が続くかも分からない。だからデータを持ち出せる形にしておく</li>
+</ul>
+
+<h2>6. この記事の、出どころ</h2>
+<p>ここに挙げた6点と、デモで分からない4つは、<strong>よそで公開されている調査や相場の数字ではありません。</strong>当社が<strong>2026年11月</strong>時点までに引き受けた案件と、お客様が他社のデモを見てこられた話の中で、実際に後から問題になった項目です。</p>
+<p>ですので、<strong>これが業界の標準というわけではありません。</strong>会社によって、もっと確かめるべきことがあるはずです。足りないと思われたら、その項目を加えて使ってください。</p>
+<p>また、当社は無料デモをしている側です。<strong>自社のやり方に都合よく項目を選んでいないか</strong>は、読む側で疑っていただいて構いません。とくに⑤（直したいときの手順と費用）と⑥（やめたいときに何が残るか）は、当社にも同じ問いを向けていただきたい項目です。</p>
+<ul>
+  <li>6点・4つは、当社が実際に後から問題になったものを並べたもの</li>
+  <li>業界の標準ではない。足りないと思う項目は加えて使ってください</li>
+  <li>⑤と⑥は、当社に対しても同じように聞いてください</li>
+</ul>
+
+<h2>7. 当社のデモと、その条件</h2>
+<p>最後に、当社がどうしているかを書きます。</p>
+<p>当社は、契約の前に<strong>御社のいちばん重い業務を1つ選び、動く画面を作ってお見せしています。</strong>上の表でいう「御社用に作った画面」です。費用はかかりません。</p>
+<p>そのあと進める場合の条件は、<strong>月額30万円・初期費用0円・1か月単位</strong>です。最短では<strong>2週間</strong>で最初の画面が使える状態になったことがあります。ただしこれは業務の重さで変わるので、約束できる日数ではありません。<strong>1か月単位なので、合わなければ1か月で止められます。</strong>失うのは1か月分です。</p>
+<p>この形にしている理由は、<strong>デモでは分からないことが4つある</strong>からです。長い契約を先に結ぶと、合わなかったときに止められません。1か月ずつにしておけば、実際に使ってみて判断できます。費用のしくみは<a href="./2026-11-11-fde-hiyou-to-kikan.html">FDEの費用と期間</a>に、外注一般の費用の読み方は<a href="./2026-11-28-shanai-system-gaichu-hiyou.html">社内システムを外注するときの費用</a>に書きました。</p>
+<p><strong>デモを見る前に、この記事の6点をメモして持って行ってください。</strong>当社に対して使っていただいても構いません。そのほうが、お互いに後で困りません。</p>
+<ul>
+  <li>契約前に、御社の業務で動く画面を作ってお見せする（費用なし）</li>
+  <li>進める場合は月額30万円・初期費用0円・1か月単位。最短2週間の例はあるが約束はしない</li>
+  <li>1か月単位にしているのは、デモで分からないことがあると分かっているから</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary><h3 class="qa-q">業務システムのデモで、まず何を確かめればよいですか。</h3></summary><p>自社の実際のデータを1件、その場で入れてもらってください。これがいちばん効きます。デモに入っている整ったサンプルデータは、どのシステムでもきれいに動くため差が出ません。実データを入れると、項目が足りない、入力の順番が業務と逆、といったことがその場で分かります。次に、いちばん面倒な例外を1つ出して、画面を動かして見せてもらってください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">デモで「それは運用でカバーしていただく形になります」と言われました。どう受け取ればよいですか。</h3></summary><p>その部分は手作業のまま残るという意味です。それ自体が悪いわけではなく、すべてをシステムに載せる必要はありません。ただ、残る作業がどれだけの量になるかを、始める前に数えておいてください。月に何回発生する処理なのか、1回にどれだけ時間がかかるのかを聞けば、見当がつきます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">デモを見れば、失敗を避けられますか。</h3></summary><p>避けられないことが4つあります。3年後の使い勝手、担当者が替わったあとのこと、繁忙期にデータが増えたときの速さ、作った会社が続くかどうかです。これらはデモでは分かりません。代わりに、項目を1つ足すときの手順と費用、やめたときにデータをどの形で受け取れるかを、先に聞いておいてください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">デモは無料ですか。費用がかかることもありますか。</h3></summary><p>会社によって違います。既製品の標準画面を見せるだけなら、ほとんどの会社が無料です。自社用に作った画面を見せる場合は、作る手間がかかるため有料のこともあります。当社は、御社のいちばん重い業務を1つ選んで動く画面を作り、契約前に費用なしでお見せしています。</p></details>
+<details class="qa"><summary><h3 class="qa-q">複数の会社のデモを比べるとき、どう記録すればよいですか。</h3></summary><p>この記事の6点を表にして、会社ごとに同じ項目で埋めてください。感想ではなく、同じ質問への答えを並べると差が見えます。とくに「項目を1つ足すと誰がいくらで何日でやるか」と「やめたときにデータをどの形で受け取れるか」は、答え方そのものに姿勢が出ます。はっきり数字で答える会社は、後で揉めにくいです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">デモの前に、社内で何を決めておけばよいですか。</h3></summary><p>どの業務から作るかを1つ決めておいてください。これが決まっていないと、デモで何を見ればよいかが絞れず、機能の多さで印象が決まってしまいます。選ぶ基準は、毎日または毎週やっている業務、人によってやり方が違う業務、間違えると後が面倒な業務の3つが重なるところです。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">提案書ではなく、<br>御社の業務で動く画面で判断してください。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../fde-lp.html#apply" class="cta-card-btn">無料デモを申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-01-system-demo-tashikameru.html&text=%E6%A5%AD%E5%8B%99%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E3%83%87%E3%83%A2%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B6%E3%81%A4" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-01-system-demo-tashikameru.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-01-system-demo-tashikameru.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_12_01_system_demo_tashikameru" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-12-01-system-demo-tashikameru">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_01_system_demo_tashikameru-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_01_system_demo_tashikameru-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_12_01_system_demo_tashikameru-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_12_01_system_demo_tashikameru-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_01_system_demo_tashikameru-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_01_system_demo_tashikameru-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_01_system_demo_tashikameru-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_12_01_system_demo_tashikameru-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_12_01_system_demo_tashikameru-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
+    </a>
+    <a href="2026-11-23-ai-oem-kaisha-erabikata.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの会社の選び方。任せる相手を7つの点で見る｜作れるかより先に、納品後に支え続けるかを見ます</div>
+    </a>
+    <a href="2026-11-23-ai-oem-keiyaku-kimeru-koto.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AI OEMの契約で、先に決めておく6つのこと｜覚書に書いておけば、あとから揉めません</div>
+    </a>
+  </div>
+</section>
+
+<!-- partner-invite-v3 -->
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+  <div style="max-width:1024px;margin:0 auto;">
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">SERVICE</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">当社との関わり方は、3つあります</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社で使っていただく形と、御社側で扱っていただく形があります。設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">FDE（現場伴走型AI実装）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを、当社が作る形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="margin:0;"><a href="/fde-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="/fde-oem-lp.html" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="/grow/" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（現場伴走型のAI実装）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=2cd287bb03" defer></script>
+</body>
+</html>

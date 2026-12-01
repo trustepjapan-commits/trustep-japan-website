@@ -73,64 +73,155 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html#service",
+   "name": "顧問・社外取締役コンサルティング",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "serviceType": "経営顧問・社外取締役コンサルティング",
+   "areaServed": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "logo": "https://www.genspark.ai/api/files/s/AbIxxC8w",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html#service",
-          "name": "顧問・社外取締役コンサルティング",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "serviceType": "経営顧問・社外取締役コンサルティング",
-          "areaServed": [
-            { "@type": "AdministrativeArea", "name": "茨城県" },
-            { "@type": "City", "name": "龍ケ崎市" },
-            { "@type": "Country", "name": "日本" }
-          ],
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "下町4872-11 3F",
-            "addressLocality": "龍ケ崎市",
-            "addressRegion": "茨城県",
-            "postalCode": "301-0824",
-            "addressCountry": "JP"
-          },
-          "url": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html",
-          "description": "社長の右腕として、利益が上がる仕組みづくりまで伴走するTRUSTEP JAPAN株式会社の顧問・社外取締役コンサルティング。",
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "支援内容",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "経営戦略の整理・見直し" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "利益改善・収益構造の見直し" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "営業・販路拡大" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "マーケティング支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "組織づくり・管理職育成" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "人材育成・仕組み化" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "財務視点の助言" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "新規事業・AI活用・DX支援" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "補助金・助成金活用支援" } }
-            ]
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "顧問・社外取締役コンサルティング", "item": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html" }
-          ]
-        }
-      ]
+     "@type": "AdministrativeArea",
+     "name": "茨城県"
+    },
+    {
+     "@type": "City",
+     "name": "龍ケ崎市"
+    },
+    {
+     "@type": "Country",
+     "name": "日本"
     }
-    </script>
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "下町4872-11 3F",
+    "addressLocality": "龍ケ崎市",
+    "addressRegion": "茨城県",
+    "postalCode": "301-0824",
+    "addressCountry": "JP"
+   },
+   "url": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html",
+   "description": "社長の右腕として、利益が上がる仕組みづくりまで伴走するTRUSTEP JAPAN株式会社の顧問・社外取締役コンサルティング。",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "支援内容",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "経営戦略の整理・見直し"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "利益改善・収益構造の見直し"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "営業・販路拡大"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "マーケティング支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "組織づくり・管理職育成"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "人材育成・仕組み化"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "財務視点の助言"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "新規事業・AI活用・DX支援"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "補助金・助成金活用支援"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "顧問・社外取締役コンサルティング",
+     "item": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html#webpage",
+   "url": "https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html",
+   "name": "外部顧問・経営顧問・社外取締役",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2142,7 +2233,7 @@
       }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -2219,7 +2310,15 @@
       <div class="container">
         <span class="hero-subtitle-small">management consulting</span>
         <h1 data-split>顧問・社外取締役コンサルティング</h1>
-        <h2>社長の"右腕"として、利益が上がる仕組みを共につくる。</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">外部顧問・経営顧問・社外取締役としての支援とは、社長の右腕として、利益が上がる仕組みを一緒につくる関わり方です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">TRUSTEP JAPAN は認定経営革新等支援機関（2021年認定）で、経営支援400社以上の実績があります。全国にオンラインで対応し、茨城県（龍ケ崎・県南）は訪問も可能です。ご相談・お見積りは費用をいただきません。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>社長の"右腕"として、利益が上がる仕組みを共につくる。</h2>
         <div class="hero-text">
           <p>売上のこと。利益のこと。採用のこと。幹部育成のこと。現場のこと。将来のこと。</p>
           <p>経営者は、常に多くの判断を一人で背負っています。</p>

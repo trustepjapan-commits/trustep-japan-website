@@ -196,6 +196,45 @@ if command -v node >/dev/null 2>&1 && [ -f tools/add-aio-basics.mjs ]; then
     echo ""
 fi
 
+# --- 公開前の関門：AIに拾われる形が崩れていないか（2026-12-01 追加） ---
+# ★なぜ毎回測るのか
+#   2026-12-01 に、サイト全体の点検で次のことが分かりました。
+#     ・183ページ中52ページに「いつ直したか」が書かれていなかった
+#     ・質問欄が折りたたみや太字のままで、機械には見出しに見えていなかった
+#     ・業種ページの「いま→導入後」が、比べの表になっていなかった
+#     ・制度を扱う記事に「いつ時点の情報か」が書かれていなかった
+#   どれも、記事やページを作り直すたびに静かに消えます。
+#   消えたことに人は気づけないので、ここで止めます。
+#
+#   止まったときの直し方は、画面に出る1行をそのまま打つだけです。
+if command -v node >/dev/null 2>&1; then
+    for pair in \
+        "tools/add-datemod.mjs|ページに「いつ直したか」が入っていません" \
+        "tools/qa-heading.mjs|質問が見出しになっていないページがあります" \
+        "tools/change-to-table.mjs|業種ページの「いま→導入後」が表になっていません" \
+        "tools/add-source-note.mjs|制度を扱う記事に「いつ時点の情報か」がありません"
+    do
+        tool="${pair%%|*}"
+        msg="${pair##*|}"
+        [ -f "$tool" ] || continue
+        echo -e "${YELLOW}[0/5] ${msg%%がありません*}の点検...${NC}"
+        if node "$tool" --check; then
+            :
+        else
+            echo ""
+            echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+            echo -e "${RED}  公開を中止しました。${NC}"
+            echo -e "${RED}  ${msg}${NC}"
+            echo -e "${RED}  次の1行で直してから、もう一度公開してください。${NC}"
+            echo -e "${RED}    node ${tool}${NC}"
+            echo -e "${RED}════════════════════════════════════════════════════════════${NC}"
+            echo ""
+            exit 1
+        fi
+        echo ""
+    done
+fi
+
 # --- 公開前の関門：記事の一番下に OEM のご案内が入っているか ---
 #   なぜ毎回測るのか:
 #     記事は検索から人が来る入口で、OEMページへの出口はここにしかありません。
@@ -411,6 +450,21 @@ done
 echo -e "${GREEN}[3/5] blog/ 記事を検証付きアップロード...${NC}"
 for bf in blog/*.html; do
     [ -e "$bf" ] || continue
+    vput "$bf" "/blog" "$(basename "$bf")" || FAILED=$((FAILED+1))
+done
+
+# --- blog/ のHTML以外（記事の見た目を決めるCSS）も送る ---
+# ★2026-12-02 追加。ここは長い間 blog/*.html しか送っていなかった。
+#   そのため blog/_blog-article.css（記事132本すべての見た目を決める）は
+#   どれだけ直しても本番へ一度も届かず、本番には古い版が残り続けていた。
+#   公開の最後の照合は毎回「不一致1件」と出していたが、
+#   原因がここだと分からないまま見過ごされていた。
+#   控え（.bak…）は送らない。
+for bf in blog/*; do
+    case "$bf" in
+        *.html|*.bak*|*.DS_Store) continue ;;
+    esac
+    [ -f "$bf" ] || continue
     vput "$bf" "/blog" "$(basename "$bf")" || FAILED=$((FAILED+1))
 done
 

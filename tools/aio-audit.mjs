@@ -165,7 +165,16 @@ for (const p of pages) {
     hasFaq: ldTypes.has('FAQPage') || ldTypes.has('Question'),
     /* 「〇〇とは、……です。」の形。AIがそのまま抜き出す形です */
     hasDef: /[^。]{2,30}とは[、，][^。]{10,200}?です。/.test(body),
-    qHeadings: headings.filter((h) => /[？?]$|ですか|でしょうか|とは|なぜ|どう/.test(h)).length,
+    /* 問いの形の見出し。
+       2026-12-01 の修正：以前は「ですか」しか見ておらず、
+       「費用はどれくらいかかりますか。」のような「〜ますか。」の形を
+       1件も数えていませんでした。業種ページ12本の質問欄が、
+       画面にも見出しにも出ているのに「問いが無い」と出ていたのは、
+       ページではなく、この判定のほうが間違っていたためです。
+       日本語の問いは文末の「か」で決まるため、「か。」「か？」も数えます。 */
+    qHeadings: headings.filter((h) =>
+      /[？?]\s*$|か[。．]?\s*$|ですか|ますか|でしょうか|とは|なぜ|どう/.test(h)
+    ).length,
     tables: (s.match(/<table[\s>]/g) || []).length,
     ldTypes: ldTypes.size,
     hasOrg: ldTypes.has('Organization') || /TRUSTEP JAPAN株式会社/.test(body),

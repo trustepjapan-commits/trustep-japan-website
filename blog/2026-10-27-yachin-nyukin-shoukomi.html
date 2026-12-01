@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -121,6 +122,14 @@
   <p>・入金消込が終わらない原因は担当者の腕ではなく、請求のデータと入金のデータが別の場所にあることにある。まず両者を同じ形の表に並べる。<br>・振込名義は必ずゆれる。カナの全角半角、濁点、法人格の表記を機械で揃えてから照合すると、人が見る行は突合できない入金だけに絞られる。<br>・全額一致だけを自動で消し、過入金・不足・名義不明・複数月分は「消込待ち」として別の箱に積む。この切り分けが遅れを止める最短の一手である。<br>・滞納督促は段階と次回アクション日を記録として持つ。何日目に誰が何をしたかが残れば、担当者が替わっても督促の流れが止まらない。<br>・賃貸住宅管理業法は家賃等を自社の固有財産と分別して管理することを求める。消込の設計は口座と報告の設計と一体で考える必要がある。</p>
 </div>
 
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">家賃の入金消込が終わらない原因とは、担当者の腕ではなく、振込名義のゆらぎを人の記憶で吸収していることです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">Excel のままでも効く手当てが4つあります。消込待ちの切り分け、督促の段階を記録で管理する方法、賃貸住宅管理業法の分別管理やインボイス制度との関係まで書いています。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 <h2>1. 通帳を開いてExcelに写す月初</h2>
 <p>月初の数日、担当者が通帳の記録を開き、Excelの請求一覧と見比べている。入金があった行に色を塗り、入っていない行を黄色で残す。これが多くの賃貸管理会社の入金消込である。悪い方法ではない。管理戸数が数十なら十分に回る。問題は、この作業が<strong>担当者一人の頭の中</strong>で完結していることだ。どの入金がどの請求に当たるのか、なぜこの行を保留にしたのか、記録はExcelのセルの色にしか残らない。</p>
 <p>困るのは例外のときである。振込名義が入居者本人ではなく親の名前になっている。二か月分がまとめて振り込まれている。家賃から振込手数料が引かれて数百円足りない。共益費だけ入って駐車場代が入っていない。こうした行は<strong>判断が要る入金</strong>であり、担当者はその都度考えて処理する。考えた結果はどこにも残らないので、翌月また同じ名義の入金で同じ時間を使うことになる。</p>
@@ -203,11 +212,11 @@
 </ul>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>入金消込の改善は何から手を付ければよいですか。</summary><p>請求の一覧を毎月同じ形の表にすることからです。契約番号、物件と部屋、請求月、家賃と共益費と駐車場の内訳、合計、支払方法、支払期日までを列として固定します。入金と並べる相手がこの表になります。相手が確定していないと、どんな道具を入れても照合は手作業のまま残ります。</p></details>
-<details class="qa"><summary>振込名義が契約者と違う入金はどう扱えばよいですか。</summary><p>名義と契約者の対応表を別に持ち、気づいた日に一行足していくのが基本です。表記のゆれ、つまりカナの全角と半角、濁点、法人格の書き方は機械でそろえてから突き合わせます。それでも当たらない入金は名義不明として消込待ちに積み、担当者が確認した結果を対応表へ戻します。</p></details>
-<details class="qa"><summary>滞納督促はシステムでどこまでやれますか。</summary><p>できるのは記録と進捗の管理です。何日目にどの段階へ進むかを設定として持ち、その日が来たら担当者の画面に出し、実施した内容と次回の予定を残します。契約の解除や明渡しといった法的な判断は弁護士などの専門家の領域です。システム側は経過と催告の記録を整え、引き継げる形で出力するところまでを担います。</p></details>
-<details class="qa"><summary>インボイス制度は家賃の請求にどう関わりますか。</summary><p>居住用の住宅の家賃は消費税が非課税なので、適格請求書の交付という話にはなりません。事業用のテナント家賃や、施設として貸す駐車場の料金は課税取引になり、登録番号や税率ごとに区分した対価の額と消費税額などの記載事項が必要です。一社で両方を扱うなら、請求の行ごとに課税か非課税かを判定できる作りにします。</p></details>
-<details class="qa"><summary>管理戸数が少なくてもシステム化する意味はありますか。</summary><p>戸数が少なく担当者が一人なら、表計算での運用でも十分に回ります。意味が出てくるのは、担当者が二人になったとき、物件が増えて行数が千を超えたとき、そしてオーナーへの定期報告を遅れずに出す必要が強まったときです。この三つのうち一つでも近づいているなら、台帳の形を先に整えておくと移行が軽くなります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">入金消込の改善は何から手を付ければよいですか。</h3></summary><p>請求の一覧を毎月同じ形の表にすることからです。契約番号、物件と部屋、請求月、家賃と共益費と駐車場の内訳、合計、支払方法、支払期日までを列として固定します。入金と並べる相手がこの表になります。相手が確定していないと、どんな道具を入れても照合は手作業のまま残ります。</p></details>
+<details class="qa"><summary><h3 class="qa-q">振込名義が契約者と違う入金はどう扱えばよいですか。</h3></summary><p>名義と契約者の対応表を別に持ち、気づいた日に一行足していくのが基本です。表記のゆれ、つまりカナの全角と半角、濁点、法人格の書き方は機械でそろえてから突き合わせます。それでも当たらない入金は名義不明として消込待ちに積み、担当者が確認した結果を対応表へ戻します。</p></details>
+<details class="qa"><summary><h3 class="qa-q">滞納督促はシステムでどこまでやれますか。</h3></summary><p>できるのは記録と進捗の管理です。何日目にどの段階へ進むかを設定として持ち、その日が来たら担当者の画面に出し、実施した内容と次回の予定を残します。契約の解除や明渡しといった法的な判断は弁護士などの専門家の領域です。システム側は経過と催告の記録を整え、引き継げる形で出力するところまでを担います。</p></details>
+<details class="qa"><summary><h3 class="qa-q">インボイス制度は家賃の請求にどう関わりますか。</h3></summary><p>居住用の住宅の家賃は消費税が非課税なので、適格請求書の交付という話にはなりません。事業用のテナント家賃や、施設として貸す駐車場の料金は課税取引になり、登録番号や税率ごとに区分した対価の額と消費税額などの記載事項が必要です。一社で両方を扱うなら、請求の行ごとに課税か非課税かを判定できる作りにします。</p></details>
+<details class="qa"><summary><h3 class="qa-q">管理戸数が少なくてもシステム化する意味はありますか。</h3></summary><p>戸数が少なく担当者が一人なら、表計算での運用でも十分に回ります。意味が出てくるのは、担当者が二人になったとき、物件が増えて行数が千を超えたとき、そしてオーナーへの定期報告を遅れずに出す必要が強まったときです。この三つのうち一つでも近づいているなら、台帳の形を先に整えておくと移行が軽くなります。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

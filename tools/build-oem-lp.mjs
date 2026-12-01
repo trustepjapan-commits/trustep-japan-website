@@ -35,6 +35,7 @@
  */
 
 import { writeFileSync, readFileSync, copyFileSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
@@ -214,15 +215,48 @@ ${facts.map((f) => `          <li><b>${esc(f.v)}</b><span>${esc(f.t)}</span></li
  *    この動画は26MB ある。preload を付けないと、ページを開いただけで
  *    全員の通信を26MB使ってしまい、表示が重くなる。
  *    "none" なら、再生ボタンを押した方だけが読み込む。
- *    表紙の画像（poster）は91KBなので、見た目は最初から出る。
+ *    表紙の画像（poster）は約105KBなので、見た目は最初から出る。
+ *
+ *  ★表紙の画像は「どのコマを使うか」で印象が変わる（2026-12-01）
+ *    最初は冒頭2秒のコマを使っていたが、話している途中の口元が写り、
+ *    顔の見え方が良くなかった。終わり際（75.8秒）の、
+ *    「看板は、御社のまま。開発部門だけを、持つ。」が出ていて
+ *    こちらを向いて笑っているコマに差し替えた。
+ *    表紙は、再生ボタンを押す前に必ず目に入る1枚なので、
+ *    コマ選びは見出しと同じくらい効く。
  *
  *  ★表紙の画像の作り直し方（動画を差し替えたとき）:
- *    ffmpeg -y -ss 2 -i assets/videos/oem-movie.mp4 -frames:v 1 \
- *      -vf "scale=1280:-2" -q:v 3 /tmp/p.jpg
- *    sips -s format jpeg /tmp/p.jpg --out assets/images/demo/oem-movie-poster.jpg
+ *    ・まず候補のコマを何枚か切り出して、目で見て選ぶこと。
+ *        for t in 2 10 30 50 70 75; do ffmpeg -y -ss $t \
+ *          -i assets/videos/oem-movie.mp4 -frames:v 1 \
+ *          -vf "scale=640:-2" -q:v 4 /tmp/cand-$t.jpg; done
+ *    ・選んだ秒数で書き出す（eq は暗いコマを少しだけ持ち上げる指定）:
+ *        ffmpeg -y -ss 75.8 -i assets/videos/oem-movie.mp4 -frames:v 1 \
+ *          -vf "scale=1280:-2,eq=brightness=0.04:contrast=1.04:saturation=1.05" \
+ *          -q:v 3 assets/images/demo/oem-movie-poster.jpg
  * -------------------------------------------------------------------------- */
 const MOVIE_SRC = '/assets/videos/oem-movie.mp4';
 const MOVIE_POSTER = '/assets/images/demo/oem-movie-poster.jpg';
+
+/* ★読み直しの印（?v=…）を、ここで自分で付ける（2026-12-01）
+     理由: 公開のときに走る tools/bust-asset-cache.mjs は
+     src= と href= しか見ておらず、poster= は見ていません。
+     さらに、印を必ず付ける対象は JavaScript と CSS だけで、
+     画像と映像は「すでに印が付いているものだけ」引き継ぐ決まりです。
+     つまり、表紙の画像を差し替えても住所が変わらないため、
+     一度このページを見た方のブラウザには、
+     古い表紙がそのまま残り続けます。
+     中身から作った印を住所の後ろに付けておけば、
+     差し替えた瞬間に住所も変わり、必ず新しい表紙が出ます。
+     （印が付いているので、bust-asset-cache 側もこれを引き継ぎます） */
+const withStamp = (p) => {
+  try {
+    const buf = readFileSync(join(ROOT, p.replace(/^\//, '')));
+    return `${p}?v=${createHash('sha256').update(buf).digest('hex').slice(0, 10)}`;
+  } catch {
+    return p; /* ファイルが無いときは、下の点検が止めてくれる */
+  }
+};
 
 const secMovie = () => `
   <section class="sec" id="movie">
@@ -233,7 +267,7 @@ const secMovie = () => `
       <div class="oem-movie">
         <video
           class="oem-movie-v"
-          poster="${MOVIE_POSTER}"
+          poster="${withStamp(MOVIE_POSTER)}"
           width="1920"
           height="1080"
           controls
@@ -900,6 +934,16 @@ if (!/<video[^>]*\spreload="none"/.test(html)) {
   problems.push('動画に preload="none" が付いていません（ページを開いただけで26MBを読み込んでしまいます）');
 }
 if (!/<video[^>]*\scontrols/.test(html)) problems.push('動画に再生ボタン（controls）が付いていません');
+/* ★表紙の画像に読み直しの印が付いているか（2026-12-01）
+     印が無いと、表紙を差し替えても、前に見た方のブラウザには
+     古い表紙が出たままになります。公開しても直った気になるだけなので、
+     ここで止めます。印は上の withStamp が付けます。 */
+if (!/<video[^>]*\sposter="[^"]+\?v=[0-9a-f]{10}"/.test(html)) {
+  problems.push(
+    '表紙の画像に読み直しの印（?v=…）が付いていません。' +
+      'このまま公開すると、前に見た方には古い表紙が出たままになります'
+  );
+}
 
 /* 見た目が本当に入ったか（読み出しに失敗して空のまま出さないため） */
 if (!/--navy-deep:/.test(html)) problems.push('fde-lp.html の色づかいが入っていません');

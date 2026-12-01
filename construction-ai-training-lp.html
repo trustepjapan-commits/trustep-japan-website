@@ -75,137 +75,186 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "法人向け生成AI研修", "item": "https://trustep-japan.co.jp/claude-training-lp.html" },
-            { "@type": "ListItem", "position": 3, "name": "建設業向け 生成AI活用研修（ChatGPT・Gemini）", "item": "https://trustep-japan.co.jp/construction-ai-training-lp.html" }
-          ]
-        },
-        {
-          "@type": "Course",
-          "@id": "https://trustep-japan.co.jp/construction-ai-training-lp.html#course-basic",
-          "name": "建設業の業務DX化に向けた生成AI（ChatGPT・Gemini）活用研修｜基礎編",
-          "description": "建設業全般を対象に、ChatGPT・Geminiで工事日報・作業指示・KY活動記録・工程表・関係者連絡の下書きを作成し、図面・仕様書・現場写真を整理・要約し、数量・仕様・法令記載を一次資料と照合して検証する力を養う2日間（10時間）の研修。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/construction-ai-training-lp.html#curriculum-basic",
-          "courseMode": ["onsite", "online"],
-          "educationalLevel": "Professional",
-          "inLanguage": "ja",
-          "teaches": "生成AIによる工事書類作成・施工計画・数量整理・安全書類の下書きと検証",
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "Blended",
-            "courseWorkload": "PT10H"
-          },
-          "offers": {
-            "@type": "Offer",
-            "name": "基礎編（2日間・10時間）／1名あたり",
-            "price": "400000",
-            "priceCurrency": "JPY",
-            "valueAddedTaxIncluded": true,
-            "category": "税込／1名・基礎編（2日間）",
-            "eligibleQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "名" },
-            "availability": "https://schema.org/InStock",
-            "priceValidUntil": "2027-03-31"
-          }
-        },
-        {
-          "@type": "Course",
-          "@id": "https://trustep-japan.co.jp/construction-ai-training-lp.html#course-advanced",
-          "name": "建設業の業務DX化に向けた生成AI（ChatGPT・Gemini）活用研修｜応用編",
-          "description": "業務文書別のプロンプトをテンプレート化し、施工標準・標準仕様書・見積資料のサンプルを参照するGPTs／Gemを作成。見積・施工記録・検査記録・報告書の業務フローにAIを組み込み、数量・仕様・金額を検証する手順を作る2日間（10時間）の研修。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/construction-ai-training-lp.html#curriculum-advanced",
-          "courseMode": ["onsite", "online"],
-          "educationalLevel": "Professional",
-          "inLanguage": "ja",
-          "teaches": "プロンプトのテンプレート化、GPTs／Gemによる業務アシスタントの構築と相互検証",
-          "coursePrerequisites": "基礎編の受講、または同等の生成AI操作経験",
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "Blended",
-            "courseWorkload": "PT10H"
-          },
-          "offers": {
-            "@type": "Offer",
-            "name": "応用編（2日間・10時間）／1名あたり",
-            "price": "400000",
-            "priceCurrency": "JPY",
-            "valueAddedTaxIncluded": true,
-            "category": "税込／1名・応用編（2日間）",
-            "eligibleQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "名" },
-            "availability": "https://schema.org/InStock",
-            "priceValidUntil": "2027-03-31"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "基礎編だけ、応用編だけの受講もできますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "基礎編のみのご受講も可能です。応用編はプロンプトのテンプレート化やGPTs・Gemの作成を扱うため、基礎編の受講、または同等の生成AI操作経験があることを前提としています。どちらから始めるべきかは、無料相談で現状を伺ったうえでご提案します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "演習では自社の工事データを使うのですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "いいえ。演習には当社が用意したサンプルデータ（サンプル図面・工事概要・数量表・単価表・施工写真等）のみを使用します。受講企業様の実案件データは使用しません。特定企業専用に設計したものではない標準カリキュラムです。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "AIの出力をそのまま提出書類に使ってよいのですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "いいえ。本研修ではAIの出力を下書き・整理支援と位置づけています。設計・積算・法令適合・安全・施工の判断は、有資格者やご担当者が図面・仕様書・公的情報などの一次資料に基づいて最終確認する前提で進めます。その検証手順そのものを研修の中で習得していただきます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "対象はどのような職種ですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "現場管理・施工管理・積算・見積・工務・安全管理・営業・事務など、建設業に関わる幅広い職種が対象です。業種も建築・土木・設備・内装・外構・各種専門工事と幅広く対応します。AIの前提知識は不要です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "日程や実施方法はどう決めますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "研修日程は要相談とし、個別に調整します。実施形式（集合・オンライン）と会場についても併せてご相談ください。時間割は各日10:00〜12:00、13:00〜16:00（実訓練5時間）を基本としています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "ChatGPTとGemini、両方を学ぶ必要がありますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "両方を扱います。文章化や安全書類の下書きはChatGPT、工程表・数量整理・PDFや図面の読み取りはGeminiが扱いやすいなど、得意分野が異なります。基礎編2日目では同じ業務を両方で試し、用途に応じた使い分けを確認します。"
-              }
-            }
-          ]
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "法人向け生成AI研修",
+     "item": "https://trustep-japan.co.jp/claude-training-lp.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "建設業向け 生成AI活用研修（ChatGPT・Gemini）",
+     "item": "https://trustep-japan.co.jp/construction-ai-training-lp.html"
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "Course",
+   "@id": "https://trustep-japan.co.jp/construction-ai-training-lp.html#course-basic",
+   "name": "建設業の業務DX化に向けた生成AI（ChatGPT・Gemini）活用研修｜基礎編",
+   "description": "建設業全般を対象に、ChatGPT・Geminiで工事日報・作業指示・KY活動記録・工程表・関係者連絡の下書きを作成し、図面・仕様書・現場写真を整理・要約し、数量・仕様・法令記載を一次資料と照合して検証する力を養う2日間（10時間）の研修。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/construction-ai-training-lp.html#curriculum-basic",
+   "courseMode": [
+    "onsite",
+    "online"
+   ],
+   "educationalLevel": "Professional",
+   "inLanguage": "ja",
+   "teaches": "生成AIによる工事書類作成・施工計画・数量整理・安全書類の下書きと検証",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Blended",
+    "courseWorkload": "PT10H"
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "基礎編（2日間・10時間）／1名あたり",
+    "price": "400000",
+    "priceCurrency": "JPY",
+    "valueAddedTaxIncluded": true,
+    "category": "税込／1名・基礎編（2日間）",
+    "eligibleQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 1,
+     "unitText": "名"
+    },
+    "availability": "https://schema.org/InStock",
+    "priceValidUntil": "2027-03-31"
+   }
+  },
+  {
+   "@type": "Course",
+   "@id": "https://trustep-japan.co.jp/construction-ai-training-lp.html#course-advanced",
+   "name": "建設業の業務DX化に向けた生成AI（ChatGPT・Gemini）活用研修｜応用編",
+   "description": "業務文書別のプロンプトをテンプレート化し、施工標準・標準仕様書・見積資料のサンプルを参照するGPTs／Gemを作成。見積・施工記録・検査記録・報告書の業務フローにAIを組み込み、数量・仕様・金額を検証する手順を作る2日間（10時間）の研修。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/construction-ai-training-lp.html#curriculum-advanced",
+   "courseMode": [
+    "onsite",
+    "online"
+   ],
+   "educationalLevel": "Professional",
+   "inLanguage": "ja",
+   "teaches": "プロンプトのテンプレート化、GPTs／Gemによる業務アシスタントの構築と相互検証",
+   "coursePrerequisites": "基礎編の受講、または同等の生成AI操作経験",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Blended",
+    "courseWorkload": "PT10H"
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "応用編（2日間・10時間）／1名あたり",
+    "price": "400000",
+    "priceCurrency": "JPY",
+    "valueAddedTaxIncluded": true,
+    "category": "税込／1名・応用編（2日間）",
+    "eligibleQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 1,
+     "unitText": "名"
+    },
+    "availability": "https://schema.org/InStock",
+    "priceValidUntil": "2027-03-31"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "基礎編だけ、応用編だけの受講もできますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "基礎編のみのご受講も可能です。応用編はプロンプトのテンプレート化やGPTs・Gemの作成を扱うため、基礎編の受講、または同等の生成AI操作経験があることを前提としています。どちらから始めるべきかは、無料相談で現状を伺ったうえでご提案します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "演習では自社の工事データを使うのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。演習には当社が用意したサンプルデータ（サンプル図面・工事概要・数量表・単価表・施工写真等）のみを使用します。受講企業様の実案件データは使用しません。特定企業専用に設計したものではない標準カリキュラムです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AIの出力をそのまま提出書類に使ってよいのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。本研修ではAIの出力を下書き・整理支援と位置づけています。設計・積算・法令適合・安全・施工の判断は、有資格者やご担当者が図面・仕様書・公的情報などの一次資料に基づいて最終確認する前提で進めます。その検証手順そのものを研修の中で習得していただきます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "対象はどのような職種ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "現場管理・施工管理・積算・見積・工務・安全管理・営業・事務など、建設業に関わる幅広い職種が対象です。業種も建築・土木・設備・内装・外構・各種専門工事と幅広く対応します。AIの前提知識は不要です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "日程や実施方法はどう決めますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "研修日程は要相談とし、個別に調整します。実施形式（集合・オンライン）と会場についても併せてご相談ください。時間割は各日10:00〜12:00、13:00〜16:00（実訓練5時間）を基本としています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ChatGPTとGemini、両方を学ぶ必要がありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "両方を扱います。文章化や安全書類の下書きはChatGPT、工程表・数量整理・PDFや図面の読み取りはGeminiが扱いやすいなど、得意分野が異なります。基礎編2日目では同じ業務を両方で試し、用途に応じた使い分けを確認します。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/construction-ai-training-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/construction-ai-training-lp.html",
+   "name": "建設業向け 生成AI活用研修（ChatGPT・Gemini）",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <style>
       /* ================================
@@ -768,7 +817,7 @@
       @media (prefers-reduced-motion: reduce) { .reveal-up { opacity: 1; transform: none; } }
     </style>
 
-    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+    <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
       <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -859,7 +908,15 @@
       <div class="container">
         <div class="section-title reveal-up">
           <span class="eyebrow">Issues</span>
-          <h2>「AIが現場で使えるとは思えない」<br />その感覚は、たぶん<em>正しい</em>。</h2>
+          <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">建設業向けの生成AI活用研修とは、工事日報・施工計画・工程表・材料数量表・安全書類・見積項目の作成を、ChatGPT と Gemini で軽くするための研修です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">建築・土木・設備・内装・外構・専門工事を対象にしています。基礎編と応用編があり、各10時間（2日間）、受講料は各編 税込400,000円／1名です。助成金の活用もご相談いただけます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>「AIが現場で使えるとは思えない」<br />その感覚は、たぶん<em>正しい</em>。</h2>
         </div>
         <div class="section-lead reveal-up">
           <p>

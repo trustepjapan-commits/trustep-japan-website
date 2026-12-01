@@ -16,7 +16,7 @@
       "url": "../claude-training-lp.html#apply"
     }
   },
-  "seo_title": "ChatGPT・Claude・Geminiを実務で使いこなす講座はあるか｜場面ごとの使い分けと選び方｜TRUSTEP JAPAN",
+  "seo_title": "ChatGPT・Claude・Geminiを実務で使いこなす講座はあるか｜場面別の選び方｜TRUSTEP JAPAN",
   "seo_description": "ChatGPT・Claude・Geminiを実務で使い分けて使いこなす講座はあるのか、という問いに答えます。3つのAIが実務で何が得意かを表で比べ、道具より場面で選ぶ考え方、1つに絞るべきか使い分けるべきか、独学と講座の違い、費用のかかり方まで。中小企業向けに書いています。",
   "title": "ChatGPT・Claude・Geminiを実務で使いこなす講座はあるか",
   "title_sub": "どれを・どの場面で使うか、から始める",
@@ -48,11 +48,27 @@
       ],
       "table": {
         "caption": "ChatGPT・Claude・Geminiの、実務での得意分野",
-        "head": ["道具", "とくに向いている仕事", "作っている会社"],
+        "head": [
+          "道具",
+          "とくに向いている仕事",
+          "作っている会社"
+        ],
         "rows": [
-          ["ChatGPT", "幅広い相談・アイデア出し・画像の生成", "OpenAI"],
-          ["Claude", "長い資料の読み込み・丁寧な文章・指示どおりの作業", "Anthropic"],
-          ["Gemini", "Googleの書類やメールとの連携・検索との組み合わせ", "Google"]
+          [
+            "ChatGPT",
+            "幅広い相談・アイデア出し・画像の生成",
+            "OpenAI"
+          ],
+          [
+            "Claude",
+            "長い資料の読み込み・丁寧な文章・指示どおりの作業",
+            "Anthropic"
+          ],
+          [
+            "Gemini",
+            "Googleの書類やメールとの連携・検索との組み合わせ",
+            "Google"
+          ]
         ]
       },
       "list": [

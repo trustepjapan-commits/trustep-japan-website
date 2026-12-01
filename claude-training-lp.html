@@ -72,131 +72,172 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "Course",
+   "@id": "https://trustep-japan.co.jp/claude-training-lp.html#course",
+   "name": "法人向け生成AI研修｜ChatGPT・Gemini・Claude対応",
+   "description": "生成AIを業務で「使える」レベルまで引き上げる、全3回・各2日間（基礎・実践・応用）のプログラム。ChatGPT・Gemini・Claude／Claude Codeのいずれにも対応し、ご利用中のツールに合わせて演習内容を組みます。受講料は1コースあたり400,000円（税込）／1名。人材開発支援助成金の訓練要件を満たすことを想定して設計しています。",
+   "teaches": [
+    "生成AIの業務活用",
+    "ChatGPT活用",
+    "Gemini活用",
+    "Claude／Claude Code活用",
+    "社内AI利用ガイドライン整備"
+   ],
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/claude-training-lp.html",
+   "courseMode": [
+    "onsite",
+    "online"
+   ],
+   "educationalLevel": "Professional",
+   "inLanguage": "ja",
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Blended",
+    "courseWorkload": "P6D"
+   },
+   "offers": {
+    "@type": "Offer",
+    "name": "法人向け生成AI研修｜1コース（全2日間）・1名あたり",
+    "price": "400000",
+    "priceCurrency": "JPY",
+    "valueAddedTaxIncluded": true,
+    "category": "税込／1名・1コース（全2日間）",
+    "eligibleQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 1,
+     "unitText": "名"
+    },
+    "availability": "https://schema.org/InStock",
+    "priceValidUntil": "2026-12-31"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "Course",
-          "@id": "https://trustep-japan.co.jp/claude-training-lp.html#course",
-          "name": "法人向け生成AI研修｜ChatGPT・Gemini・Claude対応",
-          "description": "生成AIを業務で「使える」レベルまで引き上げる、全3回・各2日間（基礎・実践・応用）のプログラム。ChatGPT・Gemini・Claude／Claude Codeのいずれにも対応し、ご利用中のツールに合わせて演習内容を組みます。受講料は1コースあたり400,000円（税込）／1名。人材開発支援助成金の訓練要件を満たすことを想定して設計しています。",
-          "teaches": ["生成AIの業務活用", "ChatGPT活用", "Gemini活用", "Claude／Claude Code活用", "社内AI利用ガイドライン整備"],
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/claude-training-lp.html",
-          "courseMode": ["onsite", "online"],
-          "educationalLevel": "Professional",
-          "inLanguage": "ja",
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "Blended",
-            "courseWorkload": "P6D"
-          },
-          "offers": {
-            "@type": "Offer",
-            "name": "法人向け生成AI研修｜1コース（全2日間）・1名あたり",
-            "price": "400000",
-            "priceCurrency": "JPY",
-            "valueAddedTaxIncluded": true,
-            "category": "税込／1名・1コース（全2日間）",
-            "eligibleQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "名" },
-            "availability": "https://schema.org/InStock",
-            "priceValidUntil": "2026-12-31"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "助成金は本当に活用できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "本研修は人材開発支援助成金の訓練要件を満たすことを想定して設計していますが、支給要件の充足状況および助成額は受講企業様の状況により個別に判断され、支給の決定は都道府県労働局が行います。当社は受給を保証するものではありません。受給要件のヒアリングと適用可否のご相談はTRUSTEP JAPANが承り、申請書類の作成・提出手続は提携する社会保険労務士法人が受講企業様と直接ご契約のうえ対応します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "生成AIを触ったことがない社員でも受講できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい。基礎フェーズでアカウント作成・基本操作・プロンプトの考え方から開始するため、初学者でも置いていかれません。受講前後にスキル診断を実施し、進度を最適化します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "どのAIツールに対応していますか？Claude以外でも研修できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "ChatGPT・Gemini・Claude／Claude Codeのいずれにも対応します。すでに社内で導入済みのツールに合わせて演習内容を組むことも、まだ決まっていない場合に選定からご相談いただくことも可能です。Microsoft 365 CopilotなどSaaS組み込み型のAIについてもご相談ください。カリキュラムの骨格（基礎→実践→応用）は共通で、演習で使う機能とツール固有の操作が変わります。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "研修でどこまで到達できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "業務文書作成・議事録要約・調査リサーチ・提案書ドラフト・コード生成支援など、各部署で日常的に使えるユースケース10種以上を、業務に近い例題で実装できる状態を目指します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "1名から受講できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "可能です。1名からご受講いただけます。同時受講の人数が多いほど社内での定着が進みやすいため、多くの企業様が部署単位・プロジェクト単位での受講を選択されています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "オンラインと対面、どちらに対応していますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "対面（貴社オフィス）・オンライン（Zoom等）・ブレンディッド型のいずれにも対応します。地方拠点を持つ企業様には録画配信＋ライブQ&Aの組み合わせもご提案しています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "業界・職種に合わせた演習内容に対応していますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "汎用カリキュラムをベースに、演習で使用する例題を職種別にご用意します。営業・人事・総務・開発・経理など、職種別の演習例題に対応可能です。どなたが受講されても一定の教育効果が見込める内容で設計しています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "研修終了後のフォローはありますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "受講後の定着支援として、チャットサポート・月次フォローアップ会・社内推進担当向けコーチングを任意の別オプションとしてご用意しています（研修費用とは別料金で、人材開発支援助成金の対象経費には含まれません）。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "情報セキュリティ・機密データの扱いは大丈夫ですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "NDA締結のうえ、一般的な情報管理の考え方に沿って演習データを設計します。生成AIへの入力ルール・社内ガイドライン整備の考え方も研修内で扱います。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "法人向け生成AI研修", "item": "https://trustep-japan.co.jp/claude-training-lp.html" }
-          ]
-        }
-      ]
+     "@type": "Question",
+     "name": "助成金は本当に活用できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "本研修は人材開発支援助成金の訓練要件を満たすことを想定して設計していますが、支給要件の充足状況および助成額は受講企業様の状況により個別に判断され、支給の決定は都道府県労働局が行います。当社は受給を保証するものではありません。受給要件のヒアリングと適用可否のご相談はTRUSTEP JAPANが承り、申請書類の作成・提出手続は提携する社会保険労務士法人が受講企業様と直接ご契約のうえ対応します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "生成AIを触ったことがない社員でも受講できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。基礎フェーズでアカウント作成・基本操作・プロンプトの考え方から開始するため、初学者でも置いていかれません。受講前後にスキル診断を実施し、進度を最適化します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どのAIツールに対応していますか？Claude以外でも研修できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ChatGPT・Gemini・Claude／Claude Codeのいずれにも対応します。すでに社内で導入済みのツールに合わせて演習内容を組むことも、まだ決まっていない場合に選定からご相談いただくことも可能です。Microsoft 365 CopilotなどSaaS組み込み型のAIについてもご相談ください。カリキュラムの骨格（基礎→実践→応用）は共通で、演習で使う機能とツール固有の操作が変わります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "研修でどこまで到達できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "業務文書作成・議事録要約・調査リサーチ・提案書ドラフト・コード生成支援など、各部署で日常的に使えるユースケース10種以上を、業務に近い例題で実装できる状態を目指します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1名から受講できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可能です。1名からご受講いただけます。同時受講の人数が多いほど社内での定着が進みやすいため、多くの企業様が部署単位・プロジェクト単位での受講を選択されています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "オンラインと対面、どちらに対応していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "対面（貴社オフィス）・オンライン（Zoom等）・ブレンディッド型のいずれにも対応します。地方拠点を持つ企業様には録画配信＋ライブQ&Aの組み合わせもご提案しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "業界・職種に合わせた演習内容に対応していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "汎用カリキュラムをベースに、演習で使用する例題を職種別にご用意します。営業・人事・総務・開発・経理など、職種別の演習例題に対応可能です。どなたが受講されても一定の教育効果が見込める内容で設計しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "研修終了後のフォローはありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "受講後の定着支援として、チャットサポート・月次フォローアップ会・社内推進担当向けコーチングを任意の別オプションとしてご用意しています（研修費用とは別料金で、人材開発支援助成金の対象経費には含まれません）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "情報セキュリティ・機密データの扱いは大丈夫ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NDA締結のうえ、一般的な情報管理の考え方に沿って演習データを設計します。生成AIへの入力ルール・社内ガイドライン整備の考え方も研修内で扱います。"
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "法人向け生成AI研修",
+     "item": "https://trustep-japan.co.jp/claude-training-lp.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/claude-training-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/claude-training-lp.html",
+   "name": "法人向け生成AI研修",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -2183,7 +2224,7 @@
       }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが

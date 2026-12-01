@@ -36,13 +36,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
-<link rel="stylesheet" href="_blog-article.css?v=4d3d4a1968">
-<link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef">
+<link rel="stylesheet" href="_blog-article.css?v=87709a94cb">
+<link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
 .qa summary::before{content:"Q. ";color:var(--gold-a)}
 .qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
 .cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
 .article-body ul{margin:16px 0 22px;padding-left:22px}
 .article-body ul li{margin:8px 0;line-height:1.9}
@@ -192,11 +193,11 @@
 <p>今日からできることは、期限一覧を事務所で一枚にすることと、所内期限の決め方を規則にすることです。この二つで足りなくなったときが、仕組みへ移す時期です。士業・会計事務所の業務システムについては、業種ページで顧問先台帳と期限管理の作り方をまとめています。</p>
 
 <h2>よくある質問</h2>
-<details class="qa"><summary>期限管理はExcelでどこまでやれますか</summary><p>顧問先が数十件で担当者が数人までなら、一枚のExcelでも回ります。条件は、事務所で一枚しか持たないことと、法定期限と所内期限を両方の列で持つことです。行数が数百を超えて、並べ替えと確認が毎朝の作業になってきたら、期限が自動で起きる仕組みへ移す時期だと考えてよいと思います。</p></details>
-<details class="qa"><summary>法定期限はシステムが自動で判断してくれますか</summary><p>日付の計算は自動化できます。たとえば法人税の申告期限は事業年度終了の日の翌日から二か月以内と定められており、決算月から計算できます。国税の期限が土日祝に当たる場合に翌開庁日となる扱いも、規則として組み込めます。ただし課税区分や特例の適用そのものの判断は資格者が行う前提で、システムは計算と通知を受け持ちます。</p></details>
-<details class="qa"><summary>業務処理簿は手で書くしかないのでしょうか</summary><p>税理士法では、委嘱者別に受託の年月日、業務の内容、顛末、報酬額を記載した業務処理簿を作成し、閉鎖後五年間保存することが求められます。申告書の提出や相談の記録がシステムに入っていれば、その記録から下書きを自動で起こせます。補記は人が行い、自動で起こした行と手入力の行を区別して残すと、後から経緯を確認できます。</p></details>
-<details class="qa"><summary>預り金の管理はどう持つのが安全ですか</summary><p>弁護士職務基本規程では、依頼者から預かった金銭を事務所の金銭と区別して保管し、委任の終了に際して清算することが定められています。システム上は、事件別の預り金残高と口座の実残高を照合できる形にし、残高がマイナスになる動きと、事件が終わった後も残っている預り金を一覧で出せるようにしておくのが実務的です。</p></details>
-<details class="qa"><summary>電子帳簿保存法への対応は請求の仕組みに含められますか</summary><p>電子でやり取りした請求書や領収書は、電子データのまま保存する必要があります。保存の際には改ざんを防ぐ措置と、取引年月日・取引金額・取引先で検索できる状態が求められます。請求の発行と資料の受け渡しを同じ台帳で扱えば、保存と検索の要件を日々の業務の流れの中で満たせます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">期限管理はExcelでどこまでやれますか</h3></summary><p>顧問先が数十件で担当者が数人までなら、一枚のExcelでも回ります。条件は、事務所で一枚しか持たないことと、法定期限と所内期限を両方の列で持つことです。行数が数百を超えて、並べ替えと確認が毎朝の作業になってきたら、期限が自動で起きる仕組みへ移す時期だと考えてよいと思います。</p></details>
+<details class="qa"><summary><h3 class="qa-q">法定期限はシステムが自動で判断してくれますか</h3></summary><p>日付の計算は自動化できます。たとえば法人税の申告期限は事業年度終了の日の翌日から二か月以内と定められており、決算月から計算できます。国税の期限が土日祝に当たる場合に翌開庁日となる扱いも、規則として組み込めます。ただし課税区分や特例の適用そのものの判断は資格者が行う前提で、システムは計算と通知を受け持ちます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">業務処理簿は手で書くしかないのでしょうか</h3></summary><p>税理士法では、委嘱者別に受託の年月日、業務の内容、顛末、報酬額を記載した業務処理簿を作成し、閉鎖後五年間保存することが求められます。申告書の提出や相談の記録がシステムに入っていれば、その記録から下書きを自動で起こせます。補記は人が行い、自動で起こした行と手入力の行を区別して残すと、後から経緯を確認できます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">預り金の管理はどう持つのが安全ですか</h3></summary><p>弁護士職務基本規程では、依頼者から預かった金銭を事務所の金銭と区別して保管し、委任の終了に際して清算することが定められています。システム上は、事件別の預り金残高と口座の実残高を照合できる形にし、残高がマイナスになる動きと、事件が終わった後も残っている預り金を一覧で出せるようにしておくのが実務的です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">電子帳簿保存法への対応は請求の仕組みに含められますか</h3></summary><p>電子でやり取りした請求書や領収書は、電子データのまま保存する必要があります。保存の際には改ざんを防ぐ措置と、取引年月日・取引金額・取引先で検索できる状態が求められます。請求の発行と資料の受け渡しを同じ台帳で扱えば、保存と検索の要件を日々の業務の流れの中で満たせます。</p></details>
 
 <div class="cta-card">
   <div class="cta-card-kicker">45分の無料相談 受付中</div>

@@ -82,8 +82,14 @@ const faqOf = (s) => {
      ① 古い記事　　　　　　 <h3>問</h3><p>答</p>
      ② build-articles.mjs 製 <details class="qa"><summary>問</summary>
      ③ 手書きの記事　　　　 <div class="faq-block"> の中の <strong>Q. 問</strong> */
+/* ★2026-12-01：4つめの書き方を数えていなかった。
+   `<h3 class="qa-q">Q. …</h3>` 形式の記事20本が「画面が足りません」と
+   誤って出ていた（画面には実際に5問あった）。
+   `<h3>` だけを見ていたため、属性つきの h3 を取りこぼしていた。
+   数え方を増やすときは、必ず1本を目で開いて確かめること。 */
 const countScreen = (s) =>
   (s.match(/<h3>/g) || []).length +
+  (s.match(/<h3 class="qa-q">/g) || []).length +
   (s.match(/<details class="qa">/g) || []).length +
   (s.match(/<strong>\s*Q[.．]/g) || []).length;
 

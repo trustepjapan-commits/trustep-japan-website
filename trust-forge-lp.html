@@ -73,107 +73,135 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://trustep-japan.co.jp/#organization",
+   "name": "TRUSTEP JAPAN株式会社",
+   "url": "https://trustep-japan.co.jp/",
+   "areaServed": "JP"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service",
+   "name": "TRUST FORGE｜中小企業向けAIシステム開発",
+   "serviceType": "AIシステム開発・業務自動化・DX支援",
+   "description": "「あったらいいな」を実現する中小企業特化型AIシステム開発サービス。最短2週間・10万円台〜のスモールスタートで、業務自動化・AI Bot・社内ツールなど現場に必要な仕組みを構築します。",
+   "provider": {
+    "@id": "https://trustep-japan.co.jp/#organization"
+   },
+   "url": "https://trustep-japan.co.jp/trust-forge-lp.html",
+   "areaServed": "JP",
+   "offers": {
+    "@type": "Offer",
+    "name": "TRUST FORGE スモールスタート",
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": "100000",
+     "priceCurrency": "JPY"
+    },
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://trustep-japan.co.jp/#organization",
-          "name": "TRUSTEP JAPAN株式会社",
-          "url": "https://trustep-japan.co.jp/",
-          "areaServed": "JP"
-        },
-        {
-          "@type": "Service",
-          "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#service",
-          "name": "TRUST FORGE｜中小企業向けAIシステム開発",
-          "serviceType": "AIシステム開発・業務自動化・DX支援",
-          "description": "「あったらいいな」を実現する中小企業特化型AIシステム開発サービス。最短2週間・10万円台〜のスモールスタートで、業務自動化・AI Bot・社内ツールなど現場に必要な仕組みを構築します。",
-          "provider": { "@id": "https://trustep-japan.co.jp/#organization" },
-          "url": "https://trustep-japan.co.jp/trust-forge-lp.html",
-          "areaServed": "JP",
-          "offers": {
-            "@type": "Offer",
-            "name": "TRUST FORGE スモールスタート",
-            "priceSpecification": {
-              "@type": "PriceSpecification",
-              "minPrice": "100000",
-              "priceCurrency": "JPY"
-            },
-            "availability": "https://schema.org/InStock"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "本当に最短2週間で開発できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、可能です。スモールスタートを前提に、現場で必要な機能だけに絞ったMVP（最小限の動くプロトタイプ）から開発を始めるため、最短2週間で第一弾の納品が可能です。要件によっては前後しますので、無料相談で具体的な納期をご提示します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "10万円台で本当に作れますか？高額にならないですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、10万円台〜のスモールスタートが可能です。最初から大規模な仕様で組まず、本当に必要な機能だけを段階的に追加するアプローチを採用しています。要件規模に応じて中規模・本格開発もご相談可能です。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "どんなシステムが作れますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "業務自動化ツール、問い合わせ対応Bot、社内データ集計・可視化ツール、文書生成ツール、独自業務に合わせた社内Webアプリなど、AIと一般的なシステム開発を組み合わせた幅広いシステムに対応します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "システム開発を外注・受託で依頼できますか？他社との違いは？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、業務システムの受託開発・外注先としてご依頼いただけます。一般的な受託開発会社と違い、社内にプロのエンジニアが在籍し、経営・営業の視点で「作って終わり」にせず現場での定着まで伴走します。より深く現場に入り込んで相談〜開発〜定着まで一気通貫で任せたい場合は、現場伴走型 AI実装パートナー（FDE）もご用意しています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "システム開発の知識がなくても大丈夫ですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、大丈夫です。要件のヒアリングから運用まで完全伴走しますので、IT知識がなくても安心してお任せいただけます。専門用語も日常言葉に翻訳しながら進めます。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "納品後の保守・運用サポートはありますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、月額サポートプランをご用意しています。バグ修正・機能改善・運用相談・データ更新支援など、納品後も継続的に伴走します。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "IT導入補助金などの助成金は活用できますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "はい、要件によってはIT導入補助金等の活用相談が可能です。認定経営革新等支援機関としての知見を活かし、適用可否診断から申請伴走までご相談いただけます。"
-              }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://trustep-japan.co.jp/" },
-            { "@type": "ListItem", "position": 2, "name": "TRUST FORGE｜中小企業向けAIシステム開発", "item": "https://trustep-japan.co.jp/trust-forge-lp.html" }
-          ]
-        }
-      ]
+     "@type": "Question",
+     "name": "本当に最短2週間で開発できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、可能です。スモールスタートを前提に、現場で必要な機能だけに絞ったMVP（最小限の動くプロトタイプ）から開発を始めるため、最短2週間で第一弾の納品が可能です。要件によっては前後しますので、無料相談で具体的な納期をご提示します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "10万円台で本当に作れますか？高額にならないですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、10万円台〜のスモールスタートが可能です。最初から大規模な仕様で組まず、本当に必要な機能だけを段階的に追加するアプローチを採用しています。要件規模に応じて中規模・本格開発もご相談可能です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どんなシステムが作れますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "業務自動化ツール、問い合わせ対応Bot、社内データ集計・可視化ツール、文書生成ツール、独自業務に合わせた社内Webアプリなど、AIと一般的なシステム開発を組み合わせた幅広いシステムに対応します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "システム開発を外注・受託で依頼できますか？他社との違いは？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、業務システムの受託開発・外注先としてご依頼いただけます。一般的な受託開発会社と違い、社内にプロのエンジニアが在籍し、経営・営業の視点で「作って終わり」にせず現場での定着まで伴走します。より深く現場に入り込んで相談〜開発〜定着まで一気通貫で任せたい場合は、現場伴走型 AI実装パートナー（FDE）もご用意しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "システム開発の知識がなくても大丈夫ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、大丈夫です。要件のヒアリングから運用まで完全伴走しますので、IT知識がなくても安心してお任せいただけます。専門用語も日常言葉に翻訳しながら進めます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "納品後の保守・運用サポートはありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、月額サポートプランをご用意しています。バグ修正・機能改善・運用相談・データ更新支援など、納品後も継続的に伴走します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "IT導入補助金などの助成金は活用できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、要件によってはIT導入補助金等の活用相談が可能です。認定経営革新等支援機関としての知見を活かし、適用可否診断から申請伴走までご相談いただけます。"
+     }
     }
-    </script>
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ホーム",
+     "item": "https://trustep-japan.co.jp/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "TRUST FORGE｜中小企業向けAIシステム開発",
+     "item": "https://trustep-japan.co.jp/trust-forge-lp.html"
+    }
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://trustep-japan.co.jp/trust-forge-lp.html#webpage",
+   "url": "https://trustep-japan.co.jp/trust-forge-lp.html",
+   "name": "中小企業の業務システム開発",
+   "inLanguage": "ja",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://trustep-japan.co.jp/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://trustep-japan.co.jp/#org"
+   }
+  }
+ ]
+}
+</script>
 
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -2516,7 +2544,7 @@
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
     <!-- 問い合わせフォーム / 追従CTA 共通スタイル -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=41fc9157ef" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=98ce1e8c74" />
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -2677,7 +2705,15 @@
         <div class="hero-badge"><span class="dot"></span>社内にシステム開発のプロのエンジニアが在籍｜全国オンライン対応</div>
         <span class="hero-subtitle-small">あなたの現場の</span>
         <h1 data-split><span class="hl-attara">「あったらいいな」</span>を実現する<br />中小企業の<span class="hl">業務システム開発・受託開発</span></h1>
-        <h2>最短<strong>2週間</strong>・<strong>10万円台〜</strong>。現場に必要な仕組みだけを、スモールスタートでつくる。</h2>
+        <!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUST FORGE とは、中小企業の業務システムを、最短2週間・10万円台から小さく始めて作る開発サービスです。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">システム開発・受託開発のプロのエンジニアが社内に在籍しています。業務自動化・AI Bot・社内アプリ・基幹システムまでを扱い、全国にオンラインで対応します。現場に必要な仕組みだけを先に作り、合うと分かってから広げます。</p>
+  </div>
+</div>
+<!-- /aio-def -->
+<h2>最短<strong>2週間</strong>・<strong>10万円台〜</strong>。現場に必要な仕組みだけを、スモールスタートでつくる。</h2>
         <div class="hero-text">
           <p>「DXが必要なのは分かるが、何から手をつけるか分からない」<br />「大手SIerは高額・長期で、うちには合わない」——<br />そんな中小企業の"システム開発の壁"を、<strong>TRUST FORGE</strong>が壊します。</p>
           <p>必要最小限の機能から始めて、現場で動かしながら育てる。<br />生成AI×アジャイル開発で、<strong>10万円台〜</strong>のスモールスタート。<br />最短2週間で第一弾の納品、必要に応じて段階的に機能追加します。</p>
