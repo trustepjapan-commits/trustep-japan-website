@@ -48,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Playfair+Display:wght@700&display=swap">
 <!-- 読み込み指定の版番号（?v=…）は、公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css?v=4a8f188b3d">
+<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
 
 <script type="application/ld+json">
 {
@@ -255,6 +255,22 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "FDE支援とは、普通のシステム開発と何が違うのですか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現場に入って作る点が違います。要件を書いた書面を受け取って持ち帰るのではなく、当社のエンジニアが御社の業務を見たうえで動くものを作り、見ていただきながら直していきます。書面のやり取りを往復しないため、月額30万円（税別）・初期費用0円・1ヶ月単位でお引き受けできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FDE支援を頼むと、社内の担当者はどのくらい手間を取られますか。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "仕様書を書いていただく必要はありません。はじめに業務をうかがう時間と、出来上がったものを見て「ここを直したい」とおっしゃっていただく時間だけです。社内にシステムの分かる方がいなくても進められるよう、こちらから業務の言葉でご説明します。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "契約の前に、費用対効果を出してもらえますか。",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -384,6 +400,26 @@
       ]
     },
     {
+      "@type": "DefinedTermSet",
+      "@id": "https://trustep-japan.co.jp/fde-lp.html#terms",
+      "name": "このページで使っている言葉",
+      "url": "https://trustep-japan.co.jp/fde-lp.html",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "FDE支援",
+          "description": "TRUSTEP JAPAN株式会社が提供する、現場に入って作る開発の形。要件を書いた書面を受け取って持ち帰る受託開発と違い、エンジニアが顧客の業務を見たうえで動くものを作り、見せながら直していく。書面のやり取りを往復しないため、月額30万円（税別）・初期費用0円・1ヶ月単位で引き受けられる。契約の前に、顧客の業務に合わせたデモシステムを無料で作って確認できる。",
+          "inDefinedTermSet": "https://trustep-japan.co.jp/fde-lp.html#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "FDE（フォワード・デプロイド・エンジニア）",
+          "description": "Forward Deployed Engineer の略。顧客の現場に近いところで業務と課題を理解し、実際に使われるものをつくり、成果が出るまで伴走するエンジニアの働き方。仕様書を受け取ってから作り始めるのではなく、業務を見ながら作り、見せながら直す進め方を指す。",
+          "inDefinedTermSet": "https://trustep-japan.co.jp/fde-lp.html#terms"
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": "https://trustep-japan.co.jp/fde-lp.html#breadcrumb",
       "itemListElement": [
@@ -417,7 +453,7 @@
       "isPartOf": {
         "@id": "https://trustep-japan.co.jp/#organization"
       },
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-12-02",
       "breadcrumb": {
         "@id": "https://trustep-japan.co.jp/fde-lp.html#breadcrumb"
       }
@@ -2343,6 +2379,20 @@
       <p class="eyebrow">FAQ</p>
       <h2>よくあるご質問</h2>
       <div class="faq">
+        <!-- ★2026-12-02 に2問足しました。
+               このページの狙う言葉を「FDE支援」に決めたため
+               （tools/seo-targets.mjs）、検索された形そのままの問いを
+               置いています。題名・説明文・中見出しには入っていましたが、
+               問いの文にだけ1問も無く、AIが答えを作るときに
+               この言葉と中身が結びつかない状態でした。 -->
+        <details>
+          <summary><span>FDE支援とは、普通のシステム開発と何が違うのですか。</span></summary>
+          <div class="faq-a"><p>現場に入って作る点が違います。要件を書いた書面を受け取って持ち帰るのではなく、当社のエンジニアが御社の業務を見たうえで動くものを作り、見ていただきながら直していきます。書面のやり取りを往復しないため、月額30万円（税別）・初期費用0円・1ヶ月単位でお引き受けできます。</p></div>
+        </details>
+        <details>
+          <summary><span>FDE支援を頼むと、社内の担当者はどのくらい手間を取られますか。</span></summary>
+          <div class="faq-a"><p>仕様書を書いていただく必要はありません。はじめに業務をうかがう時間と、出来上がったものを見て「ここを直したい」とおっしゃっていただく時間だけです。社内にシステムの分かる方がいなくても進められるよう、こちらから業務の言葉でご説明します。</p></div>
+        </details>
         <details>
           <summary><span>契約の前に、費用対効果を出してもらえますか。</span></summary>
           <div class="faq-a"><p>お出しします。年間で何時間減るのか、人件費にするといくら減るのか、当社にお支払いいただく額といくら差が出るのかを、御社の数字で計算してお出しします。このページの「費用対効果」の欄で、いますぐ試していただくこともできます。なお、そこに出る数字は当社が約束する成果ではなく、御社に入れていただいた前提での計算結果です。</p></div>
