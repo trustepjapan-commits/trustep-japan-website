@@ -63,22 +63,11 @@
   style.textContent = css;
   document.head.appendChild(style);
 
-  /* 画面下の相談バーがあるページでは、スマホのとき上へ逃がす
-     （2026-12-02 追加。理由と数値は assets/js/ai-assistant.js の同じ箇所に書いています）
-     ★同じ決まりを2回入れないよう、id で重複を避けています。
-       いまは両方の道具を読むページばかりですが、
-       片方だけのページができても効くように、こちらにも置いています。 */
-  if (document.querySelector('.tj-sticky') && !document.getElementById('tj-avoid-sticky-css')) {
+  /* 画面下の相談バーがあるページに、目印を付ける
+     （2026-12-02 追加。理由は assets/css/industry.css の同じ名前の箇所に書いています。
+       持ち上げる量の数値も、そちらに1か所だけ置いています） */
+  if (document.querySelector('.tj-sticky')) {
     document.body.classList.add('tj-has-sticky-cta');
-    const avoid = document.createElement('style');
-    avoid.id = 'tj-avoid-sticky-css';
-    avoid.textContent =
-      '@media (max-width:640px){' +
-      'body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}' +
-      'body.tj-has-sticky-cta .chatbot-label{bottom:116px;}' +
-      'body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}' +
-      '}';
-    document.head.appendChild(avoid);
   }
 
   const html = `

@@ -27,10 +27,10 @@
      *    実測では、ボタンのうち押せるのは面積の3割ほどで、
      *    真ん中を押すと必ずAIアシスタントが開く状態でした。
      *
-     *  ★なぜこの直し方か
-     *    AIアシスタント側を上へ逃がします。相談バーを下げると、
-     *    こんどはiPhoneの画面の下端の帯と重なるためです。
-     *    78px（バーの高さ）＋余白で、86px ぶん持ち上げています。
+     *  ★ここでするのは「目印を付ける」ことだけです
+     *    どれだけ持ち上げるかの数値は、
+     *    assets/css/industry.css に1か所だけ書いています。
+     *    数値を2か所に書くと、片方だけ直されてずれていくためです。
      *
      *  ★ここ（init の先頭）に置く理由（2026-12-02 に一度やり直しました）
      *    最初はこの下の「吹き出しだけ足す」側に書いていました。
@@ -39,22 +39,11 @@
      *    公開してから本番で測って、効いていないことに気づきました。
      *    どちらの道でも必ず通るよう、分かれ道の手前へ移しています。
      *
-     *  ★相談バーがあるページだけに効かせます
+     *  ★相談バーがあるページだけに目印を付けます
      *    バーが無いページまで浮き上がると、下が間延びして見えるためです。
-     *
-     *  ★パソコンの幅では何も変えません（重なっていないため）。
      * ------------------------------------------------------------------ */
-    if (document.querySelector('.tj-sticky') && !document.getElementById('tj-avoid-sticky-css')) {
+    if (document.querySelector('.tj-sticky')) {
       document.body.classList.add('tj-has-sticky-cta');
-      const avoidStyle = document.createElement('style');
-      avoidStyle.id = 'tj-avoid-sticky-css';
-      avoidStyle.textContent =
-        '@media (max-width:640px){' +
-        'body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}' +
-        'body.tj-has-sticky-cta .chatbot-label{bottom:116px;}' +
-        'body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}' +
-        '}';
-      document.head.appendChild(avoidStyle);
     }
 
     // ============ Label-only mode ============

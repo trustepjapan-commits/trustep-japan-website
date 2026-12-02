@@ -329,6 +329,11 @@ bye
 #   （トップページ）が同じ場所へ上書き送信されていた。
 #   名前を変えて送るときは必ず `-o <リモート名>` を使う。
 vput() {
+    # 下見なら送らない（一覧だけ出す）
+    if [ "${DEPLOY_DRY:-0}" = "1" ]; then
+        echo "    送る: $1${2:+  → $2/}"
+        return 0
+    fi
     local lf="$1"
     local subdir="${2:-}"
     local rf="${3:-$(basename "$lf")}"
@@ -373,12 +378,140 @@ bye
 
 FAILED=0
 
+# --- 下見モード（2026-12-02 追加）---
+#   bash deploy.sh --dry で、送るものの一覧だけを出して終わる。
+#   台本を直したときに、送る範囲が変わっていないかを確かめるため。
+DEPLOY_DRY=0
+for a in "$@"; do [ "$a" = "--dry" ] && DEPLOY_DRY=1; done
+if [ "$DEPLOY_DRY" = "1" ]; then
+    echo -e "${YELLOW}  ■ 下見です。何も送りません。${NC}"
+fi
+
+# ============================================================================
+#  ★送る順番について（2026-12-02 に入れ替えた）
+#    見た目（CSS）と動き（JavaScript）を、ページより先に送ります。
+#    逆にすると、新しいページが新しい印で古いファイルを呼びにいき、
+#    その組み合わせがサーバーに記憶されて、あとから新しいファイルを
+#    送っても同じ印では古い中身が返り続けます。
+#    2026-12-02、スマホで相談ボタンが押せない不具合がこれで本番に残り、
+#    手元では直っているのに本番だけ直らない状態になっていました。
+# ============================================================================
+# --- Step 3b: assets/ は mirror（画像は更新差分のみ転送）---
+echo -e "${GREEN}      assets/ 同期...${NC}"
+if [ "${DEPLOY_DRY:-0}" = "1" ]; then
+    echo "    送る: assets/ のうち、新しくなったもの（画像・動画・CSS・JS）"
+else
+lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+set net:timeout 60
+set net:max-retries 2
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}
+mirror -R --only-newer --parallel=2 --exclude-glob=*.DS_Store --exclude-glob=*.bak* --exclude-glob=*-original.* --exclude-glob=top-seller-unlock-logo*.png assets/ assets/
+bye
+" 2>&1 | grep -iE 'error|transferred' | head
+fi
+echo -e "${GREEN}  ディレクトリ同期完了${NC}"
+
+# --- Step 3c: assets/ 配下を一件ずつ照合して、合わないものだけ送り直す ---
+# mirror は送ったあとの大きさを見ない。
+#   2026-11-10: 18MB の紹介映像が古いまま残り、mirror は「同期完了」と出していた。
+#   お客様に「もう一度試して」と言われるまで、誰も気づけなかった。
+#   （以前は assets/docs の PDF だけ vput で送り直していたが、
+#     それだと画像・映像・CSS・JS は素通りだった。ここで assets/ 全体に広げる。）
+# サーバーの一覧を1回だけ取り、ローカルと大きさを突き合わせ、
+# 違うもの・無いものだけ vput（大きさが合うまで再送）で送り直す。
+echo -e "${GREEN}      assets/ を1件ずつ照合...${NC}"
+if [ "${DEPLOY_DRY:-0}" = "1" ]; then
+    echo "    （下見のため、assets の照合は行いません）"
+else
+SRV_ASSETS="$(lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+set net:timeout 60
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}
+du -a --bytes assets/
+bye
+" 2>/dev/null)"
+
+ASSET_OK=0; ASSET_RESENT=0; ASSET_NG=0
+while IFS= read -r lf; do
+    # mirror の除外条件と揃える（送っていないものを「欠落」と誤判定しないため）
+    case "$lf" in
+        *.DS_Store|*.bak*|*-original.*|*/top-seller-unlock-logo*.png) continue ;;
+    esac
+    lsz=$(wc -c < "$lf" | tr -d ' ')
+    ssz=$(printf '%s\n' "$SRV_ASSETS" | awk -v p="$lf" '{sz=$1; $1=""; sub(/^[ \t]+/,""); if ($0==p) {print sz; exit}}')
+    if [ "$ssz" = "$lsz" ]; then
+        # 大きさが同じでも中身が違うことがある（2026-11-10に映像で実際に起きた）。
+        # 全ファイルを読み直すのは重いので、2MB超の大物だけ中身まで突き合わせる。
+        if [ "$lsz" -gt 2097152 ] 2>/dev/null; then
+            lhash=$(shasum -a 256 "$lf" | cut -d' ' -f1)
+            shash=$(curl -s --max-time 240 "https://trustep-japan.co.jp/${lf}?deploycheck=$(date +%s)" | shasum -a 256 | cut -d' ' -f1)
+            if [ "$lhash" = "$shash" ]; then
+                ASSET_OK=$((ASSET_OK+1))
+            else
+                echo -e "${YELLOW}  中身が違う（大きさは同じ）: $lf → 消してから送り直します${NC}"
+                lftp -c "
+set ssl:verify-certificate no
+set ftp:passive-mode on
+open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
+cd ${FTP_DIR}/$(dirname "$lf")
+rm -f $(basename "$lf")
+bye
+" >/dev/null 2>&1
+                if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
+                    ASSET_RESENT=$((ASSET_RESENT+1))
+                else
+                    ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
+                fi
+            fi
+        else
+            ASSET_OK=$((ASSET_OK+1))
+        fi
+    else
+        echo -e "${YELLOW}  再送: $lf (server=${ssz:-なし} local=$lsz)${NC}"
+        if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
+            ASSET_RESENT=$((ASSET_RESENT+1))
+        else
+            ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
+        fi
+    fi
+done < <(find assets -type f | sort)
+fi
+echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}件 / 失敗 ${ASSET_NG}件${NC}"
+
+
 # --- Step 1: コアHTML + ルートファイル ---
 echo -e "${GREEN}[1/5] コアHTML/ルートファイル...${NC}"
-for f in index.html about.html services.html news.html blog.html contact.html \
-         faq.html recruit.html case-studies.html privacy-policy.html terms.html tokushoho.html \
-         admin.html .htaccess .user.ini sitemap.xml robots.txt feed.xml \
-         send-mail.php lead-mail.php track.php access-report.php dm-lp.html 404.html site.webmanifest; do
+# ★ルートのページは、フォルダにあるものを自動で拾います（2026-12-02 変更）
+#   以前はファイル名を一つずつ並べていたため、名前を書き足し忘れた
+#   ページが何度公開しても送られませんでした。2026-12-02 の点検で
+#   7ページがこの理由で届いていないことが分かっています
+#   （ai-komon / fde-engineer-lp / construction-ai-training-lp /
+#     review / suguruma-flyer-a4 / suguruma-glass-restoration-lp /
+#     trust-forge-mitsumori）。
+#   いまはフォルダを見て拾い、送らないものだけを下の形で除きます。
+#   新しいページを作ったときは、何も書き足さなくても送られます。
+#   逆に、社内の書類を増やすときは、必ず下の除外に足してください。
+for f in *.html; do
+    [ -e "$f" ] || continue
+    case "$f" in
+        _*)                  continue ;;  # 参照用の控え（_reference-… など）
+        TRUSTEP_GROW_*)      continue ;;  # 社内の台帳・名刺
+        trustep-backup-*)    continue ;;  # 控え
+        品質証明書.html|段階別到達表.html|セキュリティ診断報告書.html) continue ;;
+    esac
+    vput "$f" || FAILED=$((FAILED+1))
+done
+
+# ページ以外の、決まったファイル（名前が決まっているので並べたまま）
+for f in .htaccess .user.ini sitemap.xml robots.txt feed.xml \
+         send-mail.php lead-mail.php track.php access-report.php \
+         fde-chat.php fde-academy-chat.php site.webmanifest; do
+    [ -e "$f" ] || continue
     vput "$f" || FAILED=$((FAILED+1))
 done
 # IndexNowキーファイル(.txt)
@@ -393,17 +526,9 @@ for f in google*.html BingSiteAuth.xml; do
 done
 
 # --- Step 2: サービス/LPページ ---
-echo -e "${GREEN}[2/5] サービス/LPページ...${NC}"
-for f in advisory-and-outside-director-consulting.html ai-talent-development-consulting.html \
-         corporate-custom-ai-training.html claude-training-lp.html aix-program.html \
-         aix-program-construction.html aix-program-real-estate.html \
-         early-management-improvement-lp.html early-management-improvement-contact.html \
-         early-management-improvement-privacy.html mitasu-consul.html \
-         top-seller-advance-lp.html top-seller-unlock-lp.html trust-forge-lp.html service-subsidy-support-consulting.html \
-         fde-lp.html fde-chat.php fde-partner-lp.html fde-oem-lp.html fde-compare.html \
-         fde-academy-lp.html fde-academy-chat.php; do
-    vput "$f" || FAILED=$((FAILED+1))
-done
+#   ★2026-12-02 に、この並びは外しました。
+#     上の「ルートのページを自動で拾う」に含まれるため、
+#     ここに並べておくと同じファイルを2回送ることになります。
 
 # --- Step 2b: industries/ 業種別ページ（検証付き）---
 echo -e "${GREEN}[2b] industries/ 業種別ページ...${NC}"
@@ -467,85 +592,6 @@ for bf in blog/*; do
     [ -f "$bf" ] || continue
     vput "$bf" "/blog" "$(basename "$bf")" || FAILED=$((FAILED+1))
 done
-
-# --- Step 3b: assets/ は mirror（画像は更新差分のみ転送）---
-echo -e "${GREEN}      assets/ 同期...${NC}"
-lftp -c "
-set ssl:verify-certificate no
-set ftp:passive-mode on
-set net:timeout 60
-set net:max-retries 2
-open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
-cd ${FTP_DIR}
-mirror -R --only-newer --parallel=2 --exclude-glob=*.DS_Store --exclude-glob=*.bak* --exclude-glob=*-original.* --exclude-glob=top-seller-unlock-logo*.png assets/ assets/
-bye
-" 2>&1 | grep -iE 'error|transferred' | head
-echo -e "${GREEN}  ディレクトリ同期完了${NC}"
-
-# --- Step 3c: assets/ 配下を一件ずつ照合して、合わないものだけ送り直す ---
-# mirror は送ったあとの大きさを見ない。
-#   2026-11-10: 18MB の紹介映像が古いまま残り、mirror は「同期完了」と出していた。
-#   お客様に「もう一度試して」と言われるまで、誰も気づけなかった。
-#   （以前は assets/docs の PDF だけ vput で送り直していたが、
-#     それだと画像・映像・CSS・JS は素通りだった。ここで assets/ 全体に広げる。）
-# サーバーの一覧を1回だけ取り、ローカルと大きさを突き合わせ、
-# 違うもの・無いものだけ vput（大きさが合うまで再送）で送り直す。
-echo -e "${GREEN}      assets/ を1件ずつ照合...${NC}"
-SRV_ASSETS="$(lftp -c "
-set ssl:verify-certificate no
-set ftp:passive-mode on
-set net:timeout 60
-open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
-cd ${FTP_DIR}
-du -a --bytes assets/
-bye
-" 2>/dev/null)"
-
-ASSET_OK=0; ASSET_RESENT=0; ASSET_NG=0
-while IFS= read -r lf; do
-    # mirror の除外条件と揃える（送っていないものを「欠落」と誤判定しないため）
-    case "$lf" in
-        *.DS_Store|*.bak*|*-original.*|*/top-seller-unlock-logo*.png) continue ;;
-    esac
-    lsz=$(wc -c < "$lf" | tr -d ' ')
-    ssz=$(printf '%s\n' "$SRV_ASSETS" | awk -v p="$lf" '{sz=$1; $1=""; sub(/^[ \t]+/,""); if ($0==p) {print sz; exit}}')
-    if [ "$ssz" = "$lsz" ]; then
-        # 大きさが同じでも中身が違うことがある（2026-11-10に映像で実際に起きた）。
-        # 全ファイルを読み直すのは重いので、2MB超の大物だけ中身まで突き合わせる。
-        if [ "$lsz" -gt 2097152 ] 2>/dev/null; then
-            lhash=$(shasum -a 256 "$lf" | cut -d' ' -f1)
-            shash=$(curl -s --max-time 240 "https://trustep-japan.co.jp/${lf}?deploycheck=$(date +%s)" | shasum -a 256 | cut -d' ' -f1)
-            if [ "$lhash" = "$shash" ]; then
-                ASSET_OK=$((ASSET_OK+1))
-            else
-                echo -e "${YELLOW}  中身が違う（大きさは同じ）: $lf → 消してから送り直します${NC}"
-                lftp -c "
-set ssl:verify-certificate no
-set ftp:passive-mode on
-open -u '${FTP_USER}','${FTP_PASS}' ${FTP_HOST}
-cd ${FTP_DIR}/$(dirname "$lf")
-rm -f $(basename "$lf")
-bye
-" >/dev/null 2>&1
-                if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
-                    ASSET_RESENT=$((ASSET_RESENT+1))
-                else
-                    ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
-                fi
-            fi
-        else
-            ASSET_OK=$((ASSET_OK+1))
-        fi
-    else
-        echo -e "${YELLOW}  再送: $lf (server=${ssz:-なし} local=$lsz)${NC}"
-        if vput "$lf" "/$(dirname "$lf")" "$(basename "$lf")"; then
-            ASSET_RESENT=$((ASSET_RESENT+1))
-        else
-            ASSET_NG=$((ASSET_NG+1)); FAILED=$((FAILED+1))
-        fi
-    fi
-done < <(find assets -type f | sort)
-echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}件 / 失敗 ${ASSET_NG}件${NC}"
 
 # --- Step 4: IndexNow 即時通知 ---
 echo -e "${GREEN}[4/5] IndexNowで検索エンジンに更新通知...${NC}"
