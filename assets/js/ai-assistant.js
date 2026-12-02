@@ -12,6 +12,51 @@
     const existingToggle = document.getElementById('chatbotToggle');
     const existingPanel = document.getElementById('chatbotPanel');
 
+    /* ------------------------------------------------------------------ *
+     *  画面下の相談バーがあるページでは、スマホのとき上へ逃がす
+     *  （2026-12-02 追加・社長のご指示で修正）
+     * ------------------------------------------------------------------ *
+     *  ★何が起きていたか
+     *    スマホで「無料で相談する」ボタンの真ん中を押すと、
+     *    このAIアシスタントが開いてしまい、相談ボタンが反応しませんでした。
+     *    相談バーは画面の下から78pxを占めますが、
+     *    AIアシスタントは吹き出しが bottom:30px、丸ボタンが bottom:16px で、
+     *    ちょうど重なっていました。
+     *    重なりの順番（z-index）も、AIアシスタント側が9990・9991、
+     *    相談バーが95なので、AIアシスタントが必ず上に来ます。
+     *    実測では、ボタンのうち押せるのは面積の3割ほどで、
+     *    真ん中を押すと必ずAIアシスタントが開く状態でした。
+     *
+     *  ★なぜこの直し方か
+     *    AIアシスタント側を上へ逃がします。相談バーを下げると、
+     *    こんどはiPhoneの画面の下端の帯と重なるためです。
+     *    78px（バーの高さ）＋余白で、86px ぶん持ち上げています。
+     *
+     *  ★ここ（init の先頭）に置く理由（2026-12-02 に一度やり直しました）
+     *    最初はこの下の「吹き出しだけ足す」側に書いていました。
+     *    ところが、そこは「ページにすでにチャットがあるとき」だけ通る道で、
+     *    記事一覧のようにこの道具が一式を作るページでは通りません。
+     *    公開してから本番で測って、効いていないことに気づきました。
+     *    どちらの道でも必ず通るよう、分かれ道の手前へ移しています。
+     *
+     *  ★相談バーがあるページだけに効かせます
+     *    バーが無いページまで浮き上がると、下が間延びして見えるためです。
+     *
+     *  ★パソコンの幅では何も変えません（重なっていないため）。
+     * ------------------------------------------------------------------ */
+    if (document.querySelector('.tj-sticky') && !document.getElementById('tj-avoid-sticky-css')) {
+      document.body.classList.add('tj-has-sticky-cta');
+      const avoidStyle = document.createElement('style');
+      avoidStyle.id = 'tj-avoid-sticky-css';
+      avoidStyle.textContent =
+        '@media (max-width:640px){' +
+        'body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}' +
+        'body.tj-has-sticky-cta .chatbot-label{bottom:116px;}' +
+        'body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}' +
+        '}';
+      document.head.appendChild(avoidStyle);
+    }
+
     // ============ Label-only mode ============
     // If a chatbot already exists on the page (e.g. from chatbot.js or inline),
     // just add the AI label bubble and wire it to open the existing chatbot.

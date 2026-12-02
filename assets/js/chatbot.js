@@ -63,6 +63,24 @@
   style.textContent = css;
   document.head.appendChild(style);
 
+  /* 画面下の相談バーがあるページでは、スマホのとき上へ逃がす
+     （2026-12-02 追加。理由と数値は assets/js/ai-assistant.js の同じ箇所に書いています）
+     ★同じ決まりを2回入れないよう、id で重複を避けています。
+       いまは両方の道具を読むページばかりですが、
+       片方だけのページができても効くように、こちらにも置いています。 */
+  if (document.querySelector('.tj-sticky') && !document.getElementById('tj-avoid-sticky-css')) {
+    document.body.classList.add('tj-has-sticky-cta');
+    const avoid = document.createElement('style');
+    avoid.id = 'tj-avoid-sticky-css';
+    avoid.textContent =
+      '@media (max-width:640px){' +
+      'body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}' +
+      'body.tj-has-sticky-cta .chatbot-label{bottom:116px;}' +
+      'body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}' +
+      '}';
+    document.head.appendChild(avoid);
+  }
+
   const html = `
   <button id="chatbotToggle" class="chatbot-toggle" aria-label="チャットを開く" aria-expanded="false">
     <svg class="icon-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.5-7.1M21 4v5h-5"/><path d="M8 10.5h8M8 14h5"/></svg>
