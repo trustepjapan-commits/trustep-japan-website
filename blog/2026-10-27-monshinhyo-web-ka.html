@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
 <link rel="stylesheet" href="_blog-article.css?v=5cf5d7120e">
-<link rel="stylesheet" href="/assets/css/industry.css?v=4a8f188b3d">
+<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
@@ -210,6 +210,19 @@
   <li>Web化の前に、同意の取り方と安全管理のよりどころを文章で固めておく</li>
   <li>判断は医師が行い、仕組みは集計と印刷までを担うという線を最初に引く</li>
 </ul>
+
+<h2>要点の早見表</h2>
+<div class="tbl-wrap">
+<table>
+  <caption>受付でよく起きる3つの詰まり</caption>
+  <thead><tr><th scope="col">詰まり</th><th scope="col">中身</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">紙の往復</th><td data-th="中身">記入速度に診察順が引っぱられる。空欄（アレルギー・服薬）は毎日ほぼ同じ</td></tr>
+    <tr><th scope="row">電話</th><td data-th="中身">予約取得・変更・確認に集中し窓口が止まる。記録が残らず二重予約の原因をたどれない</td></tr>
+    <tr><th scope="row">転記</th><td data-th="中身">問診票をカルテに打ち直す。患者の見えない所で起き、時間を誰も数えていない</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>よくある質問</h2>
 <details class="qa"><summary><h3 class="qa-q">電子カルテを入れ替えないと、Web問診は使えませんか。</h3></summary><p>入れ替えは必要ありません。問診票の回答を受付の画面で一覧にし、印刷してカルテに綴じるだけでも転記は減ります。CSVの取り込みができる院内システムであれば、書き出したファイルを渡す形でつなげます。まず問診票だけを独立して動かし、連携は後から足すほうが、受付の混乱が小さくて済みます。</p></details>
