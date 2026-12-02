@@ -73,7 +73,7 @@ echo ""
 # 「直したのに届かない」が起きる状態なので、最後の結果に必ず出す。
 STAMP_NG=0
 if command -v node >/dev/null 2>&1 && [ -f tools/bust-asset-cache.mjs ]; then
-    echo -e "${YELLOW}[0/5] 読み直し用の印を付け直し...${NC}"
+    echo -e "${YELLOW}[0/6] 読み直し用の印を付け直し...${NC}"
     if node tools/bust-asset-cache.mjs; then
         :
     else
@@ -84,7 +84,7 @@ if command -v node >/dev/null 2>&1 && [ -f tools/bust-asset-cache.mjs ]; then
     echo ""
 else
     STAMP_NG=1
-    echo -e "${RED}[0/5] node または tools/bust-asset-cache.mjs が見つかりません。印の付け直しを飛ばします。${NC}"
+    echo -e "${RED}[0/6] node または tools/bust-asset-cache.mjs が見つかりません。印の付け直しを飛ばします。${NC}"
     echo ""
 fi
 
@@ -102,7 +102,7 @@ fi
 # ★この関門は「1位になること」を確かめるものではない。順位は検索会社が決める。
 #   確かめるのは「1位を取りにいくための条件が欠けていないこと」だけ。
 if command -v node >/dev/null 2>&1 && [ -f tools/check-seo.mjs ]; then
-    echo -e "${YELLOW}[0/5] 狙った言葉が残っているかの点検...${NC}"
+    echo -e "${YELLOW}[0/6] 狙った言葉が残っているかの点検...${NC}"
     if node tools/check-seo.mjs; then
         :
     else
@@ -149,7 +149,7 @@ fi
 #
 #   止まったときの直し方は、画面に出る一覧のとおりです。
 if command -v node >/dev/null 2>&1 && [ -f tools/check-site.mjs ]; then
-    echo -e "${YELLOW}[0/5] ページが壊れていないかの点検...${NC}"
+    echo -e "${YELLOW}[0/6] ページが壊れていないかの点検...${NC}"
     if node tools/check-site.mjs; then
         :
     else
@@ -179,7 +179,7 @@ fi
 #   （そのページがすでに持っている題名・説明文・正規のURLから作ります。
 #     文章を勝手に作ることはありません）
 if command -v node >/dev/null 2>&1 && [ -f tools/add-aio-basics.mjs ]; then
-    echo -e "${YELLOW}[0/5] AIに読ませるための下ごしらえの点検...${NC}"
+    echo -e "${YELLOW}[0/6] AIに読ませるための下ごしらえの点検...${NC}"
     if node tools/add-aio-basics.mjs --check; then
         :
     else
@@ -217,7 +217,7 @@ if command -v node >/dev/null 2>&1; then
         tool="${pair%%|*}"
         msg="${pair##*|}"
         [ -f "$tool" ] || continue
-        echo -e "${YELLOW}[0/5] ${msg%%がありません*}の点検...${NC}"
+        echo -e "${YELLOW}[0/6] ${msg%%がありません*}の点検...${NC}"
         if node "$tool" --check; then
             :
         else
@@ -246,7 +246,7 @@ fi
 #   止まったときの直し方は1行です:
 #     node tools/add-article-oem.mjs
 if command -v node >/dev/null 2>&1 && [ -f tools/add-article-oem.mjs ]; then
-    echo -e "${YELLOW}[0/5] 記事のOEMご案内の点検...${NC}"
+    echo -e "${YELLOW}[0/6] 記事のOEMご案内の点検...${NC}"
     if node tools/add-article-oem.mjs --check; then
         :
     else
@@ -285,7 +285,7 @@ fi
 #   弊社サイト専用で、お客様の会社のサイトには入れません）。
 #   補完しても抜けが残った場合（新種のページ等）は、これまで通り止めて知らせます。
 if command -v node >/dev/null 2>&1 && [ -f tools/add-tsa-tag.mjs ]; then
-    echo -e "${YELLOW}[0/5] 集客分析の計測タグを補完して点検...${NC}"
+    echo -e "${YELLOW}[0/6] 集客分析の計測タグを補完して点検...${NC}"
     # 先に自動補完（抜けているページにだけ入る。報告の要点だけ表示）
     node tools/add-tsa-tag.mjs 2>/dev/null | grep -E "入れた|もともと|対象外" || true
     # その上で安全網の点検。ここで落ちるのは、道具が扱えない新種のページだけ。
@@ -485,7 +485,7 @@ echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}�
 
 
 # --- Step 1: コアHTML + ルートファイル ---
-echo -e "${GREEN}[1/5] コアHTML/ルートファイル...${NC}"
+echo -e "${GREEN}[1/6] コアHTML/ルートファイル...${NC}"
 # ★ルートのページは、フォルダにあるものを自動で拾います（2026-12-02 変更）
 #   以前はファイル名を一つずつ並べていたため、名前を書き足し忘れた
 #   ページが何度公開しても送られませんでした。2026-12-02 の点検で
@@ -572,7 +572,7 @@ bye
 done
 
 # --- Step 3a: blog/ HTMLを検証付きで個別アップロード（mirrorは無検証で破損するため）---
-echo -e "${GREEN}[3/5] blog/ 記事を検証付きアップロード...${NC}"
+echo -e "${GREEN}[3/6] blog/ 記事を検証付きアップロード...${NC}"
 for bf in blog/*.html; do
     [ -e "$bf" ] || continue
     vput "$bf" "/blog" "$(basename "$bf")" || FAILED=$((FAILED+1))
@@ -594,8 +594,14 @@ for bf in blog/*; do
 done
 
 # --- Step 4: IndexNow 即時通知 ---
-echo -e "${GREEN}[4/5] IndexNowで検索エンジンに更新通知...${NC}"
-if [ -f "$SCRIPT_DIR/indexnow-submit.sh" ]; then
+# ★2026-12-02 に下見のときは通知しないようにした。
+#   下見は「何を送るか」を見るだけのものなのに、検索エンジンへの
+#   お知らせだけは本当に外へ出ていた。何も送っていないのに
+#   「更新しました」と伝えることになるので、止める。
+echo -e "${GREEN}[4/6] IndexNowで検索エンジンに更新通知...${NC}"
+if [ "$DEPLOY_DRY" = "1" ]; then
+    echo -e "${YELLOW}  下見のため、検索エンジンへの通知は行いません。${NC}"
+elif [ -f "$SCRIPT_DIR/indexnow-submit.sh" ]; then
     bash "$SCRIPT_DIR/indexnow-submit.sh" || echo -e "${YELLOW}  IndexNow通知スキップ${NC}"
 fi
 
@@ -611,8 +617,10 @@ fi
 STAMP_SRC="$SCRIPT_DIR/access-log/.asset-stamps"
 SITE="https://trustep-japan.co.jp"
 VERIFY_NG=0
-if [ -f "$STAMP_SRC" ]; then
-    echo -e "${GREEN}[5/5] 読み直しの印が本番に届いたかを照合...${NC}"
+if [ "$DEPLOY_DRY" = "1" ]; then
+    echo -e "${YELLOW}[5/6] 下見のため、本番の照合は行いません。${NC}"
+elif [ -f "$STAMP_SRC" ]; then
+    echo -e "${GREEN}[5/6] 読み直しの印が本番に届いたかを照合...${NC}"
     while read -r stamp apath page; do
         [ -n "$stamp" ] || continue
         [ -f "$apath" ] || continue
@@ -644,14 +652,64 @@ if [ -f "$STAMP_SRC" ]; then
         echo -e "${GREEN}  照合OK: 本番のページの印と、取り出したファイルの中身が一致${NC}"
     fi
 else
-    echo -e "${YELLOW}[5/5] 印の一覧が無いため、本番の照合を飛ばします。${NC}"
+    echo -e "${YELLOW}[5/6] 印の一覧が無いため、本番の照合を飛ばします。${NC}"
+fi
+
+# --- Step 6: 手元と本番のファイルを全部突き合わせる ---
+# ============================================================================
+#  ★2026-12-02 追加（代表のご指示「組み込む」）
+#  ----------------------------------------------------------------------------
+#  ★なぜ要るか
+#    2026-12-02 の一日だけで、「手元では直っているのに本番へ届いていない」
+#    道が4つ見つかった。
+#      ① フォルダの中の特定の種類しか送っていなかった（blog/_blog-article.css）
+#      ② 読み直しの印を付け直していなかった（assets/js/ai-assistant.js）
+#      ③ この台本にファイル名が書かれていなかった（7ページ）
+#      ④ 送る順番が逆だった（assets/css/industry.css）
+#    4つとも塞いだが、5つ目が無いとは言い切れない。
+#    道を1つずつ塞ぐより、「届いていなければ必ず分かる」形にする。
+#
+#  ★何をするか
+#    手元にある公開対象のファイル（338件ほど）を1件ずつ本番から取り直し、
+#    中身が同じかを確かめる。1件でも違えば、下のまとめで赤く出す。
+#    Step 5 は「読み直しの印を付けたファイル」だけを見ているので、
+#    印が付かないページそのものや、PHPや画像は見ていない。
+#    ここで全部を見る。
+#
+#  ★気をつけたこと
+#    ・読むだけで、何も送らない（送り直しは人が判断する）
+#    ・社内の書類は本番に無いのが正しいので、食い違いとして数えない
+#    ・通信が途中で切れたものを食い違いと数えないよう、最大3回取り直す
+# ============================================================================
+DIFF_NG=0
+if [ "$DEPLOY_DRY" = "1" ]; then
+    echo -e "${YELLOW}[6/6] 下見のため、全件の突き合わせは行いません。${NC}"
+elif ! command -v node >/dev/null 2>&1 || [ ! -f "$SCRIPT_DIR/tools/site-diff.mjs" ]; then
+    echo -e "${YELLOW}[6/6] node または tools/site-diff.mjs が無いため、全件の突き合わせを飛ばします。${NC}"
+else
+    echo -e "${GREEN}[6/6] 手元と本番のファイルを全部突き合わせます（1〜2分かかります）...${NC}"
+    if node "$SCRIPT_DIR/tools/site-diff.mjs" --ng; then
+        :
+    else
+        DIFF_NG=1
+    fi
 fi
 
 echo ""
-if [ "$FAILED" -eq 0 ] && [ "$VERIFY_NG" -eq 0 ] && [ "$STAMP_NG" -eq 0 ]; then
+# ★下見のときは「照合OK」と出さない（2026-12-02）
+#   何も送らず、何も確かめていないのに「一致」と出ると、
+#   送ったつもりになってしまう。
+if [ "$DEPLOY_DRY" = "1" ]; then
+    echo -e "${YELLOW}========================================${NC}"
+    echo -e "${YELLOW}  下見でした。何も送っていません。      ${NC}"
+    echo -e "${YELLOW}  上の一覧が、本番へ送るものです。      ${NC}"
+    echo -e "${YELLOW}  本当に送るときは  bash deploy.sh      ${NC}"
+    echo -e "${YELLOW}========================================${NC}"
+elif [ "$FAILED" -eq 0 ] && [ "$VERIFY_NG" -eq 0 ] && [ "$STAMP_NG" -eq 0 ] && [ "$DIFF_NG" -eq 0 ]; then
     echo -e "${GREEN}========================================${NC}"
     echo -e "${GREEN}  Deploy Complete! (全ファイル検証OK)   ${NC}"
     echo -e "${GREEN}  読み直しの印も本番で照合OK            ${NC}"
+    echo -e "${GREEN}  手元と本番の全ファイルも一致          ${NC}"
     echo -e "${GREEN}  https://trustep-japan.co.jp/          ${NC}"
     echo -e "${GREEN}========================================${NC}"
 else
@@ -660,6 +718,7 @@ else
     [ "$FAILED" -ne 0 ]    && echo -e "${RED}  ・転送の検証失敗: ${FAILED}件 → もう一度 bash deploy.sh${NC}"
     [ "$STAMP_NG" -ne 0 ]  && echo -e "${RED}  ・印の付け直しが出来ていません（直しても届きません）${NC}"
     [ "$VERIFY_NG" -ne 0 ] && echo -e "${RED}  ・本番の印の照合で不一致: ${VERIFY_NG}件${NC}"
+    [ "$DIFF_NG" -ne 0 ]   && echo -e "${RED}  ・本番に届いていないファイルがあります（上の一覧）${NC}"
     echo -e "${RED}========================================${NC}"
 fi
 
