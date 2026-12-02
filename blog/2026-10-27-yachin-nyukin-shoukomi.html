@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
 <link rel="stylesheet" href="_blog-article.css?v=5cf5d7120e">
-<link rel="stylesheet" href="/assets/css/industry.css?v=4a8f188b3d">
+<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
 <style>
 .qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
 .qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
@@ -210,6 +210,20 @@
   <li>消込待ちの理由と督促の段階を、人の記憶ではなく表の列として持つ</li>
   <li>分別管理と帳簿、インボイスと電子保存の扱いは土台として先に組む</li>
 </ul>
+
+<h2>要点の早見表</h2>
+<div class="tbl-wrap">
+<table>
+  <caption>家賃入金の消込、Excelのままでも効く4つの手当て</caption>
+  <thead><tr><th scope="col">手当て</th><th scope="col">中身</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">請求一覧を毎月同じ形で固定</th><td data-th="中身">列（契約番号〜支払期日）の順と名前を変えない。システムへもそのまま移せる</td></tr>
+    <tr><th scope="row">振込名義の対応表を作る</th><td data-th="中身">入金名義と契約者名の対応を書き溜める（属人化が会社の表に移る）</td></tr>
+    <tr><th scope="row">消込待ちのシートを分ける</th><td data-th="中身">一致分は消し、残りは理由（過入金・不足・名義不明・複数月分）で別シートへ</td></tr>
+    <tr><th scope="row">督促は段階と次回アクション日で</th><td data-th="中身">未処理の件数と種類が一目で分かる状態に</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>よくある質問</h2>
 <details class="qa"><summary><h3 class="qa-q">入金消込の改善は何から手を付ければよいですか。</h3></summary><p>請求の一覧を毎月同じ形の表にすることからです。契約番号、物件と部屋、請求月、家賃と共益費と駐車場の内訳、合計、支払方法、支払期日までを列として固定します。入金と並べる相手がこの表になります。相手が確定していないと、どんな道具を入れても照合は手作業のまま残ります。</p></details>
