@@ -6,8 +6,15 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>AIで独立・新規事業を始めるには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-de-dokuritsu-shinki-jigyo.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-de-dokuritsu-shinki-jigyo.html</guid>
+      <description>AIやシステム開発で独立・新規事業を始めたい方へ。プログラミングができなくても、エンジニアを雇わなくても始められる理由と、加盟・代理店・OEMの3つの始め方、いくらから始められるかを整理しました。開発・納品・保守は当社が引き受けます。全国オンライン対応。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>フルリモート・週1日から、完全在宅で開発の仕事を受ける</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html</link>
