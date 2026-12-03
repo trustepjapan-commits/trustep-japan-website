@@ -757,6 +757,54 @@
 
 </section>
 
+<!-- 2つの入口（目的で分岐）
+     使う側（自社でAI・仕組みを導入したい）と、事業にしたい側（弊社サービスを
+     自分の商売＝独立・新規事業・代理店・OEM・加盟にしたい）は検索する言葉も
+     気持ちも正反対なので、先頭で道を分ける。2枚目を金系で強調。 -->
+<style>
+  .two-doors-wrap{padding:40px 0 8px;}
+  .two-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+  .door-card{display:flex;flex-direction:column;gap:12px;padding:30px 28px 26px;border-radius:18px;text-decoration:none;position:relative;transition:transform .25s ease,box-shadow .25s ease;border:1px solid #d7deea;background:#fff;box-shadow:0 10px 30px rgba(7,26,53,.06);}
+  .door-card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(7,26,53,.14);}
+  .door-card--gold{background:linear-gradient(160deg,#0d1f3c 0%,#13284a 100%);border-color:#2a3f63;box-shadow:0 14px 40px rgba(7,26,53,.28);}
+  .door-badge{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;font-weight:800;font-size:15px;background:#eef3fa;color:#13284a;}
+  .door-card--gold .door-badge{background:rgba(232,199,106,.16);color:#e8c76a;}
+  .door-eyebrow{font-size:12px;letter-spacing:.07em;font-weight:700;color:#8a97a8;margin:0;}
+  .door-card--gold .door-eyebrow{color:#e8c76a;}
+  .door-card h3{font-size:clamp(18px,2vw,21px);font-weight:800;line-height:1.5;margin:0;color:#0d1f3c;}
+  .door-card--gold h3{color:#fff;}
+  .door-card p{font-size:14px;line-height:1.95;margin:0;color:#44546b;}
+  .door-card--gold p{color:rgba(255,255,255,.78);}
+  .door-tags{font-size:12.5px;color:#6b7a90;line-height:1.7;}
+  .door-card--gold .door-tags{color:rgba(232,199,106,.9);}
+  .door-cta{margin-top:auto;font-weight:800;font-size:14.5px;color:#00897b;}
+  .door-card--gold .door-cta{color:#e8c76a;}
+</style>
+<section aria-label="目的で選ぶ2つの入口" class="relative two-doors-wrap">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-8">
+    <p class="reveal" style="text-align:center;font-size:12.5px;letter-spacing:.09em;color:#8a97a8;font-weight:700;margin:0 0 6px;">CHOOSE YOUR PATH ／ ご関心に合わせてお選びください</p>
+    <h2 class="reveal" style="text-align:center;font-size:clamp(20px,2.6vw,27px);font-weight:800;color:#fff;line-height:1.5;margin:0 0 26px;">2つの入口から、お進みください</h2>
+    <div class="two-doors">
+      <a href="#services" class="door-card reveal" aria-label="自社の業務をAIと仕組みで変えたい企業様へ">
+        <span class="door-badge" aria-hidden="true">01</span>
+        <p class="door-eyebrow">自社で使いたい企業様へ</p>
+        <h3>自社の業務を、<br>AIと仕組みで変えたい</h3>
+        <p>御社の現場に合わせた業務システムの開発と、経営の伴走支援。契約前に無料デモで効果を確かめられます。</p>
+        <p class="door-tags">システム開発／業務効率化／AIエージェント／経営顧問／補助金</p>
+        <span class="door-cta">サービスと無料相談を見る →</span>
+      </a>
+      <a href="/grow/" class="door-card door-card--gold reveal reveal-delay-1" aria-label="弊社のAIサービスを自社の事業にしたい企業様へ">
+        <span class="door-badge" aria-hidden="true">02</span>
+        <p class="door-eyebrow">自社の事業にしたい企業様へ</p>
+        <h3>AIサービスを、<br>自社の事業にしたい</h3>
+        <p>エンジニアを雇わず、弊社のAIシステム開発を御社のブランド・新規事業に。独立・新規事業・加盟の始め方をご案内します。</p>
+        <p class="door-tags">AIで独立・新規事業／代理店・OEM／フランチャイズ加盟</p>
+        <span class="door-cta">加盟・OEM・代理店を見る →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- MESSAGE -->
 <!-- TRUST FORGE 訴求バナー
      （もとは会社の見出しより上にあった。初めての方に「何の会社か」が
