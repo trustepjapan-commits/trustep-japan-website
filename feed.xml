@@ -8,7 +8,28 @@
     <language>ja</language>
     <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
-    <item>
+                <item>
+      <title>AIが書けるのに、人が学ぶ意味はあるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-ga-kakeru-nara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-ga-kakeru-nara.html</guid>
+      <description>AIがコードを書けるようになったいま、開発を学ぶ意味はあるのか。変わったところと、変わらなかったところを分けて整理しました。AIに任せられる仕事と、任せると壊れる仕事の境目も表にしています。学ぶかどうかの判断材料としてお使いください。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+<item>
+      <title>独学で手が止まる人と、止まらない人の違い</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-dokugaku-te-ga-tomaru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-dokugaku-te-ga-tomaru.html</guid>
+      <description>AI開発やシステム開発を独学で進めると、ある場所で必ず手が止まります。止まる場所は決まっていて、理由も分かっています。独学で足りる人と、足りない人の分かれ目を4つに整理しました。学ぶ場にお金を払う価値があるかの判断材料としてお使いください。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+<item>
+      <title>学び終えたあと、最初の仕事はどこから来るのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-manabi-owatta-ato-shigoto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-manabi-owatta-ato-shigoto.html</guid>
+      <description>AI開発やシステム開発を学んだあと、最初の仕事はどこから来るのか。4つの経路それぞれの来やすさと、必要になるものを並べました。学んでいる間にできる準備と、スクールを選ぶときに確かめる点もまとめています。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+<item>
       <title>AIで経営支援の仕事を始めるには</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-dounyu-shien-dokuritsu.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-dounyu-shien-dokuritsu.html</guid>
@@ -807,7 +828,7 @@
       <pubDate>Thu, 03 Sep 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>資金繰りが不安なときにまず作る「資金繰り表」の作り方</title>
+      <title>黒字なのに月末が不安な理由｜資金繰り表で先回りする</title>
       <link>https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</guid>
       <description>「黒字なのに月末が不安」を解消する資金繰り表の作り方。入金・出金・残高の3ブロックで向こう3〜6ヶ月を見通し、資金不足を先回りする方法と、見落としがちな出金、金融機関対応まで認定支援機関が解説。</description>
