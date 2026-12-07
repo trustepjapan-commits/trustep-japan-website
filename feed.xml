@@ -6,8 +6,106 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>2027年の補助金でAIを導入するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-07-2027-hojokin-ai-dounyu-junbi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-07-2027-hojokin-ai-dounyu-junbi.html</guid>
+      <description>2027年の補助金でAIや業務システムを導入したい中小企業の方へ。年末のいまから準備しておくこと、使える主な補助金の考え方、採択に近づく進め方を整理しました。認定経営革新等支援機関として補助金支援1,000社以上。申請から導入まで一社で伴走します。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIエージェントとは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-07-ai-agent-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-07-ai-agent-toha.html</guid>
+      <description>AIエージェントとは何か、ChatGPTなどの生成AIと何が違うのかを、中小企業向けにやさしく整理しました。任せられる業務の例、導入の始め方、いくらからか、任せてはいけないことまで、実務の目線で解説します。全国オンライン対応。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>オーダーメイドと既製SaaS、どちらを選ぶか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-07-gyomu-system-oadermade-saas.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-07-gyomu-system-oadermade-saas.html</guid>
+      <description>業務システムを、オーダーメイドで作るか、既製のSaaS（パッケージ）を使うか。中小企業がどちらを選ぶべきか、費用・期間・向き不向きを比較表で整理しました。両方の良いとこ取りをする判断の順番まで、実務の目線で解説します。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>茨城でAI・業務システムの開発を相談するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-07-ibaraki-ai-system-kaihatsu-soudan.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-07-ibaraki-ai-system-kaihatsu-soudan.html</guid>
+      <description>茨城県でAI・業務システムの開発や業務効率化を相談したい中小企業の方へ。龍ケ崎・つくば・土浦・取手・牛久など県南を中心に、何を・いくらで・どう進めるかを整理しました。契約前に無料デモ。オンライン対応、県南は訪問も可能です。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>サイトにAIチャットボットを入れると</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-07-site-ai-chatbot-toiawase.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-07-site-ai-chatbot-toiawase.html</guid>
+      <description>会社サイトにAIチャットボットを入れると、問い合わせはどう変わるのか。24時間の一次対応で取りこぼしを減らす仕組み、向くサイト・向かないサイト、費用と作り方、失敗しないための注意点を、中小企業向けに整理しました。</description>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIの案件は来るのに、作れない</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-anken-kuru-noni.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-anken-kuru-noni.html</guid>
+      <description>AIの相談は来ているのに、社内の手が足りず断っている。採用、外注、再委託、自社の名前で売れる形で借りる。4つの道を、かかるものと戻ってくるもので並べ、どれを選べばよいかの分かれ目を整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIコンサルタントとして独立するとき、作る手段をどう持つか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-consultant-dokuritsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-consultant-dokuritsu.html</guid>
+      <description>AIコンサルタントとして独立すると、助言までは行えても、作る段になって止まります。作る手段を持つ3つの方法を、かかるものと戻ってくるもので並べ、どれを選べばよいかの分かれ目と、確かめておくべきことを整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI顧問を名乗るには、何ができればよいか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-komon-nanoru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-ai-komon-nanoru.html</guid>
+      <description>AI顧問として関わりたい方へ。資格は要りませんが、名乗ったあとに続くかどうかは別の話です。毎月お支払いいただく値打ちをどこに置くか、実際に手が楽になるところまで持っていく方法を整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>地方にいても、AIの仕事は受けられるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-chiho-ni-itemo-ai-shigoto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-chiho-ni-itemo-ai-shigoto.html</guid>
+      <description>地方でAIの仕事を始めたいが、近くに開発できる会社がない。都市と比べて不利になるのはどこで、ならないのはどこか。距離が関係する工程と関係しない工程を分けて、地方にいることが有利になる点まで整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>第二の柱を、ゼロから作らずに持つ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-dainino-hashira-zero-kara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-dainino-hashira-zero-kara.html</guid>
+      <description>第二の柱が欲しいとき、まったく別の分野へ出ていく必要はありません。いまのお客様のまま、売るものを一つ増やす組み方があります。ゼロから立ち上げる場合との違いと、止まりやすい3つの場所を整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>受託開発とOEM、どちらで頼むか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-jutaku-kaihatsu-to-oem.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-jutaku-kaihatsu-to-oem.html</guid>
+      <description>同じ「開発を外に頼む」でも、受託開発とOEMでは前提が違います。誰がお客様とご契約するか、誰の名前で納めるか、作った後の面倒を誰が見るか。頼む側から見た違いと、どちらを選べばよいかの分かれ目を整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>SaaSを自社の商品として持つ、いちばん軽い方法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-saas-jisha-shouhin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-saas-jisha-shouhin.html</guid>
+      <description>月額で入ってくる商品を自社で持ちたい。けれど開発に投資して、売れるかどうかを賭けるのは重い。自分で作る場合と、他社のものに自社の名前を付けて売る場合を、かかるものと戻ってくるもので並べて整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>生成AIを、商材として扱うには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-seisei-ai-jisha-shouhin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-seisei-ai-jisha-shouhin.html</guid>
+      <description>生成AIを扱う商品を持ちたいとき、道具を取り次ぐ形と、お客様の業務に組み込む形があります。お客様が本当にお金を出すのはどちらか、続くのはどちらかを、売る側から見た違いで整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ホワイトラベルのAIとは。OEMとの違いを、頼む側から見る</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-04-white-label-ai-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-04-white-label-ai-toha.html</guid>
+      <description>ホワイトラベル、OEM、リセール、代理店。同じようなことを指す言い方が並んでいて、どれを頼めばよいか分かりにくくなっています。頼む側から見た違いと、AIのシステムを自社の名前で売るときにどれを選べばよいかを整理しました。</description>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
                 <item>
       <title>AIが書けるのに、人が学ぶ意味はあるのか</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-04-ai-ga-kakeru-nara.html</link>
