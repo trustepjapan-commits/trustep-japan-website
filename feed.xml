@@ -6,8 +6,43 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>業務の引き継ぎをAIで楽にする</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-09-hikitsugi-ai-manual-ka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-09-hikitsugi-ai-manual-ka.html</guid>
+      <description>「あの人がいないと分からない」属人化した業務を、AIでマニュアル化して引き継ぎを楽にする方法を、中小企業向けに整理しました。ベテランの頭の中を形にする手順、AIでできること・できないこと、費用と始め方を解説します。退職・異動の前に。</description>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>日報や現場報告の負担をAIでなくすには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-09-nippo-genba-houkoku-ai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-09-nippo-genba-houkoku-ai.html</guid>
+      <description>日報・作業報告・現場からの報告に時間が奪われている中小企業向けに、AIで報告業務を楽にする方法を整理しました。話すだけ・写真だけで報告が作れる仕組み、集計や共有が自動になる理由、向く現場、費用と始め方を解説します。</description>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ペーパーレス化をAIで進めるには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-09-paperless-ai-kami-nakusu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-09-paperless-ai-kami-nakusu.html</guid>
+      <description>中小企業がペーパーレス化を進めたいが何から手をつけるか分からない方へ。AIを使って紙の業務をなくす進め方、電子帳簿保存法との関係、いきなり全部やらないコツ、費用と始め方を整理しました。契約前に無料デモ。全国オンライン対応。</description>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>請求書や帳票をAIで読み取って自動入力するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-09-seikyusho-chouhyo-ai-yomitori.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-09-seikyusho-chouhyo-ai-yomitori.html</guid>
+      <description>紙やPDFの請求書・納品書・注文書をAIで読み取り、会計や販売管理に自動で入力する方法を、中小企業向けに整理しました。AI-OCRの仕組み、手入力や転記ミスがなくなる理由、向く帳票・向かない帳票、費用と始め方を解説します。</description>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内の資料をAIに覚えさせて質問に答えさせるには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-09-shanai-shiryo-ai-kotaeru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-09-shanai-shiryo-ai-kotaeru.html</guid>
+      <description>社内のマニュアルや規定、過去の資料をAIに覚えさせ、「あれどこだっけ」を聞けば答える形にする方法を、中小企業向けに整理しました。ふつうの生成AIとの違い、できること・できないこと、費用と始め方、情報漏えいを防ぐ注意点まで解説します。</description>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>2027年の補助金でAIを導入するには</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-07-2027-hojokin-ai-dounyu-junbi.html</link>
