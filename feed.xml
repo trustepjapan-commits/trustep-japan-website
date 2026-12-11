@@ -6,8 +6,50 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>電話対応の負担をAIで減らすには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-denwa-taiou-ai-futan-herasu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-denwa-taiou-ai-futan-herasu.html</guid>
+      <description>かかってくる電話に手を取られ、本業が止まる中小企業向けに、AIで電話対応の負担を減らす方法を整理しました。AIが一次対応や用件の聞き取りをする仕組み、向く電話・向かない電話、費用と始め方、人につなぐ設計まで解説します。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>経費精算をAIで自動化するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-keihi-seisan-ai-jidouka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-keihi-seisan-ai-jidouka.html</guid>
+      <description>領収書の入力、申請内容のチェック、差し戻しのやり取りに時間を取られている中小企業向けに、AIで経費精算を自動化する方法を整理しました。領収書の読み取り、規定違反の自動チェック、電子帳簿保存法との関係、費用と始め方を解説します。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>メールの返信・対応をAIで楽にするには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-mail-taiou-henshin-ai-raku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-mail-taiou-henshin-ai-raku.html</guid>
+      <description>問い合わせや取引先からのメール対応に時間を取られている中小企業向けに、AIでメールの返信・対応を楽にする方法を整理しました。下書きの自動作成、よくある問い合わせの分類、御社の言い回しで返す仕組み、費用と始め方を解説します。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>シフト作成と勤怠管理をAIで楽にするには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-shift-kintai-ai-raku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-shift-kintai-ai-raku.html</guid>
+      <description>毎月のシフト作成に何時間もかかり、急な欠勤の穴埋めに追われる中小企業向けに、AIでシフト作成と勤怠管理を楽にする方法を整理しました。希望と人数・スキルを満たす組み方、向く職場、費用と始め方を解説します。飲食・小売・介護・医療に。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIで在庫を最適化するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-zaiko-saiteki-ka-juyo-yosoku-ai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-zaiko-saiteki-ka-juyo-yosoku-ai.html</guid>
+      <description>欠品と過剰在庫が同時に起きて粗利が圧迫されている中小企業向けに、AIで在庫を最適化する方法を整理しました。需要予測の仕組み、経験頼みの発注から変わる理由、向く商材・向かない商材、費用と始め方を解説します。卸・小売・製造業に。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業コンサルの費用と選び方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-11-eigyo-consul-hiyou-erabikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-11-eigyo-consul-hiyou-erabikata.html</guid>
+      <description>営業コンサルの費用は、月額顧問・プロジェクト・成果報酬・研修やスポットの4つの形で大きく変わります。中小企業が外に頼む前に知っておきたい料金の形の違い、金額が上下する理由、失敗しない選び方の6つの確認点を表で整理しました。</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>業務の引き継ぎをAIで楽にする</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-09-hikitsugi-ai-manual-ka.html</link>
