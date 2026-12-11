@@ -520,6 +520,12 @@ const html = `<!DOCTYPE html>
 -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- ★消さないこと（2026-12-10）
+     このページだけ地色（背景）の指定がどこにも無く、端末を
+     「暗い配色（ダークモード）」にしている方の画面では背景が黒・文字も黒になり、
+     見出しもよくあるご質問も読めない状態でした。
+     この1行と、style の中の body の指定で直しています。 -->
+<meta name="color-scheme" content="light" />
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}" />
 <meta name="keywords" content="${esc(meta.keywords)}" />
@@ -542,6 +548,10 @@ const html = `<!DOCTYPE html>
 <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
 <link rel="stylesheet" href="/assets/css/industry.css" />
 <style>${css}
+    /* ★消さないこと（2026-12-10）
+       地色と文字色の指定。これが無いと、暗い配色の端末で
+       背景が黒・文字も黒になり、このページが読めなくなる。 */
+    body{background:#fff;color:#16202e}
 </style>
 <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
      動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->

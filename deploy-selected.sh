@@ -71,6 +71,41 @@ bye
 
 [ $# -gt 0 ] || { echo "使い方: bash deploy-selected.sh <ファイル> [<ファイル> ...]"; exit 1; }
 
+# --- 検索の管理の画面の登録が外れないか見る（ここだけは止める） ---
+# ★2026-12-05 追加
+#   会社サイトの登録は、トップページの中の確認のタグと、確認用のファイルの2つで
+#   支えられている。どちらかが消えると登録が外れ、検索の数字が取れなくなる。
+#   数字はさかのぼって取れないので、消えたまま公開させない。
+#   この点検は登録の1点だけを見る（検索対策の全体は見ない）。
+#   全体を見ると、別の作業のページが原因でも止まってしまい、
+#   やがて関門ごと外されるため。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/check-search-console.mjs" ]; then
+    if ! node "$SCRIPT_DIR/tools/check-search-console.mjs"; then
+        echo ""
+        echo -e "${RED}公開を中止しました。${NC}"
+        exit 1
+    fi
+    echo ""
+fi
+
+# --- 名指しされたものが社内の書類でないか見る（ここだけは止める） ---
+# ★2026-12-06 追加
+#   この台本は「名指ししたファイルだけ」を送るので、deploy.sh の除外は効かない。
+#   社内の点検結果（弱点の一覧と社内の管理画面の住所が載っている）を
+#   うっかり名指しして公開しないよう、名前だけを見て止める。
+for __f in "$@"; do
+    case "$(basename "$__f")" in
+        品質証明書.html|段階別到達表.html|セキュリティ診断報告書.html)
+            echo ""
+            echo -e "${RED}公開を中止しました。${NC}"
+            echo "  $(basename "$__f") は社内の点検結果です。公開するページではありません。"
+            echo "  （弱点の一覧と、社内の管理画面の住所が載っています）"
+            echo ""
+            exit 1
+            ;;
+    esac
+done
+
 # --- 読み直しの印がずれていないか先に見る ---
 # ★2026-11-22 追加
 #   動きを決めるファイル(JavaScript)と見た目を決めるファイル(CSS)は
@@ -92,6 +127,35 @@ if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/bust-asset-cache.m
         echo -e "${YELLOW}────────────────────────────────────────${NC}"
         echo ""
     fi
+fi
+
+# --- 公開する前に、いま公開中のものとの違いを見せる ---
+# ★2026-12-04 追加
+#   このフォルダは複数の作業が同時に触る。手元のファイルには、
+#   自分が直した分だけでなく、別の作業の途中のものが混ざっていることがある。
+#   実際に同じ日のうちに、題名が2回書き戻され、説明文が1回長くされていた。
+#   気づかずに公開すると、他の作業の途中のものを外に出してしまう。
+#   そこで、送る前に「公開中と何行違うか」を出す。止めはしない（判断は人がする）。
+#   読み直しの印（?v=...）の違いは、中身の違いではないので数えない。
+#   この確認で失敗しても、公開は続ける（確認は補助であって、関門ではない）。
+if command -v curl >/dev/null 2>&1 && command -v diff >/dev/null 2>&1; then
+    echo -e "${YELLOW}公開する前に、いま公開中のものと比べます${NC}"
+    for f in "$@"; do
+        [ -f "$f" ] || continue
+        n="$(curl -s --max-time 12 "https://${SITE_HOST}/${f}" 2>/dev/null \
+             | diff - "$f" 2>/dev/null \
+             | grep '^[<>]' | grep -vE '\?v=[a-f0-9]{6,}' | grep -c . || true)"
+        if [ "${n:-0}" = "0" ]; then
+            echo "    ${f} : 中身の違いなし（印だけ、または同じ）"
+        else
+            echo -e "    ${f} : ${YELLOW}${n} 行ちがいます${NC}"
+            curl -s --max-time 12 "https://${SITE_HOST}/${f}" 2>/dev/null \
+             | diff - "$f" 2>/dev/null \
+             | grep '^[<>]' | grep -vE '\?v=[a-f0-9]{6,}' | head -3 \
+             | cut -c1-100 | sed 's/^/        /'
+        fi
+    done
+    echo ""
 fi
 
 echo -e "${YELLOW}指定された ${#} 件を公開します${NC}"
@@ -171,5 +235,17 @@ else
 fi
 
 notify_indexnow
+
+# --- 公開したあと、本番に確認の札が残っているか見る ---
+# ★2026-12-05 追加
+#   公開の前の点検は手元のファイルを見ているだけ。
+#   手元に残っていても公開先だけ消えていることがあるので、実物を取りに行く。
+#   公開そのものは済んでいるので、ここでは知らせるだけで終了コードには響かせない。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/check-search-console.mjs" ]; then
+    echo ""
+    node "$SCRIPT_DIR/tools/check-search-console.mjs" --live || {
+        echo -e "${RED}  ↑ 検索の管理の画面の登録が外れかけています。上の指摘を直してください。${NC}"
+    }
+fi
 
 exit "$FAILED"

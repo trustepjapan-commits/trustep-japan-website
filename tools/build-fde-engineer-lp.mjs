@@ -60,6 +60,7 @@ import {
   hero,
   facts,
   summary,
+  movie,
   def,
   whatIsFde,
   jobs,
@@ -169,7 +170,28 @@ const ld = [
     occupationalCategory: posting.perJob.map((p) => p.occupationalCategory).join(' / '),
     skills: posting.perJob.map((p) => plain(p.skills)).join(' / '),
     qualifications: posting.perJob.map((p) => plain(p.qualifications)).join(' '),
-    experienceRequirements: posting.perJob.map((p) => plain(p.experience)).join(' / '),
+    /* ★2026-12-06：experienceRequirements を外しました。
+       Google Search Console から「項目『experienceRequirements』の列挙値が無効です」
+       という指摘が届いたためです。この項目は文章では受け付けられず、
+       { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: 数字 }
+       の形で「必要な経験の月数」を数字で入れる決まりになっています。
+       ただし、このページの本文には「経験○年以上」という条件を書いていないため、
+       数字を勝手に置くと、本文に無い条件を検索結果だけで掲げることになります
+       （Google は、構造化データと本文が食い違うことを認めていません）。
+       そこで、経験の要件は上の qualifications（文章）に残し、この項目は出さない形にしました。
+       ★「経験1年以上」などをはっきり条件にする場合は、まず本文の募集要項に書いたうえで、
+         ここに monthsOfExperience を戻してください。 */
+    /* ★2026-12-06：baseSalary（報酬）は、載せないことに決めました（飛田様のご判断）。
+       Google Search Console から「項目『baseSalary』がありません」という指摘が届きますが、
+       これは「重大ではない問題」で、求人が検索結果に出なくなることはありません。
+       この募集は報酬を案件ごとにお示しする形で、ページの本文にも
+       「このページには金額を掲載していません」と書いているため、
+       構造化データにだけ金額を書くことはできません（本文との食い違いになります）。
+       ★指摘は今後も届き続けますが、対応は不要です。消す必要はありません。
+       ★金額の幅（時給・日額など）を出す方針に変える場合は、まず本文の募集要項に書いたうえで、
+         baseSalary: { '@type': 'MonetaryAmount', currency: 'JPY',
+           value: { '@type': 'QuantitativeValue', minValue: 数字, maxValue: 数字, unitText: 'HOUR' } }
+         の形でここに足してください。 */
     responsibilities: work.mine.items.map((x) => plain(x)).join(' / '),
     jobBenefits: hero.points.map((p) => plain(p)).join(' / '),
     industry: 'AIシステム開発・業務システム開発',
@@ -267,6 +289,44 @@ const extraCss = `
       .tj-tbl td{padding:0 14px 14px}
     }
 
+    /* ---- 募集の動画 ----
+       ★表紙（poster）を付けて preload="none" にしてあるので、
+         再生ボタンを押すまで動画そのものは読み込まれません。
+         付け忘れると、ページを開いただけで数メガバイト流れます。
+       ★名前は tje- で始めています（このページ専用の印）。
+         サイト全体の見た目（industry.css）と重なると、
+         向こうの指定でこちらが隠されることがあるためです。 */
+    .tje-movie{
+      max-width:900px;margin:30px auto 0;border-radius:14px;overflow:hidden;
+      background:#0a1428;box-shadow:0 18px 48px rgba(10,20,40,.22);
+    }
+    .tje-movie-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1428}
+    .tje-movie-note{
+      max-width:900px;margin:14px auto 0;font-size:12.5px;line-height:1.9;color:var(--muted);
+    }
+    .tje-movie-caution{
+      max-width:900px;margin:14px auto 0;padding:13px 16px;
+      background:rgba(232,199,106,.12);border:1px solid rgba(232,199,106,.45);
+      border-radius:10px;font-size:13.5px;line-height:1.9;color:var(--txt);
+    }
+    .tje-movie-caution a{color:var(--navy);font-weight:800}
+    .tje-script{max-width:900px;margin:18px auto 0}
+    .tje-script > summary{
+      cursor:pointer;font-size:13.5px;font-weight:800;color:var(--navy);
+      padding:11px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;
+      list-style:none;
+    }
+    .tje-script > summary::-webkit-details-marker{display:none}
+    .tje-script > summary::before{content:'＋ ';color:var(--gold-ink)}
+    .tje-script[open] > summary::before{content:'− '}
+    .tje-script ul{
+      margin:10px 0 0;padding:16px 18px 16px 34px;
+      background:#fff;border:1px solid var(--line);border-radius:10px;
+    }
+    .tje-script li{margin:0 0 9px;font-size:14.4px;line-height:1.9;color:var(--txt)}
+    .tje-script li:last-child{margin-bottom:0}
+    @media(max-width:600px){.tje-movie{border-radius:10px;margin-top:22px}}
+
     /* ---- 向いている方／合わないかもしれない方 ---- */
     .fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     @media(max-width:860px){.fit-cols{grid-template-columns:1fr}}
@@ -356,6 +416,41 @@ ${summary.rows
       <div class="sec-cta">
         ${applyBtn(hero.cta, 'navy')}
       </div>
+    </div>
+  </section>`;
+
+/* 2b. 募集の動画（2026-12-04 追加）
+      ★ページの前のほうに置いています。
+        読む前に「どんな仕事か」が1本で伝わるためです。
+      ★動画と表紙が無いときは、下の自己検査で書き出しが止まります。 */
+const secMovie = () => `
+  <section class="sec" id="movie">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Movie</p>
+      <h2>${esc(movie.h2)}</h2>
+      <p class="lead">${esc(movie.lead)}</p>
+      <div class="tje-movie">
+        <video
+          class="tje-movie-v"
+          poster="${esc(movie.poster)}"
+          width="${movie.width}"
+          height="${movie.height}"
+          controls
+          playsinline
+          preload="none"
+          aria-label="${esc(movie.alt)}">
+          <source src="${esc(movie.src)}" type="video/mp4">
+          お使いの環境では動画を再生できません。<a href="${esc(movie.src)}">動画ファイルを直接開く</a>
+        </video>
+      </div>
+      <p class="tje-movie-note">${esc(movie.note)}</p>
+${movie.caution ? `      <p class="tje-movie-caution">※ ${raw(movie.caution)}</p>` : ''}
+      <details class="tje-script">
+        <summary>${esc(movie.transcriptH)}</summary>
+        <ul>
+${movie.transcript.map((t) => `          <li>${esc(t)}</li>`).join('\n')}
+        </ul>
+      </details>
     </div>
   </section>`;
 
@@ -597,6 +692,89 @@ ${apply.promises.map((p) => `        <p style="margin:0 0 8px">・${esc(p)}</p>`
     </div>
   </section>`;
 
+/* 13.5 相談の受け口（2026-12-06 追加）
+ *
+ *   ★なぜ要るか
+ *     このページでできることは「登録する」か「帰る」かの二択でした。
+ *     ご登録にはパスワードの作成と20文字以上の自己紹介が要ります。
+ *     「業務委託に少し興味がある」という方が、そこまでやらずに帰られます。
+ *     まだ決めきれない方の行き先として、相談だけの受け口を置きます。
+ *
+ *   ★2026-12-04 に、できあがったHTMLへ直接書き足して公開しました。
+ *     その後この生成元を動かした別の作業で、まるごと消えました。
+ *     このファイルの先頭に「手で直さないこと」と書いてあるとおりです。
+ *     同じことが起きないよう、ここ（生成元）に置きます。
+ *
+ *   ★見た目は /assets/css/industry.css の .tjf-*、
+ *     送信の処理と完了画面は /assets/js/lead-form.js が受け持ちます。
+ *     送信先の区分 fde-engineer は send-mail.php に登録済みです。
+ */
+const secSoudan = () => `
+  <section class="tjf-sec" id="soudan">
+    <div class="tjf-in">
+      <div class="tjf-pitch">
+        <p class="eyebrow eyebrow--gold">Contact</p>
+        <h2>登録の前に、聞くだけでも構いません</h2>
+        <p>ご登録にはパスワードの作成と簡単な自己紹介が要ります。その前に条件だけ知りたい、いまの経験で合うのか確かめたい、という方はこちらからどうぞ。</p>
+        <ul>
+          <li>ご相談だけで、登録をお願いすることはありません</li>
+          <li>費用は一切かかりません</li>
+          <li>ご返信は原則1営業日以内です</li>
+          <li>合わないと判断した場合は、その理由をお伝えします</li>
+        </ul>
+        <div class="tjf-contact-alt">
+          <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+          <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+          <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+        </div>
+      </div>
+
+      <div data-tj-formbox>
+        <div class="tjf-box">
+          <h3 class="tjf-box-head">業務委託（FDEパートナー）のご相談</h3>
+          <p class="tjf-box-sub">入力は<b>約30秒</b>。必須はお名前とメールアドレスだけです。このままこの画面で送信いただけます。</p>
+
+          <form id="tjf_fde_engineer" data-tj-form action="/send-mail.php" method="POST" novalidate>
+            <input type="hidden" name="topic" value="fde-engineer">
+            <input type="hidden" name="source" value="lp/fde-engineer-lp">
+            <input type="hidden" name="page" value="">
+            <input type="hidden" name="referrer" value="">
+            <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+            <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご関心のあること<span class="tjf-opt">任意・複数選べます</span></p>
+            <div class="tjf-chips">
+              <button type="button" data-tj-chip="報酬の決まり方を知りたい" aria-pressed="false">報酬の決まり方を知りたい</button>
+              <button type="button" data-tj-chip="いまの経験で合うか知りたい" aria-pressed="false">いまの経験で合うか知りたい</button>
+              <button type="button" data-tj-chip="どんな案件があるか知りたい" aria-pressed="false">どんな案件があるか知りたい</button>
+              <button type="button" data-tj-chip="副業として始められるか" aria-pressed="false">副業として始められるか</button>
+              <button type="button" data-tj-chip="まず話を聞きたい" aria-pressed="false">まず話を聞きたい</button>
+            </div>
+
+            <div class="tjf-row">
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde_engineer-name">お名前<span class="tjf-req">必須</span></label>
+                <input type="text" id="tjf_fde_engineer-name" name="name" autocomplete="name" placeholder="山田 太郎">
+              </div>
+              <div class="tjf-field" data-tj-field>
+                <label for="tjf_fde_engineer-email">メールアドレス<span class="tjf-req">必須</span></label>
+                <input type="email" id="tjf_fde_engineer-email" name="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_fde_engineer-message">ご質問・いまのご状況<span class="tjf-opt">任意</span></label>
+              <textarea id="tjf_fde_engineer-message" name="message" placeholder="例）いま会社員で、週末だけ動けます。業務システムの開発は3年ほどですが、AIを使った開発は独学です。この経験で合うでしょうか。"></textarea>
+              <p class="tjf-hint">一行でも構いません。「まず話を聞きたい」だけでも送信いただけます。</p>
+            </div>
+
+            <button type="submit" class="tjf-submit">送信する</button>
+            <p class="tjf-note">送信いただいた内容は、ご相談への回答にのみ使用します。<a href="/privacy-policy.html">プライバシーポリシー</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
 /* 14. 携帯で下に出しておく登録の帯 */
 const secSticky = () => `
   <div class="tj-applybar" role="complementary" aria-label="ご登録のご案内">
@@ -706,6 +884,7 @@ ${extraCss}
 
 ${secHero()}
 ${secSummary()}
+${secMovie()}
 ${secWhat()}
 ${secWhatIsFde()}
 ${secJobs()}
@@ -717,6 +896,7 @@ ${secFlow()}
 ${secFaq()}
 ${secRead()}
 ${secApply()}
+${secSoudan()}
 ${secSticky()}
 
   <footer class="tj-foot">
@@ -742,6 +922,11 @@ ${secSticky()}
 
 <script>${revealScript}
 </script>
+<!-- ★2026-12-06 追加：相談フォームの送信と完了画面を受け持つ共通の処理。
+     これが無いと、送信ボタンで画面が送信先の生の応答へ飛んでしまいます
+     （実際に 2026-12-06 の確認でそうなりました）。
+     読み直しの印は node tools/bust-asset-cache.mjs が付け直します。 -->
+<script src="/assets/js/lead-form.js" defer></script>
 </body>
 </html>
 `;
@@ -775,6 +960,16 @@ ${plain(summary.lead)}
 | 項目 | 内容 |
 |---|---|
 ${summary.rows.map((r) => `| ${plain(r.k)} | ${plain(r.v)} |`).join('\n')}
+
+## ${plain(movie.h2)}
+
+${plain(movie.lead)}
+
+- 動画: ${meta.url.replace(/fde-engineer-lp\.html$/, '')}${movie.src.replace(/^\//, '').replace(/\?.*$/, '')}（約${movie.seconds}秒・音声あり）
+${movie.caution ? `- ご注意: ${plain(movie.caution)}\n` : ''}
+### ${plain(movie.transcriptH)}
+
+${movie.transcript.map((t) => `- ${plain(t)}`).join('\n')}
 
 ## ${plain(def.h)}
 
@@ -880,6 +1075,49 @@ if (count(/<h1[\s>]/g) !== 1) problems.push(`h1が${count(/<h1[\s>]/g)}個あり
 const applyLinks = count(new RegExp(`href="${APPLY_HREF.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'));
 if (applyLinks < 4) problems.push(`応募ボタンが${applyLinks}か所しかありません（4か所以上にすること）`);
 
+/* ★募集の動画が、本当にあるか（2026-12-04 追加）
+     ここで止める理由:
+       動画の節だけが残って、動画のファイルが消えている状態を公開すると、
+       読んだ方には「再生できない黒い箱」が出るだけになります。
+       消えたことに、こちらは気づけません。だから書き出しの時点で止めます。
+     止まったときは、assets/videos/ と assets/images/demo/ に
+     ファイルが置かれているかを確かめてください。 */
+const movieFiles = [
+  ['動画', movie.src],
+  ['動画の表紙', movie.poster]
+];
+for (const [label, href] of movieFiles) {
+  const rel = href.replace(/^\//, '').replace(/\?.*$/, '');
+  let ok = false;
+  try { ok = statSync(join(ROOT, rel)).isFile(); } catch { ok = false; }
+  if (!ok) problems.push(`${label}のファイルがありません: /${rel}`);
+}
+if (!/<section class="sec" id="movie">/.test(html)) {
+  problems.push('募集の動画の節が入っていません（${secMovie()} が外れていないか確かめてください）');
+}
+if (!html.includes(`<source src="${movie.src}"`)) {
+  problems.push('動画の場所がページに書き込まれていません');
+}
+if (!/preload="none"/.test(html)) {
+  problems.push('動画が preload="none" になっていません（開いただけで動画が流れ、ページが重くなります）');
+}
+if (!html.includes(movie.poster)) {
+  problems.push('動画の表紙（poster）がページに入っていません');
+}
+/* ★表紙の画像には ?v= を付けること。
+     画像と動画は、サイトの仕組みでは読み直しの印が付きません。
+     付けないと、前に見た方の画面には古い表紙が出たままになります。 */
+if (!/\?v=/.test(movie.poster)) {
+  problems.push('動画の表紙に ?v= が付いていません（差し替えても、前に見た方には古いまま出ます）');
+}
+/* ★動画の大きさ。重いまま公開すると、携帯で開けません。 */
+try {
+  const mb = statSync(join(ROOT, movie.src.replace(/^\//, ''))).size / 1024 / 1024;
+  if (mb > 15) {
+    problems.push(`動画が${mb.toFixed(1)}MBあります（15MBまで。ffmpeg で書き出し直してください）`);
+  }
+} catch { /* ファイルが無いことは、上の検査で止まります */ }
+
 /* ★提供元の会社名が入った住所を、このページに書いていないか。
      それを消すために作ったページなので、混ざったら止める。 */
 if (/vercel\.app/.test(html)) {
@@ -973,7 +1211,18 @@ if (!/name="description"/.test(html)) problems.push('説明文がありません
      ぶつかると、向こうの指定でこちらの部品が隠されることがあります。
      実際に tj-applybar という名前が重なり、携帯の登録の帯が画面の外へ
      押し出されました（2026-12-01 に気づいて tj-applybar へ変更）。 */
-const OWN_CLASSES = ['tj-applybar', 'tj-tbl', 'tj-tbl-wrap', 'fit-cols', 'fit-col'];
+const OWN_CLASSES = [
+  'tj-applybar',
+  'tj-tbl',
+  'tj-tbl-wrap',
+  'fit-cols',
+  'fit-col',
+  'tje-movie',
+  'tje-movie-v',
+  'tje-movie-note',
+  'tje-movie-caution',
+  'tje-script'
+];
 try {
   const siteCss = readFileSync(join(ROOT, 'assets', 'css', 'industry.css'), 'utf8');
   for (const c of OWN_CLASSES) {

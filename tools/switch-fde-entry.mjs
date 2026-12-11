@@ -96,9 +96,39 @@ if (!reachable) {
 /* ------------------------------------------------------------------ *
  *  2. 書き換える場所があるか
  * ------------------------------------------------------------------ */
+/* ★2026-12-02 修正：数え方を実態に合わせました。
+     作った当初は2か所（転送の指定と本文のリンク）でしたが、その後
+     いちばん下に location.replace( ) の転送が足され、3か所になっていました。
+     2か所という前提のままだったため、切り替えようとした日に
+     「思っている形と違う」で止まりました（止まったこと自体は正しい動きです）。
+     そこで、数だけで見るのをやめ、ご登録画面へ送り出している
+     3つの場所が1つでも欠けていたら止める形にしました。 */
 const before = readFileSync(FILE, 'utf8');
 const hits = before.split(OLD).length - 1;
+
+/* ご登録画面へ送り出している3つの場所。1つでも欠けたら止める。 */
+const ROUTES = [
+  { name: '転送の指定（meta refresh）', re: /<meta\s+http-equiv="refresh"[^>]*url=([^">]+)/i },
+  { name: '本文のボタン', re: /<a\s+class="go"\s+href="([^"]+)"/i },
+  { name: 'いちばん下の自動転送', re: /location\.replace\('([^']+)'\)/i }
+];
+
 console.log(`  書き換える場所   : ${hits}か所`);
+for (const r of ROUTES) {
+  const m = before.match(r.re);
+  console.log(`    ・${r.name} : ${m ? m[1] : '★見つかりません'}`);
+}
+
+const missing = ROUTES.filter((r) => !r.re.test(before));
+if (missing.length) {
+  console.log('');
+  console.log('  ★ご登録画面へ送り出している場所が欠けています。何も変えていません。');
+  for (const r of missing) console.log(`      見つからない : ${r.name}`);
+  console.log('    別の作業でこのページが作り直された可能性があります。');
+  console.log('    fde-entry.html を開いて中身をお確かめください。');
+  console.log('');
+  process.exit(1);
+}
 
 if (hits === 0) {
   console.log('');
@@ -107,9 +137,9 @@ if (hits === 0) {
   console.log('');
   process.exit(before.includes(NEW) ? 0 : 1);
 }
-if (hits !== 2) {
+if (hits !== ROUTES.length) {
   console.log('');
-  console.log(`  ★古い住所が${hits}か所あります（2か所のはずです）。`);
+  console.log(`  ★古い住所が${hits}か所あります（${ROUTES.length}か所のはずです）。`);
   console.log('    思っている形と違うので、念のため何も変えずに止めます。');
   console.log('    fde-entry.html を開いて中身をお確かめください。');
   console.log('');
@@ -131,14 +161,27 @@ copyFileSync(FILE, FILE + '.bak-switch');
 const after = before.split(OLD).join(NEW);
 writeFileSync(FILE, after, 'utf8');
 
-const left = after.split('vercel.app').length - 1;
+/* ★2026-12-02 修正：数える相手を絞りました。
+     以前は vercel.app という字を数えていましたが、このページには
+     見られた回数を数える小さな部品（tsa-analytics.vercel.app）が
+     あとから入り、それも数に入って必ず1以上になっていました。
+     消したいのは募集の仕組みの住所だけなので、そこだけを数えます。 */
+const OLD_HOST = 'trustep-fde-partner.vercel.app';
+const left = after.split(OLD_HOST).length - 1;
 console.log('');
 console.log('  書き換えました: fde-entry.html');
 console.log(`    控え         : fde-entry.html.bak-switch`);
-console.log(`    残っている vercel.app の数 : ${left}（0 であること）`);
+console.log(`    残っている ${OLD_HOST} の数 : ${left}（0 であること）`);
+let routeBad = false;
+for (const r of ROUTES) {
+  const m = after.match(r.re);
+  const ok = m && m[1] === NEW;
+  console.log(`    ・${r.name} : ${m ? m[1] : '★見つかりません'}${ok ? '' : '  ★'}`);
+  if (!ok) routeBad = true;
+}
 console.log('');
-if (left > 0) {
-  console.log('  ★まだ vercel.app が残っています。中身をお確かめください。');
+if (left > 0 || routeBad) {
+  console.log('  ★切り替えきれていません。控えから戻して、中身をお確かめください。');
   console.log('');
   process.exit(1);
 }

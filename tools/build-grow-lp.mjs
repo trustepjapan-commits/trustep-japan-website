@@ -11,6 +11,19 @@
  *  何をするか:
  *    tools/grow-lp-data.mjs の中身から grow/index.html を書き出します。
  *
+ *  ★★ 実行する前に必ず読んでください（2026-12-10 追加）★★
+ *    公開中の grow/index.html には、この生成元が書き出さない手当てが
+ *    入っています。何も考えずに実行すると、次の4つが消えます。
+ *      ・集客分析の計測タグ（tsa-analytics）… 消すと動きが1件も数えられません
+ *      ・Meta Pixel（meta-pixel.js）
+ *      ・ご相談の受け付け役（grow-assistant.js）
+ *      ・見た目の版番号（industry.css?v=…）… 消すと古い見た目が配信されます
+ *    実行すると grow/index.html.bak-build に直前の中身が残ります。
+ *    うっかり実行してしまったら、それを戻してから作業し直してください。
+ *      cp grow/index.html.bak-build grow/index.html
+ *    ふだんは生成元を動かさず、grow/index.html を直接直して、
+ *    同じ内容をこの生成元にも書き写す形にしてください。
+ *
  *  ★見た目について（2026-11-22 ご指示「TRUSTEP GROWのページも同じにして」）
  *    AIシステム開発のご案内（fde-lp.html）／OEM提供のご案内（fde-oem-lp.html）／
  *    紹介代理店の募集（fde-partner-lp.html）と同じ見た目・同じ動きにしています。
@@ -427,6 +440,11 @@ const growCss = `
     .gw-sim-card .k{font-size:12.5px;font-weight:800;color:rgba(234,240,248,.76);letter-spacing:.03em}
     .gw-sim-card .m{display:block;margin:7px 0 4px;font-size:clamp(19px,2.2vw,25px);font-weight:900;color:var(--gold-glow);line-height:1.3}
     .gw-sim-card .y{font-size:11.8px;color:rgba(234,240,248,.68)}
+    /* ★2026-12-07：受注の幅の3枚は文字が長いので、金額カードより小さく。
+         最後の1枚が光る演出も、この3枚では切ります（光るのは年商の試算だけにする）。 */
+    .gw-sim-card--plain .m{font-size:clamp(15px,1.5vw,18px);line-height:1.45}
+    .gw-sim-card--plain .y{display:block;margin-top:6px;line-height:1.7}
+    .gw-sim-card--plain:last-child{animation:none}
     /* いちばん右（30件）だけ、ほのかに光る */
     .gw-sim-card:last-child{animation:tjGlow 5.2s ease-in-out infinite}
 
@@ -844,7 +862,7 @@ const secAbout = () => `
         <p class="oem-def-h">ひとことで言うと</p>
         <p class="oem-def-b">
           <b>${esc(about.def.b)}</b>
-          ${esc(about.def.a)}
+          ${raw(about.def.a)}
         </p>
       </div>
 
@@ -898,7 +916,7 @@ ${who.items
     (i) => `        <div class="card card--ic">
           ${ico(i.icon)}
           <h3>${esc(i.t)}</h3>
-          <p>${esc(i.b)}</p>
+          <p>${raw(i.b)}</p>
         </div>`
   )
   .join('\n')}
@@ -1116,6 +1134,24 @@ ${model.stack.rows
         <p class="note note--w">${esc(model.stack.note)}</p>
       </div>
 
+      <!-- 実際の受注の幅とお取引先の幅（2026-12-07 追加） -->
+      <div class="gw-maint">
+        <p class="t">${esc(model.range.t)}</p>
+        <p class="b">${raw(model.range.b)}</p>
+        <div class="gw-sim" style="margin:18px 0 0">
+${model.range.cards
+  .map(
+    (c) => `          <div class="gw-sim-card gw-sim-card--plain">
+            <span class="k">${esc(c.k)}</span>
+            <span class="m">${esc(c.m)}</span>
+            <span class="y">${esc(c.y)}</span>
+          </div>`
+  )
+  .join('\n')}
+        </div>
+        <p class="note note--w">${esc(model.range.note)}</p>
+      </div>
+
       <!-- 契約が終わっても残る保守の収入（2026-11-26 追加） -->
       <div class="gw-maint">
         <p class="t">${esc(model.maint.t)}</p>
@@ -1208,7 +1244,7 @@ ${platform.items
     (i) => `        <div class="card card--ic">
           ${ico(i.icon)}
           <h3>${esc(i.t)}</h3>
-          <p>${esc(i.b)}</p>
+          <p>${raw(i.b)}</p>
         </div>`
   )
   .join('\n')}
@@ -1368,7 +1404,7 @@ ${support.items
     (i) => `        <div class="card card--ic${i.hl ? ' card--hl' : ''}">
           ${ico(i.icon)}
           <h3>${esc(i.t)}</h3>
-          <p>${esc(i.b)}</p>
+          <p>${raw(i.b)}</p>
         </div>`
   )
   .join('\n')}
@@ -1535,7 +1571,7 @@ ${faq
   .map(
     (f) => `        <details>
           <summary>${esc(f.q)}</summary>
-          <div class="faq-a"><p>${esc(f.a)}</p></div>
+          <div class="faq-a"><p>${raw(f.a)}</p></div>
         </details>`
   )
   .join('\n')}
@@ -1725,7 +1761,11 @@ const pageScript = `
       window.requestAnimationFrame(frame);
     }
     function initCountUp() {
-      var cards = $$('.gw-sim-card');
+      /* ★2026-12-07：受注の幅の3枚（--plain）は数字ではなく文のため、
+           数えあげの演出から外します。外さないと「1名社長〜…」が壊れます。 */
+      var cards = $$('.gw-sim-card').filter(function (c) {
+        return !c.classList.contains('gw-sim-card--plain');
+      });
       if (!cards.length) return;
       if (!('IntersectionObserver' in window)) { cards.forEach(countUp); return; }
       var io = new IntersectionObserver(function (es) {
@@ -1801,11 +1841,46 @@ const pageScript = `
       });
     }
 
+    /* ---- 自社サーバー内だけに残す来訪の記録（2026-12-10 追加）----
+           ★なぜ要るか（消さないこと）
+             このページには「見られた回数」を数える仕組みが入っておらず、
+             12月5日〜9日にフォームから1,641通ご案内を送ったのに、
+             1人でも読んだのかが分からない状態でした。
+           ★track.php が受け取る名前は path です。page ではありません。
+             page で送ると、どのページで起きたのか記録に残りません。
+           ★?以降（どの文面から来たか）も一緒に送ります。 */
+    function tjTrack(type) {
+      try {
+        var fd = new FormData();
+        fd.append('type', type);
+        fd.append('path', (location.pathname + (location.search || '')).slice(0, 200));
+        fd.append('from', document.referrer ? (document.referrer.split('/')[2] || '') : '');
+        fd.append('w', String(window.innerWidth || 0));
+        if (navigator.sendBeacon) { navigator.sendBeacon('/track.php', fd); }
+        else { fetch('/track.php', { method: 'POST', body: fd, keepalive: true }).catch(function () {}); }
+      } catch (e) { /* 記録できなくてもページの動作には影響させない */ }
+    }
+
+    /* ---- 入力を始めた方を数える（2026-12-10 追加）---- */
+    function initStartTracking() {
+      var form = document.getElementById('growForm');
+      if (!form) return;
+      var done = false;
+      form.addEventListener('input', function () {
+        if (done) return;
+        done = true;
+        tjTrack('start');
+      }, true);
+    }
+
     /* ---- 相談ボタンの計測と、用件の先入れ ---- */
     function initCtaTracking() {
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest('[data-cta]');
-        if (a) { ga('cta_click', { cta_position: a.getAttribute('data-cta'), page_path: location.pathname }); }
+        if (a) {
+          ga('cta_click', { cta_position: a.getAttribute('data-cta'), page_path: location.pathname });
+          tjTrack('cta');
+        }
 
         /* 「資料だけ受け取る」から来られた方は、ご相談内容に用件を先に入れておく。
            すでに書かれている内容は上書きしない。 */
@@ -1991,8 +2066,7 @@ const pageScript = `
                 window.dataLayer.push({ event: 'lead_submit', form_id: 'growForm', page: location.pathname });
               } catch (e) {}
               try {
-                var fd = new FormData(); fd.append('type', 'lead'); fd.append('page', location.pathname);
-                fetch('/track.php', { method: 'POST', body: fd, keepalive: true }).catch(function () {});
+                tjTrack('lead');
               } catch (e) {}
               showThanks();
             } else {
@@ -2014,7 +2088,11 @@ const pageScript = `
       });
     }
 
-    function boot() { initProgress(); initCountUp(); initCalc(); initMovie(); initCtaTracking(); initSticky(); initForm(); }
+    function boot() {
+      initProgress(); initCountUp(); initCalc(); initMovie();
+      initCtaTracking(); initSticky(); initForm(); initStartTracking();
+      tjTrack('view');
+    }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
     else { boot(); }
   })();`;

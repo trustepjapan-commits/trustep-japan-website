@@ -484,6 +484,20 @@ fi
 echo -e "${GREEN}  照合: 一致 ${ASSET_OK}件 / 送り直し ${ASSET_RESENT}件 / 失敗 ${ASSET_NG}件${NC}"
 
 
+# --- 社内の書類が混ざっていないかだけを見る関門（2026-12-06 追加）---
+#   下の「フォルダにある .html を自動で拾う」形は、書き足し忘れを無くした代わりに、
+#   社内の書類を置くと黙って公開してしまう。出る前にここで止める。
+#   見ているのは1点だけ（社内の書類が公開の一覧に入っていないか）。
+#   止まる理由が多い関門は、やがて外されるため。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/check-shanai-shorui.mjs" ]; then
+    if ! node "$SCRIPT_DIR/tools/check-shanai-shorui.mjs"; then
+        echo ""
+        echo -e "${RED}公開を中止しました。社内の書類が公開の一覧に入っています。${NC}"
+        exit 1
+    fi
+    echo ""
+fi
+
 # --- Step 1: コアHTML + ルートファイル ---
 echo -e "${GREEN}[1/6] コアHTML/ルートファイル...${NC}"
 # ★ルートのページは、フォルダにあるものを自動で拾います（2026-12-02 変更）
@@ -720,6 +734,18 @@ else
     [ "$VERIFY_NG" -ne 0 ] && echo -e "${RED}  ・本番の印の照合で不一致: ${VERIFY_NG}件${NC}"
     [ "$DIFF_NG" -ne 0 ]   && echo -e "${RED}  ・本番に届いていないファイルがあります（上の一覧）${NC}"
     echo -e "${RED}========================================${NC}"
+fi
+
+# --- 公開したあと、本番に確認の札が残っているか見る ---
+# ★2026-12-05 追加
+#   手元にファイルが残っていても、公開先だけ消えていることがある。
+#   そこは手元を見ているだけでは気づけない。公開のたびに実物を取りに行く。
+#   公開そのものは済んでいるので、ここでは知らせるだけで終了コードには響かせない。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/check-search-console.mjs" ]; then
+    echo ""
+    node "$SCRIPT_DIR/tools/check-search-console.mjs" --live || {
+        echo -e "${RED}  ↑ 検索の管理の画面の登録が外れかけています。上の指摘を直してください。${NC}"
+    }
 fi
 
 # SLNK-WM1:BEGIN:FOOT ------------------------------------------------------

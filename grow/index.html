@@ -3522,11 +3522,34 @@
       });
     }
 
+    /* ---- 自社サーバー内だけに残す来訪の記録（2026-12-10 追加）----
+           ★なぜ要るか（消さないこと）
+             このページには「見られた回数」を数える仕組みが入っておらず、
+             12月5日〜9日にフォームから1,641通ご案内を送ったのに、
+             1人でも読んだのかが分からない状態でした。
+           ★track.php が受け取る名前は path です。page ではありません。
+             page で送ると、どのページで起きたのか記録に残りません。
+           ★?以降（どの文面から来たか）も一緒に送ります。 */
+    function tjTrack(type) {
+      try {
+        var fd = new FormData();
+        fd.append('type', type);
+        fd.append('path', (location.pathname + (location.search || '')).slice(0, 200));
+        fd.append('from', document.referrer ? (document.referrer.split('/')[2] || '') : '');
+        fd.append('w', String(window.innerWidth || 0));
+        if (navigator.sendBeacon) { navigator.sendBeacon('/track.php', fd); }
+        else { fetch('/track.php', { method: 'POST', body: fd, keepalive: true }).catch(function () {}); }
+      } catch (e) { /* 記録できなくてもページの動作には影響させない */ }
+    }
+
     /* ---- 相談ボタンの計測と、用件の先入れ ---- */
     function initCtaTracking() {
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest('[data-cta]');
-        if (a) { ga('cta_click', { cta_position: a.getAttribute('data-cta'), page_path: location.pathname }); }
+        if (a) {
+          ga('cta_click', { cta_position: a.getAttribute('data-cta'), page_path: location.pathname });
+          tjTrack('cta');
+        }
 
         /* 「資料だけ受け取る」から来られた方は、ご相談内容に用件を先に入れておく。
            すでに書かれている内容は上書きしない。 */
@@ -3712,8 +3735,7 @@
                 window.dataLayer.push({ event: 'lead_submit', form_id: 'growForm', page: location.pathname });
               } catch (e) {}
               try {
-                var fd = new FormData(); fd.append('type', 'lead'); fd.append('page', location.pathname);
-                fetch('/track.php', { method: 'POST', body: fd, keepalive: true }).catch(function () {});
+                tjTrack('lead');
               } catch (e) {}
               showThanks();
             } else {
@@ -3735,7 +3757,24 @@
       });
     }
 
-    function boot() { initProgress(); initCountUp(); initCalc(); initMovie(); initCtaTracking(); initSticky(); initForm(); }
+    /* ---- 入力を始めた方を数える（2026-12-10 追加）----
+           読んだだけの方と、書き始めた方を分けて見るため。 */
+    function initStartTracking() {
+      var form = document.getElementById('growForm');
+      if (!form) return;
+      var done = false;
+      form.addEventListener('input', function () {
+        if (done) return;
+        done = true;
+        tjTrack('start');
+      }, true);
+    }
+
+    function boot() {
+      initProgress(); initCountUp(); initCalc(); initMovie();
+      initCtaTracking(); initSticky(); initForm(); initStartTracking();
+      tjTrack('view');
+    }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
     else { boot(); }
   })();

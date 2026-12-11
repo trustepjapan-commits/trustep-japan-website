@@ -31,7 +31,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
-import { targets, normalize, visibleText } from './seo-targets.mjs';
+import { targets, externalTargets, searchConsoleGuards, contactGuards, normalize, visibleText } from './seo-targets.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -42,8 +42,20 @@ const pick = {
   h1: (h) => [...h.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => m[1]).join(' '),
   h2: (h) => [...h.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => m[1]).join(' \u0001 '),
   /* よくあるご質問の問いの文。<summary> の中と、構造化データの Question の両方を見る */
+  /* ★2026-12-04 修正：問いの文の読み取りが <summary> だけでした。
+       よくあるご質問を <button class="…faq-q…"> で作っているページ
+       （fde-academy-lp.html）では、問いの文が1つも見つからず、
+       正しく置いてあっても「ありません」と出ていました。
+       読み手の目に入る問いの文であればよいので、両方の書き方を読みます。
+       （構造化データの中の問いだけでは通さない方針は変えていません。
+         画面に出ていない問いを置いて通す、という抜け道を作らないためです。） */
   faqQ: (h) =>
-    [...h.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)].map((m) => m[1]).join(' \u0001 '),
+    [
+      ...[...h.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)].map((m) => m[1]),
+      ...[...h.matchAll(/<button[^>]*class="[^"]*faq-q[^"]*"[^>]*>([\s\S]*?)<\/button>/gi)].map(
+        (m) => m[1]
+      )
+    ].join(' \u0001 '),
   /* 構造化データ（JSON-LD）をすべてつなげたもの */
   ld: (h) =>
     [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
@@ -257,6 +269,94 @@ if (isMain) {
     descStat.使い回し = [...seen.values()].filter((v) => v.length > 1).length;
   }
 
+  /* ------------------------------------------------------------------ *
+   *  別ドメインのページへの導線（2026-12-05 追加）
+   *  講座LP（fde-course.trustep-japan.co.jp）は、このフォルダに
+   *  ファイルがありません。だから「つないであるか」だけを見張ります。
+   *  詳しい理由は tools/seo-targets.mjs の externalTargets の説明にあります。
+   * ------------------------------------------------------------------ */
+  const extNotes = [];
+  for (const t of externalTargets || []) {
+    let ok = 0;
+    for (const from of t.inboundFrom) {
+      const ff = join(ROOT, from);
+      if (!existsSync(ff)) {
+        problems.push(`リンク元のページがありません: ${from}（${t.url} へつなぐページ）`);
+        continue;
+      }
+      const fh = readFileSync(ff, 'utf8');
+      /* 末尾の / は、付いていても付いていなくても同じリンクとして数えます */
+      const base = t.url.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const anchors = [...fh.matchAll(new RegExp(`<a[^>]+href="${base}\\/?(?:[?#][^"]*)?"[^>]*>([\\s\\S]*?)<\\/a>`, 'gi'))]
+        .map((m) => m[1].replace(/<[^>]+>/g, ''));
+      if (!anchors.length) {
+        problems.push(`[${from}] から ${t.url} へのリンクがありません（検索会社はリンクをたどって見つけるため、1本も無いと見つけてもらえません）`);
+      } else if (!anchors.some((a) => has(a, t.q))) {
+        problems.push(`[${from}] の ${t.url} へのリンクの文字に「${t.q}」が入っていません（いまの文字: ${anchors.map((a) => normalize(a).trim().slice(0, 28)).join(' / ')}）`);
+      } else {
+        ok++;
+      }
+    }
+    extNotes.push(`    ${t.url} ←「${t.q}」を含むリンク ${ok}/${t.inboundFrom.length}本`);
+  }
+
+  /* 検索の管理の画面の登録が外れないように見張ります。
+   *  タグ（index.html の中の1行）とファイル（確認用の1枚）の両方が要ります。
+   *  詳しい理由は tools/seo-targets.mjs の searchConsoleGuards の説明にあります。 */
+  const scNotes = [];
+  for (const g of searchConsoleGuards || []) {
+    const f = join(ROOT, g.ページ);
+    if (!existsSync(f)) {
+      problems.push(
+        `検索の管理の画面の確認の${g.種類}がありません: ${g.ページ}` +
+          '（消えると会社サイトの登録が外れ、検索の数字が取れなくなります）'
+      );
+      continue;
+    }
+    const h = readFileSync(f, 'utf8');
+    if (!h.includes(g.値)) {
+      problems.push(
+        `[${g.ページ}] に検索の管理の画面の確認の値が入っていません（控え: ${g.値}）。` +
+          '登録し直して値が変わったのなら tools/seo-targets.mjs の控えも直してください'
+      );
+    } else {
+      scNotes.push(`    ${g.種類}: ${g.ページ} に確認の値が入っています`);
+    }
+  }
+
+  /* 問い合わせの受け口が消えていないか見張ります。
+   *  2026-12-06：募集ページの相談フォームが、ページの作り直しで丸ごと消えて
+   *  いました。入口があっても受け口が無ければ、来た方はそのまま帰られます。
+   *  詳しい理由は tools/seo-targets.mjs の contactGuards の説明にあります。 */
+  const cgNotes = [];
+  for (const g of contactGuards || []) {
+    const f = join(ROOT, g.ページ);
+    if (!existsSync(f)) {
+      problems.push(`問い合わせの受け口があるはずのページがありません: ${g.ページ}`);
+      continue;
+    }
+    const h = readFileSync(f, 'utf8');
+    const missing = (g.必要な文字 || []).filter((w) => !h.includes(w));
+    if (missing.length) {
+      problems.push(
+        `[${g.ページ}] の「${g.受け口}」が見つかりません（欠けている目印: ${missing.join(' / ')}）。` +
+          `来た方の受け口が無い状態です。${g.生成元} に入れて作り直してください`
+      );
+    } else {
+      cgNotes.push(`    ${g.ページ}: ${g.受け口} あり`);
+    }
+  }
+
+  console.log('');
+  console.log('  問い合わせの受け口');
+  cgNotes.forEach((n) => console.log(n));
+
+  console.log('');
+  console.log('  検索の管理の画面の登録');
+  scNotes.forEach((n) => console.log(n));
+  console.log('');
+  console.log('  別ドメインのページへの導線');
+  extNotes.forEach((n) => console.log(n));
   console.log('');
   console.log('  狙っている言葉と、狙うページ');
   notes.forEach((n) => console.log(n));

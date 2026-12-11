@@ -40,7 +40,8 @@ import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import {
   meta, hero, problems, demo, systems, cases,
-  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde, roi} from './fde-lp-data.mjs';
+  pricing, flow, company, faq, form, industries, keywords, quiz, doc, movie, whatfde, roi,
+  interviews} from './fde-lp-data.mjs';
 /* 操作動画の並び順の元。動画の出し順をここにそろえる（2026-11-24） */
 import { targets as TARGETS } from './demo-video-targets.mjs';
 
@@ -514,6 +515,68 @@ ${cases.more.map((m) => `          <a class="more-c" href="${esc(m.href)}">
         </div>
         <p class="note">${esc(cases.moreNote)}</p>
       </div>
+    </div>
+  </section>`;
+}
+
+// ★2026-12-09 追加：導入企業インタビュー。中身は fde-lp-data.mjs の interviews。
+//   事例を足すときは data 側の items に { } を足すだけ。ここは触らなくてよい。
+//   お客様の言葉は「」の中だけ。地の文を発言として書かないこと。
+function secVoice() {
+  const items = (interviews.items || []).map((it, i) => `
+      <details class="iv"${i === 0 ? ' open' : ''}>
+        <summary class="iv-head">
+          <div class="iv-id">
+            <p class="iv-ind">${esc(it.ind)}</p>
+            <h3 class="iv-co">${esc(it.co)}</h3>
+            <dl class="iv-facts">
+${it.facts.map(([k, v]) => `              <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+            </dl>
+          </div>
+          <div class="iv-say">
+            <p class="iv-pull">${it.pull.map(esc).join('<br>')}</p>
+            <p class="iv-src">${esc(it.pullSrc)}</p>
+            <span class="iv-tog" aria-hidden="true"></span>
+          </div>
+        </summary>
+
+        <div class="iv-body">
+          <div class="iv-ctx">
+${it.ctx.map((c) => `            <p>${c.lead ? `<b>${esc(c.lead)}</b>` : ''}${esc(c.text)}</p>`).join('\n')}
+          </div>
+${it.qa.map((q, n) => `
+          <div class="qa${n === 0 ? ' qa--first' : ''}">
+            <p class="qa-q">${esc(q.q)}</p>
+            <p class="qa-a">${esc(q.a)}</p>
+            <p class="qa-note">${esc(q.note)}</p>${q.list ? `
+            <ul class="qa-list">
+${q.list.map((l) => `              <li>${esc(l)}</li>`).join('\n')}
+            </ul>` : ''}
+          </div>`).join('\n')}
+        </div>
+
+        <footer class="iv-foot">
+          <h3>${esc(it.sumTitle)}</h3>
+          <table class="iv-sum">
+            <tbody>
+${it.sum.map(([k, v]) => `              <tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+        </footer>
+      </details>`).join('\n');
+
+  return `
+  <!-- ============ 5b. 導入企業インタビュー（2026-12-09 追加）============ -->
+  <section class="sec" id="voice">
+    <div class="wrap">
+      <p class="eyebrow">${esc(interviews.eyebrow)}</p>
+      <h2>${esc(interviews.h2)}</h2>
+      <p class="lead">${esc(interviews.lead)}</p>
+${items}
+
+      <p class="note">${esc(interviews.note)}</p>
+
+      <div class="sec-cta"><a class="btn btn--gold" href="#apply" data-tj-jump>御社専用の無料デモを相談する<span class="ar">→</span></a></div>
     </div>
   </section>`;
 }
@@ -1287,6 +1350,56 @@ const css = `
     .case-n dd{margin:0;font-size:14px;font-weight:800;color:var(--navy)}
     .case-n dd.hl{color:var(--gold-ink)}
 
+    /* ---- 5b. 導入企業インタビュー（2026-12-09 追加）----
+       ★「」でくくった部分だけが、お客様のアンケートの原文。
+         前後の地の文は当社の補足であり、お客様の発言として書かない。
+         社名は、事例掲載のご許可をいただくまで伏せたままにすること。 */
+    .iv{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(13,31,60,.07)}
+    .iv+.iv{margin-top:18px}
+    .iv>summary{cursor:pointer;list-style:none}
+    .iv>summary::-webkit-details-marker{display:none}
+    .iv>summary:focus-visible{outline:3px solid var(--gold-glow);outline-offset:-3px}
+    .iv-head{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:30px;align-items:center;padding:32px;background:linear-gradient(135deg,var(--navy-deep),var(--navy));color:#eaf0f8}
+    .iv-ind{display:inline-block;font-size:12px;font-weight:800;color:var(--gold-glow);border:1px solid rgba(232,199,106,.5);border-radius:999px;padding:4px 13px;margin:0 0 13px}
+    .iv-co{font-size:21px;margin:0 0 14px;color:#fff;line-height:1.5}
+    .iv-facts{margin:0;display:grid;gap:7px}
+    .iv-facts>div{display:flex;gap:10px;align-items:baseline;font-size:13.2px}
+    .iv-facts dt{margin:0;color:rgba(234,240,248,.62);min-width:6.5em}
+    .iv-facts dd{margin:0;font-weight:700;color:#fff}
+    .iv-pull{font-family:var(--fs);font-size:clamp(21px,2.7vw,30px);line-height:1.55;font-weight:700;color:var(--gold-glow);margin:0}
+    .iv-src{font-size:12.5px;font-weight:600;color:rgba(234,240,248,.6);margin:12px 0 0;letter-spacing:.04em}
+    .iv-tog{display:inline-block;margin-top:16px;font-size:12.5px;font-weight:800;color:var(--gold-glow);border:1px solid rgba(232,199,106,.45);border-radius:999px;padding:6px 15px}
+    .iv-tog::after{content:"▼ インタビューを読む"}
+    .iv[open] .iv-tog::after{content:"▲ 閉じる"}
+    .iv>summary:hover .iv-tog{background:rgba(232,199,106,.12)}
+    .iv-body{padding:34px 32px 12px}
+    .iv-ctx{margin:0 0 28px;padding:19px 21px;background:var(--bg-lt);border:1px solid var(--line);border-radius:12px;font-size:14.5px;color:var(--muted)}
+    .iv-ctx b{color:var(--txt)}
+    .iv-ctx p{margin:0 0 9px}
+    .iv-ctx p:last-child{margin-bottom:0}
+    .qa{border-top:1px solid var(--line);padding:24px 0}
+    .qa--first{border-top:0;padding-top:0}
+    .qa-q{display:flex;gap:11px;font-size:15.5px;font-weight:800;color:var(--navy);margin:0 0 14px;line-height:1.7}
+    .qa-q::before{content:"Q";font-family:var(--fs);color:var(--gold-ink);font-size:18px;line-height:1.5;flex:none}
+    .qa-a{margin:0;padding:17px 19px;background:var(--bg-lt);border-left:3px solid var(--gold-ink);border-radius:0 10px 10px 0;font-size:16.5px;font-weight:700;color:var(--txt);line-height:1.8}
+    .qa-note{font-size:14px;color:var(--muted);margin:13px 0 0}
+    .qa-list{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+    .qa-list li{font-size:13px;font-weight:700;color:var(--navy);background:var(--bg-lt);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+    .iv-foot{border-top:1px solid var(--line);padding:26px 32px 30px;background:var(--bg)}
+    .iv-foot h3{font-size:14.5px;margin:0 0 15px;color:var(--navy)}
+    .iv-sum{width:100%;border-collapse:collapse;font-size:13.8px}
+    .iv-sum th,.iv-sum td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .iv-sum tr:last-child th,.iv-sum tr:last-child td{border-bottom:0}
+    .iv-sum th{width:30%;color:var(--muted);font-weight:600}
+    .iv-sum td{color:var(--txt);font-weight:700}
+    @media (max-width:860px){
+      .iv-head{grid-template-columns:1fr;gap:20px;padding:26px 20px}
+      .iv-body{padding:26px 20px 6px}
+      .iv-foot{padding:22px 20px 26px}
+      .iv-sum th{width:38%}
+      .iv-facts dt{min-width:5.5em}
+    }
+
     /* ---- 6. 料金 ---- */
     .price-main{text-align:center;margin:0 0 36px}
     .price-v{font-size:clamp(34px,6.6vw,62px);font-weight:900;color:var(--gold-glow);margin:0;line-height:1.2}
@@ -1884,6 +1997,7 @@ ${secProblems()}
 ${secDemo()}
 ${secSystems()}
 ${secCases()}
+${secVoice()}
 ${secPricing()}
 ${secRoi()}
 ${secQuiz()}

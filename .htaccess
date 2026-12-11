@@ -63,6 +63,473 @@ RedirectMatch 404 ^/access-log(/.*)?$
   # ------------------------------------------------------------------
   RewriteCond %{QUERY_STRING} (^|&)page_id=314(&|$)
   RewriteRule ^jigyoushien/?$ /blog/2026-11-02-keiei-shikumika-houhou.html? [R=301,L]
+
+  # ------------------------------------------------------------------
+  # page_id=314 以外の /jigyoushien/ も、引き継いだ「?」を落として送る
+  #   ★2026-12-03 追加
+  #
+  #   ★なにが起きていたか
+  #     下の RedirectMatch は「?」より後ろをそのまま持っていく。
+  #     実際に本番で確かめたところ、こうなっていた。
+  #       /jigyoushien/?page_id=176 → /services.html?page_id=176
+  #       /jigyoushien/?p=1         → /services.html?p=1
+  #     Googleは /services.html?page_id=176 を /services.html とは
+  #     別のページとして数える。古いURLを片付けたつもりが、
+  #     新しい重複URLを作ってしまっていた。
+  #
+  #   ★直し方
+  #     末尾の「?」を付けると、引き継いだ「?」より後ろが落ちる。
+  #     上の page_id=314 の行と同じ書き方である。
+  #
+  #   ★順番に意味がある
+  #     page_id=314 の行が先にあり [L] で止まるので、
+  #     314 はこれまでどおり仕組み化の記事へ送られる。
+  #     この行を 314 の行より上に動かさないこと。
+  #
+  #   ★下の RedirectMatch は消さないこと
+  #     mod_rewrite が使えないサーバーに移ったときの受け皿として残す。
+  #     そのときは「?」が引き継がれるが、転送されないよりは良い。
+  # ------------------------------------------------------------------
+  RewriteRule ^jigyoushien(/.*)?$ /services.html? [R=301,L]
+  # ここから下は tools/build-blog-redirects.mjs が自動で書き換えます。手で直さないでください
+  #
+  # 記事の住所は blog/<日付>-<名前>.html です。
+  # 作り直すときに違う日付を渡すと住所が変わり、前の住所が
+  # 「見つかりません」になります。2026-12-04 時点で、Googleには
+  # 404 として 245ページ が記録されていました。
+  #
+  # 下の規則は「日付が何であっても、その記事のいまの住所へ送る」ものです。
+  # いま開ける住所は転送しません（ファイルが無いときだけ効きます）。
+  #
+  # 記事の本数: 142本（2026-12-04 時点）
+  #
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-bansou-shien-toha\.html$ /blog/2026-11-22-ai-bansou-shien-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-de-dokuritsu-shinki-jigyo\.html$ /blog/2026-12-04-ai-de-dokuritsu-shinki-jigyo.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-dounyu-poc-domari\.html$ /blog/2026-11-26-ai-dounyu-poc-domari.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-dounyu-shien-dokuritsu\.html$ /blog/2026-12-04-ai-dounyu-shien-dokuritsu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-dounyu-shien-shouzai-tsuika\.html$ /blog/2026-11-11-ai-dounyu-shien-shouzai-tsuika.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-ga-kakeru-nara\.html$ /blog/2026-12-04-ai-ga-kakeru-nara.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-gyomu-kouritsuka-doko-kara\.html$ /blog/2026-11-22-ai-gyomu-kouritsuka-doko-kara.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-gyomu-tanaoroshi\.html$ /blog/2026-10-16-ai-gyomu-tanaoroshi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-jinzai-ikusei-roadmap\.html$ /blog/2026-05-30-ai-jinzai-ikusei-roadmap.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-keiei-kaizen-keikaku\.html$ /blog/2026-05-20-ai-keiei-kaizen-keikaku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-kensaku-gbp-naosu\.html$ /blog/2026-11-28-ai-kensaku-gbp-naosu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-kensaku-kouka-hakaru\.html$ /blog/2026-11-28-ai-kensaku-kouka-hakaru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-oem-kaisha-erabikata\.html$ /blog/2026-11-23-ai-oem-kaisha-erabikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-oem-keiyaku-kimeru-koto\.html$ /blog/2026-11-23-ai-oem-keiyaku-kimeru-koto.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-oem-toha\.html$ /blog/2026-11-23-ai-oem-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-shien-4shurui\.html$ /blog/2026-11-22-ai-shien-4shurui.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-system-dounyu-hiyou\.html$ /blog/2026-11-26-ai-system-dounyu-hiyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ai-teichaku-shinai-riyu\.html$ /blog/2026-10-26-ai-teichaku-shinai-riyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-butsuryugyou-hojokin-ai-system-dounyu\.html$ /blog/2026-11-01-butsuryugyou-hojokin-ai-system-dounyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chatgpt-claude-tsukaiwake\.html$ /blog/2026-08-21-chatgpt-claude-tsukaiwake.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chatgpt-gemini-jisha-denai\.html$ /blog/2026-11-28-chatgpt-gemini-jisha-denai.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chiiki-de-ai-dounyu-shien-madoguchi\.html$ /blog/2026-11-11-chiiki-de-ai-dounyu-shien-madoguchi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chingin-sokushin-zeisei-guide\.html$ /blog/2026-06-11-chingin-sokushin-zeisei-guide.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chusho-dx-5step\.html$ /blog/2026-09-03-chusho-dx-5step.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chusho-keiei-komon\.html$ /blog/2026-12-01-chusho-keiei-komon.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chusho-seisei-ai-katsuyou-jirei\.html$ /blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chusho-shagai-torishimariyaku\.html$ /blog/2026-11-26-chusho-shagai-torishimariyaku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-chusho-shikinguri-hyo\.html$ /blog/2026-12-01-chusho-shikinguri-hyo.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-claude-code-hojin-kenshu\.html$ /blog/2026-11-04-claude-code-hojin-kenshu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-claude-code-houjin-kenshu\.html$ /blog/2026-12-01-claude-code-houjin-kenshu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-claude-prompt-5gensoku\.html$ /blog/2026-05-12-claude-prompt-5gensoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-customer-success-nyumon\.html$ /blog/2026-09-09-customer-success-nyumon.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-degital-ai-dounyu-hojokin-2026\.html$ /blog/2026-05-05-degital-ai-dounyu-hojokin-2026.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-denshi-chobo-hozon-check\.html$ /blog/2026-08-28-denshi-chobo-hozon-check.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-dokugaku-te-ga-tomaru\.html$ /blog/2026-12-04-dokugaku-te-ga-tomaru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-dx-consul-erabikata\.html$ /blog/2026-11-04-dx-consul-erabikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-ai-katsuyou-muda\.html$ /blog/2026-06-25-eigyo-ai-katsuyou-muda.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-kpi-kimekata\.html$ /blog/2026-10-09-eigyo-kpi-kimekata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-shikumika\.html$ /blog/2026-11-04-eigyo-shikumika.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-shinakutemo-anken\.html$ /blog/2026-12-02-eigyo-shinakutemo-anken.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-shinjin-ikusei-90days\.html$ /blog/2026-09-26-eigyo-shinjin-ikusei-90days.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-eigyo-zokujinka-nakusu\.html$ /blog/2026-12-01-eigyo-zokujinka-nakusu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-excel-kanri-genkai-sign\.html$ /blog/2026-11-22-excel-kanri-genkai-sign.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-dairiten-nani-wo-suru\.html$ /blog/2026-11-11-fde-dairiten-nani-wo-suru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-franchise-to-dairiten-chigai\.html$ /blog/2026-11-11-fde-franchise-to-dairiten-chigai.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-gyomu-itaku\.html$ /blog/2026-11-26-fde-gyomu-itaku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-hiyou-to-kikan\.html$ /blog/2026-11-11-fde-hiyou-to-kikan.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-kyujin-tenshoku\.html$ /blog/2026-11-23-fde-kyujin-tenshoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-nenshu\.html$ /blog/2026-11-23-fde-nenshu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-ni-naru-niwa\.html$ /blog/2026-11-23-fde-ni-naru-niwa.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-oem-toha\.html$ /blog/2026-12-01-fde-oem-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-shien-toha\.html$ /blog/2026-11-24-fde-shien-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-fde-towa\.html$ /blog/2026-10-26-fde-towa.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-gaibu-komon-toha\.html$ /blog/2026-11-26-gaibu-komon-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-genkaritsu-shimete-kara\.html$ /blog/2026-10-27-genkaritsu-shimete-kara.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-gijiroku-jidouka-claude\.html$ /blog/2026-05-26-gijiroku-jidouka-claude.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-gijutsusha-nashi-de-system-uru\.html$ /blog/2026-11-20-gijutsusha-nashi-de-system-uru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-google-shamei-kakikae\.html$ /blog/2026-11-28-google-shamei-kakikae.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-haisha-kousokujikan-kanri\.html$ /blog/2026-10-27-haisha-kousokujikan-kanri.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-haken-teishokubi-kanri\.html$ /blog/2026-10-27-haken-teishokubi-kanri.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hikaku-site-keisai-hitsuyou\.html$ /blog/2026-11-28-hikaku-site-keisai-hitsuyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hitodebusoku-kaiketsu\.html$ /blog/2026-11-22-hitodebusoku-kaiketsu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-2026-koki-shimekiri-calendar\.html$ /blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-calendar-2026-latter\.html$ /blog/2026-05-18-hojokin-calendar-2026-latter.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-de-ai-system-dounyu\.html$ /blog/2026-10-28-hojokin-de-ai-system-dounyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-fusaitaku-taisaku\.html$ /blog/2026-11-22-hojokin-fusaitaku-taisaku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-jigyo-keikakusho-kakikata\.html$ /blog/2026-10-21-hojokin-jigyo-keikakusho-kakikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-hojokin-koufu-kettei-jisseki-houkoku\.html$ /blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ibaraki-chusho-keiei-soudan\.html$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ibaraki-jigyo-shokei-keiei-kaizen\.html$ /blog/2026-11-19-ibaraki-jigyo-shokei-keiei-kaizen.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ibaraki-system-kaihatsu-kaisha\.html$ /blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-invoice-jitsumu-matome\.html$ /blog/2026-08-18-invoice-jitsumu-matome.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-it-dounyu-hojokin-2026\.html$ /blog/2026-11-22-it-dounyu-hojokin-2026.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-it-shirankute-mo-shokai-dekiru\.html$ /blog/2026-11-07-it-shirankute-mo-shokai-dekiru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jigyo-keizoku-ryoku-bcp\.html$ /blog/2026-07-09-jigyo-keizoku-ryoku-bcp.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jigyo-shokei-junbi\.html$ /blog/2026-09-08-jigyo-shokei-junbi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jinji-hyoka-seido-tsukurikata\.html$ /blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jinzai-ikusei-gaibu-erabikata\.html$ /blog/2026-11-28-jinzai-ikusei-gaibu-erabikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jinzai-kaihatsu-josei-kin-guide\.html$ /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-jizokuka-hojokin-2026\.html$ /blog/2026-05-15-jizokuka-hojokin-2026.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-juhatchu-miss-nakusu\.html$ /blog/2026-10-27-juhatchu-miss-nakusu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kaigo-kiroku-nijyu-nyuryoku\.html$ /blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kaihatsumoto-kikaretara\.html$ /blog/2026-12-01-kaihatsumoto-kikaretara.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kanagawa-seisansei-koujou-hojokin\.html$ /blog/2026-05-08-kanagawa-seisansei-koujou-hojokin.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kanzen-zaitaku-shu1-kaihatsu\.html$ /blog/2026-12-02-kanzen-zaitaku-shu1-kaihatsu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-keiei-keikaku-tsukurikata\.html$ /blog/2026-10-14-keiei-keikaku-tsukurikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-keiei-komon-towa-katsuyou\.html$ /blog/2026-11-19-keiei-komon-towa-katsuyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-keiei-shikumika-houhou\.html$ /blog/2026-11-02-keiei-shikumika-houhou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-keiri-backoffice-ai-jidouka\.html$ /blog/2026-07-23-keiri-backoffice-ai-jidouka.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kensetsugyou-hojokin-ai-system-dounyu\.html$ /blog/2026-10-31-kensetsugyou-hojokin-ai-system-dounyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kessan-mae-yarukoto\.html$ /blog/2026-10-19-kessan-mae-yarukoto.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-kessansho-yomikata-nyumon\.html$ /blog/2026-08-25-kessansho-yomikata-nyumon.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-koji-daicho-excel-genkai\.html$ /blog/2026-10-27-koji-daicho-excel-genkai.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-komon-dore-wo-oku\.html$ /blog/2026-11-26-komon-dore-wo-oku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-komon-shagai-torishimariyaku-hoshu-souba\.html$ /blog/2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-manabi-owatta-ato-shigoto\.html$ /blog/2026-12-04-manabi-owatta-ato-shigoto.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-maru-kei-yushi-guide\.html$ /blog/2026-05-02-maru-kei-yushi-guide.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-monshinhyo-web-ka\.html$ /blog/2026-10-27-monshinhyo-web-ka.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-namae-dasazu-tsumazuki\.html$ /blog/2026-12-01-namae-dasazu-tsumazuki.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-neage-kakaku-tenka\.html$ /blog/2026-09-06-neage-kakaku-tenka.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-nenmatsu-chousei-junbi\.html$ /blog/2026-10-05-nenmatsu-chousei-junbi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-nintei-shienkikan-katsuyou\.html$ /blog/2026-10-07-nintei-shienkikan-katsuyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-nocode-genkai-tsukuri-naoshi\.html$ /blog/2026-11-23-nocode-genkai-tsukuri-naoshi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-odm-oem-chigai\.html$ /blog/2026-12-01-odm-oem-chigai.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-oem-nouhin-made-no-michi\.html$ /blog/2026-12-01-oem-nouhin-made-no-michi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-oem-to-dairiten-dochira\.html$ /blog/2026-11-20-oem-to-dairiten-dochira.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-ryugasaki-toride-ushiku-ai-dx\.html$ /blog/2026-11-19-ryugasaki-toride-ushiku-ai-dx.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-saitei-chingin-hikiage-taiou\.html$ /blog/2026-09-26-saitei-chingin-hikiage-taiou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-saiyo-teichaku-joseikin\.html$ /blog/2026-09-05-saiyo-teichaku-joseikin.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seisan-kanri-excel-sotsugyo\.html$ /blog/2026-10-27-seisan-kanri-excel-sotsugyo.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seisei-ai-guideline-tsukurikata\.html$ /blog/2026-09-30-seisei-ai-guideline-tsukurikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seisei-ai-katsuyo-idea\.html$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seisei-ai-shanai-rule\.html$ /blog/2026-11-22-seisei-ai-shanai-rule.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seisei-ai-tsukaikonasu-kenshu\.html$ /blog/2026-12-01-seisei-ai-tsukaikonasu-kenshu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-seizougyou-hojokin-ai-system-dounyu\.html$ /blog/2026-10-30-seizougyou-hojokin-ai-system-dounyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-sfa-katsuyou-5gensoku\.html$ /blog/2026-05-19-sfa-katsuyou-5gensoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shagai-komon-toha\.html$ /blog/2026-11-26-shagai-komon-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shagai-torishimariyaku-katsuyou\.html$ /blog/2026-05-23-shagai-torishimariyaku-katsuyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shanai-ai-tsukurikata\.html$ /blog/2026-12-01-shanai-ai-tsukurikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shanai-fde\.html$ /blog/2026-11-23-shanai-fde.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shanai-se-inai-system\.html$ /blog/2026-11-23-shanai-se-inai-system.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shanai-system-gaichu-hiyou\.html$ /blog/2026-11-28-shanai-system-gaichu-hiyou.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shigoto-wo-shikumi-ni\.html$ /blog/2026-11-28-shigoto-wo-shikumi-ni.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shigyo-kigen-kanri\.html$ /blog/2026-10-27-shigyo-kigen-kanri.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shigyo-shokai-keizoku-shunyu\.html$ /blog/2026-11-07-shigyo-shokai-keizoku-shunyu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shikinguri-hyo-tsukurikata\.html$ /blog/2026-09-01-shikinguri-hyo-tsukurikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shikumizukuri-tejun\.html$ /blog/2026-11-28-shikumizukuri-tejun.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shokaryo-ichijikin-keizoku\.html$ /blog/2026-11-07-shokaryo-ichijikin-keizoku.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-shoryokuka-hojokin-2026\.html$ /blog/2026-11-22-shoryokuka-hojokin-2026.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-demo-tashikameru\.html$ /blog/2026-12-01-system-demo-tashikameru.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-ka-yusenjuni\.html$ /blog/2026-11-26-system-ka-yusenjuni.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-kaihatsu-gekkagaku-erabikata\.html$ /blog/2026-11-22-system-kaihatsu-gekkagaku-erabikata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-kaihatsu-hiyou-souba\.html$ /blog/2026-10-26-system-kaihatsu-hiyou-souba.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-kaihatsu-oem-toha\.html$ /blog/2026-11-20-system-kaihatsu-oem-toha.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-system-norikae-tejun\.html$ /blog/2026-12-01-system-norikae-tejun.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-tenken-houkokusho-sakusei-kouritsu\.html$ /blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-tokyo-keieiryoku-kyouka-hojokin\.html$ /blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-tsukuba-tsuchiura-hojokin\.html$ /blog/2026-11-07-tsukuba-tsuchiura-hojokin.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-yachin-nyukin-shoukomi\.html$ /blog/2026-10-27-yachin-nyukin-shoukomi.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-yojitsu-kanri-hajimekata\.html$ /blog/2026-09-28-yojitsu-kanri-hajimekata.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-zaiko-zure-genin\.html$ /blog/2026-10-27-zaiko-zure-genin.html [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/\d{4}-\d{2}-\d{2}-zero-to-one-framework\.html$ /blog/2026-05-14-zero-to-one-framework.html [R=301,L]
+  # 自動で書き換えるのはここまで
 </IfModule>
 
 # ------------------------------------------------------------------
@@ -87,6 +554,211 @@ RedirectMatch 301 ^/consulting-zero-to-one-business-growth(/.*)?$ /service-subsi
 RedirectMatch 301 ^/tokyo-market-development-subsidy-2026(/.*)?$ /blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html
 RedirectMatch 301 ^/chatgpt-sme-efficiency-subsidy(/.*)?$ /claude-training-lp.html
 RedirectMatch 301 ^/jigyoushien(/.*)?$ /services.html
+
+# ------------------------------------------------------------------
+# ★2026-12-04 追加：Googleに404として残っていた旧サイトの住所
+#
+#   Search Console の「見つかりませんでした（404）」245ページの中に、
+#   旧サイト（WordPress）時代の住所が残っていました。
+#   消えたままだと、そこに積み上がった評価は捨てられます。
+#   中身がいちばん近いページへ送ります。
+# ------------------------------------------------------------------
+RedirectMatch 301 ^/prof(/.*)?$ /about.html
+RedirectMatch 301 ^/ai-reskilling(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/tokyo-startup-subsidy-2025(/.*)?$ /mitasu-consul.html
+RedirectMatch 301 ^/tokyo-equipment-subsidy-2025(/.*)?$ /mitasu-consul.html
+
+# ------------------------------------------------------------------
+# ★2026-12-07 追加：404の全数調査で、置き換え先が実在した23件
+#
+#   ★なにをしたか
+#     Search Console の「見つかりませんでした（404）」244件を書き出し、
+#     本番サーバーへ1件ずつ実際にアクセスして現状を確かめた。
+#       転送できていた   10件
+#       消滅（410）      14件
+#       404のまま       220件
+#     この220件を調べ、いまのサイトに「同じ内容の置き換え先がある」
+#     ものだけを選んだのが、下の23件である（行き先の実在は全件確認済み）。
+#
+#   ★残りの197件に転送を足さなかった理由（消さないこと）
+#     残りは旧WordPress時代の投稿で、その大半が「当時限りの補助金の
+#     お知らせ」である。いまのサイトに同じ内容のページは無い。
+#     中身の違うページへまとめて送ると、Googleは転送先を見て
+#     「元のページとは別物」と判断し、転送を無視して結局404として
+#     記録する（ソフト404）。さらに何十件もの住所を同じ1ページへ
+#     送る形は、不自然な操作とみなされることがある。
+#     消えたページに素直に404と答えるほうが安全なので、手を付けない。
+#     404が残っていること自体は検索順位を下げない。
+#     ※「件数が多いから片付けよう」として、ここに残り197件ぶんの
+#       転送を足さないこと。足すと上記のとおり逆効果になる。
+#
+#   ★書き方の注意
+#     全体一致（^...(/.*)?$）で書くこと。行き先のファイル名が
+#     旧スラッグで始まる場合（例 /service/ → /services.html）でも、
+#     この書き方なら行き先自身には当たらず、転送の堂々巡りは起きない。
+#
+#   全件の明細は /Desktop/クロード/サイト404_全数調査_2026-12-07.md
+# ------------------------------------------------------------------
+# 同じ名前・同じ役目のページがそのままある
+RedirectMatch 301 ^/service-subsidy-support-consulting(/.*)?$ /service-subsidy-support-consulting.html
+RedirectMatch 301 ^/contact(/.*)?$ /contact.html
+RedirectMatch 301 ^/news(/.*)?$ /news.html
+RedirectMatch 301 ^/privacy(/.*)?$ /privacy-policy.html
+RedirectMatch 301 ^/questions(/.*)?$ /faq.html
+
+# 同じテーマの後継ページがある
+RedirectMatch 301 ^/custom-ai-training(/.*)?$ /corporate-custom-ai-training.html
+RedirectMatch 301 ^/ai-talent-development-sme(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/jinzai-ai-training(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/advisory-external-director-consulting(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/komon-chigai(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/soki-keiei-kaizen-sien(/.*)?$ /early-management-improvement-lp.html
+RedirectMatch 301 ^/claude-code-gyomukaizen-salesup(/.*)?$ /claude-training-lp.html
+RedirectMatch 301 ^/claude-code-smb-ai-development(/.*)?$ /claude-training-lp.html
+RedirectMatch 301 ^/prosparity-partner(/.*)?$ /fde-partner-lp.html
+
+# 会社案内・料金の旧ページ
+RedirectMatch 301 ^/fee(/.*)?$ /services.html
+RedirectMatch 301 ^/cost-price(/.*)?$ /services.html
+RedirectMatch 301 ^/consultant(/.*)?$ /services.html
+RedirectMatch 301 ^/service(/.*)?$ /services.html
+RedirectMatch 301 ^/structure(/.*)?$ /about.html
+RedirectMatch 301 ^/reason(/.*)?$ /about.html
+
+# 同じ補助金を扱った最新の記事へ
+RedirectMatch 301 ^/shoryokuka-hojokin-ippan-guide(/.*)?$ /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/shokibo-jizokuka-hojokin-smartphone-250man-2026(/.*)?$ /blog/2026-05-15-jizokuka-hojokin-2026.html
+RedirectMatch 301 ^/hojokin-2026-spring-shimekiri-3-4-5(/.*)?$ /blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html
+
+# ------------------------------------------------------------------
+# ★2026-12-07 追加（2回目）：上の「残り197件は転送しない」を見直した63件
+#
+#   ★ひとつ上の囲みに「残り197件に転送を足さないこと」と書いたが、
+#     あの判定は誤りだった。取り消して、この63件を足す。
+#
+#   ★なぜ間違えたか
+#     1回目は「旧アドレスと同じ名前のページがあるか」で見ていた。
+#     そのため、名前は違うが同じ制度・同じ主題の記事がいまのサイトに
+#     ある、というものを丸ごと取りこぼした。
+#     証拠は、同じ制度なのに1本だけ転送して兄弟を404のまま残していたこと。
+#       ・持続化補助金   1本だけ転送、他5本は404のまま
+#       ・省力化補助金   1本だけ転送、他7本は404のまま
+#       ・顧問の違い     /komon-chigai/ は転送、同じ主題の
+#                        /management-advisor-consultant-outside-director-difference/ は404
+#       ・Claude研修     /claude-code-* 2本は転送、/media-claude-code-… は404
+#     これは判断の分かれ目ではなく、単純な漏れである。
+#
+#   ★それでも守っている原則（ここは1回目の判断が正しい）
+#     件数が多いからと一括で同じ行き先へ送らない。
+#     中身の違うページへまとめて送ると、Googleは転送を無視して
+#     結局404として記録する（ソフト404）。
+#     下の63件は「同じ制度・同じ主題の現行ページ」に限っており、
+#     行き先の実在は全件確認済み。
+#     残る98件（終了した給付金・当時限りの設備補助金・事業再構築・
+#     他県の個別補助金など）は、いまも404のままが正しい。
+#     ※ここにも「件数が多いから」で足さないこと。
+#
+#   ★日本語の住所の書き方（重要）
+#     日本語の旧住所は、Search Console の書き出しで途中までしか
+#     取れていないものがある（例「…最大1500万円　省力化・省」で切れる）。
+#     そのため日本語の行だけは末尾を留めず、前方一致で書いている。
+#     英数字の行はこれまでどおり全体一致（^...(/.*)?$）。
+#
+#   全件の明細は /Desktop/クロード/サイト404_197件の再確認_2026-12-07.md
+# ------------------------------------------------------------------
+
+# 小規模事業者持続化補助金
+RedirectMatch 301 ^/jizokuka-subsidy-2025-guide(/.*)?$ /blog/2026-05-15-jizokuka-hojokin-2026.html
+RedirectMatch 301 ^/sustaining-sme-subsidy-2025(/.*)?$ /blog/2026-05-15-jizokuka-hojokin-2026.html
+RedirectMatch 301 ^/sustaining-subsidy-small-business-2025(/.*)?$ /blog/2026-05-15-jizokuka-hojokin-2026.html
+RedirectMatch 301 ^/syokibojizokuka(/.*)?$ /blog/2026-05-15-jizokuka-hojokin-2026.html
+RedirectMatch 301 ^/【小規模事業者持続化補助金】-承ります /blog/2026-05-15-jizokuka-hojokin-2026.html
+
+# 中小企業省力化投資補助金
+RedirectMatch 301 ^/labor-saving-investment-subsidy-general-guide(/.*)?$ /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/efficiency-subsidy-2025-guide(/.*)?$ /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/blog-shoryokuka-investment-subsidy-catalog-guide-ibaraki(/.*)?$ /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/多忙なサービス業注目！最大1500万円 /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/人手不足の建設業注目！最大1500万円 /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/休む暇がない物流・倉庫業注目！！最大1500万円 /blog/2026-11-22-shoryokuka-hojokin-2026.html
+RedirectMatch 301 ^/「中堅・中小企業の賃上げに向けた省力化等の大 /blog/2026-11-22-shoryokuka-hojokin-2026.html
+
+# IT導入補助金
+RedirectMatch 301 ^/it-hojo-vendor-start-guide(/.*)?$ /blog/2026-11-22-it-dounyu-hojokin-2026.html
+RedirectMatch 301 ^/2024-it-support-assistance-payment(/.*)?$ /blog/2026-11-22-it-dounyu-hojokin-2026.html
+RedirectMatch 301 ^/【it導入補助金2024 /blog/2026-11-22-it-dounyu-hojokin-2026.html
+
+# 人材開発支援助成金（リスキリング含む）
+RedirectMatch 301 ^/jinnzaikaihatusien-jyoseikin2025(/.*)?$ /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+RedirectMatch 301 ^/hrd-subsidy-training-vs-reskilling(/.*)?$ /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+RedirectMatch 301 ^/ibaraki-reskilling-subsidy-ai-management-training(/.*)?$ /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+RedirectMatch 301 ^/2024年度【人材開発支援助成金】 /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+RedirectMatch 301 ^/【人材開発支援助成金（リスキリングコース）】 /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+RedirectMatch 301 ^/【最新chatgptを導入研修で助成金獲得しませんか？】 /blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html
+
+# 都県の補助金（同じ制度の最新記事がある）
+RedirectMatch 301 ^/blog-kanagawa-seisansei-hojo-r8-guide(/.*)?$ /blog/2026-05-08-kanagawa-seisansei-koujou-hojokin.html
+RedirectMatch 301 ^/tokyo-subsidy-soui-kufu-challenge(/.*)?$ /blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html
+RedirectMatch 301 ^/digital-ai-subsidy-2026-ibaraki(/.*)?$ /blog/2026-05-05-degital-ai-dounyu-hojokin-2026.html
+
+# 補助金でAI・業務システムを導入する
+RedirectMatch 301 ^/hojokin-system-development-2026-dx-strategy(/.*)?$ /blog/2026-10-28-hojokin-de-ai-system-dounyu.html
+RedirectMatch 301 ^/generative-ai-chatgpt-manufacturing-subsidy(/.*)?$ /blog/2026-10-28-hojokin-de-ai-system-dounyu.html
+RedirectMatch 301 ^/generative-ai-chatgpt-sales-support-subsidy(/.*)?$ /blog/2026-10-28-hojokin-de-ai-system-dounyu.html
+RedirectMatch 301 ^/2026-subsidy-grant-ai-training-management-support-guide(/.*)?$ /blog/2026-10-28-hojokin-de-ai-system-dounyu.html
+
+# 生成AIの業務活用
+RedirectMatch 301 ^/chatgpt-business-efficiency-10-tips(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+RedirectMatch 301 ^/sme-ai-introduction(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+RedirectMatch 301 ^/sme-ai-introduction-2(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+RedirectMatch 301 ^/sme-ai-introduction-3(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+RedirectMatch 301 ^/chatgpt-management-case(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+RedirectMatch 301 ^/generative-ai-management-support(/.*)?$ /blog/2026-11-04-seisei-ai-katsuyo-idea.html
+
+# 単発で後継がはっきりしているもの
+RedirectMatch 301 ^/marukei-loan-guide-sme-loan-guide-sme(/.*)?$ /blog/2026-05-02-maru-kei-yushi-guide.html
+RedirectMatch 301 ^/backoffice-ai-chatgpt-transformation(/.*)?$ /blog/2026-07-23-keiri-backoffice-ai-jidouka.html
+RedirectMatch 301 ^/evaluation-system-not-working-retention-development(/.*)?$ /blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html
+RedirectMatch 301 ^/consulting-0to1-business-expansion(/.*)?$ /blog/2026-05-14-zero-to-one-framework.html
+RedirectMatch 301 ^/blog-service-subsidy-zero-to-one(/.*)?$ /blog/2026-05-14-zero-to-one-framework.html
+RedirectMatch 301 ^/bcp対策（防災・減災） /blog/2026-07-09-jigyo-keizoku-ryoku-bcp.html
+# ↓ 本物は trust-forge-lp.html。WordPress が「trustforge-lp .html」から
+#    作った住所で、空白が 20 になっている（上の %20 の行とは別物）
+RedirectMatch 301 ^/trustforge-lp20-html(/.*)?$ /trust-forge-lp.html
+RedirectMatch 301 ^/業務拡大につき人材募集 /recruit.html
+RedirectMatch 301 ^/【補助金サポート】お得な情報をゲット！ /service-subsidy-support-consulting.html
+
+# 顧問・社外取締役
+RedirectMatch 301 ^/management-advisor-consultant-outside-director(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/management-advisor-consultant-outside-director-difference(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/management-advisor-consultant-comon(/.*)?$ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/【経営顧問サービス】社長の右腕に！ /advisory-and-outside-director-consulting.html
+RedirectMatch 301 ^/安価で顧問契約可能！【オンライン顧問サービス /advisory-and-outside-director-consulting.html
+
+# 早期経営改善計画策定支援
+RedirectMatch 301 ^/keieikaizen(/.*)?$ /early-management-improvement-lp.html
+RedirectMatch 301 ^/【早期経営改善計画策定支援事業】のご案内 /early-management-improvement-lp.html
+
+# Claude研修
+RedirectMatch 301 ^/media-claude-code-kigyo-katsuyo-ai-kenshu-keiei-komon(/.*)?$ /claude-training-lp.html
+
+# AI人材育成・リスキリング
+RedirectMatch 301 ^/reskilling-support-course(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/reskilling-ai-chatgpt-support(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/reskilling-course-2026-hrd-plan(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/sme-ai-training-complete-guide(/.*)?$ /ai-talent-development-consulting.html
+RedirectMatch 301 ^/generative-ai-training-curriculum-policy(/.*)?$ /ai-talent-development-consulting.html
+
+# パートナー募集
+RedirectMatch 301 ^/パートナー募集「business-expert-advisors」 /fde-partner-lp.html
+
+# 茨城の経営相談・経営顧問
+RedirectMatch 301 ^/ibaraki-management-advisor-coaching-guide(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
+RedirectMatch 301 ^/ibaraki-management-advisor-growth(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
+RedirectMatch 301 ^/ibaraki-management-advisor-growth-2(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
+RedirectMatch 301 ^/ibaraki-management-advisor-ai-consulting(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
+RedirectMatch 301 ^/blog-ibaraki-management-consulting-trustep-one-stop-support(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
+RedirectMatch 301 ^/ami-tsukubamirai-management(/.*)?$ /blog/2026-10-29-ibaraki-chusho-keiei-soudan.html
 
 # ------------------------------------------------------------------
 # サーバーにだけ残っていた複製ファイルの後始末（2026-11-30）

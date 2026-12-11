@@ -677,26 +677,56 @@ table.tj-change { border-collapse: collapse; width: 100%; }
      1つの行にまとめると、:has() を知らない古いブラウザが
      行ごと捨ててしまい、上の書き方まで効かなくなります。だから分けています。
 
-   ★持ち上げる量：バーの高さ78px＋余白。
-     相談バーの高さは、スマホ375pxで78px、タブレット768pxで72pxでした。
-     102px はその両方を上回るので、どちらの幅でも重なりません。
+   ★持ち上げる量：102px（バーの高さ＋余白30px）
+     相談バーの高さの実測は、スマホ375pxで78px、タブレット768pxで72px、
+     パソコン1280pxで72px。どの幅でも102pxで30px前後の余白が残ります。
+     AIアシスタントのボタンは高さ78px、ラベルは高さ58pxなので、
+     ラベルは116pxにして、ボタンの上に重ねずに並べています。
 
-   ★効かせる幅：900px以下（2026-12-02に640px以下から広げました）
-     640px以下だけにしていたため、タブレット幅768pxでは
-     AIアシスタントのボタンとラベルが相談バーに重なったままでした
-     （実測：経営顧問ページで押せる面積58%）。
-     相談バーは幅で隠れる作りではなく、どの幅でも画面下に出ます。
-     一方、パソコンの幅（901px以上）ではAIアシスタントの位置が
-     元から重なっていないため、900pxで区切っています。
+   ★効かせる幅：すべての幅（画面の幅で区切っていません）
+     2026-12-02に、640px以下 → 900px以下 → 全幅、と2回広げました。
+     実測で分かったのは、相談バーはどの幅でも画面下に出る作りで、
+     AIアシスタントも bottom:22px のまま変わらないため、
+     スマホ・タブレット・パソコンのすべてで重なっていたことです。
+       ・タブレット768px：経営顧問ページの「電話」が押せる面積58%
+       ・パソコン1280px：トップページの「無料で相談する」が58%
+                        （AIアシスタントのラベルとボタンが覆っていた）
+     幅で区切る理由が無かったので、区切りを外しました。
+     相談バーが無いページには、そもそも何も効きません
+     （body.tj-has-sticky-cta も body:has(.tj-sticky) も当たらないため）。
+
+   ★会話の窓（.chatbot-panel）は幅で分けています
+     ボタンを持ち上げると、窓とボタンが重なってしまうため、
+     窓も同じだけ持ち上げる必要があります。
+     ただし窓の大きさの決め方が、幅によって違います。
+       ・640px以下 … ai-assistant.js 側が height:calc(100vh - 110px) で
+                     画面いっぱいに広げる作り。こちらも同じ形で上書きします。
+       ・641px以上 … 同 js 側は height:580px の固定。
+                     ここで高さまで calc(100vh - …) に書き換えると、
+                     大きな画面で窓が580pxよりずっと大きくなってしまいます。
+                     （2026-12-02、いったんそう書いて間違えました）
+                     なので位置だけ動かし、高さは触りません。
+                     画面が低いときにはみ出さないよう、
+                     上限（max-height）だけ下げています。
    ========================================================================== */
-@media (max-width:900px){
-  body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}
-  body.tj-has-sticky-cta .chatbot-label{bottom:116px;}
-  body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}
+body.tj-has-sticky-cta .chatbot-toggle{bottom:102px;}
+body.tj-has-sticky-cta .chatbot-label{bottom:116px;}
 
-  body:has(.tj-sticky) .chatbot-toggle{bottom:102px;}
-  body:has(.tj-sticky) .chatbot-label{bottom:116px;}
+body:has(.tj-sticky) .chatbot-toggle{bottom:102px;}
+body:has(.tj-sticky) .chatbot-label{bottom:116px;}
+
+/* 会話の窓：スマホ（画面いっぱいに広げる作りのまま、位置と高さを合わせる） */
+@media (max-width:640px){
+  body.tj-has-sticky-cta .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}
   body:has(.tj-sticky) .chatbot-panel{bottom:172px;height:calc(100vh - 196px);}
+}
+
+/* 会話の窓：タブレットとパソコン（高さ580pxの固定は触らず、位置だけ上へ）
+   ボタンは下から102px・高さ78pxなので、上端は下から180px。
+   窓の下端を180pxに合わせると、元と同じようにボタンの真上に並びます。 */
+@media (min-width:641px){
+  body.tj-has-sticky-cta .chatbot-panel{bottom:180px;max-height:calc(100vh - 220px);}
+  body:has(.tj-sticky) .chatbot-panel{bottom:180px;max-height:calc(100vh - 220px);}
 }
 
 /* ==========================================================================

@@ -30,12 +30,35 @@ const DRY = process.argv.includes('--dry');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SUFFIX = ' | TRUSTEP JAPAN';
 
+/* ★2026-12-07 追加：--only で、直すページを選べるようにした。
+ *
+ *   node tools/fix-titles.mjs --only gaibu-komon-toha,shagai-torishimariyaku
+ *
+ *  なぜ要るか:
+ *   この一覧には、公開中のページより「古い」中身が残っていることがある。
+ *   実際この日、claude-training-lp.html は公開中のほうが新しく、
+ *   検索語に合う題名になっていた（別の作業で直されていた）。
+ *   選ばずに全部流していたら、その直しを黙って巻き戻していた。
+ *   直したいページだけを名指しすること。
+ *
+ *  部分一致で見ます（ファイル名の一部でよい）。
+ */
+const onlyIdx = process.argv.indexOf('--only');
+const ONLY = onlyIdx >= 0 && process.argv[onlyIdx + 1]
+  ? process.argv[onlyIdx + 1].split(',').map((s) => s.trim()).filter(Boolean)
+  : (process.argv.find((a) => a.startsWith('--only='))?.split('=')[1] || '')
+      .split(',').map((s) => s.trim()).filter(Boolean);
+
 let changed = 0;
 let skipped = 0;
 
 console.log(DRY ? '\n  ■ 下見（書き換えません）\n' : '\n  ■ 書き換えます\n');
+if (ONLY.length) console.log(`  （対象を絞っています: ${ONLY.join(' / ')}）\n`);
 
 for (const fix of FIXES) {
+  if (ONLY.length && !ONLY.some((o) => fix.file.includes(o))) {
+    continue;
+  }
   if (!existsSync(fix.file)) {
     console.log(`  ✗ ${fix.file} が見つかりません`);
     skipped++;

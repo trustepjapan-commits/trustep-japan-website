@@ -22,11 +22,39 @@ import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { ADDS } from './section-adds.mjs';
 
 const DRY = process.argv.includes('--dry');
+
+/* ★2026-12-07 追加：--only で、差し込む記事を選べるようにした。
+ *
+ *   node tools/add-section.mjs --only shagai-torishimariyaku-katsuyou
+ *
+ *  なぜ要るか:
+ *   この一覧には、まだ差し込まれていない節が溜まっている。
+ *   実際この日、記事1本に節を足そうとして下見したら、
+ *   自分の1件を含めて10件が一度に入ろうとしていた。
+ *   残り9件は別の作業のもので、入れてよい状態かどうか分からない。
+ *   足したい記事だけを名指しすること。
+ *
+ *  部分一致で見ます。ファイル名の一部でも、目印（marker）の一部でもよい。
+ *
+ *  ★目印でも絞れるようにしてある理由（2026-12-07）:
+ *    同じ記事に、別の作業の節がもう1件ぶら下がっていた。
+ *    中身はお客様の実績の数字（離職率◯%減など）で、
+ *    公開してよいかの判断は、こちらではできない。
+ *    ファイル名だけで絞ると、それも一緒に入ってしまう。
+ */
+const onlyIdx = process.argv.indexOf('--only');
+const ONLY = onlyIdx >= 0 && process.argv[onlyIdx + 1]
+  ? process.argv[onlyIdx + 1].split(',').map((s) => s.trim()).filter(Boolean)
+  : (process.argv.find((a) => a.startsWith('--only='))?.split('=')[1] || '')
+      .split(',').map((s) => s.trim()).filter(Boolean);
+
 let added = 0, skipped = 0;
 
 console.log(DRY ? '\n  ■ 下見（差し込みません）\n' : '\n  ■ 差し込みます\n');
+if (ONLY.length) console.log(`  （対象を絞っています: ${ONLY.join(' / ')}）\n`);
 
 for (const a of ADDS) {
+  if (ONLY.length && !ONLY.some((o) => a.file.includes(o) || (a.marker || '').includes(o))) continue;
   if (!existsSync(a.file)) { console.log(`  ✗ ${a.file} が見つかりません\n`); skipped++; continue; }
 
   const html = readFileSync(a.file, 'utf-8');

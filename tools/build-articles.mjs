@@ -361,6 +361,22 @@ for (const d of targets) {
     ]),
     ...(d.faqs || []).flatMap((f) => [f.q, f.a])
   ].join('\n');
+  /* ★2026-12-04 追加：使えない書き方があったら、その場で止める。
+       それまでは、区画（section）に知らない名前の欄を書いても、
+       何も言われないまま黙って捨てられていました。
+       実際に paragraphs_after と書いて、一文がまるごと消えました。
+       書いた本人は書けたつもりでいるため、公開するまで気づけません。 */
+  const SECTION_KEYS = ['h2', 'paragraphs', 'list', 'table'];
+  for (const s of d.sections || []) {
+    for (const k of Object.keys(s)) {
+      if (k.startsWith('_')) continue; /* 覚え書きは自由に書いてよい */
+      if (!SECTION_KEYS.includes(k)) {
+        ldProblems.push(
+          `${d.slug}: 区画に「${k}」という欄がありますが、この書き方は使えません（使えるのは ${SECTION_KEYS.join(' / ')} です）。このままだと中身が消えます`
+        );
+      }
+    }
+  }
   for (const t of d.defined_terms || []) {
     if (!t.term || !t.definition) {
       ldProblems.push(`${d.slug}: 言葉の定義に term か definition がありません`);
@@ -703,6 +719,47 @@ ${relHtml}
  *  書き出し
  * ------------------------------------------------------------------------- */
 if (!existsSync(SNIP_DIR)) mkdirSync(SNIP_DIR, { recursive: true });
+
+/* ★2026-12-04 追加：すでにある記事を、違う日付で作り直すのを止める。
+ *
+ *   記事の住所は blog/<日付>-<slug>.html です。日付が変わると住所が変わり、
+ *   前の住所は「見つかりません（404）」になります。
+ *   検索会社が積み上げた評価は住所に付いているので、作り直すたびに捨てることになります。
+ *
+ *   2026-12-04 に Search Console で実際に起きていたことが分かりました。
+ *     ・Googleに404として記録されているページ : 245本
+ *     ・例 blog/2026-11-07-haken-teishokubi-kanri.html は404。
+ *       同じ記事が blog/2026-10-27-haken-teishokubi-kanri.html として生きている。
+ *   日付の部分だけが違い、中身は同じものでした。
+ *
+ *   どうしても新しい住所で出したいときは --new-url を付けてください。
+ *   そのときは、古い住所から新しい住所への転送（.htaccess）を必ず足してください。
+ */
+const renameStop = [];
+for (const d of targets) {
+  const already = BUILT.filter((f) => f.endsWith(`-${d.slug}.html`));
+  const sameDate = already.some((f) => f === `${PUB_DATE}-${d.slug}.html`);
+  if (already.length && !sameDate) renameStop.push({ slug: d.slug, already });
+}
+if (renameStop.length && !process.argv.includes('--new-url')) {
+  console.log('');
+  console.log('  ★書き出しを止めました。記事の住所が変わってしまいます。');
+  console.log('');
+  for (const r of renameStop) {
+    console.log(`    ${r.slug}`);
+    console.log(`      いまある住所 : blog/${r.already.join(' / blog/')}`);
+    console.log(`      作ろうとした住所 : blog/${PUB_DATE}-${r.slug}.html`);
+  }
+  console.log('');
+  console.log('    このまま作ると、前の住所は「見つかりません」になります。');
+  console.log('    検索会社が積み上げた評価は住所に付いているので、そこで捨てることになります。');
+  console.log('');
+  console.log('    直し方: --date= に、いまある住所と同じ日付を指定してください。');
+  console.log('    どうしても新しい住所にするときは --new-url を付け、');
+  console.log('    古い住所から新しい住所への転送を .htaccess に足してください。');
+  console.log('');
+  process.exit(1);
+}
 
 const cards = [];
 const items = [];

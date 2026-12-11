@@ -47,6 +47,41 @@ $rlFile = sys_get_temp_dir() . '/tj_lead_rl_' . md5($clientIP) . '.txt';
 if (file_exists($rlFile) && (time() - (int)file_get_contents($rlFile)) < 30) { $isSpam = true; }
 file_put_contents($rlFile, time());
 
+/* ★2026-12-02 追加：自動送信（フォーム営業の下見）を弾く。
+   2026-12-02 15:31 に届いた「AI活用診断レポート希望」は、
+   送信元IP(133.18.124.68) が、申込に使われたメールのドメイン
+   shobai-hanjo.com のサーバーのIPと一致していた。
+   人がブラウザから申し込んだのではなく、そのドメインのサーバーが
+   直接このフォームを叩いている。ランダムな使い捨てアドレスで
+   自動返信を受け取り、当社の署名・電話番号・PDFのリンクを
+   集めるのが狙いとみられる。
+   既存のハニーポットと簡易判定は、どれも通過してしまっていた。 */
+
+// 申込メールのドメインを取り出す（この時点で形式は検証済み）
+$atPos = strrpos($email, '@');
+$emailDomain = ($atPos === false) ? '' : strtolower(substr($email, $atPos + 1));
+
+// 拒否ドメイン（自動送信・使い捨てに使われたもの。増えたらここへ足す）
+$blockedDomains = ['shobai-hanjo.com'];
+if ($emailDomain !== '' && in_array($emailDomain, $blockedDomains, true)) {
+    $isSpam = true;
+}
+
+// 自作自演の判定：申込メールのドメインのサーバーIPと、送信元IPが一致したら自動送信
+// （人は自社のWebサーバーからブラウザで申し込まない。正規のお客様には当たらない）
+if (!$isSpam && $emailDomain !== '' && filter_var($clientIP, FILTER_VALIDATE_IP)) {
+    $dnsRecords = @dns_get_record($emailDomain, DNS_A);
+    if (is_array($dnsRecords)) {
+        foreach ($dnsRecords as $rec) {
+            if (isset($rec['ip']) && $rec['ip'] === $clientIP) {
+                error_log("[LEAD-SPAM] self-host match domain={$emailDomain} ip={$clientIP}");
+                $isSpam = true;
+                break;
+            }
+        }
+    }
+}
+
 if ($isSpam) {
     error_log("[LEAD-SPAM] ip={$clientIP} email={$email} source={$source}");
     echo json_encode(['success' => true]); exit; // ボットには成功を返す

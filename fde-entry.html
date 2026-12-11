@@ -16,12 +16,15 @@
      その住所を募集ページに直接書くと、提供元の会社名が入った住所が
      お客様の目に触れます。そこで、入口をこの1枚に集めました。
 
-   ★住所を切り替えるときは、ここだけを直してください
-     下の2か所（この注意書きのすぐ下の APPLY_URL と、本文のリンク）です。
-       いま  : https://trustep-fde-partner.vercel.app/register
-       予定  : https://fde.trustep-japan.co.jp/register
-     募集の仕組みに独自の住所が付いたら、上の「予定」に書き換えて公開すれば、
-     募集ページ側は作り直さずに切り替わります。
+   ★住所を切り替えるときは、手で直さずに次の命令を使ってください
+       node tools/switch-fde-entry.mjs --apply
+     このページの中で、ご登録画面へ送り出している場所は次の3か所です。
+       ① <meta http-equiv="refresh"> の転送先
+       ② 本文の「ご登録画面を開く」ボタンの行き先
+       ③ いちばん下の location.replace( ) の行き先
+     3か所とも同じ住所でなければ、切り替えの命令はその場で止まります。
+     ※この注意書きに住所そのものは書きません。書くと直すべき場所の数が
+       ずれて、切り替えの命令が毎回止まってしまうためです。
 
    ★このページは検索に出しません（中身が無く、転送するだけのためです）。
   ============================================================================
@@ -35,7 +38,7 @@
 <meta name="description" content="FDEパートナー（AI開発エンジニアの業務委託）のご登録画面へ移動しています。数秒たっても移動しない場合は、ページ内のボタンからお進みください。募集の内容は fde-engineer-lp.html でご覧いただけます。">
 <meta name="theme-color" content="#0d1f3c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f3c'/%3E%3Cpath d='M16 20 L48 20 M16 32 L38 32 M16 44 L30 44' stroke='%23e8c76a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='44' r='6' fill='none' stroke='%23e8c76a' stroke-width='3'/%3E%3C/svg%3E">
-<meta http-equiv="refresh" content="0;url=https://trustep-fde-partner.vercel.app/register">
+<meta http-equiv="refresh" content="0;url=https://fde.trustep-japan.co.jp/register">
 <style>
   :root { --navy-deep: #0d1f3c; --gold: #e8c76a; }
   * { box-sizing: border-box; }
@@ -68,12 +71,12 @@
   <div class="box">
     <h1>FDEパートナーのご登録画面へ移動しています</h1>
     <p>数秒たっても移動しない場合は、下のボタンを押してください。</p>
-    <p><a class="go" href="https://trustep-fde-partner.vercel.app/register">ご登録画面を開く</a></p>
+    <p><a class="go" href="https://fde.trustep-japan.co.jp/register">ご登録画面を開く</a></p>
     <p><a class="back" href="/fde-engineer-lp.html">募集の内容に戻る</a></p>
   </div>
   <script>
     /* 戻るボタンで、この転送ページに引っかからないようにします。 */
-    location.replace('https://trustep-fde-partner.vercel.app/register');
+    location.replace('https://fde.trustep-japan.co.jp/register');
   </script>
 </body>
 </html>
