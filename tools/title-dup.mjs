@@ -176,7 +176,14 @@ if (isDirect) {
       try { d = JSON.parse(readFileSync(join(DATA, f), 'utf-8')); } catch { continue; }
       const t = d.seo_title || d.title || '';
       if (!t) continue;
-      const hits = checkTitle(t, pages);
+      /* ★自分自身を相手に数えないこと（2026-12-14 に直した）
+           ここで selfSlug を渡していなかったため、すでに公開済みの記事が
+           「自分の公開ページとかぶっている」と判定され、
+           引数なしで実行すると「止めたほうがよい記事: 66本」と出ていました。
+           66本のうち、本当に別の記事とかぶっていたのはごく一部です。
+           数が大きすぎて、本物のかぶりが埋もれていました。 */
+      const hits = checkTitle(t, pages, { selfSlug: d.slug || null });
+      if (!hits.length) continue;
       report(t, hits);
       if (shouldStop(hits)) stop++;
     }

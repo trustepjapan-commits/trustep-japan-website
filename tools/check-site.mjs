@@ -62,9 +62,16 @@ const LOOK_IN = ['blog', 'industries', 'grow'];
      tools/switch-fde-entry.mjs の側を直してください。
    ★段階別到達表.html は社内用の作業の記録です（2026-12-01 追加）
      品質証明書・セキュリティ診断報告書と同じ扱いで、本番には送っていません。
+   ★top-seller-unlock-lp.html は転送だけの1枚です（2026-12-14 追加）
+     中身は1,264バイトで、`noindex, follow` と、外部の置き場
+     （top-seller-unlock-lp.vercel.app）への正規のURLの指定と、
+     すぐ飛ばす指定だけが入っています。サイトマップにも説明書にも
+     載せていません。検索に出さないページなので、説明文と大見出しが
+     無いのは正しい状態です。これを見ていたため
+     「説明文が無い1件・大見出しが1つでない1件」と出続けていました。
    ★外したページは、下で名前を出しています。黙って消えることはありません。 */
 const SKIP =
-  /(^|\/)(_|admin\.html|404\.html|google[0-9a-f]+\.html|fde-entry\.html|段階別到達表|品質証明書|セキュリティ診断報告書|TRUSTEP_GROW_|suguruma-flyer)/;
+  /(^|\/)(_|admin\.html|404\.html|google[0-9a-f]+\.html|fde-entry\.html|top-seller-unlock-lp\.html|段階別到達表|品質証明書|セキュリティ診断報告書|TRUSTEP_GROW_|suguruma-flyer)/;
 const isBak = (f) => /\.bak|~\.html$|trustep-backup/.test(f);
 
 /** 決めたフォルダの中だけ、.html を集める */
