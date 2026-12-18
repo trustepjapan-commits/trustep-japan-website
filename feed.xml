@@ -6,8 +6,57 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>AIを入れて、元が取れるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-ai-dounyu-hiyou-taikouka.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-ai-dounyu-hiyou-taikouka.html</guid>
+      <description>AI導入の費用対効果とは、かかる費用と、減る時間・増える売上を数字で比べて、元が取れるかを見極める考え方です。試算の3つの見方、見落としやすい費用、効果を測る方法を、中小企業向けに具体例つきで整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>顧客管理を、Excelから卒業するには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-kokyaku-kanri-excel-dakkyaku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-kokyaku-kanri-excel-dakkyaku.html</guid>
+      <description>顧客管理とは、お客様の連絡先・取引履歴・対応状況を全員で共有し、担当者しか分からない状態をなくす仕組みです。Excel管理が限界になる兆し、仕組みにすると変わること、小さく始める進め方を中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>名刺やアンケートの入力を、なくすには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-meishi-data-nyuryoku-ai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-meishi-data-nyuryoku-ai.html</guid>
+      <description>データ入力の自動化とは、名刺・アンケート・注文書などの紙や画像を、AIが読み取ってそのままデータにする仕組みです。手入力が限界になる兆し、AI-OCRで変わること、間違いを防ぐ確認の工程を、中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>見積書づくりに、時間がかかるなら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-mitsumori-sakusei-kouritsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-mitsumori-sakusei-kouritsu.html</guid>
+      <description>見積作成の仕組み化とは、過去の見積の使い回し・単価の統一・履歴の管理をまとめ、作成の手間と出し間違いをなくす仕組みです。Excel見積が限界になる兆し、仕組みで変わること、小さく始める進め方を中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>SNS・ブログの発信が、続かないなら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-sns-content-sakusei-ai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-sns-content-sakusei-ai.html</guid>
+      <description>コンテンツ作成の仕組み化とは、SNSやブログの文章づくりを、AIの下書きと人の確認で無理なく続ける仕組みです。発信が続かない原因、AIに任せてよい所と人が守る所、炎上や誤りを防ぐ確認の工程を、中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>インバウンド接客を、多言語でこなすには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-tagengo-inbound-ai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-tagengo-inbound-ai.html</guid>
+      <description>多言語対応とは、外国人のお客様への案内・問い合わせ・資料を、複数の言語で間違いなく届ける仕組みです。翻訳と問い合わせ対応をAIで回す方法、機械翻訳の落とし穴、小さく始める進め方を、中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>予約管理を、電話とノートでやめるには</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-yoyaku-kanri-system.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-yoyaku-kanri-system.html</guid>
+      <description>予約管理とは、受付・変更・空き状況の確認を一か所にまとめて、二重予約や連絡漏れをなくす仕組みです。電話とノートの運用が限界になる兆し、システム化で変わること、小さく始める進め方を、中小企業向けに整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>DX認定制度とは？中小企業が取る意味と進め方</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-11-dx-nintei-seido-toha.html</link>
@@ -457,14 +506,14 @@
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>顧問・社外取締役・外部CxO、どれを置くか</title>
+      <title>経営の外部人材、どれを置くか</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-26-komon-dore-wo-oku.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-komon-dore-wo-oku.html</guid>
       <description>外部顧問・社外顧問・経営顧問・外部CxO・社外取締役。似ているようで、登記・責任・決議・やめやすさがまったく違います。5つを並べて比べ、自社はどれを置くべきかを3つの質問で決められるように整理しました。中小企業の視点でまとめています。</description>
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>中小企業に、社外取締役は必要か</title>
+      <title>中小企業に、社外の役員は必要か</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-26-chusho-shagai-torishimariyaku.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-chusho-shagai-torishimariyaku.html</guid>
       <description>中小企業に社外取締役を置く義務はありません。それでも置く会社がある2つの理由（事業承継と、外部からの資金）と、顧問で足りる場合の見分け方を整理しました。社外取締役と顧問の違い、置くときに確かめること、よくある失敗まで。</description>
@@ -478,7 +527,7 @@
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>社外顧問とは何か。社外取締役と、どこが違うのか</title>
+      <title>社外顧問とは何か。似た役職と、どこが違うのか</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-26-shagai-komon-toha.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-26-shagai-komon-toha.html</guid>
       <description>社外顧問とは何か、社外取締役と何が違うのかを整理しました。いちばんの違いは登記と法的責任です。顧問・経営顧問・外部CxO・社外取締役の呼び分け、社外顧問に頼めること／頼めないこと、契約で決めておく5つのこと、置いてもうまくいかない3つのパターンまで。</description>
