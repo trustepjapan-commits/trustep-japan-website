@@ -31,7 +31,7 @@
   "industry_name": "顧問・社外取締役",
   "cta": {
     "label": "顧問・社外取締役コンサルティング",
-    "url": "../advisory-and-outside-director-consulting.html",
+    "url": "/advisory-and-outside-director-consulting.html",
     "top": {
       "kicker": "まずは45分の無料相談",
       "title": "置くかどうかを決める前に、<br>何を頼みたいかを整理しませんか。",
@@ -40,12 +40,12 @@
     "bottom": {
       "title": "社長がひとりで抱えていることを、<br>まず聞かせてください。",
       "btn": "45分の無料相談を申し込む",
-      "url": "../advisory-and-outside-director-consulting.html#apply"
+      "url": "/advisory-and-outside-director-consulting.html#apply"
     }
   },
-  "seo_title": "社外顧問とは｜社外取締役との違いは登記と責任。呼び方も整理｜TRUSTEP JAPAN",
+  "seo_title": "社外顧問とは｜似た役職との違いは登記と責任。呼び方も整理｜TRUSTEP JAPAN",
   "seo_description": "社外顧問とは、会社の外から経営に関わる人のうち、登記されない立場のことです。社外取締役との違いは、登記と法的責任があるかどうか。顧問・経営顧問・外部CxO・社外取締役の呼び方の違いと、頼めること、契約で決める5つまでまとめました。",
-  "title": "社外顧問とは何か。社外取締役と、どこが違うのか",
+  "title": "社外顧問とは何か。似た役職と、どこが違うのか",
   "title_sub": "いちばんの違いは、登記と責任です",
   "eyecatch": "違うのは、",
   "eyecatch_em": "背負うものの重さ。",

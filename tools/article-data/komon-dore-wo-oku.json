@@ -26,7 +26,7 @@
   "industry_name": "顧問・社外取締役",
   "cta": {
     "label": "顧問・社外取締役コンサルティング",
-    "url": "../advisory-and-outside-director-consulting.html",
+    "url": "/advisory-and-outside-director-consulting.html",
     "top": {
       "kicker": "まずは45分の無料相談",
       "title": "どれを置くかから、<br>一緒に決めます。",
@@ -35,12 +35,12 @@
     "bottom": {
       "title": "社長がひとりで抱えていることを、<br>まず聞かせてください。",
       "btn": "45分の無料相談を申し込む",
-      "url": "../advisory-and-outside-director-consulting.html#apply"
+      "url": "/advisory-and-outside-director-consulting.html#apply"
     }
   },
-  "seo_title": "顧問・社外取締役・外部CxO、どれを置くか｜5つの形を1枚で比べる｜TRUSTEP JAPAN",
-  "seo_description": "外部顧問・社外顧問・経営顧問・外部CxO・社外取締役。似ているようで、登記・責任・決議・やめやすさがまったく違います。5つを並べて比べ、自社はどれを置くべきかを3つの質問で決められるように整理しました。中小企業の視点でまとめています。",
-  "title": "顧問・社外取締役・外部CxO、どれを置くか",
+  "seo_title": "経営の外部人材、どれを置くか｜顧問・外部CxOなど5つの形を1枚で比べる｜TRUSTEP JAPAN",
+  "seo_description": "顧問・社外顧問・経営顧問・外部CxO・社外取締役。似ているようで、登記・責任・決議・やめやすさがまったく違います。5つを並べて比べ、自社はどれを置くべきかを3つの質問で決められるように整理しました。中小企業の視点でまとめています。",
+  "title": "経営の外部人材、どれを置くか",
   "title_sub": "5つの形を、1枚で比べます",
   "eyecatch": "選ぶ基準は、",
   "eyecatch_em": "3つの質問。",

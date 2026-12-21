@@ -29,7 +29,7 @@
   "industry_name": "顧問・社外取締役",
   "cta": {
     "label": "顧問・社外取締役コンサルティング",
-    "url": "../advisory-and-outside-director-consulting.html",
+    "url": "/advisory-and-outside-director-consulting.html",
     "top": {
       "kicker": "まずは45分の無料相談",
       "title": "置くべきかどうかから、<br>一緒に考えます。",
@@ -38,12 +38,12 @@
     "bottom": {
       "title": "社長がひとりで抱えていることを、<br>まず聞かせてください。",
       "btn": "45分の無料相談を申し込む",
-      "url": "../advisory-and-outside-director-consulting.html#apply"
+      "url": "/advisory-and-outside-director-consulting.html#apply"
     }
   },
-  "seo_title": "中小企業に社外取締役は必要か｜義務はない。それでも置く2つの理由と、顧問で足りる場合｜TRUSTEP JAPAN",
+  "seo_title": "中小企業に社外の役員は必要か｜義務はない。それでも置く2つの理由と、顧問で足りる場合｜TRUSTEP JAPAN",
   "seo_description": "中小企業に社外取締役を置く義務はありません。それでも置く会社がある2つの理由（事業承継と、外部からの資金）と、顧問で足りる場合の見分け方を整理しました。社外取締役と顧問の違い、置くときに確かめること、よくある失敗まで。",
-  "title": "中小企業に、社外取締役は必要か",
+  "title": "中小企業に、社外の役員は必要か",
   "title_sub": "義務はありません。それでも置く理由は2つです",
   "eyecatch": "置く前に、",
   "eyecatch_em": "顧問で足りないか。",
