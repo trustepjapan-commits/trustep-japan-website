@@ -458,7 +458,7 @@
 <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -550,6 +550,19 @@
     </div>
   </div>
 </header>
+
+<!-- 障害復旧のお知らせ（2026-12-18 設置／12-28 をめどに外す） -->
+<div class="tj-notice" role="status" style="padding:78px 16px 0;">
+  <div style="max-width:1120px;margin:0 auto;padding:14px 20px;box-sizing:border-box;border:1px solid rgba(212,168,67,.45);border-radius:10px;background:rgba(212,168,67,.07);">
+    <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#E8C06A;letter-spacing:.02em;">サーバー障害 復旧のお知らせとお詫び</p>
+    <p style="margin:0;font-size:13.5px;line-height:1.95;color:#B8B0A0;">
+      2026年12月13日（日）から12月18日（木）午前にかけて、サーバー提供会社の障害により、当サイトが表示できない状態が続いておりました。ご不便をおかけし、誠に申し訳ございません。<br>
+      <strong style="color:#F0EDE6;">この期間にお問い合わせフォームからお送りいただいた内容は、当社に届いていない可能性がございます。</strong>
+      お手数ですが、<a href="contact.html" style="color:#E8C06A;text-decoration:underline;">お問い合わせフォーム</a>からもう一度お送りいただくか、
+      <a href="mailto:info@trustep-japan.co.jp" style="color:#E8C06A;text-decoration:underline;">メール</a>にてご連絡いただけますと幸いです。
+    </p>
+  </div>
+</div>
 
 <!-- HERO -->
 <section id="top" class="relative" style="overflow:hidden;padding:70px 0 40px;">
@@ -2298,7 +2311,7 @@
   const items = document.querySelectorAll('[data-count]');
   if (!items.length) return;
   const fmt = (n, type) => {
-    if (type === 'comma') return n.toLocaleString('en-US');
+    if (type === 'comma') return Math.round(n).toLocaleString('en-US');
     return String(Math.round(n));
   };
   function animate(el){
