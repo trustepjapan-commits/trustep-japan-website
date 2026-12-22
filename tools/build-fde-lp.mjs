@@ -170,11 +170,11 @@ function jsonLd() {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: '開発できるシステムの例',
+      name: 'FDE支援でお引き受けできる仕事',
       itemListElement: systems.items.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.t, description: s.b }
-      }))
+      })).concat(shigotoOffers)
     }
   };
 
@@ -447,6 +447,257 @@ ${rows}
       <div class="sec-cta">${btn('gold')}</div>
     </div>
   </section>`;
+}
+
+/* 案内ページ（FDE支援の下にぶら下がるページ）。上の一覧と同じ順番 */
+var shigotoOffers = [
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "エクセル管理のシステム化",
+      "description": "いまの表を、みんなで同時に使える画面に。",
+      "url": "https://trustep-japan.co.jp/excel-system-ka.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "見積書・請求書の自動化",
+      "description": "一度の入力で、見積書から請求書まで。",
+      "url": "https://trustep-japan.co.jp/mitsumori-seikyu-jidoka.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "受注管理システムの開発",
+      "description": "電話・FAX・メールの注文を、1つの画面に。",
+      "url": "https://trustep-japan.co.jp/juchu-zaiko.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "営業管理システムの構築",
+      "description": "担当が休んでも、続きから動ける一覧に。",
+      "url": "https://trustep-japan.co.jp/eigyo-kanri.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "社内AIの構築",
+      "description": "就業規則や手順書をもとに、出どころのページつきで答えます。",
+      "url": "https://trustep-japan.co.jp/shanai-ai-kouchiku.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "システムの引き継ぎ・改修",
+      "description": "作った会社に頼めなくなったシステムを、調べて直します。",
+      "url": "https://trustep-japan.co.jp/system-hikitsugi.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "ホームページ制作・LP制作",
+      "description": "会社サイトは15万円〜。届いた問い合わせの管理にもつなげられます。",
+      "url": "https://trustep-japan.co.jp/homepage-seisaku.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "AI動画制作",
+      "description": "撮影なしで、会社紹介・採用・サービス紹介の動画を作ります。",
+      "url": "https://trustep-japan.co.jp/ai-douga-seisaku.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "社外Web担当",
+      "description": "ホームページの更新・点検・改善を、毎月お引き受けします。",
+      "url": "https://trustep-japan.co.jp/shagai-web-tantou.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "AI検索対策",
+      "description": "ChatGPTやGeminiに御社が出るかを調べ、直す順番をお渡しします。",
+      "url": "https://trustep-japan.co.jp/ai-kensaku-taisaku.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "点検アプリの開発",
+      "description": "現場で値と写真を入れると、報告書がその場で仕上がります。",
+      "url": "https://trustep-japan.co.jp/tenken-app.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "工事原価管理システムの開発",
+      "description": "請求書を待たずに、工事が終わる前に残る額が分かります。",
+      "url": "https://trustep-japan.co.jp/koji-genka.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "配車システムの構築",
+      "description": "組んだその場で、拘束時間の無理と日報の下書きが出ます。",
+      "url": "https://trustep-japan.co.jp/haisha-system.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "全国対応のシステム開発",
+      "description": "近くに頼める会社がない方へ。相談から使い方の説明まで、オンラインで進めます。",
+      "url": "https://trustep-japan.co.jp/zenkoku.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "省力化補助金でシステム開発",
+      "description": "補助金の支援から、本格的な開発、社内への定着まで、窓口は1つです。",
+      "url": "https://trustep-japan.co.jp/shoryokuka-hojokin.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "中小企業のAX支援",
+      "description": "2027年の補助金に備えて、AIの導入から定着まで続けます。1つの業務なら10万円〜。",
+      "url": "https://trustep-japan.co.jp/ax-shien.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "AIコンサル・AI顧問",
+      "description": "使いどころを決めるところから、動く形にするところまで。助言だけで終わらせません。",
+      "url": "https://trustep-japan.co.jp/ai-komon.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "AI業務改善",
+      "description": "どの作業に月何時間かけているかを先に数え、効く場所だけを動く仕組みにします。",
+      "url": "https://trustep-japan.co.jp/ai-gyomu-kaizen.html"
+    }
+  },
+  {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "AI新規事業",
+      "description": "小さく試す工程を先に置き、構想の整理から売り方まで一緒に見ます。",
+      "url": "https://trustep-japan.co.jp/ai-shinki-jigyo.html"
+    }
+  }
+];
+
+function secShigoto() {
+  return `
+  <!-- ============ FDE支援でお引き受けできる仕事 ============ -->
+  <!-- ★2026-12-24 追加：各案内ページの親は、このページです（サービス一覧とトップには載せない。飛田様のご指示）。
+       ページを増やすときは、下の一覧に1行足してください。リンクの文字の名前は消さないこと（tools/check-seo.mjs が見張っています）。 -->
+  <section class="sec sec--light" id="shigoto">
+    <div class="wrap">
+      <p class="eyebrow">What We Do</p>
+      <h2>FDE支援で、ここまでお引き受けできます。</h2>
+      <p class="lead">どこから始めても、現場で使われるようになるまで当社が見ます。気になるものから、料金と進め方をご覧ください。</p>
+      <div class="sg-grid">
+        <div class="sg-col sg-col--wide">
+          <h3>何から始めるか、一緒に決めたい</h3>
+          <ul>
+          <li><a href="/ai-komon.html"><b>AIコンサル・AI顧問</b><em>月30万円〜</em><span>使いどころを決めるところから、動く形にするところまで。助言だけで終わらせません。</span></a></li>
+          <li><a href="/ai-gyomu-kaizen.html"><b>AI業務改善</b><em>月30万円〜</em><span>どの作業に月何時間かけているかを先に数え、効く場所だけを動く仕組みにします。</span></a></li>
+          <li><a href="/ai-shinki-jigyo.html"><b>AI新規事業</b><em>月30万円〜</em><span>小さく試す工程を先に置き、構想の整理から売り方まで一緒に見ます。</span></a></li>
+          <li><a href="/shoryokuka-hojokin.html"><b>省力化補助金でシステム開発</b><em>補助金の活用</em><span>補助金の支援から、本格的な開発、社内への定着まで、窓口は1つです。</span></a></li>
+          <li><a href="/zenkoku.html"><b>全国対応のシステム開発</b><em>10万円〜</em><span>近くに頼める会社がない方へ。相談から使い方の説明まで、オンラインで進めます。</span></a></li>
+          <li><a href="/system-iraisho.html"><b>システム開発の依頼書を作る</b><em>無料</em><span>何を頼むか決まっていない方へ。8つの質問で、開発会社に渡せる依頼書（RFP）ができます。</span></a></li>
+          </ul>
+        </div>
+        <div class="sg-col">
+          <h3>毎日の事務を、楽にしたい</h3>
+          <ul>
+          <li><a href="/excel-system-ka.html"><b>エクセル管理のシステム化</b><em>10万円〜</em><span>いまの表を、みんなで同時に使える画面に。</span></a></li>
+          <li><a href="/mitsumori-seikyu-jidoka.html"><b>見積書・請求書の自動化</b><em>10万円〜</em><span>一度の入力で、見積書から請求書まで。</span></a></li>
+          <li><a href="/juchu-zaiko.html"><b>受注管理システムの開発</b><em>10万円〜</em><span>電話・FAX・メールの注文を、1つの画面に。</span></a></li>
+          <li><a href="/tenken-app.html"><b>点検アプリの開発</b><em>10万円〜</em><span>現場で値と写真を入れると、報告書がその場で仕上がります。</span></a></li>
+          <li><a href="/haisha-system.html"><b>配車システムの構築</b><em>10万円〜</em><span>組んだその場で、拘束時間の無理と日報の下書きが出ます。</span></a></li>
+          </ul>
+        </div>
+        <div class="sg-col">
+          <h3>会社の情報を、使える形にしたい</h3>
+          <ul>
+          <li><a href="/eigyo-kanri.html"><b>営業管理システムの構築</b><em>10万円〜</em><span>担当が休んでも、続きから動ける一覧に。</span></a></li>
+          <li><a href="/koji-genka.html"><b>工事原価管理システムの開発</b><em>10万円〜</em><span>請求書を待たずに、工事が終わる前に残る額が分かります。</span></a></li>
+          <li><a href="/shanai-ai-kouchiku.html"><b>社内AIの構築</b><em>月30万円〜</em><span>就業規則や手順書をもとに、出どころのページつきで答えます。</span></a></li>
+          <li><a href="/ax-shien.html"><b>中小企業のAX支援</b><em>月30万円〜</em><span>2027年の補助金に備えて、AIの導入から定着まで続けます。1つの業務なら10万円〜。</span></a></li>
+          <li><a href="/system-hikitsugi.html"><b>システムの引き継ぎ・改修</b><em>10万円〜</em><span>作った会社に頼めなくなったシステムを、調べて直します。</span></a></li>
+          </ul>
+        </div>
+        <div class="sg-col">
+          <h3>お客様に、見つけてもらいたい</h3>
+          <ul>
+          <li><a href="/homepage-seisaku.html"><b>ホームページ制作・LP制作</b><em>LP10万円〜</em><span>会社サイトは15万円〜。届いた問い合わせの管理にもつなげられます。</span></a></li>
+          <li><a href="/ai-douga-seisaku.html"><b>AI動画制作</b><em>5万円〜</em><span>撮影なしで、会社紹介・採用・サービス紹介の動画を作ります。</span></a></li>
+          <li><a href="/shagai-web-tantou.html"><b>社外Web担当</b><em>月5万円〜</em><span>ホームページの更新・点検・改善を、毎月お引き受けします。</span></a></li>
+          <li><a href="/ai-kensaku-taisaku.html"><b>AI検索対策</b><em>診断5万円〜</em><span>ChatGPTやGeminiに御社が出るかを調べ、直す順番をお渡しします。</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">料金はすべて税別です。1つだけのご依頼も、FDE支援（月額30万円〜）でまとめてのご依頼もお受けします。</p>
+    </div>
+  </section>
+  <style>
+  .sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+  .sg-col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 8px}
+  .sg-col h3{margin:0;padding-bottom:12px;border-bottom:2px solid var(--navy);color:var(--navy)}
+  .sg-col ul{list-style:none;margin:0;padding:0}
+  .sg-col li+li{border-top:1px solid var(--line)}
+  .sg-col a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:15px 0;color:var(--txt);text-decoration:none}
+  .sg-col b{font-size:15.5px;line-height:1.55;font-weight:800;text-decoration:underline;text-decoration-color:rgba(26,47,94,.28);text-underline-offset:4px}
+  .sg-col em{font-style:normal;font-size:13px;line-height:1.85;font-weight:700;color:var(--gold-ink);white-space:nowrap}
+  .sg-col span{grid-column:1/-1;font-size:13.5px;line-height:1.7;color:var(--muted);text-wrap:pretty}
+  .sg-col a:hover b{color:var(--navy);text-decoration-color:currentColor}
+  .sg-col a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
+  .sg-col--wide{grid-column:1/-1}
+  .sg-col--wide ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  .sg-col--wide li+li{border-top:0}
+  @media(max-width:900px){.sg-grid{grid-template-columns:1fr;gap:16px}}
+  @media(max-width:900px){.sg-col--wide ul{grid-template-columns:1fr}.sg-col--wide li+li{border-top:1px solid var(--line)}}
+  </style>
+`;
 }
 
 function secSystems() {
@@ -863,11 +1114,17 @@ ${company.rows.map((r) => `            <tr><th scope="row">${esc(r[0])}</th><td>
         </table>
       </div>
 
-      <div class="ind-links">
-        <p class="ind-h">業種ごとのご説明ページもご用意しています</p>
-        <div class="ind-grid">
-${industries.map(([slug, ic, name]) => `          <a href="/industries/${slug}.html"><i aria-hidden="true">${ic}</i><span>${esc(name)}</span></a>`).join('\n')}
-        </div>
+      <div class="ind-links gb">
+        <h3>御社の業種を選んでください</h3>
+        <p class="gb-l">業種ごとに、よくある困りごとと、作れるシステムをまとめています。</p>
+        <div class="gb-g gb-a"><p id="gb-a">つくる・建てる</p><ul aria-labelledby="gb-a"><li><a href="/industries/construction.html">建設業</a></li><li><a href="/industries/manufacturing.html">製造業</a></li><li><a href="/industries/food-manufacturing.html">食品製造業</a></li></ul></div>
+        <div class="gb-g gb-b"><p id="gb-b">車・建物・警備</p><ul aria-labelledby="gb-b"><li><a href="/industries/logistics.html">運送・物流業</a></li><li><a href="/industries/auto-repair.html">自動車整備業</a></li><li><a href="/industries/building-maintenance.html">ビルメンテナンス</a></li><li><a href="/industries/maintenance.html">設備・保守点検業</a></li><li><a href="/industries/security-guard.html">警備業</a></li></ul></div>
+        <div class="gb-g gb-c"><p id="gb-c">食・宿</p><ul aria-labelledby="gb-c"><li><a href="/industries/food-hospitality.html">飲食業</a></li><li><a href="/industries/hotel-ryokan.html">宿泊業</a></li></ul></div>
+        <div class="gb-g gb-d"><p id="gb-d">お店・暮らし</p><ul aria-labelledby="gb-d"><li><a href="/industries/retail.html">小売・EC</a></li><li><a href="/industries/beauty-salon.html">美容室</a></li><li><a href="/industries/barber.html">理容室</a></li><li><a href="/industries/laundry.html">クリーニング店</a></li><li><a href="/industries/ceremonial.html">冠婚葬祭業</a></li></ul></div>
+        <div class="gb-g gb-e"><p id="gb-e">医療・福祉・保育</p><ul aria-labelledby="gb-e"><li><a href="/industries/medical.html">医療・クリニック</a></li><li><a href="/industries/nursing-care.html">介護・福祉</a></li><li><a href="/industries/disability-welfare.html">障害福祉</a></li><li><a href="/industries/childcare.html">保育園</a></li></ul></div>
+        <div class="gb-g gb-h"><p id="gb-h">商社・不動産・専門職</p><ul aria-labelledby="gb-h"><li><a href="/industries/wholesale.html">卸売・商社</a></li><li><a href="/industries/realestate.html">不動産・賃貸管理</a></li><li><a href="/industries/professional.html">士業・会計事務所</a></li><li><a href="/industries/staffing.html">人材・派遣・SES</a></li></ul></div>
+        <div class="gb-g gb-f"><p id="gb-f">農林水産</p><ul aria-labelledby="gb-f"><li><a href="/industries/agriculture.html">農業・水産業</a></li></ul></div>
+        <a class="gb-all" href="/industries/">業種の一覧を見る</a>
       </div>
     </div>
   </section>`;
@@ -1435,15 +1692,22 @@ const css = `
     .info th,.info td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
     .info th{width:28%;background:#fafbfe;font-weight:700;color:var(--navy);white-space:nowrap}
     .info td{color:var(--muted)}
-    .ind-links{margin-top:40px}
-    .ind-h{font-size:14px;font-weight:700;margin:0 0 14px}
-    .ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .ind-grid a{
-      display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
-      border-radius:10px;padding:14px;min-height:46px;text-decoration:none;color:var(--txt);font-size:13.6px;
-      transition:border-color .2s,transform .2s;
-    }
-    .ind-grid a:hover{border-color:var(--gold);transform:translateY(-1px)}
+    /* 業種の色分けボタン（業種ページと同じ見た目） */
+    .ind-links{margin-top:56px}
+    .gb h3{font-size:clamp(22px,2.5vw,30px);font-weight:900;line-height:1.45;margin:0;color:#13233d}
+    .gb .gb-l{font-size:16px;line-height:1.9;color:#33445c;margin:6px 0 20px}
+    .gb-a{--k:#1f4e8c}.gb-b{--k:#46546a}.gb-c{--k:#a43c1e}.gb-d{--k:#8a2f62}.gb-e{--k:#0f6b62}.gb-f{--k:#4a6b1c}.gb-h{--k:#6b4a12}
+    .gb-g{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 20px;align-items:start;padding:14px 0;border-top:1px solid #c6d3e3}
+    .gb-g>p{margin:0;font-size:16px;font-weight:800;line-height:1.5;color:var(--k);padding-top:14px}
+    .gb-g ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:10px}
+    .gb-g li{margin:0;padding:0}
+    .gb-g li a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;box-sizing:border-box;padding:10px 16px;border-radius:8px;border:2px solid var(--k);background:var(--k);color:#fff;font-size:16.5px;font-weight:800;line-height:1.35;text-decoration:none;transition:background-color .15s,color .15s}
+    .gb-g li a::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+    .gb-g li a:hover{background:#fff;color:var(--k)}
+    .gb a:focus-visible{outline:3px solid #13233d;outline-offset:3px}
+    .gb-all{display:inline-flex;align-items:center;min-height:50px;margin-top:14px;padding:8px 24px;border:2px solid #13233d;border-radius:8px;font-size:16px;font-weight:800;color:#13233d;background:#fff;text-decoration:none}
+    .gb-all:hover{background:#13233d;color:#fff}
+    @media (max-width:700px){.gb-g{grid-template-columns:minmax(0,1fr);padding:14px 0 16px}.gb-g>p{padding:0}.gb-g ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gb-g li a{font-size:15px;padding:8px 12px;gap:6px;word-break:auto-phrase}}
 
     /* ---- 9. FAQ ---- */
     .faq{display:grid;gap:10px}
@@ -1880,7 +2144,6 @@ const css = `
       .grid-3{grid-template-columns:repeat(2,1fr)}
       .steps{grid-template-columns:repeat(2,1fr)}
       .stats{grid-template-columns:repeat(2,1fr)}
-      .ind-grid{grid-template-columns:repeat(3,1fr)}
       .hero-badges{grid-template-columns:repeat(2,1fr)}
       .doc{grid-template-columns:1fr;gap:26px}
     }
@@ -1892,7 +2155,6 @@ const css = `
       .doc{grid-template-columns:1fr;gap:26px}
       .qz-cta .btn{width:100%}
       .qz-again{width:100%}
-      .ind-grid{grid-template-columns:repeat(2,1fr)}
       .know ul{grid-template-columns:1fr}
       .hero-cta .btn{width:100%}
       .flow li{flex-direction:column;gap:8px}
@@ -1995,6 +2257,7 @@ ${secMovie()}
 ${secWhatFde()}
 ${secProblems()}
 ${secDemo()}
+${secShigoto()}
 ${secSystems()}
 ${secCases()}
 ${secVoice()}
@@ -2390,7 +2653,7 @@ ${secForm()}
 
     /* --- 1. 出てくる動きを付ける対象を選ぶ --- */
     var sel = '.sec > .wrap > *, .hero-badges li, .grid > *, .steps li, .flow li, .stats .stat,'
-            + ' .faq details, .ind-grid a, .what-row, .ppt, .gal-item, .shot, .vid, .know, .varies, .tbl-wrap';
+            + ' .faq details, .gb-g, .what-row, .ppt, .gal-item, .shot, .vid, .know, .varies, .tbl-wrap';
     var items = [];
     document.querySelectorAll(sel).forEach(function (el) {
       if (el.closest('.hero')) return;              /* ファーストビューは最初から見せる */

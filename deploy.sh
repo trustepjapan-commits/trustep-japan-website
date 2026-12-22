@@ -165,6 +165,31 @@ if command -v node >/dev/null 2>&1 && [ -f tools/check-site.mjs ]; then
     echo ""
 fi
 
+# --- 旧サイト(/jigyoushien/)の封が外れていないかだけを見る関門（2026-12-18 追加）---
+#   置き場には2022年ごろの旧サイト(WordPress)がまるごと残っている。
+#   2026-12-18 にお客様が「このまま残す」と決められた。残す条件は
+#   「外から開けないこと」で、それを保っているのは .htaccess の転送の行だけ。
+#   しかもその一部は build-blog-redirects.mjs が自動で書き換える場所にあり、
+#   別の作業のついでに黙って消えうる。消えれば /jigyoushien/wp-login.php が表に出る。
+#
+#   ★ここに置いてある理由（2026-12-18）
+#     最初は社内書類の関門の隣（Step 1 の直前）に置いたが、
+#     そこは assets/ の同期がすでに終わったあとだった。
+#     .htaccess 自体はもっと後で送られるので本番は壊れないものの、
+#     画像だけ送られた中途半端な状態で止まる。
+#     送り出しが1件も始まっていないここへ動かした。
+#   見ているのは1点だけ（封の行が .htaccess にあるか）。
+if command -v node >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/tools/check-kyu-site-fuuin.mjs" ]; then
+    echo -e "${YELLOW}[0/6] 旧サイトの封の点検...${NC}"
+    if ! node "$SCRIPT_DIR/tools/check-kyu-site-fuuin.mjs"; then
+        echo ""
+        echo -e "${RED}公開を中止しました。旧サイトの封が外れています。${NC}"
+        echo -e "${RED}このまま出すと /jigyoushien/wp-login.php が表に出ます。${NC}"
+        exit 1
+    fi
+    echo ""
+fi
+
 # --- 公開前の関門：AIに読ませるための下ごしらえ ---
 # ★なぜ公開を止めるか（2026-11-28 追加。ご指示「seo・aio・llmo・GEOを今後もずっと」）
 #   AIの検索は「誰が書いたどのページか」が分からない情報を引用しません。

@@ -1,0 +1,121 @@
+<h2>システムにすると、画面はこう見える</h2>
+<p>ここまでの項目をそのまま画面にすると、下のような形になります。Excelと違うのは、原価の明細を1件入れた時点で、残り予算と粗利の見込みがその場で動くところです。月末を待たずに、いまの着地が見えます。</p>
+
+<figure class="scrn" aria-label="工事台帳システムの画面の見本">
+<div class="scrn-win">
+  <div class="scrn-bar">
+    <span class="scrn-dot"></span><span class="scrn-dot"></span><span class="scrn-dot"></span>
+    <span class="scrn-title">工事台帳</span>
+  </div>
+  <div class="scrn-tabs">
+    <span class="scrn-tab is-on">工事一覧</span>
+    <span class="scrn-tab">原価の入力</span>
+    <span class="scrn-tab">請求</span>
+    <span class="scrn-tab">設定</span>
+  </div>
+  <div class="scrn-body">
+    <div class="scrn-sec">進行中の工事</div>
+    <div class="scrn-tblwrap">
+      <table class="scrn-tbl">
+        <thead><tr><th>工事番号</th><th>工事名</th><th class="num">契約金額</th><th class="num">原価（累計）</th><th class="num">残り予算</th><th class="num">予算の消化</th></tr></thead>
+        <tbody>
+          <tr><td>2026-012</td><td>○○様邸 新築工事</td><td class="num">12,400,000</td><td class="num">11,050,000</td><td class="num warn">350,000</td><td class="num"><span class="scrn-bar2"><i style="width:97%" class="is-warn"></i></span><b class="warn">97%</b></td></tr>
+          <tr class="is-sel"><td>2026-014</td><td>△△ビル 改修工事</td><td class="num">8,600,000</td><td class="num">4,180,000</td><td class="num">2,270,000</td><td class="num"><span class="scrn-bar2"><i style="width:65%"></i></span><b>65%</b></td></tr>
+          <tr><td>2026-015</td><td>□□倉庫 外構工事</td><td class="num">3,200,000</td><td class="num">640,000</td><td class="num">1,760,000</td><td class="num"><span class="scrn-bar2"><i style="width:27%"></i></span><b>27%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="scrn-swipe">※ 細い画面では、表を横に動かすと残りの欄が見られます</p>
+
+    <div class="scrn-sec">2026-014　△△ビル 改修工事　の原価の内訳</div>
+    <div class="scrn-cards">
+      <div class="scrn-card"><span>材料費</span><b>1,240,000</b><em>予算 1,800,000</em></div>
+      <div class="scrn-card"><span>労務費</span><b>1,560,000</b><em>予算 2,250,000</em></div>
+      <div class="scrn-card"><span>外注費</span><b>1,180,000</b><em>予算 2,100,000</em></div>
+      <div class="scrn-card"><span>経費</span><b>200,000</b><em>予算 300,000</em></div>
+    </div>
+    <div class="scrn-sum">
+      <div><span>実行予算</span><b>6,450,000</b></div>
+      <div><span>原価の累計</span><b>4,180,000</b></div>
+      <div><span>残り予算</span><b>2,270,000</b></div>
+      <div class="is-hi"><span>粗利の見込み</span><b>25.0%</b></div>
+    </div>
+
+    <div class="scrn-sec">直近の入力（1行1件）</div>
+    <div class="scrn-tblwrap">
+      <table class="scrn-tbl scrn-tbl--sm">
+        <thead><tr><th>日付</th><th>区分</th><th class="num">金額</th><th>支払先</th><th>元の書類</th></tr></thead>
+        <tbody>
+          <tr><td>12-01</td><td>外注費</td><td class="num">480,000</td><td>○○工業</td><td>注文書</td></tr>
+          <tr><td>11-28</td><td>材料費</td><td class="num">312,500</td><td>△△建材</td><td>請求書</td></tr>
+          <tr><td>11-25</td><td>労務費</td><td class="num">268,000</td><td>自社</td><td>出面表</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<figcaption class="scrn-note">この画面は、当社が作る工事台帳システムの見本です。表示している会社名・工事名・金額は、説明のために作った例で、特定のお客様のデータではありません。</figcaption>
+</figure>
+
+<p>見ていただきたいのは、一番上の行です。予算の消化が97%で残り350,000円。この工事は、このままいくと赤字になる可能性があります。Excelで月末に締めてから気づくのと、着工の途中で気づくのとでは、打てる手がまったく違います。</p>
+<p>画面の形は会社ごとに変えます。工事番号の振り方、原価の区分の数、誰にどこまで見せるか。このあたりは御社のいまの帳面に合わせて決めるところです。</p>
+
+<style>
+.scrn{margin:28px 0;padding:0}
+.scrn-win{border-radius:12px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);background:#f7f9fc;border:1px solid rgba(255,255,255,.12)}
+.scrn-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#e8edf4;border-bottom:1px solid #d6deea}
+.scrn-dot{width:10px;height:10px;border-radius:50%;background:#c6d0dd;flex:0 0 auto}
+.scrn-title{margin-left:10px;font-size:13px;font-weight:700;color:#3d4a5c;letter-spacing:.04em}
+.scrn-tabs{display:flex;gap:2px;padding:0 10px;background:#fff;border-bottom:1px solid #e3e9f0;overflow-x:auto}
+.scrn-tab{padding:11px 15px;font-size:13px;color:#6b7686;white-space:nowrap;border-bottom:2px solid transparent}
+.scrn-tab.is-on{color:#17213a;font-weight:700;border-bottom-color:#c8a46a}
+.scrn-body{padding:16px 14px 20px}
+.scrn-sec{font-size:12px;font-weight:700;color:#5a6676;letter-spacing:.06em;margin:16px 2px 8px}
+.scrn-sec:first-child{margin-top:2px}
+.scrn-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e1e8f1;border-radius:8px;background:#fff}
+.scrn-tbl{width:100%;border-collapse:collapse;font-size:13px;color:#24303f;min-width:620px}
+.scrn-tbl--sm{min-width:420px}
+.scrn .scrn-tbl th,.scrn .scrn-tbl td{padding:9px 11px;text-align:left;border-bottom:1px solid #eef2f7;white-space:nowrap;color:#24303f;font-weight:400}
+.scrn .scrn-tbl thead th{background:#f2f5fa;font-size:11px;font-weight:700;color:#66717f;letter-spacing:.04em}
+.scrn .scrn-tbl tbody td:first-child{color:#4a5666}
+.scrn-tbl tbody tr:last-child td{border-bottom:0}
+.scrn-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.scrn-tbl tr.is-sel{background:#fdf7ec}
+.scrn-tbl tr.is-sel td:first-child{box-shadow:inset 3px 0 0 #c8a46a}
+.scrn .scrn-tbl .warn,.scrn .scrn-tbl td.warn,.scrn .scrn-tbl b.warn{color:#b4443a;font-weight:700}
+.scrn .scrn-tbl b{color:#24303f}
+.scrn-bar2{display:inline-block;width:54px;height:6px;border-radius:3px;background:#e4eaf2;margin-right:7px;vertical-align:middle;overflow:hidden}
+.scrn-bar2 i{display:block;height:100%;background:#5b7fb4}
+.scrn-bar2 i.is-warn{background:#c0564a}
+.scrn-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scrn-card{background:#fff;border:1px solid #e1e8f1;border-radius:8px;padding:11px 12px}
+.scrn .scrn-card span{display:block;font-size:11px;color:#6b7686}
+.scrn .scrn-card b{display:block;font-size:17px;color:#17213a;margin-top:3px;font-variant-numeric:tabular-nums}
+.scrn .scrn-card em{display:block;font-size:11px;color:#8a94a2;font-style:normal;margin-top:2px}
+.scrn-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.scrn-sum>div{background:#eef3fa;border-radius:8px;padding:10px 12px}
+.scrn-sum>div.is-hi{background:#17213a}
+.scrn .scrn-sum span{display:block;font-size:11px;color:#6b7686}
+.scrn .scrn-sum b{display:block;font-size:16px;color:#17213a;margin-top:3px;font-variant-numeric:tabular-nums}
+.scrn .scrn-sum>div.is-hi span{color:#c5cdd9}
+.scrn .scrn-sum>div.is-hi b{color:#e8c98c}
+.scrn .scrn-sec{color:#5a6676}
+.scrn .scrn-tab{color:#6b7686}
+.scrn .scrn-tab.is-on{color:#17213a}
+.scrn-note{margin-top:10px;font-size:12px;line-height:1.7;color:#9aa6b6}
+@media(max-width:700px){
+  .scrn .scrn-cards,.scrn .scrn-sum{grid-template-columns:repeat(2,1fr)}
+  .scrn .scrn-body{padding:12px 10px 16px}
+  /* 画面の見本は、細い画面でも「表」のまま横に動かして見せる（カード型に崩さない） */
+  .scrn .scrn-tbl{display:table;font-size:12px}
+  .scrn .scrn-tbl thead{display:table-header-group}
+  .scrn .scrn-tbl tbody{display:table-row-group}
+  .scrn .scrn-tbl tr{display:table-row}
+  .scrn .scrn-tbl th,.scrn .scrn-tbl td{display:table-cell;padding:8px 9px}
+  .scrn .scrn-tbl td::before,.scrn .scrn-tbl th::before{content:none;display:none}
+  .scrn .scrn-tblwrap{position:relative}
+  .scrn .scrn-swipe{display:block}
+}
+.scrn-swipe{display:none;font-size:11px;color:#9aa6b6;margin:6px 2px 0}
+</style>

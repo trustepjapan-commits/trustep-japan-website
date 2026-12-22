@@ -16,7 +16,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>人材派遣・SESの業務システム開発｜抵触日・稼働・請求を一元管理｜TRUSTEP JAPAN</title>
+    <title>人材派遣・SESの業務システム開発｜抵触日・稼働・請求管理</title>
     <meta name="description" content="人材派遣・人材紹介・SES企業の業務システムを開発。求職者と案件のマッチング、スタッフの稼働と勤怠、抵触日と派遣元・派遣先管理台帳、精算幅の請求とスタッフ給与の対応、SESの稼働表と単価管理までを一つに。月額制・最短2週間で第一弾。" />
     <meta name="keywords" content="人材派遣 管理システム 開発,派遣管理システム 抵触日,SES 管理システム,要員管理システム 開発,派遣元管理台帳 システム,人材紹介 管理システム,SES 稼働管理 単価管理,派遣 勤怠 請求 連携,人材会社 基幹システム,人材マッチング システム 開発,派遣 請求 給与 突合,人材派遣 業務システム 開発会社" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -28,7 +28,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
-    <meta property="og:title" content="人材派遣・SESの業務システム開発｜抵触日・稼働・請求を一元管理｜TRUSTEP JAPAN" />
+    <meta property="og:title" content="人材派遣・SESの業務システム開発｜抵触日・稼働・請求管理" />
     <meta property="og:description" content="人材派遣・人材紹介・SES企業の業務システムを開発。求職者と案件のマッチング、スタッフの稼働と勤怠、抵触日と派遣元・派遣先管理台帳、精算幅の請求とスタッフ給与の対応、SESの稼働表と単価管理までを一つに。月額制・最短2週間で第一弾。" />
     <meta property="og:url" content="https://trustep-japan.co.jp/industries/staffing.html" />
     <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
     <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=fef25a50b4" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -462,7 +462,7 @@
       <div class="tj-wrap">
         <p class="tj-eyebrow" style="color:#e8c76a">Free Demo</p>
         <h2 class="tj-h2" style="color:#fff">契約の前に、実際に動く画面をご確認いただけます。</h2>
-        <p class="tj-lead" style="color:rgba(234,240,248,.85)">下は、人材・派遣・SES向けにお作りした<strong style="color:#e8c76a">勤怠・シフト・給与管理システム</strong>を操作している画面です。企画書の絵ではなく、その場で触っていただけます。</p>
+        <p class="tj-lead" style="color:rgba(234,240,248,.85)">下は、人材・派遣・SES向けにお作りした<strong style="color:#e8c76a">勤怠・シフト・給与管理システム</strong>を操作している画面です。企画書の絵ではなく、下のボタンからその場で触っていただけます。</p>
         <figure class="tj-shot">
           <span class="tj-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
           <video data-tj-video="/assets/videos/demo-kintai.mp4" poster="/assets/images/demo/demo-kintai-poster.webp" width="1120" height="700"
@@ -472,8 +472,57 @@
         <div style="text-align:center;margin-top:30px">
           <a class="tj-btn tj-btn--gold tj-btn--lg" href="#apply" data-tj-jump>御社専用の無料デモを相談する →</a>
         </div>
+        <!-- demo-link:start -->
+        <p style="margin:18px 0 0;text-align:center">
+          <a class="tj-btn tj-btn--ghost" style="color:#eaf0f8;border-color:rgba(255,255,255,.42)" href="https://trustep-demo-kintai.vercel.app" target="_blank" rel="noopener">この画面をいますぐ触ってみる（体験用）→</a>
+        </p>
+        <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.7;color:rgba(234,240,248,.78)">
+          ログインに使う体験用のアカウントは、開いた画面にそのまま出ています。登録もお申し込みも要りません。<br>
+          人材・派遣・SESの実務を想定して作ったデモで、中のデータはすべて架空のものです。
+        </p>
+        <!-- demo-link:end -->
       </div>
     </section>
+
+    <!-- screen-mockup:start -->
+    <!-- 画面の見本 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Screen Sample</p>
+        <h2 class="tj-h2">画面には、この項目が並びます</h2>
+        <p class="tj-lead">稼働と抵触日の画面です。契約を入れた時点で抵触日を計算し、近づいた案件を自動で上に出します。記憶に頼りません。</p>
+        <div class="idm">
+          <div class="idm-win">
+            <div class="idm-bar"><span class="idm-dot"></span><span class="idm-dot"></span><span class="idm-dot"></span><span class="idm-title">稼働・契約管理</span></div>
+            <div class="idm-tabs"><span class="idm-tab is-on">稼働一覧</span><span class="idm-tab">スタッフ台帳</span><span class="idm-tab">抵触日</span><span class="idm-tab">請求と支払</span></div>
+            <div class="idm-body">
+              <div class="idm-sec">稼働中の契約</div>
+              <div class="idm-tblwrap">
+                <table class="idm-tbl">
+                  <thead><tr><th scope="col">スタッフ</th><th scope="col">派遣先</th><th scope="col" class="num">契約期間</th><th scope="col" class="num">抵触日</th><th scope="col" class="num">残り</th><th scope="col">状態</th></tr></thead>
+                  <tbody>
+          <tr class="is-sel"><td>A さん</td><td>○○製作所</td><td class="num">10-01〜03-31</td><td class="num">2027-03-31</td><td class="num"><b class="warn">22日</b></td><td><span class="idm-pill is-warn">更新の判断</span></td></tr>
+          <tr><td>B さん</td><td>△△物流</td><td class="num">07-01〜06-30</td><td class="num">2027-06-30</td><td class="num">113日</td><td><span class="idm-pill is-ok">稼働中</span></td></tr>
+          <tr><td>C さん（SES）</td><td>□□システム</td><td class="num">04-01〜03-31</td><td class="num">―</td><td class="num">―</td><td><span class="idm-pill is-ok">稼働中</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="idm-swipe">※ 細い画面では、表を横に動かすと残りの欄が見られます</p>
+              <div class="idm-sec">今月の状況</div>
+              <div class="idm-cards">
+          <div class="idm-card"><span>稼働中</span><b>48名</b></div>
+          <div class="idm-card"><span>抵触日が1ヶ月以内</span><b>1件</b><em>派遣先への通知も自動</em></div>
+          <div class="idm-card"><span>今月の契約更新</span><b>7件</b></div>
+          <div class="idm-card is-hi"><span>今月の請求（見込み）</span><b>21,600,000</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="idm-note">この画面は、当社がお作りするシステムの見本です。表示している会社名・数値・担当者名は、説明のために作った例で、特定のお客様のデータではありません。画面の形は、御社の業務に合わせてお作りします。</p>
+      </div>
+    </section>
+
+<!-- screen-mockup:end -->
 
     <!-- 実績・構成例 -->
     <section class="tj-sec" id="cases">
@@ -672,7 +721,35 @@
         </p>
       </div>
     </section>
+    <!-- 1つの仕事から（業種ごとの案内） -->
+    <section class="tj-sec" id="one-job">
+      <div class="tj-wrap">
+        <h2 class="tj-h2">1つの仕事だけでも、頼めます</h2>
+        <div class="tj-grid tj-grid--3">
+          <a class="tj-card" href="/excel-system-ka.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">エクセル管理のシステム化</h3>
+            <p>1つの表 10万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+          <a class="tj-card" href="/eigyo-kanri.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">営業管理システムの構築</h3>
+            <p>1つの機能 10万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+          <a class="tj-card" href="/ai-douga-seisaku.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">AI動画制作</h3>
+            <p>1本 5万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- FAQ -->
+<section class="tj-sec" id="iraisho" style="padding-top:0"><div class="tj-wrap"><div style="border-top:2px solid #13233d;border-bottom:1px solid #cdd5df;padding:24px 0;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between">
+  <div style="flex:1 1 420px"><h2 style="font-size:21px;font-weight:900;line-height:1.5;margin:0 0 6px;color:#13233d">頼む内容が、まだまとまらない方へ</h2><p style="margin:0;font-size:15px;line-height:1.85;color:#33445c">8つの質問に答えると、開発会社に渡せる<a href="/system-iraisho.html" style="color:#0b4a8f;text-decoration:underline;text-underline-offset:3px">システム開発の依頼書（RFP）</a>ができます。無料・登録不要。ほかの会社と比べるときにも使えます。</p></div>
+  <a href="/system-iraisho.html?w=kintai#make" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1.5px solid #13233d;border-radius:6px;color:#13233d;font-size:16px;font-weight:800;text-decoration:none">依頼書を作る</a>
+</div></div></section>
+
     <section class="tj-sec" id="faq">
       <div class="tj-wrap tj-wrap--narrow">
         <p class="tj-eyebrow">FAQ</p>
@@ -705,11 +782,25 @@
         </div>
       </div>
     </section>
+    <!-- この業種の記事 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Related Articles</p>
+        <h2 class="tj-h2">人材・派遣・SESの困りごとを、もっと詳しく</h2>
+        <p class="tj-lead">ご相談の前に読んでおくと、お話が早く進みます。人材・派遣・SESでよく伺う困りごとを、手順まで書いた記事です。</p>
+        <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/blog/2026-10-27-haken-teishokubi-kanri.html"><i>📄</i><span>派遣の抵触日管理と台帳の記載漏れを防ぐ手順</span><em>→</em></a>
+          <a class="tj-ind-link" href="/blog/2026-12-11-shift-kintai-ai-raku.html"><i>📄</i><span>シフト作成と勤怠管理をAIで楽にするには</span><em>→</em></a>
+          <a class="tj-ind-link" href="/blog/2026-11-22-excel-kanri-genkai-sign.html"><i>📄</i><span>エクセル管理が限界になる5つのサイン</span><em>→</em></a>
+        </div>
+      </div>
+    </section>
     <!-- 締め -->
     <section class="tj-sec tj-sec--tint">
       <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
-        <h2 class="tj-h2">派遣とSESは、法令が求める台帳と期日を押さえながら、営業の速さも落とせない仕事です。いまの契約の形と締めの流れをうかがって、どこから作れば効くかをお伝えします。</h2>
+        <h2 class="tj-h2">いまの契約の形と、締めの流れをうかがいます。</h2>
         <p class="tj-lead" style="margin:0 auto 28px;">
+          派遣とSESは、法令が求める台帳と期日を押さえながら、営業の速さも落とせない仕事です。いまの契約の形と締めの流れをうかがって、どこから作れば効くかをお伝えします。<br />
           まずは45分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
         </p>
         <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>人材・派遣・SESの無料相談を申し込む →</a>
@@ -949,7 +1040,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+    <script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {

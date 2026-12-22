@@ -2225,7 +2225,8 @@ ${secRead()}
       <h2 class="xm-h">加盟以外の関わり方も、ご用意しています。</h2>
       <p class="xm-lead">まず自社の業務をAI化したい、自社ブランドで提供したい——目的に合わせてお選びいただけます。</p>
       <div class="xm-grid">
-        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">現場伴走型 AI実装（FDE）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
+        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">次世代型FDE（開発から定着まで）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
+        <a class="xm-card" href="/ax-shien.html"><span class="xm-badge">AX支援</span><span class="xm-ttl">中小企業のAX支援</span><span class="xm-desc">2027年に向けた国のAX支援の動きと、補助金の見通しをまとめています。</span><span class="xm-go">詳しく見る →</span></a>
         <a class="xm-card" href="/fde-oem-lp.html"><span class="xm-badge">OEM提供</span><span class="xm-ttl">AI OEM・FDE OEM提供</span><span class="xm-desc">当社が開発するAI業務システムを、御社のブランドでお客様にご提供いただけます。</span><span class="xm-go">詳しく見る →</span></a>
       </div>
     </div>

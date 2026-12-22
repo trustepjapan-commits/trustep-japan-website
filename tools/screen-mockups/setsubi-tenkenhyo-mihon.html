@@ -1,0 +1,114 @@
+<h2>その場で入れる画面は、こう見える</h2>
+<p>スマホで点検結果を入れる画面を、見本としてお見せします。紙と一番違うのは、<strong>前回の値が横に並んで出る</strong>ところです。今日の数字が前回より上がっているか下がっているかが、その場で分かります。</p>
+
+<figure class="scrnm" aria-label="設備点検をスマホで入力する画面の見本">
+<div class="scrnm-wrap">
+  <div class="scrnm-phone">
+    <div class="scrnm-top">
+      <span class="scrnm-time">14:06</span>
+      <span class="scrnm-sig">●●●</span>
+    </div>
+    <div class="scrnm-head">
+      <span class="scrnm-back">←</span>
+      <span class="scrnm-ttl">設備点検</span>
+      <span class="scrnm-save">保存</span>
+    </div>
+    <div class="scrnm-meta">
+      <div><span>物件</span><b>○○ビル　3階</b></div>
+      <div><span>設備</span><b>AC-014　空調機（天井カセット）</b></div>
+      <div><span>点検日</span><b>2026-12-22　14:06　山田</b></div>
+    </div>
+
+    <div class="scrnm-body">
+      <div class="scrnm-grp">点検項目（5項目／残り 3台）</div>
+
+      <div class="scrnm-item">
+        <div class="scrnm-name">外観・損傷</div>
+        <div class="scrnm-btns"><i class="on">○</i><i>△</i><i>×</i></div>
+        <div class="scrnm-prev">前回 ○</div>
+      </div>
+
+      <div class="scrnm-item">
+        <div class="scrnm-name">異常音</div>
+        <div class="scrnm-btns"><i class="on">○</i><i>△</i><i>×</i></div>
+        <div class="scrnm-prev">前回 ○</div>
+      </div>
+
+      <div class="scrnm-item">
+        <div class="scrnm-name">吸込温度</div>
+        <div class="scrnm-val"><input value="26.4" readonly><em>℃</em></div>
+        <div class="scrnm-prev">前回 26.1</div>
+      </div>
+
+      <div class="scrnm-item is-alert">
+        <div class="scrnm-name">運転電流</div>
+        <div class="scrnm-val"><input value="11.8" readonly><em>A</em></div>
+        <div class="scrnm-btns"><i>○</i><i class="on warn">△</i><i>×</i></div>
+        <div class="scrnm-prev warn">前回 10.9　→　+0.9 上昇</div>
+      </div>
+
+      <div class="scrnm-item">
+        <div class="scrnm-name">ドレン詰まり</div>
+        <div class="scrnm-btns"><i class="on">○</i><i>△</i><i>×</i></div>
+        <div class="scrnm-prev">前回 ○</div>
+      </div>
+
+      <div class="scrnm-grp">所見</div>
+      <div class="scrnm-memo">運転電流が前回より0.9A上昇。フィルター清掃済み。次回までに経過を確認。</div>
+
+      <div class="scrnm-grp">写真（1枚まで）</div>
+      <div class="scrnm-photos"><span>📷</span><span class="add">＋</span></div>
+
+      <button class="scrnm-cta" type="button">この設備の点検を終える</button>
+      <div class="scrnm-foot">次の設備：AC-015（3階・空調機）</div>
+    </div>
+  </div>
+</div>
+<figcaption class="scrnm-note">この画面は、当社が作る設備点検システムの見本です。表示している物件名・設備・数値・担当者名は、説明のために作った例で、特定のお客様のデータではありません。</figcaption>
+</figure>
+
+<p>運転電流の行だけ、色が変わっています。前回より0.9A上がったことを画面の側が拾い、その場で△を促している状態です。紙の点検表では、前回の数字を手元に持っていない限り、この変化に気づけません。</p>
+<p>所見は、あとから報告書にそのまま載ります。現場で書いた一文が、事務所での清書なしでお客様へ渡る形です。</p>
+
+<style>
+.scrnm{margin:28px 0;padding:0}
+.scrnm-wrap{display:flex;justify-content:center;padding:18px 0}
+.scrnm-phone{width:330px;max-width:100%;border-radius:26px;overflow:hidden;background:#f5f7fa;box-shadow:0 20px 48px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14)}
+.scrnm .scrnm-top{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 4px;background:#17213a}
+.scrnm .scrnm-time{font-size:11px;color:#fff;font-weight:700}
+.scrnm .scrnm-sig{font-size:8px;color:#9fb0cc;letter-spacing:2px}
+.scrnm .scrnm-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:#17213a}
+.scrnm .scrnm-back{font-size:16px;color:#9fb0cc}
+.scrnm .scrnm-ttl{font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em}
+.scrnm .scrnm-save{font-size:12px;font-weight:700;color:#e8c98c}
+.scrnm .scrnm-meta{background:#fff;padding:11px 15px;border-bottom:1px solid #e5ebf3}
+.scrnm .scrnm-meta>div{display:flex;gap:10px;align-items:baseline;padding:2px 0}
+.scrnm .scrnm-meta span{flex:0 0 46px;font-size:10px;color:#8a94a2}
+.scrnm .scrnm-meta b{font-size:12px;color:#24303f;font-weight:700}
+.scrnm .scrnm-body{padding:12px 13px 16px;background:#f5f7fa}
+.scrnm .scrnm-grp{font-size:10px;font-weight:700;color:#7a8595;letter-spacing:.06em;margin:12px 3px 6px}
+.scrnm .scrnm-grp:first-child{margin-top:2px}
+.scrnm .scrnm-item{background:#fff;border:1px solid #e5ebf3;border-radius:9px;padding:10px 12px;margin-bottom:7px}
+.scrnm .scrnm-item.is-alert{border-color:#e3b7b1;background:#fdf7f6}
+.scrnm .scrnm-name{font-size:13px;font-weight:700;color:#24303f;margin-bottom:7px}
+.scrnm .scrnm-btns{display:flex;gap:6px;margin-bottom:5px}
+.scrnm .scrnm-btns i{flex:1;text-align:center;padding:7px 0;border:1px solid #dde4ee;border-radius:7px;font-size:14px;font-style:normal;color:#8a94a2;background:#fafbfd}
+.scrnm .scrnm-btns i.on{background:#17213a;border-color:#17213a;color:#fff;font-weight:700}
+.scrnm .scrnm-btns i.on.warn{background:#b4443a;border-color:#b4443a}
+.scrnm .scrnm-val{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.scrnm .scrnm-val input{width:88px;padding:7px 9px;border:1px solid #dde4ee;border-radius:7px;font-size:15px;font-weight:700;color:#24303f;background:#fafbfd;font-variant-numeric:tabular-nums}
+.scrnm .scrnm-val em{font-size:12px;color:#8a94a2;font-style:normal}
+.scrnm .scrnm-prev{font-size:11px;color:#8a94a2}
+.scrnm .scrnm-prev.warn{color:#b4443a;font-weight:700}
+.scrnm .scrnm-memo{background:#fff;border:1px solid #e5ebf3;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.7;color:#3b4858}
+.scrnm .scrnm-photos{display:flex;gap:7px}
+.scrnm .scrnm-photos span{width:56px;height:56px;border-radius:9px;background:#e7edf5;display:flex;align-items:center;justify-content:center;font-size:19px;color:#9aa6b6}
+.scrnm .scrnm-photos span.add{background:#fff;border:1px dashed #cdd7e4;color:#aab4c2}
+.scrnm .scrnm-cta{display:block;width:100%;margin:14px 0 0;padding:13px 0;border:0;border-radius:9px;background:#c8a46a;color:#17213a;font-size:14px;font-weight:700;letter-spacing:.04em}
+.scrnm .scrnm-foot{text-align:center;font-size:11px;color:#8a94a2;margin-top:9px}
+.scrnm-note{margin-top:10px;font-size:12px;line-height:1.7;color:#9aa6b6}
+@media(max-width:700px){
+  .scrnm-wrap{padding:10px 0}
+  .scrnm-phone{width:100%}
+}
+</style>

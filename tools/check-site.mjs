@@ -193,6 +193,22 @@ for (const f of files) {
   }
 }
 
+/* ⑨ 裏付けの無い「採択率80%」（2026-12-24 追加）
+     根拠の集計が無い数字なので、全ページから外しました（景品表示法の心配があるため）。
+     数字と文字が別々のタグに分かれた書き方・動く数字（data-count）・
+     構造化データ・チャットの答え・llms.txt も見ます。
+     集計の裏付けがそろって載せ直すときは、この点検も一緒に外してください。 */
+for (const f of [...files, 'llms.txt', 'assets/js/ai-assistant.js', 'assets/js/chatbot.js']) {
+  if (!existsSync(join(ROOT, f))) continue;
+  const flat = readFileSync(join(ROOT, f), 'utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]*data-count="(\d+)"[^>]*>0(?=<)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, '');
+  const m = flat.match(/採択率.{0,8}(?:80|８０)[%％]|(?:80|８０)[%％].{0,6}採択率/);
+  if (m) add('裏付けの無い採択率の数字', f, m[0]);
+}
+
 /* ⑧ サイトマップの二重 */
 const smPath = join(ROOT, 'sitemap.xml');
 if (existsSync(smPath) && !ONLY) {
@@ -243,7 +259,7 @@ console.log(`  合計 ${found.length}件`);
      質問と答えを検索結果に出してもらえません。
      ひどい場合は、サイト全体に手作業の処分が下ることがあります。 */
 const serious = found.filter((x) =>
-  /閉じ記号|リンクの行き先が無い|記しが壊れている|題名が無い|記しにある質問が画面に無い|記しにある答えが画面に無い|説明文が無い|正規のURLの指定が無い|大見出しが1つでない/.test(x.kind)
+  /閉じ記号|リンクの行き先が無い|記しが壊れている|題名が無い|記しにある質問が画面に無い|記しにある答えが画面に無い|説明文が無い|正規のURLの指定が無い|大見出しが1つでない|裏付けの無い採択率/.test(x.kind)
 );
 if (serious.length) {
   console.log('');

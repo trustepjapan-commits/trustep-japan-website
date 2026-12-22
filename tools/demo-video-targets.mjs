@@ -28,6 +28,71 @@
 
 export const targets = [
   {
+    /* 飲食・宿泊業向け。まだ公開していないので、撮るときだけ手元で動かします。
+       手順: cd ~/Desktop/新規デモ業界/restaurant-dx && PORT=3977 npm run dev
+       （Prisma の部品を3つのデモで共有しているため、撮る前に
+         npx prisma generate を restaurant-dx で1回走らせてください） */
+    id: 'demo-restaurant',
+    url: 'http://localhost:3977',
+    publicUrl: 'https://trustep-demo-restaurant.vercel.app',
+    role: '店長',
+    steps: [
+      { label: '予約管理', wait: 2400 },
+      { label: '注文管理', wait: 2200 },
+      { label: 'メニュー管理', wait: 2200 },
+      { label: '顧客管理', wait: 2000 }
+    ],
+    industry: '飲食・宿泊業', page: 'food-hospitality',
+    label: '飲食店の予約・注文・売上管理システム',
+    caption:
+      'ログインから、ダッシュボード・予約管理・注文管理・メニュー管理・顧客管理まで。本日の予約と来店見込、直近の売上が最初の画面に出ます。',
+    alt:
+      '飲食店向け予約・注文・売上管理システムのデモを操作している様子。ログインしてダッシュボードを開き、本日の予約件数と来店見込・直近の売上を表示したあと、予約管理・注文管理・メニュー管理・顧客管理の各画面を順に表示している'
+  },
+  {
+    /* 介護・福祉向け。まだ公開していないので、撮るときだけ手元で動かします。
+       手順: cd ~/Desktop/kaigo-kiroku-navi && npm run setup && npm run dev （ポート3382） */
+    id: 'demo-kaigo',
+    url: 'http://localhost:3382',
+    publicUrl: 'https://trustep-demo-kaigo-kiroku.vercel.app',
+    role: '管理者（施設長）',
+    steps: [
+      { label: '本日の記録', wait: 2400 },
+      { label: '入力漏れ警告', wait: 2200 },
+      { label: '加算チェック', wait: 2400 },
+      { label: '利用者', wait: 2000 },
+      { label: '通所介護計画', wait: 2000 }
+    ],
+    industry: '介護・福祉', page: 'nursing-care',
+    label: '通所介護の記録・加算チェックシステム',
+    caption:
+      'ログインから、本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画まで。記録の抜けと、算定できるのに取りこぼしている加算が最初の画面に出ます。',
+    alt:
+      '通所介護（デイサービス）向け記録・加算チェックシステムのデモを操作している様子。ログインしてダッシュボードを開き、本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画の各画面を順に表示している'
+  },
+  {
+    /* 不動産・賃貸管理向け。まだ公開していないので、撮るときだけ手元で動かします。
+       手順: cd ~/Desktop/chintai-navi && npm run setup && npm run dev （ポート3361） */
+    id: 'demo-chintai',
+    url: 'http://localhost:3361',
+    publicUrl: 'https://trustep-demo-chintai.vercel.app',
+    role: '管理者',
+    steps: [
+      { label: '物件・部屋', wait: 2400 },
+      { label: '入居者・契約', wait: 2200 },
+      { label: '家賃請求', wait: 2400 },
+      { label: '入金消込', wait: 2200 },
+      { label: '滞納管理', wait: 2200 },
+      { label: 'オーナー送金', wait: 2000 }
+    ],
+    industry: '不動産・賃貸管理', page: 'realestate',
+    label: '賃貸管理の家賃請求・入金消込システム',
+    caption:
+      'ログインから、物件・部屋、入居者・契約、家賃請求、入金消込、滞納管理、オーナー送金まで。入金の消し込みと滞納の状況が一つの画面でそろいます。',
+    alt:
+      '賃貸管理会社向け家賃請求・入金消込システムのデモを操作している様子。ログインしてダッシュボードを開き、物件・部屋、入居者・契約、家賃請求、入金消込、滞納管理、オーナー送金の各画面を順に表示している'
+  },
+  {
     id: 'demo-promox',
     url: 'https://trustep-demo-promox.vercel.app',
     role: '営業管理者',

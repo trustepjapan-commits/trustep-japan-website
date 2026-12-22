@@ -36,6 +36,163 @@
  */
 
 export const targets = [
+  /* ------------------------------------------------------------------ *
+   *  ★2026-12-14 追加：社外取締役・経営顧問
+   *
+   *  なぜ足したか（検索の実数 2026-11-28）
+   *    「社外取締役」は3か月で317回表示されて、クリックが0回でした。
+   *    順位が低いからではありません。1ページ目には出ています。
+   *    調べたところ、検索結果に出る説明文に「社外取締役」という
+   *    言葉が1文字も入っていませんでした。探している方から見ると、
+   *    自分が探しているものだと分からない状態です。同日、説明文を
+   *    書き直しました。ここに載せて、また消えたら公開が止まるように
+   *    しています。
+   *
+   *    「経営顧問」は141回表示・クリック0。記事とサービス一覧の
+   *    2ページが同じ言葉で競合し、票が割れていました。どちらが本命かを
+   *    検索会社に伝えるため、サービス一覧から記事へのリンクを置き、
+   *    そのリンクをここで見張ります。
+   *
+   *  問いの文と言葉の定義を求めていない理由
+   *    この2ページのよくあるご質問は、画面には出ていますが、
+   *    この点検が読める書き方（summary / faq-q）ではありません。
+   *    求める設定にすると、正しく置いてあるのに公開が止まります。
+   *    書き方をそろえるのは別の作業として残します。
+   * ------------------------------------------------------------------ */
+  {
+    q: '社外取締役',
+    page: 'advisory-and-outside-director-consulting.html',
+    url: 'https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,          /* ★2026-12-14 にここが欠けていました。外さないこと */
+    needH2: true,
+    needFaqQuestion: false,
+    needDefinedTerm: false,
+    minVisible: 10,
+    /* ★この5本は、すでに「社外取締役」を含む文字でこのページへつないであります
+         （2026-12-14 に確認）。記事を作り直すとリンクが消えることがあるため、
+         ここで見張ります。欠けたら公開が止まります。 */
+    inboundFrom: [
+      'blog/2026-05-23-shagai-torishimariyaku-katsuyou.html',
+      'blog/2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html',
+      'blog/2026-11-26-chusho-shagai-torishimariyaku.html',
+      'blog/2026-11-26-komon-dore-wo-oku.html',
+      'blog/2026-11-26-shagai-komon-toha.html'
+    ]
+  },
+  /* ------------------------------------------------------------------ *
+   *  ★2026-12-18 追加：外部顧問（共食いを解いた直後なので、台帳で見張る）
+   *
+   *  なぜ足したか（検索の実数 2026-09-16〜12-15）
+   *    「外部顧問」は3か月で269回表示されて、クリックは1回だけでした。
+   *    順位が低いからではありません。**2ページが同じ言葉を取り合っていた**のです。
+   *      ・blog/2026-11-26-gaibu-komon-toha.html             125回 /  7.0位 ← 本命
+   *      ・blog/2026-05-23-shagai-torishimariyaku-katsuyou   143回 / 17.3位
+   *    後者は題名には入れていませんが、説明文に「取締役顧問・外部顧問の呼び方」と
+   *    書いてあり、検索会社から見ると同じ言葉を狙う2ページに見えていました。
+   *    票が割れるので、どちらも上がりません。
+   *
+   *  何をしたか（2026-12-18）
+   *    本命以外の2本から、説明文の「外部顧問」を外しました。
+   *      ・2026-05-23 …「取締役顧問・外部顧問の呼び方」→「取締役顧問という呼び方の意味」
+   *      ・2026-11-26-komon-dore-wo-oku …「外部顧問・社外顧問…」→「顧問・社外顧問…」
+   *    本文からは外していません。本文にあるのは自然なことで、
+   *    検索会社が迷うのは題名と説明文だからです。
+   *
+   *  ここに載せた意味
+   *    また別の記事が説明文に「外部顧問」を入れたら、check-seo が知らせます。
+   *    rivals に2本を挙げてあるので、戻ったらすぐ分かります。
+   * ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ *
+   *  ★2026-12-18 追加：Claude Code 研修（申込ページを本命にする）
+   *
+   *  なぜ足したか（検索の実数 2026-09-16〜12-15）
+   *    「claude code 研修 法人」は3か月で130回表示されて、クリック0。
+   *    しかも **申込ページが、自社のブログ記事に負けていた**。
+   *      ・claude-training-lp.html                      130回 / 47.0位 ← 本命
+   *      ・blog/2026-11-04-claude-code-hojin-kenshu.html   7回 / 21.3位
+   *    「claude code 法人研修」でも LP 28.2位 / 記事 13.0位 で、やはり記事が上。
+   *    申し込める側が下にいると、見つかっても申し込みに繋がらない。
+   *
+   *  原因（2026-12-18 に特定）
+   *    LPの**大見出し(h1)に「Claude Code」も「法人」も入っていなかった**。
+   *      前: 生成AIを"使える"組織へ／全3回・各2日間の実践研修
+   *    記事のほうは題名も大見出しも「Claude Code 法人研修とは？」で、
+   *    言葉がそろっていた。だから記事が上に出ていた。
+   *
+   *  何をしたか（2026-12-18）
+   *    LPの大見出しを「法人向けClaude Code研修で／生成AIを"使える"組織へ」に変えた。
+   *    売り文句（"使える"組織へ）は残したまま、言葉を前に出している。
+   *    記事は消さない。「とは」を知りたい人には記事が要る。
+   *    記事からLPへは「Claude／Claude Code研修プログラムのページ」の文字で繋がっている。
+   *
+   *  ★Claude Skills について
+   *    「claude skills 研修」が21回・15.6位で出ているが、
+   *    **講座では扱っていない**（2026-12-18 お客様に確認済み）。
+   *    数字が惜しいからといって、扱っていないものをページに書かないこと。
+   * ------------------------------------------------------------------ */
+  {
+    q: 'Claude Code研修',
+    page: 'claude-training-lp.html',
+    url: 'https://trustep-japan.co.jp/claude-training-lp.html',
+    rivals: ['blog/2026-11-04-claude-code-hojin-kenshu.html'],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: false,
+    needFaqQuestion: false,
+    needDefinedTerm: false,
+    /* ★6にしてある理由（2026-12-18）
+         既定は10だが、このページで「Claude Code研修」という言い回しが
+         自然に入るのは6か所までだった。残りは「Claude Code」単体（21回）や
+         「生成AI研修」で書かれている。
+         10に合わせて言い換えを増やすと、読んでいて不自然になる。
+         このファイルの冒頭にも「多ければよいものではない。不自然に詰め込むと
+         かえって順位が下がる」と書いてある。実際に書ける数に合わせた。 */
+    minVisible: 6,
+    /* 記事と services.html から繋いでいます。どちらかが切れたら公開が止まります。 */
+    inboundFrom: ['blog/2026-11-04-claude-code-hojin-kenshu.html', 'services.html']
+  },
+  {
+    q: '外部顧問',
+    page: 'blog/2026-11-26-gaibu-komon-toha.html',
+    url: 'https://trustep-japan.co.jp/blog/2026-11-26-gaibu-komon-toha.html',
+    rivals: [
+      'blog/2026-05-23-shagai-torishimariyaku-katsuyou.html',
+      'blog/2026-11-26-komon-dore-wo-oku.html',
+    ],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: false,
+    needDefinedTerm: false,
+    minVisible: 10,
+    /* ★2026-12-18 に advisory-and-outside-director-consulting.html へ置いたリンクです。
+         リンクの文字は「外部顧問とは何か、社内顧問と何が違うのか」。
+         サービスページから記事へつなぐことで、どちらが本命かを検索会社に伝えます。
+         ここから「外部顧問」を外すと公開が止まります。 */
+    inboundFrom: ['advisory-and-outside-director-consulting.html']
+  },
+  {
+    q: '経営顧問',
+    page: 'blog/2026-11-19-keiei-komon-towa-katsuyou.html',
+    url: 'https://trustep-japan.co.jp/blog/2026-11-19-keiei-komon-towa-katsuyou.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: false,
+    needDefinedTerm: false,
+    minVisible: 10,
+    /* ★2026-12-14 に services.html へ置いたリンクです。
+         リンクの文字は「経営顧問とは何を頼める仕組みか」。
+         ここから「経営顧問」を外すと公開が止まります。 */
+    inboundFrom: ['services.html']
+  },
   {
     /* 狙う言葉 */
     q: 'AI OEM',
@@ -255,6 +412,28 @@ export const targets = [
      *    呼びかけが弱くなります。題名・説明文・中見出し・問いの文で
      *    伝わるため、h1は触りません。
      * ------------------------------------------------------------------ */
+    /* 2026-12-23 追加「FDEとは」。意味を調べる方の本命は記事1本に決める。
+       実測（9/21〜12/21）239表示・0クリック・平均37.6位。
+       ほかの記事の題名に「FDEとは」を足さないこと（取り合いになる）。 */
+    q: 'FDEとは',
+    page: 'blog/2026-10-26-fde-towa.html',
+    url: 'https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: false,
+    needFaqQuestion: true,
+    needDefinedTerm: false,
+    minVisible: 2,
+    inboundFrom: [
+      'fde-lp.html',
+      'fde-engineer-lp.html',
+      'blog/2026-11-24-fde-shien-toha.html',
+      'blog/2026-12-22-claude-fde-toha.html'
+    ]
+  },
+  {
     q: 'FDE支援',
     page: 'fde-lp.html',
     url: 'https://trustep-japan.co.jp/fde-lp.html',
@@ -380,12 +559,450 @@ export const targets = [
     needDefinedTerm: false, /* 定義は画面の定義文（aio-def）で出している */
     minVisible: 5,
     inboundFrom: [
-      'index.html',
-      'services.html',
       'fde-lp.html',
       'ai-komon.html',
       'ai-shinki-jigyo.html'
     ]
+  },
+  /* ★2026-12-23 追加：ホームページ制作・LP制作。それまで受け皿のページが無く、
+     3か月で表示0回だった（Search Console 2026-09-21〜12-20）。
+     2つの言葉を同じページで受ける（分けると中身が重なり、互いに順位を下げるため）。 */
+  {
+    q: 'ホームページ制作',
+    page: 'homepage-seisaku.html',
+    url: 'https://trustep-japan.co.jp/homepage-seisaku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html']
+  },
+  {
+    q: 'LP制作',
+    page: 'homepage-seisaku.html',
+    url: 'https://trustep-japan.co.jp/homepage-seisaku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html']
+  },
+  /* ★2026-12-23 追加：AI動画制作。それまで動画の受け皿のページが無かった。 */
+  {
+    q: 'AI動画制作',
+    page: 'ai-douga-seisaku.html',
+    url: 'https://trustep-japan.co.jp/ai-douga-seisaku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-12-18-sns-content-sakusei-ai.html']
+  },
+  /* ★2026-12-23 追加：見積書・請求書の自動化。大見出しは「見積書も請求書も、自動化。」で、言葉がつながっていないため needH1 は見ない。 */
+  {
+    q: '請求書の自動化',
+    page: 'mitsumori-seikyu-jidoka.html',
+    url: 'https://trustep-japan.co.jp/mitsumori-seikyu-jidoka.html',
+    rivals: [],
+    needTitle: true,
+    needH1: false,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-10-26-system-kaihatsu-hiyou-souba.html', 'industries/construction.html']
+  },
+  /* ★2026-12-23 追加：社外Web担当（ホームページの更新・点検・改善を月額で）。パソコンや社内ネットワークの保守は引き受けていないので、情シス代行の言葉は狙わない。 */
+  {
+    q: '社外Web担当',
+    page: 'shagai-web-tantou.html',
+    url: 'https://trustep-japan.co.jp/shagai-web-tantou.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-12-18-ga4-ai-assistant-wakaru-koto.html']
+  },
+  /* ★2026-12-24 追加：AI検索対策（LLMO対策）。頼み先を探す人の受け皿。調べ方・直し方の記事4本はここへつなぐ。 */
+  {
+    q: 'AI検索対策',
+    page: 'ai-kensaku-taisaku.html',
+    url: 'https://trustep-japan.co.jp/ai-kensaku-taisaku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-11-28-chatgpt-gemini-jisha-denai.html', 'blog/2026-11-28-google-shamei-kakikae.html']
+  },
+  /* ★2026-12-24 追加：エクセル管理のシステム化。「エクセル 限界」の記事を読んだ人の相談先。 */
+  {
+    q: 'エクセル管理のシステム化',
+    page: 'excel-system-ka.html',
+    url: 'https://trustep-japan.co.jp/excel-system-ka.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-11-22-excel-kanri-genkai-sign.html', 'blog/2026-10-26-system-kaihatsu-hiyou-souba.html', 'industries/construction.html']
+  },
+  /* ★2026-12-24 追加：システムの引き継ぎ・改修。「システム乗り換え」の記事を読んだ人の相談先。 */
+  {
+    q: 'システムの引き継ぎ・改修',
+    page: 'system-hikitsugi.html',
+    url: 'https://trustep-japan.co.jp/system-hikitsugi.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-12-01-system-norikae-tejun.html', 'blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html']
+  },
+  /* ★2026-12-24 追加：社内AIの構築。作り方の記事（社内AIの作り方）を読んだ人の相談先。 */
+  {
+    q: '社内AIの構築',
+    page: 'shanai-ai-kouchiku.html',
+    url: 'https://trustep-japan.co.jp/shanai-ai-kouchiku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-12-01-shanai-ai-tsukurikata.html', 'blog/2026-08-21-chatgpt-claude-tsukaiwake.html']
+  },
+  /* ★2026-12-24 追加：受注管理システムの開発。受発注のミス・在庫のズレの記事を読んだ人の相談先。 */
+  {
+    q: '受注管理システムの開発',
+    page: 'juchu-zaiko.html',
+    url: 'https://trustep-japan.co.jp/juchu-zaiko.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-10-27-juhatchu-miss-nakusu.html', 'industries/wholesale.html']
+  },
+  /* ★2026-12-24 追加：営業管理システムの構築。SFAの定着・営業の属人化の記事を読んだ人の相談先。 */
+  {
+    q: '営業管理システムの構築',
+    page: 'eigyo-kanri.html',
+    url: 'https://trustep-japan.co.jp/eigyo-kanri.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-05-19-sfa-katsuyou-5gensoku.html', 'blog/2026-11-04-eigyo-shikumika.html']
+  },
+  /* ★2026-12-24 追加：点検アプリの開発。点検報告書・点検表の記事を読んだ人の相談先。 */
+  {
+    q: '点検アプリの開発',
+    page: 'tenken-app.html',
+    url: 'https://trustep-japan.co.jp/tenken-app.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html', 'blog/2026-12-21-setsubi-tenkenhyo-mihon.html', 'industries/maintenance.html']
+  },
+  /* ★2026-12-24 追加：工事原価管理システムの開発。工事台帳の記事と建設業のページを読んだ人の相談先。 */
+  {
+    q: '工事原価管理システムの開発',
+    page: 'koji-genka.html',
+    url: 'https://trustep-japan.co.jp/koji-genka.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'industries/construction.html', 'blog/2026-10-27-koji-daicho-excel-genkai.html', 'blog/2026-12-21-koji-daicho-mihon.html']
+  },
+  /* ★2026-12-24 追加：配車システムの構築。配車の記事と運送業のページを読んだ人の相談先。 */
+  {
+    q: '配車システムの構築',
+    page: 'haisha-system.html',
+    url: 'https://trustep-japan.co.jp/haisha-system.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'industries/logistics.html', 'blog/2026-10-27-haisha-kousokujikan-kanri.html']
+  },
+  /* ★2026-12-25 追加：中小企業のAX支援。AXやAIの定着の記事を読んだ人の相談先。 */
+  {
+    q: '中小企業のAX支援',
+    page: 'ax-shien.html',
+    url: 'https://trustep-japan.co.jp/ax-shien.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'grow/index.html', 'blog/2026-10-26-ai-teichaku-shinai-riyu.html', 'blog/2026-12-01-shanai-ai-tsukurikata.html', 'ai-gyomu-kaizen.html', 'ai-komon.html', 'shanai-ai-kouchiku.html', 'mitasu-consul.html', 'corporate-custom-ai-training.html', 'blog/2026-11-04-dx-consul-erabikata.html', 'blog/2026-11-26-ai-dounyu-poc-domari.html', 'blog/2026-10-28-hojokin-de-ai-system-dounyu.html', 'blog/2026-09-03-chusho-dx-5step.html']
+  },
+  /* ★2026-12-25 追加：国の業種別ガイドの12業種。業種の一覧からのリンクが消えたら止める。 */
+  {
+    q: '宿泊業のAI活用',
+    page: 'industries/hotel-ryokan.html',
+    url: 'https://trustep-japan.co.jp/industries/hotel-ryokan.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '理容室のAI活用',
+    page: 'industries/barber.html',
+    url: 'https://trustep-japan.co.jp/industries/barber.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '美容室のAI活用',
+    page: 'industries/beauty-salon.html',
+    url: 'https://trustep-japan.co.jp/industries/beauty-salon.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: 'クリーニング店のAI活用',
+    page: 'industries/laundry.html',
+    url: 'https://trustep-japan.co.jp/industries/laundry.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '冠婚葬祭業のAI活用',
+    page: 'industries/ceremonial.html',
+    url: 'https://trustep-japan.co.jp/industries/ceremonial.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '自動車整備業のAI活用',
+    page: 'industries/auto-repair.html',
+    url: 'https://trustep-japan.co.jp/industries/auto-repair.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: 'ビルメンテナンス業のAI活用',
+    page: 'industries/building-maintenance.html',
+    url: 'https://trustep-japan.co.jp/industries/building-maintenance.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '警備業のAI活用',
+    page: 'industries/security-guard.html',
+    url: 'https://trustep-japan.co.jp/industries/security-guard.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '食品製造業のAI活用',
+    page: 'industries/food-manufacturing.html',
+    url: 'https://trustep-japan.co.jp/industries/food-manufacturing.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '障害福祉のAI活用',
+    page: 'industries/disability-welfare.html',
+    url: 'https://trustep-japan.co.jp/industries/disability-welfare.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '保育園のAI活用',
+    page: 'industries/childcare.html',
+    url: 'https://trustep-japan.co.jp/industries/childcare.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  {
+    q: '農業・水産業のAI活用',
+    page: 'industries/agriculture.html',
+    url: 'https://trustep-japan.co.jp/industries/agriculture.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: false,
+    needH2: true,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 4,
+    inboundFrom: ['industries/index.html']
+  },
+  /* ★2026-12-25 追加：全国対応のシステム開発。街の名前で開発会社を探す方と、遠方から頼みたい方の相談先。 */
+  {
+    q: '全国対応のシステム開発',
+    page: 'zenkoku.html',
+    url: 'https://trustep-japan.co.jp/zenkoku.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: false,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'blog/2026-12-25-jimoto-enpou-kaihatsu.html', 'blog/2026-12-25-gaichu-merit-demerit.html', 'blog/2026-12-25-system-hacchusho.html']
+  },
+  /* ★2026-12-26 追加：省力化補助金でシステム開発。補助金を使って専用のシステムを作りたい方の相談先。 */
+  {
+    q: '省力化補助金でシステム開発',
+    page: 'shoryokuka-hojokin.html',
+    url: 'https://trustep-japan.co.jp/shoryokuka-hojokin.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: false,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'ax-shien.html', 'blog/2026-12-25-2027-yosan-ai-hojokin.html', 'blog/2026-11-22-shoryokuka-hojokin-2026.html']
+  },
+  /* ★2026-12-26 追加：システム開発の依頼書（RFP）。発注の直前にいる方が、地域に関係なく探す言葉。 */
+  {
+    q: 'システム開発の依頼書',
+    page: 'system-iraisho.html',
+    url: 'https://trustep-japan.co.jp/system-iraisho.html',
+    rivals: [],
+    needTitle: true,
+    needH1: true,
+    needDesc: true,
+    needH2: false,
+    needFaqQuestion: true,
+    needDefinedTerm: true,
+    minVisible: 5,
+    inboundFrom: ['fde-lp.html', 'zenkoku.html', 'trust-forge-mitsumori.html', 'blog/2026-12-24-kaihatsu-aimitsumori.html', 'blog/2026-12-24-kaihatsu-gaisha-sagashikata.html', 'blog/2026-12-18-yoken-teigi-kimatte-inai.html']
   },
   {
     q: 'AI新規事業',
@@ -401,8 +1018,6 @@ export const targets = [
     needDefinedTerm: false,
     minVisible: 4,
     inboundFrom: [
-      'index.html',
-      'services.html',
       'fde-lp.html',
       'ai-gyomu-kaizen.html'
     ]
@@ -421,8 +1036,7 @@ export const targets = [
     needDefinedTerm: true,
     minVisible: 5,
     inboundFrom: [
-      'index.html',
-      'services.html',
+      'fde-lp.html',
       'ai-gyomu-kaizen.html'
     ]
   },
@@ -518,6 +1132,14 @@ export const externalTargets = [
       'services.html',
       'fde-academy-lp.html'
     ]
+  },
+  {
+    /* Top Seller Unlock（営業職特化型オンラインサロン・2026-12-24 追加）
+       サービス一覧とトップからは外し、Top Seller Advance のページに紐づけました。
+       ここが消えると、サロンへの主な入口が無くなります。 */
+    url: 'https://top-seller-unlock-lp.vercel.app/',
+    q: 'Top Seller Unlock',
+    inboundFrom: ['top-seller-advance-lp.html']
   }
 
 ];
@@ -582,6 +1204,108 @@ export const contactGuards = [
        （2026-12-06 に実際に起きました）。目印に入れて見張ります。 */
     必要な文字: ['tjf_fde_engineer', 'send-mail.php', 'value="fde-engineer"', 'lead-form.js'],
     生成元: 'tools/build-fde-engineer-lp.mjs'
+  },
+  {
+    ページ: 'homepage-seisaku.html',
+    受け口: 'ホームページ・LP制作のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="homepage-seisaku"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'ai-douga-seisaku.html',
+    受け口: 'AI動画制作のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="ai-douga-seisaku"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'mitsumori-seikyu-jidoka.html',
+    受け口: '見積書・請求書の自動化のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="mitsumori-seikyu-jidoka"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'shagai-web-tantou.html',
+    受け口: '社外Web担当のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="shagai-web-tantou"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'ai-kensaku-taisaku.html',
+    受け口: 'AI検索対策のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="ai-kensaku-taisaku"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'excel-system-ka.html',
+    受け口: 'エクセル管理のシステム化のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="excel-system-ka"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'system-hikitsugi.html',
+    受け口: 'システムの引き継ぎ・改修のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="system-hikitsugi"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'shanai-ai-kouchiku.html',
+    受け口: '社内AIの構築のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="shanai-ai-kouchiku"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'juchu-zaiko.html',
+    受け口: '受注管理システムの開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="juchu-zaiko"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'eigyo-kanri.html',
+    受け口: '営業管理システムの構築のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="eigyo-kanri"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'tenken-app.html',
+    受け口: '点検アプリの開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="tenken-app"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'koji-genka.html',
+    受け口: '工事原価管理システムの開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="koji-genka"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'haisha-system.html',
+    受け口: '配車システムの構築のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="haisha-system"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'ax-shien.html',
+    受け口: '中小企業のAX支援のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="ax-shien"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'zenkoku.html',
+    受け口: '全国対応のシステム開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="zenkoku"', 'lead-form.js', 'name="prefecture"'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'shoryokuka-hojokin.html',
+    受け口: '省力化補助金でシステム開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="shoryokuka-hojokin"', 'lead-form.js'],
+    生成元: '（生成元なし・HTMLを直接直す）'
+  },
+  {
+    ページ: 'system-iraisho.html',
+    受け口: '依頼書つきのシステム開発のご相談フォーム',
+    必要な文字: ['send-mail.php', 'value="system-iraisho"', 'lead-form.js', 'id="irGo"', 'name="budget"'],
+    生成元: '（生成元なし・HTMLを直接直す）'
   },
   {
     ページ: 'fde-academy-lp.html',

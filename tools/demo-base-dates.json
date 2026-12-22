@@ -1,0 +1,96 @@
+{
+  "_説明": "公開中のデモで『今日』として使っている日付。tools/demo-date-refresh.mjs が読み書きします。skipCols は生年月日・入社日のように、ずらしてはいけない欄です。",
+  "demos": [
+    {
+      "id": "shokunin",
+      "name": "職人ナビ（保守・設備）",
+      "dir": "~/Desktop/shokunin-care",
+      "baseDate": "2026-12-17",
+      "skipCols": [
+        "Worker.joinedAt",
+        "License.acquiredAt"
+      ]
+    },
+    {
+      "id": "haisha",
+      "name": "配車ナビ（物流・運送）",
+      "dir": "~/Desktop/haisha-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": []
+    },
+    {
+      "id": "keihi",
+      "name": "経費精算ナビ（士業・コンサル）",
+      "dir": "~/Desktop/keihi-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": []
+    },
+    {
+      "id": "kintai",
+      "name": "勤怠ナビ（人材・派遣）",
+      "dir": "~/Desktop/kintai-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": [
+        "Employee.joinedAt"
+      ]
+    },
+    {
+      "id": "tenpo",
+      "name": "店舗管理ナビ（小売・店舗）",
+      "dir": "~/Desktop/tenpo-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": [
+        "Store.openedAt"
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "クリニック予約・問診（医療）",
+      "dir": "~/Desktop/clinic-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": [
+        "Patient.birthday"
+      ]
+    },
+    {
+      "id": "kensetsu",
+      "name": "建設業 予実管理（建設業）",
+      "dir": "~/Desktop/kensetsu-yojitsu",
+      "baseDate": "2026-12-22",
+      "skipCols": [],
+      "_注": "画面は本当の今日を見る作りなので、データを今に寄せれば自動で合います。月の予算は Budget の year/month にあり、この道具では触れないので別に直します。"
+    },
+    {
+      "id": "kaigo",
+      "name": "介護記録ナビ（介護・福祉）",
+      "dir": "~/Desktop/kaigo-kiroku-navi",
+      "baseDate": "2026-12-22",
+      "dateCols": "text",
+      "skipCols": [
+        "Staff.hireDate"
+      ],
+      "alsoShiftInSrc": [
+        "2026-09-19"
+      ],
+      "_注": "このデモだけ日付を文字で持っています。数値の欄（createdAt）は作った日時が入っていて、進めると未来になるので触りません。"
+    },
+    {
+      "id": "promox",
+      "name": "販促品商社 営業支援（卸売・商社）",
+      "dir": "~/Desktop/promox-navi",
+      "baseDate": "2026-12-16",
+      "skipCols": [],
+      "alsoShiftInSrc": [
+        "2026-12-02"
+      ],
+      "_注": "売上目標（SalesTarget）は年と月の欄で持っているのでこの道具では触れません。別に入れ直します。"
+    },
+    {
+      "id": "zaiko",
+      "name": "在庫ナビ（製造業）",
+      "dir": "~/Desktop/zaiko-navi",
+      "baseDate": "2026-12-17",
+      "skipCols": []
+    }
+  ]
+}

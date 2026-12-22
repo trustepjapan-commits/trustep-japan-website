@@ -91,7 +91,7 @@
   background:linear-gradient(90deg,var(--blue-a),var(--gold-a),var(--pink-a));
 }
 
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
 .form-row .field{margin-bottom:0;}
 
 .consent{
@@ -275,7 +275,8 @@
           <p><strong>全国 47 都道府県</strong><br>
           ご相談・お打ち合わせ・開発中のやりとりは、<br>
           すべてオンライン（Google Meet／Zoom）で承ります。<br>
-          訪問が必要な場合のみ、ご相談のうえ伺います。</p>
+          訪問が必要な場合のみ、ご相談のうえ伺います。<br>
+          <a href="/zenkoku.html" style="text-decoration:underline;text-underline-offset:4px;">都道府県ごとの進め方を見る</a></p>
         </div>
 
         <div style="margin-top:18px;">
@@ -307,6 +308,18 @@
       </aside>
 
       <div id="contact-form" class="contact-form-col">
+
+        <!-- 障害復旧のお知らせ（2026-12-18 設置／12-28 をめどに外す） -->
+        <div role="status" style="margin:0 0 18px;padding:14px 18px;box-sizing:border-box;border:1px solid rgba(212,168,67,.45);border-radius:10px;background:rgba(212,168,67,.07);">
+          <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#E8C06A;letter-spacing:.02em;">12/13〜12/18 にお送りいただいた方へ</p>
+          <p style="margin:0;font-size:13.5px;line-height:1.95;color:#B8B0A0;">
+            サーバー提供会社の障害により、<strong style="color:#F0EDE6;">2026年12月13日（日）から12月18日（木）午前にかけて、このフォームが動作しておりませんでした。</strong>
+            この期間にお送りいただいた内容は、当社に届いていない可能性がございます。
+            お手数ですが、下記のフォームからもう一度お送りいただくか、<a href="mailto:info@trustep-japan.co.jp" style="color:#E8C06A;text-decoration:underline;">info@trustep-japan.co.jp</a> 宛にご連絡ください。
+            ご不便をおかけし、誠に申し訳ございません。
+          </p>
+        </div>
+
         <div class="form-card reveal delay-1">
           <form id="contactForm" action="send-mail.php" method="POST" novalidate>
             <!-- どこから来た方かの記録。値は /assets/js/lead-form.js?v=20261122b が入れる -->
@@ -316,14 +329,6 @@
             <input type="hidden" name="entry" value="" />
             <input type="text" name="_honey" style="display:none;">
 
-            <!-- aio-def -->
-<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
-  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
-    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN の無料相談とは、経営課題・AI活用・補助金・人材育成について、費用をいただかずにお話を伺う場です。</p>
-    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">全国47都道府県にオンライン（Google Meet／Zoom）で対応し、訪問は必要なときだけ伺います。フォームからのお問い合わせには原則1営業日以内にご返信します。お電話（03-6869-5250／平日9:00〜18:00）でも承ります。その場でのご契約をお願いすることはありません。</p>
-  </div>
-</div>
-<!-- /aio-def -->
 <h2 style="font-size:24px;margin-bottom:8px;color:#fff;font-weight:600;">お問い合わせフォーム</h2>
             <p style="color:var(--muted);font-size:13px;margin-bottom:32px;">必要項目をご入力ください。<span style="color:var(--pink-a);">*</span> は必須項目です。</p>
 
@@ -350,26 +355,108 @@
             </div>
 
             <div class="field">
+              <label for="prefecture">都道府県（任意）</label>
+              <select id="prefecture" name="prefecture" autocomplete="address-level1">
+                <option value="">選択してください</option>
+                <option value="北海道">北海道</option>
+                <option value="青森県">青森県</option>
+                <option value="岩手県">岩手県</option>
+                <option value="宮城県">宮城県</option>
+                <option value="秋田県">秋田県</option>
+                <option value="山形県">山形県</option>
+                <option value="福島県">福島県</option>
+                <option value="茨城県">茨城県</option>
+                <option value="栃木県">栃木県</option>
+                <option value="群馬県">群馬県</option>
+                <option value="埼玉県">埼玉県</option>
+                <option value="千葉県">千葉県</option>
+                <option value="東京都">東京都</option>
+                <option value="神奈川県">神奈川県</option>
+                <option value="新潟県">新潟県</option>
+                <option value="富山県">富山県</option>
+                <option value="石川県">石川県</option>
+                <option value="福井県">福井県</option>
+                <option value="山梨県">山梨県</option>
+                <option value="長野県">長野県</option>
+                <option value="岐阜県">岐阜県</option>
+                <option value="静岡県">静岡県</option>
+                <option value="愛知県">愛知県</option>
+                <option value="三重県">三重県</option>
+                <option value="滋賀県">滋賀県</option>
+                <option value="京都府">京都府</option>
+                <option value="大阪府">大阪府</option>
+                <option value="兵庫県">兵庫県</option>
+                <option value="奈良県">奈良県</option>
+                <option value="和歌山県">和歌山県</option>
+                <option value="鳥取県">鳥取県</option>
+                <option value="島根県">島根県</option>
+                <option value="岡山県">岡山県</option>
+                <option value="広島県">広島県</option>
+                <option value="山口県">山口県</option>
+                <option value="徳島県">徳島県</option>
+                <option value="香川県">香川県</option>
+                <option value="愛媛県">愛媛県</option>
+                <option value="高知県">高知県</option>
+                <option value="福岡県">福岡県</option>
+                <option value="佐賀県">佐賀県</option>
+                <option value="長崎県">長崎県</option>
+                <option value="熊本県">熊本県</option>
+                <option value="大分県">大分県</option>
+                <option value="宮崎県">宮崎県</option>
+                <option value="鹿児島県">鹿児島県</option>
+                <option value="沖縄県">沖縄県</option>
+                <option value="海外・その他">海外・その他</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label class="field-required" for="topic">ご相談内容</label>
               <select id="topic" name="topic" required>
-                <option value="">選択してください</option>
-                <option value="advisory">顧問・社外取締役コンサルティング</option>
-                <option value="ai-talent">人材育成 × AI</option>
-                <option value="ai-training">法人向け AI 研修</option>
-                <option value="fde-academy">次世代型FDE養成講座（受講・説明会）</option>
+              <option value="">選択してください</option>
+              <option value="other">まだ決まっていない・複数ある・その他</option>
+              <optgroup label="業務のシステム・AI">
+                <option value="fde">FDE支援（御社専用のシステム開発・定着まで）</option>
+                <option value="excel-system-ka">エクセル管理のシステム化</option>
+                <option value="mitsumori-seikyu-jidoka">見積書・請求書の自動化</option>
+                <option value="juchu-zaiko">受注管理システム</option>
+                <option value="eigyo-kanri">営業管理システム</option>
+                <option value="tenken-app">点検アプリ</option>
+                <option value="koji-genka">工事原価管理システム</option>
+                <option value="haisha-system">配車システム</option>
+                <option value="zenkoku">遠方からのシステム開発のご相談</option>
+                <option value="system-iraisho">システム開発のご相談（依頼書がある・作りたい）</option>
+                <option value="shoryokuka-hojokin">省力化補助金でシステム開発のご相談</option>
+                <option value="ax-shien">中小企業のAX支援（AIの導入から定着まで）</option>
+                <option value="shanai-ai-kouchiku">社内AIの構築</option>
+                <option value="system-hikitsugi">他社が作ったシステムの引き継ぎ・改修</option>
                 <option value="trust-forge">TRUST FORGE（AIシステム開発）</option>
-                <option value="fde">次世代型FDE（現場常駐のエンジニアチーム）</option>
                 <option value="system-dev">業務システム開発のご相談（業種別）</option>
+              </optgroup>
+              <optgroup label="ホームページ・動画・集客">
+                <option value="homepage-seisaku">ホームページ制作・LP制作</option>
+                <option value="shagai-web-tantou">社外Web担当（更新と改善のお任せ）</option>
+                <option value="ai-douga-seisaku">AI動画制作</option>
+                <option value="ai-kensaku-taisaku">AI検索対策</option>
+              </optgroup>
+              <optgroup label="研修・人材育成">
+                <option value="ai-training">法人向け AI 研修</option>
+                <option value="claude">Claude Training Program</option>
+                <option value="ai-talent">人材育成 × AI</option>
+                <option value="fde-academy">次世代型FDE養成講座（受講・説明会）</option>
+              </optgroup>
+              <optgroup label="経営・営業・補助金">
+                <option value="advisory">顧問・社外取締役コンサルティング</option>
                 <option value="top-seller">Top Seller Advance（営業改革）</option>
                 <option value="mitasu">ミタス・コンサル（補助金活用）</option>
-                <option value="claude">Claude Training Program</option>
                 <option value="0to1">0to1 Service（新規事業開発）</option>
                 <option value="early-management">早期経営改善計画策定支援</option>
+              </optgroup>
+              <optgroup label="一緒に広める（OEM・加盟・代理店）">
                 <option value="oem">AI OEM（御社ブランドでのご提供）</option>
                 <option value="grow">TRUSTEP GROW（FC加盟）の無料相談</option>
                 <option value="partner">紹介代理店のお申し込み</option>
-                <option value="other">その他・複合的なご相談</option>
-              </select>
+              </optgroup>
+            </select>
             </div>
 
             <div class="field">
@@ -413,6 +500,15 @@
     </div>
   </div>
 </section>
+
+<!-- aio-def -->
+<div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
+  <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
+    <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">TRUSTEP JAPAN の無料相談とは、経営課題・AI活用・補助金・人材育成について、費用をいただかずにお話を伺う場です。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">全国47都道府県にオンライン（Google Meet／Zoom）で対応し、訪問は必要なときだけ伺います。フォームからのお問い合わせには原則1営業日以内にご返信します。お電話（03-6869-5250／平日9:00〜18:00）でも承ります。その場でのご契約をお願いすることはありません。</p>
+  </div>
+</div>
+<!-- /aio-def -->
 
 <!-- 連絡方法の早見表 -->
 <section class="section">
@@ -521,12 +617,12 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="assets/trustep-logo-white.png" alt="TRUSTEP JAPAN">
-        <p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（現場伴走型のAI実装）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p>
+        <p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（システム開発と社内定着）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p>
       </div>
       <div class="footer-col"><h4>Sitemap</h4><ul>
         <li><a href="about.html">会社概要</a></li>
         <li><a href="services.html">サービス</a></li>
-        <li><a href="case-studies.html">導入事例</a></li>
+        <li><a href="case-studies.html">業種別の課題と打ち手</a></li>
         <li><a href="news.html">ニュース</a></li>
         <li><a href="blog.html">ブログ</a></li>
         <li><a href="recruit.html">採用情報</a></li>
@@ -535,7 +631,7 @@
       </ul></div>
       <div class="footer-col"><h4>Services</h4><ul>
         <li><a href="advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li>
-        <li><a href="fde-lp.html">FDE支援（現場伴走型AI実装）</a></li>
+        <li><a href="fde-lp.html">次世代型FDE支援（開発〜定着）</a></li>
         <li><a href="fde-academy-lp.html">次世代型FDE養成講座</a></li>
         <li><a href="fde-oem-lp.html">AI OEM・FDE OEM提供</a></li>
         <li><a href="/grow/">TRUSTEP GROW（FC加盟募集）</a></li>
@@ -578,6 +674,27 @@
   const f = document.getElementById('contactForm');
   const ok = document.getElementById('formSuccess');
   if (!f || !ok) return;
+
+  /* 案内ページから ?topic=… つきで来た方は、ご相談内容を先に選んでおく */
+  try {
+    var want = new URLSearchParams(location.search).get('topic');
+    if (want && f.elements['topic'] && !f.elements['topic'].value) {
+      [].slice.call(f.elements['topic'].options).forEach(function (x) { if (x.value === want) x.selected = true; });
+    }
+  } catch (e) {}
+  /* 入力を始めたかどうかを1回だけ数える（ほかの相談フォームと同じ記録。入力の中身は送らない） */
+  var begun = false;
+  f.addEventListener('input', function () {
+    if (begun) return;
+    begun = true;
+    try {
+      var d = new FormData();
+      d.append('type', 'start'); d.append('path', location.pathname);
+      d.append('from', document.referrer ? (document.referrer.split('/')[2] || '') : '');
+      d.append('w', String(window.innerWidth || 0));
+      if (navigator.sendBeacon) navigator.sendBeacon('/track.php', d);
+    } catch (e) {}
+  });
 
   /* どこから来た方かを記録する。
      このフォームは独自の送信処理を持っているため、
@@ -627,6 +744,7 @@
       const data = await r.json().catch(() => ({}));
       if (data.success){
         f.style.display = 'none';
+        window.dispatchEvent(new CustomEvent('tj:lead'));
         ok.classList.add('is-shown');
         window.scrollTo({top: ok.getBoundingClientRect().top + window.scrollY - 120, behavior:'smooth'});
       } else {
@@ -641,9 +759,9 @@
 })();
 </script>
 <script src="assets/js/site.js?v=c2a3a8d9c1" defer></script>
-<script src="assets/js/chatbot.js?v=1c1c3601b4" defer></script>
-<script defer src="assets/js/ai-assistant.js?v=d179dc2b0c"></script>
-<script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+<script src="assets/js/chatbot.js?v=8d7bbaf345" defer></script>
+<script defer src="assets/js/ai-assistant.js?v=26a2cf2f20"></script>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"返信はどれくらいで来ますか？","acceptedAnswer":{"@type":"Answer","text":"フォーム・メールともに原則1営業日以内にご返信します。お急ぎの場合は平日9:00〜18:00にお電話（03-6869-5250）でも承ります。"}},

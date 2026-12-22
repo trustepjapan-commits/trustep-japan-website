@@ -6,8 +6,596 @@
     <atom:link href="https://trustep-japan.co.jp/feed.xml" rel="self" type="application/rss+xml" />
     <description>TRUSTEP JAPAN公式ブログ。補助金・助成金、生成AI／DX、経営、営業、資金調達など、中小企業の経営者向けに実務知見を発信。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
     <image><url>https://trustep-japan.co.jp/assets/images/og-image.png</url><title>TRUSTEP JAPAN ブログ</title><link>https://trustep-japan.co.jp/blog.html</link></image>
+    <item>
+      <title>カタログ注文型と一般型の違い</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-catalog-chumongata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-catalog-chumongata.html</guid>
+      <description>カタログ注文型とは、省力化投資補助金のうち、国に登録された製品をカタログから選んで入れる型です。会社に合わせて設備やシステムを作る一般型との違いを、上限額、補助率、申請の時期、賃上げの条件で比べました。専用のシステムはどちらで作れるのか、両方使えるのかも、公募要領の原文から説明します。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>省力化投資補助金の第10回はいつ？</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-shoryokuka-dai10kai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-shoryokuka-dai10kai.html</guid>
+      <description>省力化投資補助金（一般型）の第10回公募は、2026年12月26日の時点で日程が発表されていません。2027年度の政府予算案1,900億円の中身、上限額と補助率、過去9回の間隔から計算した時期の目安、第8回・第9回に申請した会社の注意点、公募の前にできる準備を、国の資料からまとめました。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI利用料は補助対象か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-ai-riyouryo-hojokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-ai-riyouryo-hojokin.html</guid>
+      <description>AIの利用料は、いまのデジタル化・AI導入補助金では、事前に登録された道具に限り、最大2年分が対象になりえます。一方、ゼロから作る専用システムは登録の対象外です。公募要領の原文をもとに、対象になる費用とならない費用、計算例、専用の開発で見る別の補助金、2027年度に確かめる点を説明します。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AX実装・デジタル化投資補助金とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-ax-jisso-hojokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-ax-jisso-hojokin.html</guid>
+      <description>AX実装・デジタル化投資補助金とは、2027年度の政府予算案に799億円で入った、中小企業のAIとデジタル化への支援です。国の資料から分かる補助率、まだ公表されていない上限額や対象の費用、いまのデジタル化・AI導入補助金との関係、省力化補助金との使い分け、公募の前にできる準備をまとめました。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>補助金の口頭審査とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-koutou-shinsa.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-koutou-shinsa.html</guid>
+      <description>補助金の口頭審査とは、申請した会社の代表者などが、事業計画についてオンラインで質問に答える審査です。省力化補助金でシステム開発を申請する会社に向けて、出席できる人、当日の決まり、聞かれそうなこと、省力化指数や投資回収期間を自分の言葉で説明する準備の手順を、公募要領の原文からまとめました。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム構築費とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-26-system-kouchikuhi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-26-system-kouchikuhi.html</guid>
+      <description>システム構築費とは、補助金の対象になる経費のうち、専用のソフトウェアや情報システムを作る費用のことです。省力化補助金の公募要領と手引きをもとに、対象になる費用とならない費用、「一式」と書けない見積書の内訳の例、2社以上から見積りを取る決まり、見積りを頼めない会社、契約の時期を説明します。</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発を外注するメリットとデメリット</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-gaichu-merit-demerit.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-gaichu-merit-demerit.html</guid>
+      <description>システム開発を外注するメリットとデメリットを、社内で作る場合、市販のソフトを使う場合と並べて比べます。丸投げがうまくいかない理由、会社に任せてよいことと自社で決めること、社内に残しておく5つの記録、外注しないほうがよい場合まで、中小企業向けに説明します。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発は地元の会社か、遠方の会社か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-jimoto-enpou-kaihatsu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-jimoto-enpou-kaihatsu.html</guid>
+      <description>大阪、名古屋、福岡、札幌など、地元の街の名前でシステム開発会社を探している方へ。近くの会社と遠方の会社のどちらに頼むかを、仕事の種類で分ける方法を説明します。地元の会社の探し方4つ、会う前に送る質問のメール文例、遠方に頼むときに先に決める5つのこともまとめました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発の発注書</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-system-hacchusho.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-system-hacchusho.html</guid>
+      <description>システム開発の発注書の書き方を、そのまま直して使える文例つきで説明します。書く12項目、「一式」と書かないための言い換え、検収の決め方、収入印紙が要る場合、契約書も結んだほうがよい場合、個人に頼むときの注意まで。国税庁と法律の条文を確かめてまとめました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AX推進とは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-ax-suishin-tantou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-ax-suishin-tantou.html</guid>
+      <description>AX推進とは、AIを前提に仕事の進め方を変える取り組みを、社内で前に進めることです。専任を置けない中小企業向けに、社長と担当者の役割の分け方、選ぶときの見方、週2時間の使い方、最初の8週間の予定、担当者が辞めても止まらない残し方をまとめました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>基幹システムとは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-kikan-system-chusho.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-kikan-system-chusho.html</guid>
+      <description>基幹システムとは、受注、在庫、請求、会計など、止まると会社の仕事が止まるシステムのことです。中小企業が全部を一度に入れ替えずに、1つずつ作ってつなぐ順番を、建設業の例で説明します。一式の製品が向く会社との分かれ目と、切り替えの日に確かめることも載せました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>取引先マスタとは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-torihikisaki-master.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-torihikisaki-master.html</guid>
+      <description>取引先マスタとは、取引先の番号、名前、締め日などを1か所にまとめた一覧です。取引先コードの付け方から説明します。番号に地域や業種の意味を入れないほうがよい理由、桁数の決め方、本社と支店の分け方、法人番号だけでは足りない場面、受注と会計で番号が違うときの対応表の作り方まで。入れる項目の一覧つきです。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027年度の政府予算案と、AIの補助金</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-2027-yosan-ai-hojokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-2027-yosan-ai-hojokin.html</guid>
+      <description>2026年12月25日に閣議決定された2027年度の政府予算案から、中小企業のAI導入に関わる所を読み解きます。AIを含むデジタル技術の活用への支援が入った3,838億円の中身、まだ決まっていないこと、いま受付中の補助金の締切、待つか先に始めるかの分け方まで。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>国のAX実装ガイドライン案を会社で使う</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-ax-guideline.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-ax-guideline.html</guid>
+      <description>中小企業庁が2026年12月25日に公開した「中小企業AX実装ガイドライン」の案を、会社で使う順番に整理しました。先に読む3か所、19業種のスタートガイド、4つのステップ、AIに情報を入れるときの決まり、社内ルールのひな形の使い方まで。意見の募集は2027年1月29日までです。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AXとは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-ax-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-ax-toha.html</guid>
+      <description>AX（AIトランスフォーメーション）とは、AIを前提に仕事の進め方を見直すことです。DXや「AIを使う」こととの違いを、見積書づくりを例に説明します。国の資料にある5つの段階と、中小企業が目指す段階、最初の1つの仕事を選ぶ計算のしかたも載せました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>建設会社が日報を請求につなぐまで</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-kensetsu-nippo.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-kensetsu-nippo.html</guid>
+      <description>従業員18名の建設会社を想定し、手書きの日報を請求書までつなぐFDE支援の進み方を、12週間の順番で説明します。最初に作るもの、現場が使わないときの直し方、費用と減らしたい時間の計算例も載せました。実在の会社の事例ではなく、当社が考えた架空の会社の例です。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>食品卸の受注係が休めるようにする進め方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-shokuhin-oroshi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-shokuhin-oroshi.html</guid>
+      <description>FAXの注文を1人の受注係が打ち込んでいる食品卸を想定し、だれでも受けられる形に変えるFDE支援の進み方を説明します。得意先ごとの書き方の違い、在庫の確かめ方、費用の計算例も載せました。実在の会社の事例ではなく、当社が考えた架空の会社の例です。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>配車システムの料金を比べる</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-haisha-system-ryokin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-haisha-system-ryokin.html</guid>
+      <description>配車システムの料金を、公式ページで金額が読める4つのサービスで調べ、10台と30台の会社が5年間で払う額を計算しました。料金の数え方は台数、運転者数、配車係の人数で違います。追加でかかるお金と、試すときに確かめる点も説明します。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>拘束時間をExcelで計算する式</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-kosoku-jikan-excel.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-kosoku-jikan-excel.html</guid>
+      <description>トラック運転者の拘束時間を、始業と終業を入れるだけで計算するExcelの式を、そのまま載せました。日をまたぐ運行、前の日からの休み、翌日の始業が早いときに重なって数える時間、1か月284時間までの残りを、5日分の見本で説明します。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>荷待ちの記録と待機料</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-nimachi-taikiryo.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-nimachi-taikiryo.html</guid>
+      <description>荷待ち時間を記録して、待機料を荷主に相談するまでの手順です。国の標準的運賃では、30分を超えた分から大型車で30分ごとに1,890円が示されています。2時間15分待った場合の計算、Excelの式、荷主に送る文例まで載せました。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>運転日報に書く項目と記入例</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-25-unten-nippo-kinyurei.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-25-unten-nippo-kinyurei.html</guid>
+      <description>運転日報に書く項目を、法律で決まっているものと、会社が足すものに分けて並べました。朝6時から夕方までの1日を例にした記入例つきです。2025年4月から全部の車両が対象になった荷待ちと積み下ろしの書き方、1年間の保存、点呼の記録との違いも説明します。</description>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>出面表をExcelで集計する式</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-demen-shukei-excel.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-demen-shukei-excel.html</guid>
+      <description>出面表から、工事ごとの人工と労務費をExcelで自動で集計する式を、そのまま載せました。SUMIFSで月ごとに分ける方法、工事番号の打ち間違いに気づく式、1人が1日に1人工を超えたら色を付ける設定まで、8行の見本で説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>工事原価ソフトの費用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-genka-soft-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-genka-soft-hiyou.html</guid>
+      <description>工事原価ソフトの費用を、公式ページで金額を確かめた3つのサービスで比べます。1人・3人・5人で使った場合の5年分を、税をそろえて計算しました。月額に出てこない手間の数え方、無料期間に試す6つの点、作る場合の料金も説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>実行予算の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-jikko-yosan-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-jikko-yosan-tsukurikata.html</guid>
+      <description>実行予算は、見積もりの原価を写すのではなく、契約した額から残したい利益を引いて決めます。1,200万円の工事を例に、使ってよい960万円を材料費・労務費・外注費・経費へ割り振る手順と、工事の途中で使いすぎに気づく計算を説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>追加工事の請求もれを防ぐ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-tsuika-koji-seikyu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-tsuika-koji-seikyu.html</guid>
+      <description>追加工事の請求もれは、現場で「やっておいて」と言われた日に記録が残らないことから起きます。その日のうちに送る確認の文例、金額が決まらないときに書く3つのこと、請求まで追う一覧の作り方を、国土交通省のガイドラインをもとに説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>点検アプリの費用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-tenken-app-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-tenken-app-hiyou.html</guid>
+      <description>点検アプリの費用を、公式ページで確かめた市販の料金と、作る場合の公開された目安で比べます。5人で40台を点検する会社なら月いくらか、清書にかかっている時間はいくらか、お試しで確かめる6つの点まで、計算の例つきで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>次回点検日をExcelで計算する方法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html</guid>
+      <description>前回の点検日と間隔から、次回点検日をExcelで自動で出す式をそのまま載せました。期限切れと30日以内を分ける式、行に色を付ける手順、「翌月から数える」フロンの簡易点検の数え方、消防用設備の周期まで、5台分の見本の表で説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>点検写真の整理のしかた</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-tenken-shashin-seiri.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-tenken-shashin-seiri.html</guid>
+      <description>点検写真の仕分けに時間がかかるのは、撮ったあとで「どの設備の、どこか」を思い出しているからです。番号札から撮る順番、そのまま使えるファイル名とフォルダの形、個人のスマートフォンで撮る場合の決めごとまで、今日から変えられる順に説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>点検の所見の文例集</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-tenken-shoken-bunrei.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-tenken-shoken-bunrei.html</guid>
+      <description>点検の所見は「どこが・どうなっていて・次にどうするか」の順に書くと、読む人が動けます。ポンプ、空調、照明などの文例を、経過を見る場合と修理が要る場合に分けて載せました。「異常なし」「様子見」で終わらせない言い換えも表にしています。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>案件管理表をExcelで作る</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-anken-kanri-hyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-anken-kanri-hyou.html</guid>
+      <description>案件管理表をExcelで作る手順です。書く列を絞り、期限切れ・2週間連絡なし・次が空の商談を自動で見つける式と、色のつけ方、段階ごとの金額と受注率の出し方を、そのまま貼り付けられる形で載せました。表では足りなくなる目安も説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業の引継ぎで書き残す7項目</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-eigyo-hikitsugi-koumoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-eigyo-hikitsugi-koumoku.html</guid>
+      <description>営業の引き継ぎで、商談ごとに何を書き残せばよいかを7つの項目にまとめました。書き方の良い例と悪い例、2週間の進め方、お客様への担当変更の挨拶メールの例、担当者が急に休んで本人に聞けないときに見る順番まで、そのまま使える形で説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>営業管理システムの費用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-eigyo-kanri-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-eigyo-kanri-hiyou.html</guid>
+      <description>営業管理システム（SFA）の費用を、市販のサービスの公式料金と、作る場合の公開された目安で比べます。5人で5年使うといくらになるか、料金表に出てこない入力の時間はいくらか、見積もりの前に決めることは何かを、計算の例つきで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>SFAをやめるか続けるか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-sfa-yameru-tsuzukeru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-sfa-yameru-tsuzukeru.html</guid>
+      <description>入れたSFAが使われていないとき、やめるか、続けるか、入れ替えるかを、5つの数字で決める方法です。先週入力した人、空の項目、会議で開いた回数、入力の時間、二重の入力を数えます。解約の前に取り出すデータと、契約で確かめる所もまとめました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FAX注文の手入力を減らす</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-fax-chumon-ocr.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-fax-chumon-ocr.html</guid>
+      <description>FAXで届く注文の手入力を減らす方法を、費用のかからない順に説明します。注文書の形を変える、文字の読み取り（OCR）を使う、入力の画面をつなぐ。手書きはどこまで読めるのか、1日何枚から元が取れるのか、人が必ず見る所はどこかを、計算の例つきでまとめました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>発注点の計算と安全在庫</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-hacchuten-keisan.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-hacchuten-keisan.html</guid>
+      <description>発注点の計算は「1日の平均×届くまでの日数＋安全在庫」です。安全在庫の出し方、Excelに入れる式、10日分の出荷を使った計算の例、係数を変えると何本増えるか、計算どおりにいかない品の扱いまで、数字を追いながら説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>受注管理システムの費用</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-juchu-system-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-juchu-system-hiyou.html</guid>
+      <description>受注管理システムの費用は、市販のサービスなら月数千円から、作ると公開されている目安で数百万円までと開きがあります。何で差がつくのか、5年でいくら違うのか、見積もりの前に決めておくことを、公開されている内訳と当社の料金をもとに説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>在庫表の作り方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-zaiko-hyou-tsukurikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-zaiko-hyou-tsukurikata.html</guid>
+      <description>Excelの在庫表を、数が合い続ける形で作る手順です。残りの数を書き換えるのをやめ、入ったとき・出たときを1行ずつ書いて、残りはSUMIFSの式で出します。そのまま写せる式、発注の知らせ、棚卸のズレの出し方、Excelで足りなくなる境目まで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>NotebookLMは会社で使えるか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-notebooklm-kaisha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-notebooklm-kaisha.html</guid>
+      <description>NotebookLM（いまの名前はGemini Notebook）に会社の資料を入れてよいか。個人の契約と会社の契約で何が変わるのか、Microsoft 365 Copilotとの違い、専用のAIを作ったほうがよい境目を、GoogleとMicrosoftの公式の説明をもとに整理しました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>RAGが間違った答えを返す原因</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-rag-machigai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-rag-machigai.html</guid>
+      <description>社内の資料に答えるAI（RAG）が間違える原因は、AIの性能より資料の側にあることが多いものです。古い版、紙を写したPDF、表、社内だけの言葉など6つの原因と、症状からの見分け方、20問でできる試し方を、デジタル庁の検証とあわせて説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社内AIを作る費用と、毎月の内訳</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-shanai-ai-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-shanai-ai-hiyou.html</guid>
+      <description>社内の資料に答えるAI（RAG）を作る費用は、数万円から1,000万円まで開きがあります。何で差がつくのか、毎月かかるのは何か、資料の整え方でどこを削れるか。開発会社が公開している内訳の例と当社の料金をもとに、元が取れるかの計算まで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>総務に同じ質問が何度も来るとき</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-soumu-onaji-shitsumon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-soumu-onaji-shitsumon.html</guid>
+      <description>有給の取り方、経費の締め日、書類の置き場所。総務や経理に同じ質問が来て仕事が止まるときに、お金をかけずにできることから順に5段階で説明します。質問の数え方、読まれる答えの書き方、そのまま使える一覧のひな形つきです。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>前任者が残したAccessを直せない</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-access-zennin.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-access-zennin.html</guid>
+      <description>前任者が作ったAccessのデータベースが開かない、直せない。ファイルの末尾の見分け方、写しの取り方、データと画面が分かれている場合の注意、サポートが終わった版の一覧、残すか移すかの選び方を、Microsoftの説明をもとに整理しました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システムを作った会社が倒産したら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-tousan.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-tousan.html</guid>
+      <description>業務システムを作った会社が倒産したとき、最初の数日で何をするか。データの控えの取り方、サーバー代の支払いの確かめ方、破産管財人への連絡で伝えること、元社員に頼む前の注意を、破産法の条文と公的な資料をもとに順番に説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>外注したプログラムは誰のもの</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html</guid>
+      <description>お金を払って作ってもらったシステムでも、プログラムの著作権は作った会社に残っていることがあります。別の会社に直しを頼む前に、契約書のどこを見るか、定めが無いときにどう進めるかを、著作権法の条文と文化庁の資料をもとに説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム保守費用の相場と内訳</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-system-hoshu-hiyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-system-hoshu-hiyou.html</guid>
+      <description>システムの保守費用は「開発費の15％」と言われますが、本当でしょうか。業界団体の調査の数字と、小さなシステムに当てはめるときの注意、毎月の保守料に含まれるものの見分け方、見直しを頼むときの聞き方までを、中小企業向けに整理しました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>エクセルを同時に編集できない原因</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-excel-douji-henshu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-excel-douji-henshu.html</guid>
+      <description>エクセルを同時に編集できず、「ロックされています」と出る原因と直し方を、Microsoftの公式の説明をもとに整理しました。最初に見る場所、同時に使うための4つの条件、社内サーバーに置いている場合の選び方、設定しても残る困りごとまで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>エクセルの会社名の表記ゆれをそろえる方法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-excel-hyouki-yure.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-excel-hyouki-yure.html</guid>
+      <description>エクセルの会社名の表記ゆれを、元の名簿を消さずにそろえる手順をまとめました。(株)と株式会社、全角と半角、空白のちがいをまとめて直す計算式、同じ会社を見つける名寄せの方法、別の会社を1つにしてしまう失敗の防ぎ方まで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>作った人が辞めたエクセルのマクロ</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-excel-macro-wakaranai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-excel-macro-wakaranai.html</guid>
+      <description>エクセルのマクロを作った人が辞めて、中身が分からない。そんなとき、最初にすることを順番にまとめました。試しに押す前の注意、マクロの置き場所の探し方、AIに読ませるときの決まり、直す・置き換える・やめるの選び方まで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>業務システムを入れたのに使われない理由</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-system-tsukawarenai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-system-tsukawarenai.html</guid>
+      <description>業務システムを入れたのに現場で使われず、エクセルや紙に戻ってしまう。その理由の見分け方と、定着させる3か月の進め方をまとめました。使われているかを確かめる数字、直す順番、古い表をやめる日の決め方、作り直すかどうかの判断まで説明します。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ChatGPTで外注先を探すときの聞き方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-chatgpt-gaichusaki-sagasu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-chatgpt-gaichusaki-sagasu.html</guid>
+      <description>ChatGPTやGeminiで外注先を探すときの聞き方を、そのまま使える質問文つきで紹介します。会社名をいきなり聞かない理由、入れてはいけない情報、挙がった会社が実在するかを国税庁や経済産業省のサイトで確かめる手順までまとめました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>開発の相見積もりは何社に頼むか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-aimitsumori.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-aimitsumori.html</guid>
+      <description>システム開発の相見積もりは、3社を目安にすると比べやすくなります。何社に頼むか、全社にそろえて伝える条件、金額が大きく違うときの見方、そのまま使える依頼と断りのメール文例まで、開発を受ける側の会社が、頼む側に向けてまとめました。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発会社の探し方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-sagashikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-sagashikata.html</guid>
+      <description>システム開発会社の探し方を、頼む側の目線で整理しました。発注ナビ・PRONIアイミツ・比較ビズの費用、紹介される社数、連絡の来かたの違いと、無料で使える理由、申し込む前に用意するメモ、紹介された会社に聞く質問までまとめています。</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI動画は仕事で使ってよいか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-ai-douga-shouyou-riyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-ai-douga-shouyou-riyou.html</guid>
+      <description>AIで作った動画を仕事で使ってよいかを、文化庁の資料をもとに整理しました。道具の利用条件、似た作品がないかの確認、社員の顔と声の同意、YouTubeで開示が必要になる場合、広告で気をつける表示まで、公開前の確認表つきです。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>LPとホームページの違い</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-lp-hp-chigai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-lp-hp-chigai.html</guid>
+      <description>LP（1枚もののページ）とHP（会社のホームページ）の違いを、目的・見る人・費用・作ったあとの手間で比べました。広告、採用、紹介など場面別にどちらを先に作るか、両方要らない場合、頼む前に決める5つのことまで説明します。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>見積書から請求書への転記をなくす方法</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-mitsumori-seikyu-tenki.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-mitsumori-seikyu-tenki.html</guid>
+      <description>見積書から請求書への打ち直しを、いまのエクセルのままなくす方法です。そのまま使える計算式、消費税の端数を税率ごとに1回で処理する書き方、1円ずれる理由、式で足りなくなる5つの合図と、次の選び方まで説明します。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>制作会社と連絡が取れないとき</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-seisaku-gaisha-renraku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-seisaku-gaisha-renraku.html</guid>
+      <description>ホームページの制作会社と連絡が取れないときに、最初に調べることを順番に説明します。ドメインの登録者と期限の見方、管理している会社の聞き方、別の会社へ移す手順、取り戻せないときの備えまで、JPRSの案内をもとに整理しました。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ホームページの担当者が辞めたら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-web-tantou-taishoku.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-web-tantou-taishoku.html</guid>
+      <description>ホームページの担当者が辞めたとき、最初に確かめる7つのことを、急ぐ順にまとめました。契約の名義、支払いのカード、管理画面のID、フォームの届き先の調べ方と、退職前に埋めてもらう引き継ぎ表、次の担当の決め方まで説明します。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>中小企業にFDEは必要か</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-chusho-fde-hitsuyou.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-chusho-fde-hitsuyou.html</guid>
+      <description>中小企業にFDEは必要かを、向く会社・向かない会社に分けて答えます。社員として雇う場合と月額で頼む場合の費用の違い、既製のサービスで足りる見分け方、最初の1ヶ月の進め方、商社での実例まで。中小企業向けFDEの選び方が分かります。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDE研修の選び方</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-fde-kenshu-erabikata.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-fde-kenshu-erabikata.html</guid>
+      <description>FDE研修を法人で選ぶときの見方をまとめました。2〜3日の集中型、数か月のeラーニング、実際の案件で学ぶ型の違い、公開されている料金の例、誰を選んで送るか、研修のあと現場で止めないための準備まで。申し込む前の確認表つきです。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEとSESの違い</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-fde-ses-chigai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-fde-ses-chigai.html</guid>
+      <description>FDEとSESの違いを、誰が作るものを決めるか、何をもって終わるか、何にお金を払うかで比べました。準委任契約で発注側が直接指示すると問題になる線引きは、厚生労働省の資料をもとに整理。どちらを頼むべきかの判断表つきです。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEの資格と検定</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-fde-shikaku-kentei.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-fde-shikaku-kentei.html</guid>
+      <description>FDEに国家資格はありません。民間の「FDE検定」は2つあり、運営する団体も等級も別です。受験料19,800円・100問・60分といった試験の中身を公式発表で確かめ、受ける意味がある人とない人、先にやることを整理しました（2026年12月時点）。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDEの失敗とデメリット</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-23-fde-shippai-demerit.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-23-fde-shippai-demerit.html</guid>
+      <description>FDEを頼んで失敗しやすい7つの場面と、契約の前にできる防ぎ方をまとめました。費用が続く、社内に引き継げない、一人に頼りすぎるといったデメリットも隠さず説明。そのまま使える確認表と、うまくいかないときのやめ方つきです。</description>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>Claude FDEとは</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-22-claude-fde-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-22-claude-fde-toha.html</guid>
+      <description>「Claude FDE」はAnthropic社の資格や制度の名前ではありません。FDE（現場に入って見ながら作る技術者）がClaudeを使う、という意味です。職種として知りたい方と、頼む相手を探している方の両方に向けて整理しました。</description>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>設備点検表の見本</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-21-setsubi-tenkenhyo-mihon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-21-setsubi-tenkenhyo-mihon.html</guid>
+      <description>設備点検表に何を書くかを、項目の一覧と書き込み例の表でまとめました。消防法・建築基準法第12条・フロン排出抑制法の周期と報告先、判定欄の付け方、Excelで作るときの並べ方まで、現場でそのまま使える形で整理しています。</description>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>工事台帳の見本</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-21-koji-daicho-mihon.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-21-koji-daicho-mihon.html</guid>
+      <description>工事台帳に何をどこに書けばよいのかを、項目の見本と記入のタイミングを表にして示します。原価を4つに分ける理由、建設業法で5年間の保存が求められる帳簿との関係、Excelで作るときの並べ方まで、はじめて作る方向けに整理しました。</description>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>DXの相談は、いくらかかるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-21-dx-soudan-ikura.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-21-dx-soudan-ikura.html</guid>
+      <description>DXの相談や支援にいくらかかるのかを、費用の決まり方3つ（月額・一括・成果連動）に分けて説明します。同じDX支援でも金額が大きく違う理由、安く見えて高くつく頼み方、見積もりを取る前に自社で決めておくことまで、中小企業の目線でまとめました。</description>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIシステムで、どの仕事から楽にするか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-19-ai-system-dono-shigoto-kara.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-19-ai-system-dono-shigoto-kara.html</guid>
+      <description>AIシステムによる業務効率化は、どの仕事から手をつけるかで成果が決まります。向く仕事と向かない仕事の見分け方、選ぶ順番、効果の測り方、よくある失敗までを、中小企業の目線で整理しました。まず1つに絞るのが近道です。</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIシステムとは｜できること・できないこと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-19-ai-system-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-19-ai-system-toha.html</guid>
+      <description>AIシステムとは何か、ふつうの業務システムと何が違うのかを、中小企業向けにやさしく整理しました。実際にできること、まだできないこと、費用の考え方、入れる前に確かめることまで、導入する側の目線でまとめています。</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発は自社で作れるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-jisha-de-tsukureru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-jisha-de-tsukureru.html</guid>
+      <description>ノーコードやAIで、システム開発を自社でまかなえる場面は確かに増えました。自社で作れる範囲と、頼んだほうがよい範囲の分かれ目を、判断の順番・費用の比べ方・途中で行き詰まる理由まで含めて整理しました。</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発の流れ｜相談から引き渡しまでの6段階</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-nagare.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-nagare.html</guid>
+      <description>システム開発の流れを、相談から引き渡しまでの6つの段階に分けて説明します。各段階で頼む側が何をするのか、どこで止まりやすいのか、どの段階がいちばん大事なのかを、中小企業の発注担当者に向けて整理しました。</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>システム開発とは｜中小企業が頼む前に知る全体像</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-toha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-toha.html</guid>
+      <description>システム開発とは何か、中小企業が頼む前に知っておきたい全体像をまとめました。頼み方は4つあり、どれを選ぶかで費用も、途中で変えられるかも変わります。何にお金がかかっているのか、失敗する会社に共通することまで、発注する側の目線で整理しています。</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>要件定義が決まっていなくても、頼めるのか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-yoken-teigi-kimatte-inai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-yoken-teigi-kimatte-inai.html</guid>
+      <description>要件定義が決まっていないまま、システム開発を頼めるのか。中小企業では何を作るかが先に固まらないほうが普通です。決めずに頼む進め方、任せてよい範囲と自社で決めるべき範囲、見積りが出ない理由、最初の1ヶ月でやることを、発注する側の目線で整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIで新しい柱を作るとき、最初に決めること</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-ai-de-atarashii-hashira.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-ai-de-atarashii-hashira.html</guid>
+      <description>AIで新しい事業を立ち上げるとき、作り始める前に決めておくことが4つあります。誰の何を解くのか、やめる条件、誰が判断するか、使う時間の上限。決めずに始めた場合に何が起きるかも整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AI開発スクールに通う前に</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-ai-kaihatsu-school-kayou-mae.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-ai-kaihatsu-school-kayou-mae.html</guid>
+      <description>AI開発スクールは数が増え、中身の差が外から見えにくくなりました。申し込む前に確かめる7つと、途中で手が止まる人の共通点、終わったあと仕事につながるかの見分け方を整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>FDE OEMを選ぶ理由</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-fde-oem-erabu-riyu.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-fde-oem-erabu-riyu.html</guid>
+      <description>FDE OEMは、できあがった同じものに名前を付け替える形ではありません。ふつうのOEMで商談が止まる3つの場面を挙げ、現場に入って作る進め方なら、なぜその3つが起きないのかを整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>働きながら、作れるようになるまで</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-hatarakinagara-tsukureru-made.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-hatarakinagara-tsukureru-made.html</guid>
+      <description>仕事を辞めずに開発を学ぶとき、いちばんの壁は理解力ではなく時間の細切れです。平日に取れる時間の現実、続く人の進め方、週末だけで足りるのかを、実際の受講の様子から整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>開発の案件を、会社を辞めずに受ける</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-kaihatsu-anken-yamezu-ni-ukeru.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-kaihatsu-anken-yamezu-ni-ukeru.html</guid>
+      <description>勤めながら開発の案件を受けるとき、技術より先に詰まるのは会社の規則と時間と税金です。就業規則の読み方、申告が必要になる境目、断れる形で受けるための取り決めを整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>同じ作業を毎月くり返しているなら</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-onaji-sagyo-maitsuki.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-onaji-sagyo-maitsuki.html</guid>
+      <description>毎月くり返している作業は、慣れているぶん負担が見えなくなります。どれから手をつけるかを決める3つの物差しと、時間を測る前にやってはいけないこと、1件目の選び方を整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>在宅で開発を受けるときの、契約の形</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-zaitaku-kaihatsu-keiyaku-katachi.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-zaitaku-kaihatsu-keiyaku-katachi.html</guid>
+      <description>在宅で開発を受けるとき、契約の形によって責任の重さが変わります。請負と準委任の違い、報酬が時間で決まるか成果で決まるか、不具合が出たときの扱いまで、受ける前に確かめる7つを整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>社員がAIを使わない理由と、使わせる前にやること</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-shain-ai-tsukawanai.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-shain-ai-tsukawanai.html</guid>
+      <description>AIを入れたのに社員が使わない。原因は意欲でも年齢でもなく、たいてい3つのどれかです。何に使ってよいか決まっていない、間違えたときの責任が決まっていない、自分の仕事での使い道が思いつかない。先に決めるべき1枚と、進め方を整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>AIに任せてはいけない仕事の線引き</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html</guid>
+      <description>AIにどこまで任せてよいか。判断の軸は精度ではありません。間違えたとき、その損がどこに向かうかです。社内で止まる作業、お客様に出る作業、取り返しがつかない作業の3段階に分けて、任せる前に決めることを整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ChatGPTの有料プランは、会社で契約すべきか</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-chatgpt-yuryo-plan-kaisha.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-chatgpt-yuryo-plan-kaisha.html</guid>
+      <description>社員が個人で契約したChatGPTの有料プランを、会社が経費で立て替える。これがいちばん危ない形です。個人契約と法人契約で何が変わるのか、入れた情報はどう扱われるのか、退職のときに何が残るのかを、契約前に確かめる順番で整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>副業でAI開発を請けるとき、最初につまずくこと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-fukugyo-ai-kaihatsu-tsumazuki.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-fukugyo-ai-kaihatsu-tsumazuki.html</guid>
+      <description>副業でAI開発や自動化の仕事を請けるとき、最初につまずくのは技術ではありません。どう見積もるか、「思っていたのと違う」をどう防ぐか、動かなくなったとき誰が直すか。実際に詰まる3つと、ひとりで始める前に決めておくことを整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>GA4のAIアシスタントで分かること、分からないこと</title>
+      <link>https://trustep-japan.co.jp/blog/2026-12-18-ga4-ai-assistant-wakaru-koto.html</link>
+      <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-12-18-ga4-ai-assistant-wakaru-koto.html</guid>
+      <description>GA4のAIアシスタントに聞けば打ち手まで出てくるのか。実際には、数字が答えられるのは「何が起きたか」までです。「なぜ」と「次に何をするか」が出てこない理由と、それを埋めるために別に用意する2つの材料を整理しました。</description>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>AIを入れて、元が取れるのか</title>
       <link>https://trustep-japan.co.jp/blog/2026-12-18-ai-dounyu-hiyou-taikouka.html</link>
@@ -730,7 +1318,7 @@
       <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>経営顧問とは？中小企業が頼めること・月次の進め方・成果が出る使い方【2026年版】</title>
+      <title>経営顧問とは｜おすすめの選び方と頼めること・月次の進め方</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-19-keiei-komon-towa-katsuyou.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-19-keiei-komon-towa-katsuyou.html</guid>
       <description>経営顧問とは何をしてくれる人なのかを、認定経営革新等支援機関が整理しました。中小企業が経営顧問に頼めること、つけるべきタイミング、月次の定例の回し方、成果が出る会社と出ない会社の違い、始めるまでの流れまでを、実務の順番で解説します。</description>
@@ -835,7 +1423,7 @@
       <pubDate>Tue, 04 Nov 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>DXコンサルの選び方｜中小企業がDXを何から相談すべきか・費用の目安と失敗しない進め方【2026年版】</title>
+      <title>DXコンサルのおすすめの選び方｜中小企業がDXを何から相談すべきか・費用の目安と失敗しない進め方【2026年版】</title>
       <link>https://trustep-japan.co.jp/blog/2026-11-04-dx-consul-erabikata.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-11-04-dx-consul-erabikata.html</guid>
       <description>DXは何から相談すべきか、助言型・伴走型・実装型コンサルの選び方、費用の目安、作って終わりにしないための見極め方を、認定経営革新等支援機関が解説します。</description>
@@ -1038,7 +1626,7 @@
       <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>認定経営革新等支援機関（認定支援機関）とは？</title>
+      <title>認定支援機関とは｜業務と、どの制度で関与が要るか</title>
       <link>https://trustep-japan.co.jp/blog/2026-10-07-nintei-shienkikan-katsuyou.html</link>
       <guid isPermaLink="true">https://trustep-japan.co.jp/blog/2026-10-07-nintei-shienkikan-katsuyou.html</guid>
       <description>認定経営革新等支援機関（認定支援機関）とは何か、中小企業が補助金申請・経営改善計画・資金繰りでどう活用できるのかを解説。認定支援機関が関わる主な場面、選び方の5つのチェックポイント、丸投げで失敗しないための付き合い方まで、認定支援機関の立場からまとめます。</description>

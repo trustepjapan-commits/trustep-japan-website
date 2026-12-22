@@ -827,7 +827,7 @@ ${secRead()}
       <h2 class="xm-h">他の取り組み方も、ご用意しています。</h2>
       <p class="xm-lead">御社の体制やご希望に合わせて、関わり方をお選びいただけます。</p>
       <div class="xm-grid">
-        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">現場伴走型 AI実装（FDE）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
+        <a class="xm-card" href="/fde-lp.html"><span class="xm-badge">FDE支援</span><span class="xm-ttl">次世代型FDE（開発から定着まで）</span><span class="xm-desc">当社のエンジニアが御社の現場に入り、AI業務システムを作って、使われるまで伴走します。</span><span class="xm-go">詳しく見る →</span></a>
         <a class="xm-card" href="/grow/"><span class="xm-badge">フランチャイズ</span><span class="xm-ttl">AIフランチャイズ加盟（TRUSTEP GROW）</span><span class="xm-desc">当社の仕組みとブランドを使い、AIシステム開発を新規事業として始められます。</span><span class="xm-go">詳しく見る →</span></a>
       </div>
     </div>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>次回点検日をExcelで計算する方法｜期限切れに色を付ける式｜TRUSTEP JAPAN</title>
+<meta name="description" content="前回の点検日と間隔から、次回点検日をExcelで自動で出す式をそのまま載せました。期限切れと30日以内を分ける式、行に色を付ける手順、「翌月から数える」フロンの簡易点検の数え方、消防用設備の周期まで、5台分の見本の表で説明します。">
+<meta name="keywords" content="次回点検日 エクセル 計算,点検 期限 管理 エクセル,点検 スケジュール エクセル 作り方,EDATE 点検,設備点検 エクセル 管理,フロン 簡易点検 起算日,点検 期限切れ 色 エクセル">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="次回点検日をExcelで計算する方法｜期限切れに色を付ける式">
+<meta property="og:description" content="前回の点検日と間隔から、次回点検日をExcelで自動で出す式をそのまま載せました。期限切れと30日以内を分ける式、行に色を付ける手順、「翌月から数える」フロンの簡易点検の数え方、消防用設備の周期まで、5台分の見本の表で説明します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"次回点検日をExcelで計算する方法｜期限切れに色を付ける式","description":"前回の点検日と間隔から、次回点検日をExcelで自動で出す式をそのまま載せました。期限切れと30日以内を分ける式、行に色を付ける手順、「翌月から数える」フロンの簡易点検の数え方、消防用設備の周期まで、5台分の見本の表で説明します。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"次回点検日 エクセル 計算,点検 期限 管理 エクセル,点検 スケジュール エクセル 作り方,EDATE 点検,設備点検 エクセル 管理,フロン 簡易点検 起算日,点検 期限切れ 色 エクセル"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excelで次回の点検日を出すには、どの式を使いますか。","acceptedAnswer":{"@type":"Answer","text":"前回の日付がE2、間隔の月数がD2なら、=EDATE(E2,D2) です。月末まで認められる点検なら =EOMONTH(E2,D2) を使います。数字が出てしまうときは、セルの表示を日付に変えてください。"}},{"@type":"Question","name":"Googleスプレッドシートでも使えますか。","acceptedAnswer":{"@type":"Answer","text":"EDATE、EOMONTH、TODAY、COUNTIFは、Googleスプレッドシートにもある関数です。複数の人で同時に開くなら、こちらのほうが写しが増えにくくなります。写したあと、1行だけ手で計算して合うかを確かめてください。"}},{"@type":"Question","name":"フロンの簡易点検は、いつまでに行えばよいですか。","acceptedAnswer":{"@type":"Answer","text":"前回点検した月の翌月1日から数えて、3か月以内です。6月3日に行った場合は9月中になります。初めての点検や、機器を使い始めたときの扱いは、環境省のよくある質問でご確認ください。"}},{"@type":"Question","name":"期限を過ぎてしまったら、どうすればよいですか。","acceptedAnswer":{"@type":"Answer","text":"まず、いちばん早く行ける日を決めて点検します。日付をさかのぼって書いてはいけません。法令で決まった点検や、報告が遅れている場合は、提出先の役所や消防署に早めに相談してください。"}},{"@type":"Question","name":"何台くらいまで、Excelで管理できますか。","acceptedAnswer":{"@type":"Answer","text":"台数だけでは決まりません。毎週開く人が決まっていて、期限切れが出ていなければ、そのままで構いません。写しが2つ以上ある、開くのを忘れて抜けた、ということが続いたら、移すことを考える時期です。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"次回点検日をExcelで計算する方法","item":"https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html"}]},{"@context":"https://schema.org","@type":"DefinedTermSet","name":"次回点検日をExcelで計算する方法","hasDefinedTerm":[{"@type":"DefinedTerm","name":"点検周期","description":"点検周期とは、同じ設備を次に点検するまでの間隔のことです。自社で決めるもの、契約で決めるもの、法令で決まっているものがあります。","inDefinedTermSet":"https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css?v=5cf5d7120e">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">次回点検日をExcelで計算する方法<br><em>期限切れに色を付ける式</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.12.24</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">次の点検日は、<br><span class="em">手で書かない。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・入れるのは前回の点検日だけにします。次回の期限、残りの日数、状態は式で出します。<br>・次回の日付はEDATE、月末まで認められるものはEOMONTHで計算します。<br>・フロンの簡易点検は、前回点検した月の翌月1日から数えます。6月3日に行えば、次は9月中です。<br>・1台の設備に2種類の点検があるときは、行を2つに分けます。<br>・表は、開かなければ知らせてくれません。毎週月曜に開く人を1人決めて、初めて役に立ちます。</p>
+</div>
+
+<h2>1. 手で入れるのは、6つの列</h2>
+<p>1行に「設備1台の、点検1種類」を書きます。1行目を見出しにして、2行目から入れてください。設備と日付は、説明のために作った例です。</p>
+<div class="tbl-wrap">
+<table>
+  <caption>手で入れる列（A列からF列）</caption>
+  <thead><tr><th scope="col">A 番号</th><th scope="col">B 設備</th><th scope="col">C 点検</th><th scope="col">D 間隔（月）</th><th scope="col">E 前回</th><th scope="col">F 数え方</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">AC-01</th><td data-th="B 設備">事務室エアコン</td><td data-th="C 点検">簡易点検</td><td data-th="D 間隔（月）">3</td><td data-th="E 前回">2026/9/10</td><td data-th="F 数え方">月末</td></tr>
+    <tr><th scope="row">FR-02</th><td data-th="B 設備">冷凍庫</td><td data-th="C 点検">定期点検</td><td data-th="D 間隔（月）">12</td><td data-th="E 前回">2025/11/18</td><td data-th="F 数え方">月末</td></tr>
+    <tr><th scope="row">FP-01</th><td data-th="B 設備">消火設備</td><td data-th="C 点検">機器点検</td><td data-th="D 間隔（月）">6</td><td data-th="E 前回">2026/8/20</td><td data-th="F 数え方">当日</td></tr>
+    <tr><th scope="row">PU-03</th><td data-th="B 設備">給水ポンプ</td><td data-th="C 点検">自主点検</td><td data-th="D 間隔（月）">3</td><td data-th="E 前回">2026/10/15</td><td data-th="F 数え方">当日</td></tr>
+    <tr><th scope="row">DR-04</th><td data-th="B 設備">裏口の自動扉</td><td data-th="C 点検">保守点検</td><td data-th="D 間隔（月）">3</td><td data-th="E 前回">（空欄）</td><td data-th="F 数え方">当日</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. 式で出るのは、3つの列</h2>
+<p>同じ行の右側に、次回の期限、残りの日数、状態の3つを式で出します。今日が2026年12月24日だとすると、上の5台は次のようになります。</p>
+<div class="tbl-wrap">
+<table>
+  <caption>式で出る列（G列からI列）</caption>
+  <thead><tr><th scope="col">A 番号</th><th scope="col">G 次回期限</th><th scope="col">H 残り（日）</th><th scope="col">I 状態</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">AC-01</th><td data-th="G 次回期限">2026/12/31</td><td data-th="H 残り（日）">7</td><td data-th="I 状態">30日以内</td></tr>
+    <tr><th scope="row">FR-02</th><td data-th="G 次回期限">2026/11/30</td><td data-th="H 残り（日）">-24</td><td data-th="I 状態">期限切れ</td></tr>
+    <tr><th scope="row">FP-01</th><td data-th="G 次回期限">2027/2/20</td><td data-th="H 残り（日）">58</td><td data-th="I 状態">予定どおり</td></tr>
+    <tr><th scope="row">PU-03</th><td data-th="G 次回期限">2027/1/15</td><td data-th="H 残り（日）">22</td><td data-th="I 状態">30日以内</td></tr>
+    <tr><th scope="row">DR-04</th><td data-th="G 次回期限">（空欄）</td><td data-th="H 残り（日）">（空欄）</td><td data-th="I 状態">前回を確認</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. 2行目に入れる式</h2>
+<p>次の3つを2行目に入れ、下の行へ写します。G列は日付、H列は数値の表示にしてください。E列は「2026/9/10」のように、日付として入れます。文字で「9月10日ごろ」と書くと計算できません。</p>
+<p><strong>G2（次回の期限）</strong>：=IF(E2=&quot;&quot;,&quot;&quot;,IF(F2=&quot;月末&quot;,EOMONTH(E2,D2),EDATE(E2,D2)))</p>
+<p><strong>H2（残りの日数）</strong>：=IF(G2=&quot;&quot;,&quot;&quot;,G2-TODAY())</p>
+<p><strong>I2（状態）</strong>：=IF(G2=&quot;&quot;,&quot;前回を確認&quot;,IF(H2&lt;0,&quot;期限切れ&quot;,IF(H2&lt;=30,&quot;30日以内&quot;,&quot;予定どおり&quot;)))</p>
+<p>EDATEは、前回の日付から指定した月数だけ先の同じ日を出します。EOMONTHは、指定した月数だけ先の月の、最後の日を出します。8月31日の6か月後のように同じ日がない場合、EDATEは2月28日など、その月の最後の日になります。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">点検表1種類10万円から・お見積りまで無料（税別）</div>
+  <div class="cta-card-title">値を動かすと、<br>報告書が書き変わる見本です。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../tenken-app.html" class="cta-card-btn">点検の見本をさわる <span>&rarr;</span></a>
+</div>
+
+<h2>4. 期限切れの行に、色を付ける</h2>
+<p>文字だけだと見落とします。行ごと色を付けると、開いた瞬間に分かります。</p>
+<ul>
+  <li>A2からI列の最後の行までを選ぶ</li>
+  <li>「ホーム」の「条件付き書式」から「新しいルール」を開く</li>
+  <li>「数式を使用して、書式設定するセルを決定」を選ぶ</li>
+  <li>=$I2=&quot;期限切れ&quot; と入れ、薄い赤を選ぶ</li>
+  <li>同じ手順で =$I2=&quot;30日以内&quot; に薄い黄、=$I2=&quot;前回を確認&quot; に薄い灰色を付ける</li>
+</ul>
+
+<h2>5. 「翌月から数える」点検がある</h2>
+<p>業務用のエアコンや冷凍冷蔵機器の管理者には、フロン排出抑制法の点検があります。<a href="https://www.env.go.jp/earth/furon/faq/index.html">環境省のよくある質問</a>では、前回点検した日の翌月1日から数えると説明されています。6月3日に3か月ごとの簡易点検をした場合、次は9月中に行えばよいことになります。</p>
+<p>表のF列を「月末」にすると、この数え方になります。前回が2026年6月3日、間隔が3なら、EOMONTHは2026年9月30日を出します。「当日」のままだと9月3日になり、まだ間に合うものまで期限切れに見えてしまいます。</p>
+<p>ただし、<strong>月末は最後の期限です</strong>。月末に予定を詰めると、雨や急な修理で動けなくなった日に間に合いません。実際に行く日は、2週間ほど前に置いてください。</p>
+
+<h2>6. 法令で決まっている点検周期を、D列に入れる</h2>
+<p>点検周期には、自社で決めてよいものと、法令で決まっているものがあります。法令のうち、よく使うものだけを並べました。フロンの区分は<a href="https://www.env.go.jp/earth/furon/files/r04_kanrisya_rev.pdf">環境省の説明会資料（PDF）</a>、消防用設備は<a href="https://www.fdma.go.jp/mission/prevention/suisin/items/appli_leaflet.pdf">総務省消防庁の案内（PDF）</a>によります。kWは圧縮機を動かす電動機の定格出力で、銘板で確かめます。対象になるかは、設備と建物で変わります。</p>
+<p>消防署などへの<strong>報告</strong>は、点検とは別の周期です。飲食店や宿泊施設などは1年に1回、共同住宅や事務所などは3年に1回と案内されています。3年に1回の建物でも、6か月ごとの点検は必要です。報告の期限も、点検とは別の行に書いてください。</p>
+<div class="tbl-wrap">
+<table>
+  <caption>間隔の例（2026年12月に確認）</caption>
+  <thead><tr><th scope="col">点検</th><th scope="col">D列に入れる数</th><th scope="col">F列</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">業務用エアコン・冷凍冷蔵機器の簡易点検</th><td data-th="D列に入れる数">3</td><td data-th="F列">月末</td></tr>
+    <tr><th scope="row">冷凍冷蔵機器の定期点検（7.5kW以上）</th><td data-th="D列に入れる数">12</td><td data-th="F列">月末</td></tr>
+    <tr><th scope="row">エアコンの定期点検（50kW以上）</th><td data-th="D列に入れる数">12</td><td data-th="F列">月末</td></tr>
+    <tr><th scope="row">エアコンの定期点検（7.5kW以上50kW未満）</th><td data-th="D列に入れる数">36</td><td data-th="F列">月末</td></tr>
+    <tr><th scope="row">消防用設備等の機器点検</th><td data-th="D列に入れる数">6</td><td data-th="F列">当日</td></tr>
+    <tr><th scope="row">消防用設備等の総合点検</th><td data-th="D列に入れる数">12</td><td data-th="F列">当日</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>7. 間違えやすい所</h2>
+<p>式が合っていても、使い方で抜けが起きます。</p>
+<ul>
+  <li><strong>2種類の点検を1行にまとめる</strong>：機器点検と総合点検は、別の行にする</li>
+  <li><strong>予定の日を「前回」に入れる</strong>：実際に見た日だけを入れる。予定は別の列に書く</li>
+  <li><strong>遅れた分を元の予定から数える</strong>：次回は、実際に行った日から数える。契約で月が決まっている場合は、契約に合わせる</li>
+  <li><strong>使わなくなった設備を消す</strong>：行は消さず、別のシートへ移す。フロンの記録は、機器を手放したあとも3年間の保存が要る</li>
+  <li><strong>数え方が分からないまま「当日」にする</strong>：迷ったら短いほうで管理し、役所や契約書で確かめる</li>
+</ul>
+
+<h2>8. 月曜の朝に、数だけ見る</h2>
+<p>空いているセルに次の式を入れておくと、数だけで全体が分かります。行が増えてもよいように、500行目まで数えます。</p>
+<p><strong>期限切れの数</strong>：=COUNTIF(I2:I500,&quot;期限切れ&quot;)</p>
+<p><strong>30日以内の数</strong>：=COUNTIF(I2:I500,&quot;30日以内&quot;)</p>
+<p>先ほどの5行なら、期限切れが1件、30日以内が2件です。毎週月曜の朝に開き、期限切れが0件でなければ、その場で行く日を決めます。<strong>だれが開くかを名前で決める</strong>のが、式よりも大事です。</p>
+
+<h2>9. 表では足りなくなるとき</h2>
+<p>Excelの表は、開かなければ何も知らせません。担当者が休んだ週、忙しかった週に抜けます。また、2人が別々に写しを持つと、どちらが新しいのか分からなくなります。</p>
+<p>設備が増え、期限切れが毎週出るようになったら、期限が近づくと自分から知らせる形に移す時期です。市販のものと作る場合の違いは、<a href="/blog/2026-12-24-tenken-app-hiyou.html">点検アプリの費用</a>で比べました。当社の<a href="/tenken-app.html">点検アプリの開発</a>では、点検を終えると次回の期限が書き変わる形まで作れます。期限や台帳とつなげる場合は50万円から（税別）です。この表は、移すときの元の名簿としてそのまま使えます。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>Excelで次回の点検日を出すには、どの式を使いますか。</summary><p>前回の日付がE2、間隔の月数がD2なら、=EDATE(E2,D2) です。月末まで認められる点検なら =EOMONTH(E2,D2) を使います。数字が出てしまうときは、セルの表示を日付に変えてください。</p></details>
+<details class="qa"><summary>Googleスプレッドシートでも使えますか。</summary><p>EDATE、EOMONTH、TODAY、COUNTIFは、Googleスプレッドシートにもある関数です。複数の人で同時に開くなら、こちらのほうが写しが増えにくくなります。写したあと、1行だけ手で計算して合うかを確かめてください。</p></details>
+<details class="qa"><summary>フロンの簡易点検は、いつまでに行えばよいですか。</summary><p>前回点検した月の翌月1日から数えて、3か月以内です。6月3日に行った場合は9月中になります。初めての点検や、機器を使い始めたときの扱いは、環境省のよくある質問でご確認ください。</p></details>
+<details class="qa"><summary>期限を過ぎてしまったら、どうすればよいですか。</summary><p>まず、いちばん早く行ける日を決めて点検します。日付をさかのぼって書いてはいけません。法令で決まった点検や、報告が遅れている場合は、提出先の役所や消防署に早めに相談してください。</p></details>
+<details class="qa"><summary>何台くらいまで、Excelで管理できますか。</summary><p>台数だけでは決まりません。毎週開く人が決まっていて、期限切れが出ていなければ、そのままで構いません。写しが2つ以上ある、開くのを忘れて抜けた、ということが続いたら、移すことを考える時期です。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">開かなくても期限を知らせる形を、<br>御社の設備で作ります。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../tenken-app.html#apply" class="cta-card-btn">無料デモを相談する <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-tenken-kigen-excel.html&text=%E6%AC%A1%E5%9B%9E%E7%82%B9%E6%A4%9C%E6%97%A5%E3%82%92Excel%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-tenken-kigen-excel.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-tenken-kigen-excel.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_12_24_tenken_kigen_excel" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-12-24-tenken-kigen-excel">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_24_tenken_kigen_excel-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_24_tenken_kigen_excel-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_12_24_tenken_kigen_excel-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_12_24_tenken_kigen_excel-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_24_tenken_kigen_excel-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_tenken_kigen_excel-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_24_tenken_kigen_excel-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_12_24_tenken_kigen_excel-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_12_24_tenken_kigen_excel-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-12-07-2027-hojokin-ai-dounyu-junbi.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">2027年の補助金でAIを導入するには｜年明けに動くための、年末の準備</div>
+    </a>
+    <a href="2026-12-24-access-zennin.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">前任者が残したAccessを直せない｜開かないときの確認と、これからの続け方</div>
+    </a>
+    <a href="2026-12-07-ai-agent-toha.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIエージェントとは｜中小企業が任せられる業務と、始め方</div>
+    </a>
+  </div>
+</section>
+
+<!-- partner-invite-v3 -->
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+  <div style="max-width:1024px;margin:0 auto;">
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">SERVICE</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">当社との関わり方は、3つあります</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社で使っていただく形と、御社側で扱っていただく形があります。設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">次世代型FDE（システム開発から社内定着まで）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを当社が作り、社員の方が使いこなせるまで支える形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="margin:0;"><a href="/fde-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="/fde-oem-lp.html" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="/grow/" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（システム開発と社内定着）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
+</body>
+</html>

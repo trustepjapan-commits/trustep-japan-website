@@ -15,7 +15,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工事台帳をExcelで管理する限界｜原価が締めてから分かる状態を直す手順</title>
+<title>工事台帳をExcelで管理する限界｜原価を締める前に見る手順</title>
 <meta name="description" content="建設業の工事台帳をExcelで回していると、原価は月締めの後にしか見えません。本記事では遅れが生まれる構造を分解し、Excelのままでも今週から打てる手当てと、限界が来たときにシステム化する順番を、建設業法の帳簿備付けやインボイス・電子帳簿保存法の実務に沿って整理します。">
 <meta name="keywords" content="工事台帳 エクセル,工事台帳 Excel 限界,建設業 原価管理 システム,工事原価管理 エクセル,実行予算 管理,建設業 工事台帳 作り方,建設業 原価 見える化,専門工事業 原価管理,建設業法 帳簿 備付け,建設業 インボイス 対応,工事別 粗利 管理,建設業 決算変更届 工事経歴書">
 <meta name="theme-color" content="#0a1428">
@@ -62,7 +62,7 @@
      ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
      ・入れ直すとき: node tools/add-tsa-tag.mjs -->
 <script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
-<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
 </head>
 
 <body class="noise">
@@ -160,6 +160,7 @@
   <li>1行1工事の工事台帳と、1行1明細の原価シートの2枚構成にする</li>
   <li>誰がいつどの列を埋めるかを1枚の紙に書いて、台帳の近くに貼る</li>
 </ul>
+<p>契約した額から、使ってよい額を費目ごとに決める手順は、<a href="/blog/2026-12-24-jikko-yosan-tsukurikata.html">実行予算の作り方</a>にまとめています。</p>
 <div class="tbl-wrap">
 <table>
   <caption>原価を締めの前に見るための、工事台帳の4つの金額列</caption>
@@ -198,6 +199,7 @@
 <p>次に足すのは、現場からの日報入力です。スマートフォンで工事名を選び、人数と時間、使った材料を送るだけ。ここで欲張って写真・安全書類・検査記録まで一度に載せると、現場は使いません。入力は30秒で終わる範囲に抑え、定着してから広げる。定着したかどうかは「先週分が金曜までに全現場から出ているか」で判断します。出ていなければ、原因は機能ではなく入力の手数です。</p>
 <p>選ぶときの基準は、見た目や機能数ではありません。確認したいのは四つです。工事番号で見積から請求・入金まで一本につながるか。注文書の発行額を、未確定のまま原価に反映できるか。建設業法の帳簿や工事経歴書に必要な項目（契約の相手方、工事の名称と場所、請負代金の額、着工・完成の年月日など）をそのまま持てるか。そして、やめるときに自社のデータをCSVなどで全件持ち出せるか。最後の一つを聞かない会社が多く、後で動けなくなります。</p>
 <p>ここまでは、自社でも進められる話です。判断に迷うのは、既存のExcelをどこまで引き継ぐか、どの業務を手作業のまま残すかという線引きで、ここは会社の人数と工事の組み方で答えが変わります。TRUSTEP JAPANでは、経営支援の立場で現状の台帳と帳票を見てから、作るものと作らないものを分ける進め方をとっています。</p>
+<p>台帳の1枚だけを先に画面にしたい場合の料金と進め方は、<a href="/excel-system-ka.html">エクセル管理のシステム化のご案内</a>（1つの表なら10万円から・税別）をご覧ください。</p>
 <ul>
   <li>最初の対象は、注文書の発行と仕入請求書の照合の一本だけに絞る</li>
   <li>工事番号で、見積から請求・入金まで一本につながるかを確認する</li>
@@ -206,6 +208,8 @@
   <li>解約するとき自社データをCSVなどで全件持ち出せるか、契約前に聞く</li>
   <li>現場での入力は30秒で終わる範囲に抑え、定着してから項目を足す</li>
 </ul>
+<p>注文済みの分と残りの手間を足すと、残る額がどう変わるかは、<a href="/koji-genka.html">工事原価管理システムの開発</a>の見本で試せます。</p>
+<p>市販のソフトと比べたい場合は、<a href="/blog/2026-12-24-genka-soft-hiyou.html">工事原価ソフトの費用</a>に、使う人数ごとの5年分を載せました。</p>
 
 <h2>6. まとめ：締めを待たない台帳へ</h2>
 <p>原価が締めてからしか分からないのは、Excelが悪いからではありません。確定した数字だけを、確定した後に書く台帳になっているからです。順番を変えて、約束した時点の金額を先に書く。それだけで、台帳は記録する紙から<strong>判断する道具</strong>に変わります。ここまでは、新しい道具を買わなくても、今あるファイルのままで今週から始められる話です。</p>
@@ -223,7 +227,7 @@
   <div class="cta-card-kicker">45分の無料相談 受付中</div>
   <div class="cta-card-title">建設・工事業の業務について、<br>まずは45分お話を伺います。</div>
   <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
-  <a href="../industries/construction.html#contact" class="cta-card-btn">建設・工事業の無料相談を申し込む <span>&rarr;</span></a>
+  <a href="../industries/construction.html#apply" class="cta-card-btn">建設・工事業の無料相談を申し込む <span>&rarr;</span></a>
 </div>
 
 <div class="share-bar">
@@ -360,6 +364,10 @@
 <section class="related-posts">
   <h3 class="related-posts-title">— 関連記事 —</h3>
   <div class="related-grid">
+    <a href="2026-12-21-koji-daicho-mihon.html" class="related-card">
+      <span class="related-cat cat-ai">建設業</span>
+      <div class="related-title">工事台帳の見本｜何を、どこに、いつ書くか（項目13個と記入例）</div>
+    </a>
     <a href="2026-11-22-ai-bansou-shien-toha.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
       <div class="related-title">AI伴走支援とは、何をする支援か｜「教える」でも「作って渡す」でもない、三つめの形</div>
@@ -367,10 +375,6 @@
     <a href="2026-11-26-ai-dounyu-poc-domari.html" class="related-card">
       <span class="related-cat cat-ai">AI / DX</span>
       <div class="related-title">AI導入がPoC止まりになるのは、精度のせいではありません｜止まるのは、試す前に決めていないから</div>
-    </a>
-    <a href="2026-11-11-ai-dounyu-shien-shouzai-tsuika.html" class="related-card">
-      <span class="related-cat cat-ai">AI / DX</span>
-      <div class="related-title">いまの商材に、AI導入支援を一つ足す｜既存のお客様に、何から話すか</div>
     </a>
   </div>
 </section>
@@ -385,8 +389,8 @@
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:16px;">
       <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
-        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">FDE（現場伴走型AI実装）</p>
-        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを、当社が作る形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">次世代型FDE（システム開発から社内定着まで）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを当社が作り、社員の方が使いこなせるまで支える形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
         <p style="margin:0;"><a href="/fde-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
       </div>
       <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
@@ -409,7 +413,7 @@
 <footer class="site-footer">
   <div class="inner">
     <div class="footer-grid">
-      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（現場伴走型のAI実装）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（システム開発と社内定着）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
       <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
       <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
       <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
@@ -434,6 +438,6 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
 </body>
 </html>

@@ -248,7 +248,7 @@
       { id:'sales', keywords:['営業','top seller','topseller','売上','販路','セールス','営業改革'],
         answer:'<strong>Top Seller Advance</strong> は「人 × AI × 組織」を同時に変える次世代型営業コンサルです。属人化の解消から定着まで一気通貫で支援します。<br>詳細 → <a href="top-seller-advance-lp.html">こちら</a>' },
       { id:'subsidy', keywords:['補助金','助成金','ミタス','支援金','申請','採択','資金調達'],
-        answer:'<strong>ミタス・コンサル</strong>は認定経営革新等支援機関として、補助金・助成金を年間で活用する伴走型コンサルです。<br>採択率 <strong>80%以上</strong>、支援実績 <strong>700 社超</strong>。<br>詳細 → <a href="mitasu-consul.html">こちら</a>' },
+        answer:'<strong>ミタス・コンサル</strong>は認定経営革新等支援機関として、補助金・助成金を年間で活用する伴走型コンサルです。<br>支援実績 <strong>700 社超</strong>。<br>詳細 → <a href="mitasu-consul.html">こちら</a>' },
       { id:'price', keywords:['料金','費用','価格','金額','見積','コスト','プラン'],
         answer:'料金は内容によって異なります。<br>• 無料相談で課題を整理 → 最適なプランをご提案します。<br>• 補助金や助成金の活用で実質負担を抑えるご提案も可能です。<br><a href="contact.html">お問い合わせフォーム</a> から、まずは無料相談をお申し込みください。' },
       { id:'contact', keywords:['問い合わせ','お問い合わせ','相談','連絡','コンタクト','聞きたい','質問'],

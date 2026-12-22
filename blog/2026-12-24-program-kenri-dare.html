@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外注したプログラムは誰のもの｜ソースコードの権利と契約書の見方｜TRUSTEP JAPAN</title>
+<meta name="description" content="お金を払って作ってもらったシステムでも、プログラムの著作権は作った会社に残っていることがあります。別の会社に直しを頼む前に、契約書のどこを見るか、定めが無いときにどう進めるかを、著作権法の条文と文化庁の資料をもとに説明します。">
+<meta name="keywords" content="ソースコード 著作権 誰のもの,システム開発 著作権 帰属,外注 プログラム 著作権,ソースコード 渡してくれない,システム 改修 別の会社 著作権,著作権法 27条 28条 契約書,ソースコード 引き渡し 契約書">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="外注したプログラムは誰のもの｜ソースコードの権利と、契約書の見方">
+<meta property="og:description" content="お金を払って作ってもらったシステムでも、プログラムの著作権は作った会社に残っていることがあります。別の会社に直しを頼む前に、契約書のどこを見るか、定めが無いときにどう進めるかを、著作権法の条文と文化庁の資料をもとに説明します。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-12-24T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"外注したプログラムは誰のもの｜ソースコードの権利と、契約書の見方","description":"お金を払って作ってもらったシステムでも、プログラムの著作権は作った会社に残っていることがあります。別の会社に直しを頼む前に、契約書のどこを見るか、定めが無いときにどう進めるかを、著作権法の条文と文化庁の資料をもとに説明します。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"ソースコード 著作権 誰のもの,システム開発 著作権 帰属,外注 プログラム 著作権,ソースコード 渡してくれない,システム 改修 別の会社 著作権,著作権法 27条 28条 契約書,ソースコード 引き渡し 契約書"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"お金を払って作ってもらったシステムの著作権は、誰のものですか。","acceptedAnswer":{"@type":"Answer","text":"契約に定めが無ければ、作った会社にあるのが基本です。代金を払ったことだけでは、著作権は移りません。契約書に譲渡の定めがあるかを確かめてください。"}},{"@type":"Question","name":"「著作権を譲渡する」と書いてあれば、自由に直せますか。","acceptedAnswer":{"@type":"Answer","text":"「第27条及び第28条の権利を含む」と書かれているかも見てください。書かれていないと、作り変える権利は相手に残ったものと推定されます。著作者人格権を行使しない、という定めも確かめます。"}},{"@type":"Question","name":"作った会社に断らず、別の会社に直してもらえますか。","acceptedAnswer":{"@type":"Answer","text":"自社で使うために必要な範囲の直しは、法律で認められる場合があります。ただし範囲の判断は個別になります。承諾を文書でもらうか、弁護士に確かめてから進めるほうが安全です。"}},{"@type":"Question","name":"ソースコードは、必ずもらえますか。","acceptedAnswer":{"@type":"Answer","text":"必ずとは言えません。著作権の話とは別に、納品物に含まれているかで決まります。含まれていなくても、費用を払って渡してもらえることがあります。"}},{"@type":"Question","name":"社員が作ったシステムの著作権は、誰にありますか。","acceptedAnswer":{"@type":"Answer","text":"社員が仕事として作ったプログラムは、契約や社内の決まりに別の定めが無ければ、会社が著作者になります。外部の方に業務委託で頼んだものは、この扱いになるとは限りません。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"外注したプログラムは誰のもの","item":"https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html"}]},{"@context":"https://schema.org","@type":"DefinedTermSet","name":"外注したプログラムは誰のもの","hasDefinedTerm":[{"@type":"DefinedTerm","name":"著作権","description":"著作権とは、作品を作った人が、写したり、作り変えたり、人に渡したりすることを決められる権利です。プログラムも対象になります。","inDefinedTermSet":"https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html"},{"@type":"DefinedTerm","name":"著作者人格権","description":"著作者人格権とは、作った人の気持ちや名誉を守る権利です。無断で内容を変えられない権利などがあり、人に譲ることはできません。","inDefinedTermSet":"https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css?v=5cf5d7120e">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">外注したプログラムは誰のもの<br><em>ソースコードの権利と、契約書の見方</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.12.24</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約8分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">払ったから、うちのもの。<br><span class="em">とは限りません。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・代金を払ったことと、著作権を受け取ったことは別です。契約に定めが無ければ、著作権は作った会社に残っているのが基本です。<br>・契約書に「著作権を譲渡する」とあっても、「第27条及び第28条の権利を含む」と書かれているかまで見てください。<br>・著作権が作った会社にあっても、自社で使うために必要な範囲の直しは、法律で認められる場合があります。範囲の判断は、個別に確かめます。<br>・ソースコードを受け取れるかどうかは、著作権とは別の話です。納品物の一覧に入っているかを見ます。<br>・定めが無いときは、争うより先に「別の会社に直してもらってよいか」を文書で聞くのが近道です。</p>
+</div>
+
+<h2>1. 代金を払っても、権利は自動では移らない</h2>
+<p>建物や機械は、買えば自分のものになります。プログラムは少し違います。受け取った「物」と、写したり作り変えたりしてよいという「権利」が、分かれているからです。</p>
+<p>文化庁の<a href="https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/pdf/94283401_01.pdf">著作権テキスト</a>では、他社に頼んで作ってもらった場合、料金を払ったかどうかにかかわらず、実際に作った受注者の側が著作者になると説明しています。<strong>発注した側が著作権を持つには、譲ってもらう約束が別に要ります。</strong></p>
+<p>一方、自社の社員が仕事として作ったプログラムは、社内の決まりに別の定めが無ければ、会社が著作者になります（<a href="https://laws.e-gov.go.jp/law/345AC0000000048">著作権法</a>第15条第2項）。社員が作ったのか、外の人に頼んだのか。まずここを分けてください。</p>
+
+<h2>2. 契約書で見る5つの場所</h2>
+<p>契約書は1枚とは限りません。最初に結んだ「基本契約書」、案件ごとの「個別契約書」や注文書、見積書の裏の細かい字。すべて並べてから、次の5つを探します。</p>
+<div class="tbl-wrap">
+<table>
+  <caption>権利を確かめるために見る場所</caption>
+  <thead><tr><th scope="col">見る場所</th><th scope="col">こう書いてあれば</th><th scope="col">気をつけること</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">著作権・知的財産</th><td data-th="こう書いてあれば">「代金の支払いと同時に、著作権を譲渡する」</td><td data-th="気をつけること">「第27条及び第28条の権利を含む」があるかも見る</td></tr>
+    <tr><th scope="row">著作者人格権</th><td data-th="こう書いてあれば">「行使しない」</td><td data-th="気をつけること">無いと、作り変えるときに承諾が要ることがある</td></tr>
+    <tr><th scope="row">納品物の一覧</th><td data-th="こう書いてあれば">「ソースコード」「設計書」が入っている</td><td data-th="気をつけること">「システム一式」だけでは、含まれるか読み取れない</td></tr>
+    <tr><th scope="row">第三者への委託・開示</th><td data-th="こう書いてあれば">別の会社に見せることを禁じていない</td><td data-th="気をつけること">秘密を守る条項で、見せてはいけない場合がある</td></tr>
+    <tr><th scope="row">契約が終わるとき</th><td data-th="こう書いてあれば">資料の引き渡しや、引き継ぎへの協力がある</td><td data-th="気をつけること">期限や費用が書かれていることがある</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. 「第27条及び第28条」が大切な理由</h2>
+<p>見慣れない数字ですが、直すときにはここが効いてきます。第27条は作り変える権利、第28条は作り変えたものを使う権利です。</p>
+<p>著作権法の第61条第2項には、譲る契約にこの2つがはっきり書かれていないとき、<strong>権利は譲った側に残ったものと推定する</strong>、とあります。「著作権を譲渡する」の一文だけでは、作り変える権利は受け取っていない、と見られることがあるわけです。</p>
+<p>「推定」なので、話し合いの記録などから、譲ったと認められることもあります。書かれていないと気づいたら、メールや議事録も残しておいてください。</p>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">直しは1か所10万円から（税別）</div>
+  <div class="cta-card-title">手元にあるものを選ぶと、<br>次にすることが分かります。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="../system-hikitsugi.html" class="cta-card-btn">引き継ぎ・改修の確認票を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. 著作権が相手にあっても、直せる場合がある</h2>
+<p>著作権が作った会社に残っているから、一文字も直せない。そこまで厳しいわけではありません。著作権法は、プログラムの写しを持っている人が、<strong>自分で使うために必要な範囲で</strong>写したり、手を入れたりすることを認めています（第47条の3、第47条の6）。</p>
+<p>ただし、どこまでが「必要な範囲」かは、条文に細かく書かれていません。動かなくなった所の直しと、大きな機能の追加では、見方が変わりえます。使う許可だけをもらう契約（市販のソフトなど）も、同じようには考えられません。<strong>迷う内容なら、作った会社の承諾を取るか、弁護士に確かめてから進めてください。</strong></p>
+
+<h2>5. ソースコードを渡してもらえないとき</h2>
+<p>著作権がどちらにあるかと、<strong>ソースコードを渡す約束があるか</strong>は、別々の話です。著作権を譲る契約でも、納品物に入っていなければ、すぐに渡してもらえないことがあります。</p>
+<p>断られたら、理由を分けて聞いてください。契約に無いからなのか、ほかのお客様にも使っている部品が含まれているからなのか、社内に整った形で残っていないからなのか。理由によって、部品を除いて渡してもらう、費用を払って整えてもらう、と次の相談が変わります。</p>
+<p>渡してもらえない場合でも、中に入っている自社のデータは別に扱えます。データの受け取り方は、<a href="/blog/2026-12-01-system-norikae-tejun.html">いまのシステム会社から乗り換えるとき</a>の6つの質問をお使いください。</p>
+
+<h2>6. 契約書に何も書かれていないときの聞き方</h2>
+<p>契約書が見つからない、あっても権利の話が無い。そのときに「うちが払ったのだから、うちのものだ」と始めると、話がこじれます。知りたいのは勝ち負けではなく、直してよいかどうかです。次のように、メールで聞いてみてください。</p>
+<p>「いつもお世話になっております。○○システムについて、今後の社内の体制を見直しています。次の3点を教えていただけますでしょうか。1つ目、ソースコードと設計の資料をお渡しいただくことはできますか。2つ目、当社が別の会社に修正を依頼しても差し支えありませんか。3つ目、費用や手続きが必要でしたら、金額と日数をお知らせください。」</p>
+<p>返事は、電話ではなくメールでもらいます。「差し支えありません」の一文が残っていれば、次に頼む会社も安心して手をつけられます。</p>
+
+<h2>7. これから頼むときに、書いておく4つのこと</h2>
+<p>新しく頼むときは、契約の前に次の4つをそろえておくと、あとで困りません。すべてを譲ってもらうと、その分だけ金額が上がることもあります。会社の強みになる部分だけ譲ってもらい、ほかは自由に使って直せる約束にする、という決め方もあります。</p>
+<ul>
+  <li>著作権を譲るのか、使う許可をもらうのか。譲るなら、第27条と第28条を含むこと</li>
+  <li>別の会社が直してもよいこと</li>
+  <li>納品物に、ソースコードと設計の資料が入ること</li>
+  <li>もとから相手が持っていた部品と、無料で公開されている部品の一覧</li>
+</ul>
+
+<h2>8. 当社にご相談いただく場合</h2>
+<p><a href="/system-hikitsugi.html">システムの引き継ぎ・改修</a>では、直し始める前に、プログラムの状態と契約書の両方を確かめます。直しは1か所10万円から（税別）です。契約で直すことが認められていないものは、お引き受けできません。その場合は、データを移して必要な所を作り直す道を考えます。</p>
+<p>契約の読み方で判断が分かれるときは、弁護士への確認をお願いしています。この記事も一般的な説明で、法律の相談に代わるものではありません。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary>お金を払って作ってもらったシステムの著作権は、誰のものですか。</summary><p>契約に定めが無ければ、作った会社にあるのが基本です。代金を払ったことだけでは、著作権は移りません。契約書に譲渡の定めがあるかを確かめてください。</p></details>
+<details class="qa"><summary>「著作権を譲渡する」と書いてあれば、自由に直せますか。</summary><p>「第27条及び第28条の権利を含む」と書かれているかも見てください。書かれていないと、作り変える権利は相手に残ったものと推定されます。著作者人格権を行使しない、という定めも確かめます。</p></details>
+<details class="qa"><summary>作った会社に断らず、別の会社に直してもらえますか。</summary><p>自社で使うために必要な範囲の直しは、法律で認められる場合があります。ただし範囲の判断は個別になります。承諾を文書でもらうか、弁護士に確かめてから進めるほうが安全です。</p></details>
+<details class="qa"><summary>ソースコードは、必ずもらえますか。</summary><p>必ずとは言えません。著作権の話とは別に、納品物に含まれているかで決まります。含まれていなくても、費用を払って渡してもらえることがあります。</p></details>
+<details class="qa"><summary>社員が作ったシステムの著作権は、誰にありますか。</summary><p>社員が仕事として作ったプログラムは、契約や社内の決まりに別の定めが無ければ、会社が著作者になります。外部の方に業務委託で頼んだものは、この扱いになるとは限りません。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">直してよい契約かどうかも、<br>一緒に確かめます。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="../system-hikitsugi.html#apply" class="cta-card-btn">無料で相談する <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-program-kenri-dare.html&text=%E5%A4%96%E6%B3%A8%E3%81%97%E3%81%9F%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%AF%E8%AA%B0%E3%81%AE%E3%82%82%E3%81%AE" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-program-kenri-dare.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-24-program-kenri-dare.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_12_24_program_kenri_dare" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-12-24-program-kenri-dare">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_24_program_kenri_dare-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_24_program_kenri_dare-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_12_24_program_kenri_dare-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_12_24_program_kenri_dare-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_24_program_kenri_dare-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_24_program_kenri_dare-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_24_program_kenri_dare-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_12_24_program_kenri_dare-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_12_24_program_kenri_dare-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-12-04-ai-anken-kuru-noni.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIの案件は来るのに、作れない｜断っている相談を、売上に変える4つの道</div>
+    </a>
+    <a href="2026-12-04-ai-consultant-dokuritsu.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIコンサルタントとして独立するとき、作る手段をどう持つか｜助言だけで終わらせない組み方</div>
+    </a>
+    <a href="2026-12-04-ai-de-dokuritsu-shinki-jigyo.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIで独立・新規事業を始めるには｜作る人を雇わず、続く収益にする方法</div>
+    </a>
+  </div>
+</section>
+
+<!-- partner-invite-v3 -->
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+  <div style="max-width:1024px;margin:0 auto;">
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">SERVICE</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">当社との関わり方は、3つあります</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社で使っていただく形と、御社側で扱っていただく形があります。設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">次世代型FDE（システム開発から社内定着まで）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを当社が作り、社員の方が使いこなせるまで支える形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="margin:0;"><a href="/fde-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="/fde-oem-lp.html" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="/grow/" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（システム開発と社内定着）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
+</body>
+</html>

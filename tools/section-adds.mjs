@@ -460,6 +460,100 @@ export const ADDS = [
   },
 
   {
+    /* 2026-12-25 検索3位でも相談につながっていないため、選べる質問と表を足した */
+    file: 'blog/2026-11-23-shanai-fde.html',
+    before: '<h2>1. 社内FDEとは何か</h2>',
+    marker: 'data-sf-top="shanai"',
+    html: `
+<p class="fde-hub-note" data-sf-top="shanai">自社がどちらに当たるかを先に知りたい方は、<a href="#erabu">4つの質問で見分ける</a>へお進みください。</p>
+`
+  },
+
+  {
+    /* 2026-12-25 検索3位でも相談につながっていないため、選べる質問と表を足した */
+    file: 'blog/2026-11-23-shanai-fde.html',
+    before: '<h2>3. 社内に置くのが向く会社</h2>',
+    marker: 'data-sf="shanai-erabu"',
+    html: `
+<h2 id="erabu">御社はどちらか。4つの質問で見分ける</h2>
+<p>社内に置くか、外に頼むか。この記事に書いた条件を、4つの質問にまとめました。押していただくと、向いている形と最初にやることが出ます。選んだ内容は、ご相談を送信するまで、どこにも送られません。</p>
+<style>
+#erabu{scroll-margin-top:100px}
+.sf-act>a:not(.cta-card-btn){text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.sf-box{border:1px solid rgba(232,199,106,.35);border-radius:16px;padding:26px;margin:0 0 30px;background:rgba(255,255,255,.03)}
+.sf-box fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.sf-box legend{padding:0;margin:0 0 9px;font-weight:600;color:#eef3fa;line-height:1.7}
+.sf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf-row label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:9px 10px;border:1px solid rgba(255,255,255,.28);border-radius:10px;color:#dee5f0;font-size:14.5px;line-height:1.5;cursor:pointer}
+.sf-row input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sf-row label:has(input:checked){background:#e8c76a;border-color:#e8c76a;color:#0a1428;font-weight:700}
+.sf-row label:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.sf-out{border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.article-body .sf-out p{margin:0 0 12px}
+.article-body .sf-out .sf-t{font-size:20px;font-weight:700;color:#e8c76a;line-height:1.6}
+.sf-act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+.article-body .sf-act .cta-card-btn{color:#0a1428;text-decoration:none}
+@media(max-width:640px){.sf-box{padding:20px 16px}.sf-act .cta-card-btn{width:100%;justify-content:center;padding:15px 12px}}
+</style>
+<div class="sf-box" data-sf="shanai-erabu">
+  <fieldset><legend>1. 作りたいものは、続きますか</legend><div class="sf-row"><label><input type="radio" name="sf1" value="1">次々に出る</label><label><input type="radio" name="sf1" value="0">いまの分だけ</label></div></fieldset>
+  <fieldset><legend>2. 業務のやり方は、よく変わりますか</legend><div class="sf-row"><label><input type="radio" name="sf2" value="1">よく変わる</label><label><input type="radio" name="sf2" value="0">あまり変わらない</label></div></fieldset>
+  <fieldset><legend>3. 担当する人の時間を、半分空けられますか</legend><div class="sf-row"><label><input type="radio" name="sf3" value="1">空けられる</label><label><input type="radio" name="sf3" value="0">難しい</label></div></fieldset>
+  <fieldset><legend>4. 現場に顔が利き、話を通せる人がいますか</legend><div class="sf-row"><label><input type="radio" name="sf4" value="1">いる</label><label><input type="radio" name="sf4" value="0">まだいない</label></div></fieldset>
+  <div class="sf-out" aria-live="polite">
+    <p class="sf-t" id="sfT">4つ選ぶと、ここに結果が出ます</p>
+    <p id="sfW">選ばずに見比べたい方は、下の表をご覧ください。</p>
+    <p id="sfN" hidden></p>
+    <div class="sf-act" id="sfA" hidden>
+      <a href="#apply" class="cta-card-btn" id="sfB" data-tj-jump>この結果で相談する <span>&rarr;</span></a>
+      <a href="/fde-lp.html">FDE支援の進め方と料金を見る</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var g=function(i){return document.getElementById(i)},box=document.querySelector('[data-sf="shanai-erabu"]');if(!box)return;
+  var R={
+    naka:['社内に置く形が向いています','作りたいものが続き、時間も人もそろっています。外に頼むたびに説明するより、中にいる人のほうが早く進みます。','まず、2週間で出せる小さいものを一つ決めてください。作ったものの置き場所と作り方は、最初から文書に残します。'],
+    heiyou:['外と社内の併用が向いています','任せられる人はいますが、人を一人置き続けるほどの量になるかは、まだ分かりません。','最初の数件は外の人が作り、社内の方が隣で見ます。何件か通ったら、社内の方が主担当になります。'],
+    ato:['まず外に頼み、あとから社内へ移す形が向いています','作りたいものは続きそうですが、いま社内に置いても、時間か人のところで止まりやすい状態です。','外の人に小さいものを一つ作ってもらいます。その間に、社内で話を通せる人を一人決め、その人の時間を空けます。'],
+    soto:['外に頼む形が向いています','いまの困りごとを片付ければ、その後は保守が中心になりそうです。人を置き続けるより、期間を区切るほうが無駄が出ません。','一番手間のかかっている作業を一つ選びます。何に何時間かかっているかを書き出すと、見積りも早く出ます。']
+  },last='';
+  function v(n){var e=box.querySelector('input[name="sf'+n+'"]:checked');return e?{n:+e.value,t:e.parentNode.textContent.trim()}:null}
+  function draw(){
+    var a=[1,2,3,4].map(v),left=a.filter(function(x){return !x}).length;
+    if(left){g('sfT').textContent='あと'+left+'つで、結果が出ます';return}
+    var want=a[0].n+a[1].n,can=a[2].n&&a[3].n,r=R[!want?'soto':!can?'ato':want===2?'naka':'heiyou'];
+    g('sfT').textContent=r[0];g('sfW').textContent=r[1];g('sfN').textContent='最初にやること：'+r[2];g('sfN').hidden=false;g('sfA').hidden=false;
+    last='【社内FDEの記事の4つの質問】\\n結果：'+r[0]+'\\n作りたいもの：'+a[0].t+'\\n業務のやり方：'+a[1].t+'\\n担当者の時間を半分：'+a[2].t+'\\n話を通せる人：'+a[3].t+'\\n';
+  }
+  box.addEventListener('change',draw);
+  g('sfB').addEventListener('click',function(){
+    var t=document.querySelector('#apply textarea[name="message"]');if(!t||!last)return;
+    var rest=t.value.replace(/【社内FDEの記事の4つの質問】\\n(?:(?:結果|作りたいもの|業務のやり方|担当者の時間を半分|話を通せる人)：.*\\n?)*/,'').replace(/^\\n+/,'');
+    t.value=last+(rest?'\\n'+rest:'');t.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  draw();
+})();
+</script>
+<div class="tbl-wrap">
+<table>
+  <caption>社内に置く・外に頼む・併用の見分け方</caption>
+  <thead><tr><th scope="col">見るところ</th><th scope="col">社内に置く</th><th scope="col">外に頼む</th><th scope="col">併用する</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">作りたいもの</th><td data-th="社内に置く">途切れずに出てくる</td><td data-th="外に頼む">一度きりで、あとは保守が中心</td><td data-th="併用する">続きそうだが、量はまだ読めない</td></tr>
+    <tr><th scope="row">社内の時間</th><td data-th="社内に置く">一人の時間を半分は空けられる</td><td data-th="外に頼む">兼務しかできない</td><td data-th="併用する">隣で見る時間は取れる</td></tr>
+    <tr><th scope="row">話を通せる人</th><td data-th="社内に置く">すでにいる</td><td data-th="外に頼む">まだ決まっていない</td><td data-th="併用する">いるが、作り方は知らない</td></tr>
+    <tr><th scope="row">合わなかったとき</th><td data-th="社内に置く">人を雇うと、簡単には戻せない</td><td data-th="外に頼む">契約の期間で区切れる</td><td data-th="併用する">外の分だけを減らせる</td></tr>
+    <tr><th scope="row">最初にやること</th><td data-th="社内に置く">2週間で出せるものを一つ作る</td><td data-th="外に頼む">一番手間のかかる作業を選ぶ</td><td data-th="併用する">最初の数件を、外の人と作る</td></tr>
+  </tbody>
+</table>
+</div>
+<p>当社は外から支援する側の会社です。それでも「社内に置く」と出た場合は、無理に外へ頼む必要はありません。迷うところだけをご相談いただく形でも構いません。</p>
+`
+  },
+
+  {
     file: 'blog/2026-11-23-shanai-fde.html',
 
     /* ----------------------------------------------------------------

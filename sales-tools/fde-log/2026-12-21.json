@@ -1,0 +1,302 @@
+{
+ "partial": true,
+ "取得日": "2026-12-21",
+ "期間": "Search Consoleで3か月を指定（実際に数字が出ているのは2026-12-04〜12-19の16日分）",
+ "注記": "検索キーワード「fdeを含む」で絞った40語＋絞り込みなしの一覧から拾ったフォワードデプロイド系2語。fde 40語の合計はクリック25・表示536（画面の合計と一致）。前回12-18の記録は直近28日なので期間が違う",
+ "rows": [
+  {
+   "query": "fde スクール",
+   "clicks": 5,
+   "imps": 62,
+   "ctr": 8.1,
+   "pos": 8.9
+  },
+  {
+   "query": "fde 講座",
+   "clicks": 5,
+   "imps": 33,
+   "ctr": 15.2,
+   "pos": 5.2
+  },
+  {
+   "query": "fde講座",
+   "clicks": 5,
+   "imps": 12,
+   "ctr": 41.7,
+   "pos": 3.2
+  },
+  {
+   "query": "fdeスクール",
+   "clicks": 2,
+   "imps": 141,
+   "ctr": 1.4,
+   "pos": 9.2
+  },
+  {
+   "query": "fde なるには",
+   "clicks": 2,
+   "imps": 58,
+   "ctr": 3.4,
+   "pos": 8.0
+  },
+  {
+   "query": "fde 業務委託",
+   "clicks": 2,
+   "imps": 23,
+   "ctr": 8.7,
+   "pos": 4.6
+  },
+  {
+   "query": "fde 未経験",
+   "clicks": 2,
+   "imps": 12,
+   "ctr": 16.7,
+   "pos": 13.4
+  },
+  {
+   "query": "社内fde",
+   "clicks": 1,
+   "imps": 38,
+   "ctr": 2.6,
+   "pos": 3.6
+  },
+  {
+   "query": "fde academy",
+   "clicks": 1,
+   "imps": 2,
+   "ctr": 50.0,
+   "pos": 7.5
+  },
+  {
+   "query": "fde 単価",
+   "clicks": 0,
+   "imps": 30,
+   "ctr": 0.0,
+   "pos": 9.0
+  },
+  {
+   "query": "claude fde",
+   "clicks": 0,
+   "imps": 23,
+   "ctr": 0.0,
+   "pos": 6.3
+  },
+  {
+   "query": "フォワードデプロイドエンジニア",
+   "clicks": 0,
+   "imps": 14,
+   "ctr": 0.0,
+   "pos": 29.9
+  },
+  {
+   "query": "fdeになるには",
+   "clicks": 0,
+   "imps": 11,
+   "ctr": 0.0,
+   "pos": 6.7
+  },
+  {
+   "query": "fde",
+   "clicks": 0,
+   "imps": 11,
+   "ctr": 0.0,
+   "pos": 30.5
+  },
+  {
+   "query": "fde 資格",
+   "clicks": 0,
+   "imps": 10,
+   "ctr": 0.0,
+   "pos": 9.4
+  },
+  {
+   "query": "fde 費用",
+   "clicks": 0,
+   "imps": 8,
+   "ctr": 0.0,
+   "pos": 7.8
+  },
+  {
+   "query": "fde claude",
+   "clicks": 0,
+   "imps": 7,
+   "ctr": 0.0,
+   "pos": 6.6
+  },
+  {
+   "query": "社内fdeとは",
+   "clicks": 0,
+   "imps": 6,
+   "ctr": 0.0,
+   "pos": 2.0
+  },
+  {
+   "query": "claude fde training",
+   "clicks": 0,
+   "imps": 6,
+   "ctr": 0.0,
+   "pos": 4.8
+  },
+  {
+   "query": "fde 副業",
+   "clicks": 0,
+   "imps": 5,
+   "ctr": 0.0,
+   "pos": 8.8
+  },
+  {
+   "query": "fde とは",
+   "clicks": 0,
+   "imps": 5,
+   "ctr": 0.0,
+   "pos": 25.0
+  },
+  {
+   "query": "fde 相場",
+   "clicks": 0,
+   "imps": 4,
+   "ctr": 0.0,
+   "pos": 7.8
+  },
+  {
+   "query": "fdeとは",
+   "clicks": 0,
+   "imps": 4,
+   "ctr": 0.0,
+   "pos": 34.0
+  },
+  {
+   "query": "fde 研修",
+   "clicks": 0,
+   "imps": 4,
+   "ctr": 0.0,
+   "pos": 36.0
+  },
+  {
+   "query": "fde 社内",
+   "clicks": 0,
+   "imps": 3,
+   "ctr": 0.0,
+   "pos": 3.3
+  },
+  {
+   "query": "fde school",
+   "clicks": 0,
+   "imps": 3,
+   "ctr": 0.0,
+   "pos": 6.0
+  },
+  {
+   "query": "fde セミナー",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 1.0
+  },
+  {
+   "query": "fde 契約形態",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 1.0
+  },
+  {
+   "query": "claude fde course",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 3.0
+  },
+  {
+   "query": "fde エンジニア",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 3.0
+  },
+  {
+   "query": "fde年収",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 3.0
+  },
+  {
+   "query": "fde検定",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 3.0
+  },
+  {
+   "query": "claude fde program",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 6.0
+  },
+  {
+   "query": "fdeに なるには",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 7.0
+  },
+  {
+   "query": "fde 求人",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 9.0
+  },
+  {
+   "query": "fde 意味",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 10.0
+  },
+  {
+   "query": "デプロイド 意味",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 10.0
+  },
+  {
+   "query": "中小企業向けfde",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 15.0
+  },
+  {
+   "query": "テックキャンプ fde",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 23.0
+  },
+  {
+   "query": "fde支援",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 40.0
+  },
+  {
+   "query": "fde研修",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 45.0
+  },
+  {
+   "query": "fde資格",
+   "clicks": 0,
+   "imps": 1,
+   "ctr": 0.0,
+   "pos": 51.0
+  }
+ ]
+}

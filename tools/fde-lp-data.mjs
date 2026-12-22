@@ -128,7 +128,7 @@ export const whatfde = {
      こちらは頼む会社を探している方向けで、読者が違う。 */
   link2Text: 'FDE支援とは、何を頼める仕組みなのかを読む',
   link2Href: '/blog/2026-11-24-fde-shien-toha.html',
-  linkText: 'FDE（フォワード・デプロイド・エンジニア）とは？を読む',
+  linkText: 'FDEとは？意味・仕事内容・年収を読む',
   linkHref: '/blog/2026-10-26-fde-towa.html'
 };
 
@@ -621,7 +621,19 @@ export const industries = [
   ['staffing', '👥', '人材・派遣・SES'],
   ['retail', '🛒', '小売・EC'],
   ['food-hospitality', '🍽', '飲食・宿泊'],
-  ['maintenance', '🔧', '設備・保守点検業']
+  ['maintenance', '🔧', '設備・保守点検業'],
+  ['hotel-ryokan', '🏨', '宿泊業'],
+  ['barber', '💈', '理容室'],
+  ['beauty-salon', '💇', '美容室'],
+  ['laundry', '👔', 'クリーニング店'],
+  ['ceremonial', '💐', '冠婚葬祭業'],
+  ['auto-repair', '🚗', '自動車整備業'],
+  ['building-maintenance', '🏢', 'ビルメンテナンス業'],
+  ['security-guard', '🦺', '警備業'],
+  ['food-manufacturing', '🍱', '食品製造業'],
+  ['disability-welfare', '🌱', '障害福祉'],
+  ['childcare', '🧸', '保育園'],
+  ['agriculture', '🌾', '農業・水産業']
 ];
 
 /* ------------------------------------------------------------------ *

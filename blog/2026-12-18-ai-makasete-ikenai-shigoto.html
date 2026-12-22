@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Googleアナリティクス(GA4)。この記事を何人が読んだかを数えるために入れている。
+     ★消さないこと。消すと、この記事の読者が1人も数えられなくなる。
+     　2026-11-22 に、ここから作った11記事で抜けていたことが分かり、入れた。
+     ★測定IDは他のページと同じもの（index.html と揃えてある）。 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX5Q21DV8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EX5Q21DV8S');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIに任せてはいけない仕事の線引き｜軸は精度ではなく、間違えた損の向き先です｜TRUSTEP JAPAN</title>
+<meta name="description" content="AIにどこまで任せてよいか。判断の軸は精度ではありません。間違えたとき、その損がどこに向かうかです。社内で止まる作業、お客様に出る作業、取り返しがつかない作業の3段階に分けて、任せる前に決めることを整理しました。">
+<meta name="keywords" content="AI 任せてはいけない 仕事,AI 業務 線引き,生成AI どこまで 任せる,AI 自動化 範囲,AI 間違い 責任,生成AI 業務 危険,AI 導入 判断基準,生成AI 人の確認,AI 数字 間違い,業務自動化 やってはいけない">
+<meta name="theme-color" content="#0a1428">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2f5e'/%3E%3Cpath d='M14 20h36v7H36v24h-8V27H14z' fill='%23b8963e'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIに任せてはいけない仕事の線引き｜分ける軸は、精度ではありません">
+<meta property="og:description" content="AIにどこまで任せてよいか。判断の軸は精度ではありません。間違えたとき、その損がどこに向かうかです。社内で止まる作業、お客様に出る作業、取り返しがつかない作業の3段階に分けて、任せる前に決めることを整理しました。">
+<meta property="og:url" content="https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRUSTEP JAPAN">
+<meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png">
+<meta property="article:published_time" content="2026-12-18T09:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"AIに任せてはいけない仕事の線引き｜分ける軸は、精度ではありません","description":"AIにどこまで任せてよいか。判断の軸は精度ではありません。間違えたとき、その損がどこに向かうかです。社内で止まる作業、お客様に出る作業、取り返しがつかない作業の3段階に分けて、任せる前に決めることを整理しました。","image":"https://trustep-japan.co.jp/assets/images/og-image.png","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html"},"author":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","url":"https://trustep-japan.co.jp"},"publisher":{"@type":"Organization","name":"TRUSTEP JAPAN株式会社","logo":{"@type":"ImageObject","url":"https://trustep-japan.co.jp/assets/trustep-logo-white.png"}},"keywords":"AI 任せてはいけない 仕事,AI 業務 線引き,生成AI どこまで 任せる,AI 自動化 範囲,AI 間違い 責任,生成AI 業務 危険,AI 導入 判断基準,生成AI 人の確認,AI 数字 間違い,業務自動化 やってはいけない"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AIの精度は、どれくらいなら任せてよいのでしょうか。","acceptedAnswer":{"@type":"Answer","text":"精度では決まりません。同じ精度でも、間違えたときに社内でやり直すだけの作業なら任せてよく、お客様に出て信用が傷つく作業なら人が見る形が要ります。むしろ精度が高い作業のほうが、人が確かめなくなるぶん危ないことがあります。判断の軸は、間違えたときに損がどこに向かうかと、間違いに気づけるかの2つです。"}},{"@type":"Question","name":"メールの返信は、AIに任せてよいですか。","acceptedAnswer":{"@type":"Answer","text":"文面を作らせるのは問題ありません。送信を任せないでください。文面づくりは「お客様に出る」段階なので、人が1回見る形にします。送信そのものは「戻せない」段階です。この2つを分けずに「メール対応を自動化する」とすると、取り返しのつかないほうまで自動になります。当社でシステムを作るときも、作成と送信は必ず分けます。"}},{"@type":"Question","name":"数字の間違いは、どう防げばよいですか。","acceptedAnswer":{"@type":"Answer","text":"出てきた数字を信じないことを、手順として入れてください。具体的には、数字と固有名詞が出たら「どこに書いてあるか」を必ず確かめる工程を作業の中に置きます。心がけではなく工程です。もっと確実なのは、数字は人が入れてAIには文章だけ作らせる形です。当社でもよく使う形です。"}},{"@type":"Question","name":"税務や法律の判断を、AIに聞いてもよいですか。","acceptedAnswer":{"@type":"Answer","text":"調べ物の入口として使うのは構いません。判断の根拠にはしないでください。これらは資格を持った方がやると法律で決まっているもので、AIの答えが正しいかどうかとは別の問題です。もっともらしい答えが返ってくるぶん、かえって危ないところでもあります。個別の判断は、税理士・弁護士・司法書士など各分野の先生にご確認ください。"}},{"@type":"Question","name":"「人が確認する」と決めたのに、守られません。","acceptedAnswer":{"@type":"Answer","text":"心がけにしているからです。忙しくなると飛びますし、飛んだときに限って間違っています。確認しないと次の工程へ進めない形にしてください。画面を分けて、確認のボタンを押すまで出せないようにするなど、仕組みで止めます。当社がシステムを作るときは、ここを必ず関所にしています。"}},{"@type":"Question","name":"どこから始めるのがよいですか。","acceptedAnswer":{"@type":"Answer","text":"社内で止まって、読めば間違いが分かる作業からです。議事録の下書き、資料の要約、たたき台づくり。ここは議論せずに始めて構いません。多くの会社で、この1段目が手つかずのまま、3段目の心配だけをしている状態になっています。1段目だけでも、戻る時間はかなりあります。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trustep-japan.co.jp/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://trustep-japan.co.jp/blog.html"},{"@type":"ListItem","position":3,"name":"AIに任せてはいけない仕事の線引き","item":"https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html"}]}]</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=c4b9478718">
+<link rel="stylesheet" href="_blog-article.css?v=5cf5d7120e">
+<style>
+.qa{margin:14px 0;border:1px solid rgba(184,150,62,.35);border-radius:12px;padding:4px 18px}
+.qa summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--gold-a)}
+.qa p{margin:0 0 14px}
+.qa summary h3,.tj-faq summary h3{display:inline;font:inherit;color:inherit;margin:0;letter-spacing:inherit}
+.cta-card .cta-card-sub{font-size:13.5px;opacity:.85;margin:-4px 0 14px;line-height:1.7}
+.article-body ul{margin:16px 0 22px;padding-left:22px}
+.article-body ul li{margin:8px 0;line-height:1.9}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
+<!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
+     このページが何回見られ、どのボタン・リンク・電話・フォームが
+     押されたかを数えるために入れている。
+     ★消さないこと。消すと、このページの動きが1件も数えられなくなる。
+     ・Cookie は使わない。入力内容・個人情報は送らない。
+     ・ブラウザの「追跡しない（GPC）」設定があるときは何もしない。
+     ・鍵は弊社サイト専用。お客様の会社のサイトには入れない。
+     ・入れ直すとき: node tools/add-tsa-tag.mjs -->
+<script async src="https://tsa-analytics.vercel.app/t.js" data-key="211148aba2b6680683c2a181"></script>
+</head>
+
+<body class="noise">
+<div class="bg-layer"></div><div class="bg-grid"></div><div class="scroll-progress"></div>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="../index.html" class="site-logo"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"></a>
+    <nav class="site-nav">
+      <a class="nav-item" href="../about.html">About</a>
+      <a class="nav-item" href="../services.html">Services</a>
+      <a class="nav-item" href="../case-studies.html">Cases</a>
+      <a class="nav-item" href="../news.html">News</a>
+      <a class="nav-item nav-active" href="../blog.html">Blog</a>
+      <a class="nav-item" href="../recruit.html">Recruit</a>
+      <a class="nav-item" href="../faq.html">FAQ</a>
+      <a class="btn-header-cta magnetic" href="../contact.html">お問い合わせ →</a>
+    </nav>
+    <button class="menu-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="../about.html">About <span class="arr">→</span></a>
+  <a href="../services.html">Services <span class="arr">→</span></a>
+  <a href="../case-studies.html">Cases <span class="arr">→</span></a>
+  <a href="../news.html">News <span class="arr">→</span></a>
+  <a href="../blog.html">Blog <span class="arr">→</span></a>
+  <a href="../recruit.html">Recruit <span class="arr">→</span></a>
+  <a href="../faq.html">FAQ <span class="arr">→</span></a>
+  <a class="mobile-cta" href="../contact.html">お問い合わせ <span class="arr">→</span></a>
+</nav>
+
+<section class="article-hero">
+  <div class="article-breadcrumb">
+    <a href="../index.html">HOME</a> / <a href="../blog.html">BLOG</a> / AI・DX
+  </div>
+  <span class="article-cat-pill cat-ai">AI / DX</span>
+  <h1 class="article-title">AIに任せてはいけない仕事の線引き<br><em>分ける軸は、精度ではありません</em></h1>
+  <div class="article-meta">
+    <span><span class="dot">●</span> 2026.12.18</span>
+    <span>カテゴリ：AI・DX</span>
+    <span>読了目安：約9分</span>
+    <span>筆者：TRUSTEP JAPAN株式会社</span>
+  </div>
+</section>
+
+<div class="article-eyecatch">
+  <div class="article-eyecatch-inner">
+    <div class="article-eyecatch-text">分ける軸は、<br><span class="em">間違えた損の向き先です。</span></div>
+  </div>
+</div>
+
+<article class="article-body">
+
+<div class="callout">
+  <div class="callout-title">📌 本記事の結論（先に要点）</div>
+  <p>・<strong>任せてよいかどうかを、精度で決めないでください。</strong>9割当たる作業でも、外した1割が取り返しのつかない種類なら任せられません。<br>・軸は<strong>間違えたときの損が、どこに向かうか</strong>です。社内で止まるのか、お客様に出るのか、戻せないのか。<br>・社内で止まる作業は、どんどん任せてよい。<strong>お客様に出る作業は、人が1回見る形にする。</strong>戻せない作業は、任せない。<br>・判断の前に、ひとつだけ確かめてください。<strong>間違いに気づけるか</strong>です。気づけない作業は、精度が高くても危ないです。<br>・<strong>士業の独占業務・医療・建築など、法律で人がやると決まっているものは、精度の話の前に対象外です。</strong>個別の可否は各分野の先生にご確認ください。</p>
+</div>
+
+<h2>1. 「精度が上がったら任せます」では、決まりません</h2>
+<p>AIに任せてはいけない仕事とは、精度が低い仕事のことではなく、間違いがそのままお客様に出るか、出したあとで取り返しがつかない仕事のことです。</p>
+<p>ご相談でよく伺うのが「もう少し精度が上がったら任せたい」という言い方です。</p>
+<p>この言い方だと、いつまでも決まりません。精度に合格点が無いからです。</p>
+<p>それに、<strong>精度が高い作業ほど危ないことがあります。</strong>9割正しいと、人が確かめなくなります。残りの1割がそのまま出ていきます。</p>
+<p>9割正しいより、<strong>5割しか当たらないほうが安全な場面がある</strong>ということです。人が必ず見るからです。</p>
+
+<h2>2. 分ける軸は、損の向き先です</h2>
+<p>間違えたとき、その損がどこに向かうか。これで3つに分かれます。</p>
+<ul>
+  <li>多くの会社でいま起きているのは、<strong>1段目をやっていないのに3段目を心配している</strong>状態です</li>
+  <li>1段目だけで、時間はかなり戻ります</li>
+</ul>
+<div class="tbl-wrap">
+<table>
+  <caption>損の向き先による3段階</caption>
+  <thead><tr><th scope="col">段階</th><th scope="col">間違えると</th><th scope="col">任せ方</th><th scope="col">例</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">社内で止まる</th><td data-th="間違えると">やり直すだけ。外に出ない</td><td data-th="任せ方">そのまま任せてよい</td><td data-th="例">議事録の下書き、資料の要約、検索、たたき台づくり</td></tr>
+    <tr><th scope="row">お客様に出る</th><td data-th="間違えると">信用に傷がつく。謝ればまだ戻る</td><td data-th="任せ方">AIが作り、人が1回見る形にする</td><td data-th="例">メールの返信、見積りの文面、提案書、お知らせ</td></tr>
+    <tr><th scope="row">戻せない</th><td data-th="間違えると">取り返しがつかない</td><td data-th="任せ方">任せない</td><td data-th="例">送信そのもの、入金・支払、データの削除、契約の締結、採否の決定</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. そのうえで、もうひとつ確かめること</h2>
+<p>段階より先に、必ず確かめてほしいことがあります。</p>
+<p><strong>間違っていたときに、気づけるか。</strong></p>
+<p>文章の間違いは読めば分かります。計算の間違いは、検算しないと分かりません。法律や制度の話は、<strong>知らない人が読むと正しく見えます。</strong></p>
+<p>気づけない作業は、段階が1段目でも危ないです。社内で止まるつもりが、間違ったまま次の判断の材料になるからです。</p>
+<ul>
+  <li><strong>読めば分かる間違い</strong>（文章のねじれ、言い回し）→ 任せやすい</li>
+  <li><strong>確かめないと分からない間違い</strong>（数字、日付、固有名詞）→ 確かめる手順を同時に決める</li>
+  <li><strong>知らないと分からない間違い</strong>（制度、法令、業界の決まり）→ 分かる人が見る形以外では使わない</li>
+</ul>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">まずは45分の無料相談</div>
+  <div class="cta-card-title">どこまで任せるかの線を、<br>一緒に引きます。</div>
+  <div class="cta-card-sub">よく伺う困りごと、作っているシステムの例、関わる制度、よくあるご質問を1ページにまとめています。ご相談・お見積り・デモ画面のご提示まで無料です。</div>
+  <a href="/claude-training-lp.html" class="cta-card-btn">生成AI研修のご案内を見る <span>&rarr;</span></a>
+</div>
+
+<h2>4. いちばん多い事故</h2>
+<p>当社が伺った範囲で多いのは、<strong>それらしい数字</strong>です。</p>
+<p>「この補助金の上限は◯◯万円です」「この制度は◯年から始まりました」。もっともらしく出てきます。合っていることもあります。</p>
+<p>問題は、<strong>合っているときと間違っているときで、見た目が同じ</strong>ことです。自信なさそうには書かれません。</p>
+<p>だから数字と固有名詞は、出てきた時点で「どこに書いてありますか」と確かめる手順を、作業の中に入れてください。</p>
+<p>これはAIの欠陥というより、<strong>使い方の設計の話</strong>です。</p>
+
+<h2>5. 法律で人がやると決まっているもの</h2>
+<p>ここは精度の話の前の問題です。</p>
+<p>税務の判断、登記、法律相談、診断、建築の構造の確認。こうしたものは、資格を持った人がやると法律で決まっています。</p>
+<p><strong>AIが正しく答えられるかどうかは関係ありません。</strong>仕組みとして、その人の判断を通す形にする必要があります。</p>
+<p>当社がシステムを作るときも、ここは必ず「先生の確認を通す」工程として組み込みます。<strong>個別にどこまでが該当するかは、各分野の先生にご確認ください。</strong></p>
+
+<h2>6. 線は、どこに引けばよいか</h2>
+<p>会議で決めようとすると、だいたい抽象論で終わります。作業を並べてから決めてください。</p>
+<ul>
+  <li><strong>①作業を書き出す。</strong> 部署ごとに、1日・1週間でやっていることを並べます</li>
+  <li><strong>②損の向き先で3つに仕分ける。</strong> 社内で止まる／お客様に出る／戻せない</li>
+  <li><strong>③気づけるかを見る。</strong> 読めば分かるか、確かめないと分からないか、知らないと分からないか</li>
+  <li><strong>④1段目から始める。</strong> 社内で止まって、読めば分かる作業。ここは議論せず任せます</li>
+  <li><strong>⑤2段目は「人が1回見る」を工程に書く。</strong> 気をつけるではなく、工程にします</li>
+  <li><strong>⑥3段目は、人がやる。</strong> ここを無理に自動にすると、浮いた時間より損のほうが大きくなります</li>
+</ul>
+
+<h2>7. 「人が1回見る」を、気合いにしないこと</h2>
+<p>2段目でいちばん壊れやすいのが、ここです。</p>
+<p>「出す前に確認する」と決めても、忙しくなると飛びます。そして飛んだときに限って間違っています。</p>
+<p><strong>確認を、人の心がけではなく、止まる仕組みにしてください。</strong>見ないと次に進めない形にする。当社がシステムを作るときは、必ずここを関所にします。</p>
+<p>この考え方は<a href="/blog/2026-11-26-ai-dounyu-poc-domari.html">AI導入がPoC止まりになるのは、精度のせいではありません</a>でも別の角度から書いています。</p>
+
+<h2>8. 当社がやっていること</h2>
+<p>当社のご相談では、①の書き出しを一緒にやります。ここをやると、1段目の作業が思ったより多いことに気づかれます。</p>
+<p>そのうえで、2段目の「人が1回見る」を、仕組みとして組み込みます。守る・守らないの話にしないためです。</p>
+<p>3段目については、<strong>自動にしない提案をします。</strong>できないからではなく、やらないほうが得だからです。</p>
+
+<h2>よくある質問</h2>
+<details class="qa"><summary><h3 class="qa-q">AIの精度は、どれくらいなら任せてよいのでしょうか。</h3></summary><p>精度では決まりません。同じ精度でも、間違えたときに社内でやり直すだけの作業なら任せてよく、お客様に出て信用が傷つく作業なら人が見る形が要ります。むしろ精度が高い作業のほうが、人が確かめなくなるぶん危ないことがあります。判断の軸は、間違えたときに損がどこに向かうかと、間違いに気づけるかの2つです。</p></details>
+<details class="qa"><summary><h3 class="qa-q">メールの返信は、AIに任せてよいですか。</h3></summary><p>文面を作らせるのは問題ありません。送信を任せないでください。文面づくりは「お客様に出る」段階なので、人が1回見る形にします。送信そのものは「戻せない」段階です。この2つを分けずに「メール対応を自動化する」とすると、取り返しのつかないほうまで自動になります。当社でシステムを作るときも、作成と送信は必ず分けます。</p></details>
+<details class="qa"><summary><h3 class="qa-q">数字の間違いは、どう防げばよいですか。</h3></summary><p>出てきた数字を信じないことを、手順として入れてください。具体的には、数字と固有名詞が出たら「どこに書いてあるか」を必ず確かめる工程を作業の中に置きます。心がけではなく工程です。もっと確実なのは、数字は人が入れてAIには文章だけ作らせる形です。当社でもよく使う形です。</p></details>
+<details class="qa"><summary><h3 class="qa-q">税務や法律の判断を、AIに聞いてもよいですか。</h3></summary><p>調べ物の入口として使うのは構いません。判断の根拠にはしないでください。これらは資格を持った方がやると法律で決まっているもので、AIの答えが正しいかどうかとは別の問題です。もっともらしい答えが返ってくるぶん、かえって危ないところでもあります。個別の判断は、税理士・弁護士・司法書士など各分野の先生にご確認ください。</p></details>
+<details class="qa"><summary><h3 class="qa-q">「人が確認する」と決めたのに、守られません。</h3></summary><p>心がけにしているからです。忙しくなると飛びますし、飛んだときに限って間違っています。確認しないと次の工程へ進めない形にしてください。画面を分けて、確認のボタンを押すまで出せないようにするなど、仕組みで止めます。当社がシステムを作るときは、ここを必ず関所にしています。</p></details>
+<details class="qa"><summary><h3 class="qa-q">どこから始めるのがよいですか。</h3></summary><p>社内で止まって、読めば間違いが分かる作業からです。議事録の下書き、資料の要約、たたき台づくり。ここは議論せずに始めて構いません。多くの会社で、この1段目が手つかずのまま、3段目の心配だけをしている状態になっています。1段目だけでも、戻る時間はかなりあります。</p></details>
+
+<div class="cta-card">
+  <div class="cta-card-kicker">45分の無料相談 受付中</div>
+  <div class="cta-card-title">任せてよい作業と、<br>いけない作業を分けませんか。</div>
+  <div class="cta-card-sub">社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。全国オンライン対応。ご相談・お見積り・デモ画面のご提示まで無料で、その場でのご契約はお願いしません。</div>
+  <a href="/claude-training-lp.html#apply" class="cta-card-btn">45分の無料相談を申し込む <span>&rarr;</span></a>
+</div>
+
+<div class="share-bar">
+  <span class="share-bar-label">Share</span>
+  <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-18-ai-makasete-ikenai-shigoto.html&text=AI%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%AF%E3%81%84%E3%81%91%E3%81%AA%E3%81%84%E4%BB%95%E4%BA%8B%E3%81%AE%E7%B7%9A%E5%BC%95%E3%81%8D" target="_blank" rel="noopener">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-18-ai-makasete-ikenai-shigoto.html" target="_blank" rel="noopener">f</a>
+  <a href="https://timeline.line.me/social-plugin/share?url=https%3A%2F%2Ftrustep-japan.co.jp%2Fblog%2F2026-12-18-ai-makasete-ikenai-shigoto.html" target="_blank" rel="noopener">LINE</a>
+  <a href="javascript:navigator.clipboard?.writeText(location.href)">🔗</a>
+</div>
+
+
+</article>
+
+
+<!-- 業種別ページへの導線 -->
+<section class="tj-sec tj-sec--soft">
+  <div class="tj-wrap">
+    <p class="tj-eyebrow">Industries</p>
+    <h2 class="tj-h2">御社の業種のページも、ご用意しています。</h2>
+    <p class="tj-lead">業種ごとに、よく伺う困りごと・作っているシステムの例・関わる制度・よくあるご質問をまとめています。一覧に無い業種でもお引き受けしています。</p>
+    <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/construction.html"><i>🏗</i><span>建設・工事業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/manufacturing.html"><i>🏭</i><span>製造・加工業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/wholesale.html"><i>📦</i><span>卸売・商社</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/logistics.html"><i>🚚</i><span>運送・物流業</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/realestate.html"><i>🏠</i><span>不動産・賃貸管理</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/nursing-care.html"><i>🤝</i><span>介護・福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/medical.html"><i>🏥</i><span>医療・クリニック</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/staffing.html"><i>👥</i><span>人材・派遣・SES</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/retail.html"><i>🛒</i><span>小売・EC</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/food-hospitality.html"><i>🍽</i><span>飲食・宿泊</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/maintenance.html"><i>🔧</i><span>設備・保守点検業</span><em>→</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- 相談フォーム -->
+<section class="tjf-sec" id="apply">
+  <div class="tjf-in">
+    <div class="tjf-pitch">
+      <p class="tj-eyebrow">Contact</p>
+      <h2>その手間、システムで減らせるかもしれません。<br>まず45分だけ聞かせてください。</h2>
+      <p>
+        社内にシステム開発のプロのエンジニアがいます。「何を作るべきか分からない」段階で構いません。
+        いま手間がかかっている業務を伺い、システムにできるところ・しなくてよいところを一緒に整理します。
+      </p>
+      <ul>
+        <li>ご相談・お見積り・デモ画面のご提示まで無料です</li>
+        <li>全国オンライン対応。訪問は必要なときだけです</li>
+        <li>ご返信は原則1営業日以内です</li>
+        <li>その場でのご契約をお願いすることはありません</li>
+      </ul>
+      <div class="tjf-contact-alt">
+        <p style="margin:0 0 4px;">お急ぎの方はお電話ください</p>
+        <a class="tjf-tel-big" href="tel:0368695250">03-6869-5250</a>
+        <p style="margin:0;">平日 9:00〜18:00　／　メール: <a href="mailto:info@trustep-japan.co.jp">info@trustep-japan.co.jp</a></p>
+      </div>
+    </div>
+
+    <div data-tj-formbox>
+      <div class="tjf-box">
+        <h3 class="tjf-box-head">無料相談のお申し込み</h3>
+        <p class="tjf-box-sub">入力は<b>約30秒</b>です。このままこの画面で送信いただけます。</p>
+
+        <form id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto" data-tj-form action="/send-mail.php" method="POST" novalidate>
+          <input type="hidden" name="topic" value="system-dev">
+          <input type="hidden" name="source" value="blog/2026-12-18-ai-makasete-ikenai-shigoto">
+          <input type="hidden" name="page" value="">
+          <input type="hidden" name="referrer" value="">
+          <div class="tjf-honey"><label>この欄は入力しないでください<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+          <p style="font-size:12.8px;font-weight:700;margin:0 0 9px;">ご相談されたいこと<span class="tjf-opt">任意・複数選べます</span></p>
+          <div class="tjf-chips">
+            <button type="button" data-tj-chip="何を作るべきか相談したい" aria-pressed="false">何を作るべきか相談したい</button>
+            <button type="button" data-tj-chip="費用と期間を知りたい" aria-pressed="false">費用と期間を知りたい</button>
+            <button type="button" data-tj-chip="Excelの手作業をやめたい" aria-pressed="false">Excelの手作業をやめたい</button>
+            <button type="button" data-tj-chip="既存システムとつなげたい" aria-pressed="false">既存システムとつなげたい</button>
+            <button type="button" data-tj-chip="まずデモを見たい" aria-pressed="false">まずデモを見たい</button>
+            <button type="button" data-tj-chip="補助金を使いたい" aria-pressed="false">補助金を使いたい</button>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-company">会社名・屋号<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-company" name="company" autocomplete="organization" placeholder="株式会社トラステップ">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-name">ご担当者名<span class="tjf-req">必須</span></label>
+              <input type="text" id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-name" name="name" autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-email">メールアドレス<span class="tjf-req">必須</span></label>
+              <input type="email" id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-email" name="email" autocomplete="email" placeholder="you@example.co.jp">
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-phone">電話番号<span class="tjf-opt">任意</span></label>
+              <input type="tel" id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-phone" name="phone" autocomplete="tel" placeholder="03-1234-5678">
+            </div>
+          </div>
+
+          <div class="tjf-row">
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-pref">都道府県<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-pref" name="prefecture"><option value="">選択してください</option></select>
+            </div>
+            <div class="tjf-field" data-tj-field>
+              <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-industry">業種<span class="tjf-opt">任意</span></label>
+              <select id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-industry" name="industry"><option value="">選択してください</option></select>
+            </div>
+          </div>
+
+          <div class="tjf-field" data-tj-field>
+            <label for="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-message">ご相談内容<span class="tjf-req">必須</span></label>
+            <textarea id="tjf_blog_2026_12_18_ai_makasete_ikenai_shigoto-message" name="message" placeholder="例）毎月の集計をExcelで手作業しています。担当者しか分からない状態で、休まれると止まります。何から手を付けるべきか相談したいです。"></textarea>
+            <p class="tjf-hint">箇条書きでも、一行でも構いません。うまく言葉にできない場合は「相談したい」だけでも送信いただけます。</p>
+          </div>
+
+          <button type="submit" class="tj-btn tj-btn--gold tj-btn--lg" data-tj-submit>無料で相談する（30秒）</button>
+          <p class="tjf-result" data-tj-result></p>
+          <p class="tjf-submit-note">
+            送信いただいた内容は、ご相談への対応のみに使用します。<br>
+            <a href="/privacy-policy.html">プライバシーポリシー</a>に同意のうえ送信してください。
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="related-posts">
+  <h3 class="related-posts-title">— 関連記事 —</h3>
+  <div class="related-grid">
+    <a href="2026-12-04-ai-anken-kuru-noni.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIの案件は来るのに、作れない｜断っている相談を、売上に変える4つの道</div>
+    </a>
+    <a href="2026-12-04-ai-consultant-dokuritsu.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIコンサルタントとして独立するとき、作る手段をどう持つか｜助言だけで終わらせない組み方</div>
+    </a>
+    <a href="2026-12-04-ai-de-dokuritsu-shinki-jigyo.html" class="related-card">
+      <span class="related-cat cat-ai">AI / DX</span>
+      <div class="related-title">AIで独立・新規事業を始めるには｜作る人を雇わず、続く収益にする方法</div>
+    </a>
+  </div>
+</section>
+
+<!-- partner-invite-v3 -->
+<section id="partner-invite" style="background:#f6f8fb;border-top:1px solid #e3e9f0;padding:56px 20px;">
+  <div style="max-width:1024px;margin:0 auto;">
+    <p style="font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.18em;color:#b8963e;margin:0 0 10px;">SERVICE</p>
+    <h2 style="font-size:26px;font-weight:900;color:#1a2f5e;line-height:1.5;margin:0 0 16px;">当社との関わり方は、3つあります</h2>
+    <p style="font-size:15px;color:#44525f;line-height:2;margin:0 0 24px;">
+      当社が開発するAI業務システムには、御社で使っていただく形と、御社側で扱っていただく形があります。設計・開発・納品後の保守はいずれも当社が担当するため、社内に技術者を置いていただく必要はありません。
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;">
+      <div style="flex:1 1 280px;background:#fff;border:2px solid #b8963e;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">次世代型FDE（システム開発から社内定着まで）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の業務システムを当社が作り、社員の方が使いこなせるまで支える形</b>です。月額制で、初期費用と着手金は0円。動く画面を見ながら決めるので、要望を文章にできる担当者がいなくても進められます。</p>
+        <p style="margin:0;"><a href="/fde-lp.html" style="display:inline-block;background:#b8963e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">FDEについて見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">AI OEM提供</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">御社の名前でお客様にご提供いただく形</b>です。当社の名前はお客様の前に出しません。初期費用・加盟金は0円、1案件からお請けします。</p>
+        <p style="margin:0;"><a href="/fde-oem-lp.html" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">AI OEM提供について見る →</a></p>
+      </div>
+      <div style="flex:1 1 280px;background:#fff;border:1px solid #e3e9f0;border-radius:8px;padding:24px;">
+        <p style="font-size:13px;font-weight:700;color:#b8963e;margin:0 0 8px;">TRUSTEP GROW（加盟）</p>
+        <p style="font-size:15px;color:#44525f;line-height:1.9;margin:0 0 16px;"><b style="color:#1a2f5e;">加盟して、FDE支援を自分の事業として始める形</b>です。当社の看板も使えます。システムの構築は本部（当社）が担い、提案資料や契約書のひな形もご用意します。</p>
+        <p style="margin:0;"><a href="/grow/" style="display:inline-block;background:#1a2f5e;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;">TRUSTEP GROW について見る →</a></p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#9aa7b4;line-height:1.9;margin:20px 0 0;">
+      ※ ご費用・お取引や加盟の条件は、お打ち合わせの場で個別にお伝えしています。ご登録や費用は一切かかりません。全国47都道府県に対応し、やり取りはオンラインで完結します。
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="../assets/trustep-logo-white.png" alt="TRUSTEP JAPAN"><p>中小企業の経営課題を、本気で解決する。顧問・人材育成・次世代型FDE（システム開発と社内定着）・営業支援・補助金活用までを一気通貫で伴走する経営パートナーです。</p></div>
+      <div class="footer-col"><h4>Sitemap</h4><ul><li><a href="../about.html">会社概要</a></li><li><a href="../services.html">サービス</a></li><li><a href="../industries/">業種から探す</a></li><li><a href="../case-studies.html">導入事例</a></li><li><a href="../news.html">ニュース</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../recruit.html">採用情報</a></li><li><a href="../faq.html">よくある質問</a></li><li><a href="../contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="../advisory-and-outside-director-consulting.html">顧問・社外取締役</a></li><li><a href="../claude-training-lp.html">AI研修・人材育成</a></li><li><a href="../fde-lp.html">業務システム開発</a></li><li><a href="../trust-forge-lp.html">TRUST FORGE</a></li><li><a href="../top-seller-advance-lp.html">Top Seller Advance</a></li><li><a href="../mitasu-consul.html">ミタス・コンサル</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-row"><span>TRUSTEP JAPAN株式会社</span><span>〒102-0074 東京都千代田区九段南 1-5-6<br>りそな九段ビル 5F</span><span>TEL <a href="tel:0368695250">03-6869-5250</a></span><span>FAX 03-4216-7051</span></div></div>
+    </div>
+    <div class="footer-bottom"><p>© <span data-year></span> TRUSTEP JAPAN Co., Ltd. All rights reserved.</p><div class="links"><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></div></div>
+  </div>
+</footer>
+
+<script>document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());</script>
+
+
+<!-- 追従CTA（画面下に常に出る相談ボタン） -->
+<div class="tj-sticky" data-tj-sticky>
+  <div class="tj-sticky-in">
+    <div class="tj-sticky-txt">
+      <b>業務システムのご相談は、45分の無料相談から</b>
+      <span>全国オンライン対応／ご返信は原則1営業日以内／その場でのご契約はお願いしません</span>
+    </div>
+    <div class="tj-sticky-btns">
+      <a class="s-tel" href="tel:0368695250">☎ 電話</a>
+      <a class="s-form" href="#apply" data-tj-jump>無料で相談する</a>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
+</body>
+</html>

@@ -105,7 +105,7 @@ const ld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://trustep-japan.co.jp/' },
-      { '@type': 'ListItem', position: 2, name: 'サービス', item: 'https://trustep-japan.co.jp/services.html' },
+      { '@type': 'ListItem', position: 2, name: 'FDE支援', item: 'https://trustep-japan.co.jp/fde-lp.html' },
       { '@type': 'ListItem', position: 3, name: meta.crumb, item: meta.url }
     ]
   }
@@ -581,7 +581,7 @@ const html = `<!DOCTYPE html>
 
 <!-- パンくず -->
 <nav class="tj-crumb" aria-label="現在の位置">
-  <ol><li><a href="/">ホーム</a></li><li><a href="/services.html">サービス</a></li><li aria-current="page">${esc(meta.crumb)}</li></ol>
+  <ol><li><a href="/">ホーム</a></li><li><a href="/fde-lp.html">FDE支援</a></li><li aria-current="page">${esc(meta.crumb)}</li></ol>
 </nav>
 
 <main>
@@ -703,8 +703,10 @@ const visible = html
   .replace(/<script[\s\S]*?<\/script>/g, ' ')
   .replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/<[^>]+>/g, ' ');
-const moneyWords = visible.match(/\d{1,3}\s*[%％]|\d+\s*万円|\d+\s*割/g);
-if (moneyWords) problems.push(`金額が出ています（このページは個別見積と書く方針）: ${[...new Set(moneyWords)].join(' / ')}`);
+/* 2026-12-24 から「月額30万円〜」だけは出す。それ以外の金額と率は今までどおり止める。 */
+const moneyWords = visible.replace(/月額30万円/g, ' ').match(/\d{1,3}\s*[%％]|\d+\s*万円|\d+\s*割/g);
+if (!visible.includes('月額30万円〜')) problems.push('月額の目安（月額30万円〜）が消えています');
+if (moneyWords) problems.push(`金額が出ています（出してよいのは「月額30万円〜」だけ）: ${[...new Set(moneyWords)].join(' / ')}`);
 
 const count = (re) => (html.match(re) || []).length;
 if (count(/<h1[\s>]/g) !== 1) problems.push(`h1が${count(/<h1[\s>]/g)}個あります（1個にすること）`);

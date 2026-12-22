@@ -185,6 +185,23 @@ const FOOTER = `<footer class="tj-foot">
         <a href="/ai-gyomu-kaizen.html">AI業務改善</a>
         <a href="/ai-shinki-jigyo.html">AI新規事業</a>
         <a href="/ai-komon.html">AIコンサル・AI顧問</a>
+        <a href="/homepage-seisaku.html">ホームページ制作・LP制作</a>
+        <a href="/ai-douga-seisaku.html">AI動画制作</a>
+        <a href="/mitsumori-seikyu-jidoka.html">見積書・請求書の自動化</a>
+        <a href="/shagai-web-tantou.html">社外Web担当</a>
+        <a href="/ai-kensaku-taisaku.html">AI検索対策</a>
+        <a href="/excel-system-ka.html">エクセル管理のシステム化</a>
+        <a href="/system-hikitsugi.html">システムの引き継ぎ・改修</a>
+        <a href="/shanai-ai-kouchiku.html">社内AIの構築</a>
+        <a href="/juchu-zaiko.html">受注管理システムの開発</a>
+        <a href="/eigyo-kanri.html">営業管理システムの構築</a>
+        <a href="/tenken-app.html">点検アプリの開発</a>
+        <a href="/koji-genka.html">工事原価管理システムの開発</a>
+        <a href="/haisha-system.html">配車システムの構築</a>
+        <a href="/zenkoku.html">全国対応のシステム開発</a>
+        <a href="/system-iraisho.html">システム開発の依頼書を作る</a>
+        <a href="/shoryokuka-hojokin.html">省力化補助金でシステム開発</a>
+        <a href="/ax-shien.html">中小企業のAX支援</a>
         <a href="/grow/">フランチャイズ加盟</a>
         <a href="/about.html">会社概要</a>
         <a href="/contact.html">お問い合わせ</a>
@@ -303,7 +320,7 @@ function jsonLd(p) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'サービス', item: `${SITE}/services.html` },
+        { '@type': 'ListItem', position: 2, name: p.parent?.name ?? 'サービス', item: `${SITE}${p.parent?.url ?? '/services.html'}` },
         { '@type': 'ListItem', position: 3, name: p.crumb, item: url },
       ],
     },
@@ -630,7 +647,7 @@ ${HEADER}
 
 <!-- パンくず -->
 <nav class="tj-crumb" aria-label="現在の位置">
-  <ol><li><a href="/">ホーム</a></li><li><a href="/services.html">サービス</a></li><li aria-current="page">${esc(p.crumb)}</li></ol>
+  <ol><li><a href="/">ホーム</a></li><li><a href="${p.parent?.url ?? '/services.html'}">${p.parent?.name ?? 'サービス'}</a></li><li aria-current="page">${esc(p.crumb)}</li></ol>
 </nav>
 
 <main>

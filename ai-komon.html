@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
 <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40" />
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1" />
 <style>
     /* 数字で見る条件（ファーストビューの右側） */
     .pt-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -201,7 +201,7 @@
     "name": "費用はいくらですか。",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "決まった料金表はご用意していません。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わるためです。お打ち合わせでうかがったうえでお出しします。ご相談そのものは無料です。"
+     "text": "月額30万円（税別）からが目安です。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わります。お打ち合わせでうかがったうえで、御社の金額をお出しします。ご相談そのものは無料です。"
     }
    },
    {
@@ -267,8 +267,8 @@
    {
     "@type": "ListItem",
     "position": 2,
-    "name": "サービス",
-    "item": "https://trustep-japan.co.jp/services.html"
+    "name": "FDE支援",
+    "item": "https://trustep-japan.co.jp/fde-lp.html"
    },
    {
     "@type": "ListItem",
@@ -342,7 +342,7 @@
 
 <!-- パンくず -->
 <nav class="tj-crumb" aria-label="現在の位置">
-  <ol><li><a href="/">ホーム</a></li><li><a href="/services.html">サービス</a></li><li aria-current="page">AIコンサル・AI顧問</li></ol>
+  <ol><li><a href="/">ホーム</a></li><li><a href="/fde-lp.html">FDE支援</a></li><li aria-current="page">AIコンサル・AI顧問</li></ol>
 </nav>
 
 <main>
@@ -368,8 +368,8 @@
           <div class="pt-facts">
             <div class="pt-fact">
               <span class="t">ご費用</span>
-              <b>個別見積</b>
-              <span class="b">ご相談の範囲と、作るものの大きさによって変わります。お打ち合わせでお出しします。</span>
+              <b>月額30万円〜</b>
+              <span class="b">税別。ご相談の範囲と、作るものの大きさで変わります。ご相談は無料です。</span>
             </div>
             <div class="pt-fact">
               <span class="t">やること</span>
@@ -469,11 +469,11 @@
       <div class="tj-wrap">
         <p class="tj-eyebrow">Reward</p>
         <h2 class="tj-h2">ご費用の考え方</h2>
-        <p class="tj-lead">ご相談の範囲と、作るものの大きさによって変わるため、<b>決まった料金表はご用意していません</b>。お打ち合わせでうかがったうえで、お出しします。</p>
+        <p class="tj-lead"><b>月額30万円〜（税別）</b>が目安です。ご相談の範囲と、作るものの大きさによって変わるため、お打ち合わせでうかがったうえで、御社の金額をお出しします。</p>
         <div class="tj-grid tj-grid--3">
           <div class="tj-card tj-rv">
-            <h3>なぜ料金表がないのか</h3>
-            <p>会社によって、困っている業務も、社内に分かる方がいるかどうかも違います。同じ金額で同じことをする形にすると、要らない作業にお金を払っていただくことになります。うかがってから決めるほうが、結果として安く収まります。</p>
+            <h3>月額でお引き受けすること</h3>
+            <p>手をつける順番を決めるご相談から、小さな仕組みを作って試し、社員の方が使えるようになるところまでです。大きな仕組みが要る場合は、始める前に別にお見積りします。</p>
           </div>
           <div class="tj-card tj-rv">
             <h3>何で金額が変わるか</h3>
@@ -485,7 +485,7 @@
           </div>
         </div>
         <div class="pt-closed tj-rv">
-          <p>ご費用は、お打ち合わせの場でお出しします。ご相談は無料で、オンラインで承ります。その場でのご契約はお願いしませんので、金額だけ聞いて持ち帰っていただけます。</p>
+          <p>御社の場合のご費用は、お打ち合わせのあとにお出しします。ご相談は無料で、オンラインで承ります。その場でのご契約はお願いしませんので、金額だけ聞いて持ち帰っていただけます。</p>
           <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>AI顧問について相談する →</a>
         </div>
       </div>
@@ -532,12 +532,13 @@
               <tr><th scope="row">向いている状態</th><td class="us">何から手をつけるか分からない</td><td>使う人を増やしたい</td><td>作るものが決まっている</td></tr>
               <tr><th scope="row">終わったあとに残るもの</th><td class="us">方針と、動く仕組みと、使える人</td><td>使える人</td><td>動く仕組み</td></tr>
               <tr><th scope="row">期間の考え方</th><td class="us">継続してご一緒します</td><td>回数で区切ります</td><td>作り終えるまで</td></tr>
-              <tr><th scope="row">ご費用</th><td class="us">個別見積</td><td>個別見積</td><td>月額制</td></tr>
+              <tr><th scope="row">ご費用</th><td class="us">月額30万円〜</td><td>個別見積</td><td>月額制</td></tr>
             </tbody>
           </table>
         </div>
         <p class="pt-note">「まずAI顧問で手をつける順番を決め、大きな仕組みが要ると分かったら開発に移る」という進み方が多くなっています。研修を組み合わせることもできます。</p>
         <p class="pt-link"><a href="/fde-lp.html">業務システム開発（次世代型FDE）のご案内を見る →</a></p>
+        <p class="pt-link"><a href="/ax-shien.html">中小企業のAX支援（整理から定着まで）のご案内を見る →</a></p>
       </div>
     </section>
 
@@ -607,7 +608,7 @@
           </details>
           <details>
             <summary><h3 class="qa-q">費用はいくらですか。</h3></summary>
-            <div class="tj-faq-a">決まった料金表はご用意していません。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わるためです。お打ち合わせでうかがったうえでお出しします。ご相談そのものは無料です。</div>
+            <div class="tj-faq-a">月額30万円（税別）からが目安です。ご相談の頻度、対象になる業務の数、作る仕組みの大きさ、社員の方への説明をどこまで行うかによって変わります。お打ち合わせでうかがったうえで、御社の金額をお出しします。ご相談そのものは無料です。</div>
           </details>
           <details>
             <summary><h3 class="qa-q">AIのことが全く分からなくても大丈夫ですか。</h3></summary>
@@ -828,7 +829,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
 <script>
   /* 画面に入った要素を少し持ち上げる（業種ページと同じ動き）
      ★中身が見えなくなる事故を防ぐため、保険を重ねてある。

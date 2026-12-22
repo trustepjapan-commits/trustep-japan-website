@@ -12,10 +12,10 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Top Seller Advance｜次世代型営業コンサルティング｜TRUSTEP JAPAN株式会社</title>
+    <title>Top Seller Advance｜次世代型営業コンサルティング</title>
     <meta
       name="description"
-      content="戦略・現場実行・定着まで完全伴走。Top Seller Advanceは「人・AI・組織」を同時に変える次世代型営業コンサルティング。事務作業80%削減、成約率1.8倍、顧客継続率95%の実績。属人化営業から仕組み化営業へ。"
+      content="戦略・現場での実行・定着までを一社で担います。Top Seller Advanceは「人・AI・組織」を同時に変える営業コンサルティング。生成AIで事務の時間を減らし、御社専用の営業システムの構築まで含みます。属人化営業から仕組み化営業へ。"
     />
 
     <!-- Canonical -->
@@ -3189,11 +3189,44 @@
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         .hero-orb, .campaign-bg::before, .campaign-bg::after, .closing-bg::before, .closing-bg::after { animation: none !important; }
       }
+      /* ================================
+         Top Seller Unlock への入口（2026-12-24）
+      ================================== */
+      .tsu-bg { background: #f0f4fa; padding: 0 0 96px; }
+      .tsu-card {
+        display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center;
+        padding: 52px; border-radius: 24px; color: #fff;
+        background: linear-gradient(150deg, #050d1f 0%, #0d1f3c 50%, #1a2f5e 100%);
+        border: 1px solid rgba(232, 199, 106, 0.35);
+        box-shadow: 0 24px 60px rgba(13, 31, 60, 0.22);
+      }
+      .tsu-label { font-size: 13px; font-weight: 700; color: var(--accent-glow); margin-bottom: 14px; }
+      .tsu-card h2 { font-size: clamp(23px, 3vw, 32px); font-weight: 900; line-height: 1.5; color: #fff; margin-bottom: 18px; }
+      .tsu-card h2 span { display: inline-block; }
+      .tsu-lead { font-size: 15.5px; line-height: 1.95; color: rgba(255, 255, 255, 0.86); margin-bottom: 28px; }
+      .tsu-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 52px; padding: 14px 30px; border-radius: 50px;
+        background: linear-gradient(135deg, var(--accent-hover), var(--accent-glow));
+        color: #0d1f3c; font-size: 15px; font-weight: 900; line-height: 1.5; text-decoration: none;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .tsu-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232, 199, 106, 0.35); }
+      .tsu-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .tsu-list { list-style: none; margin: 0; padding: 0; }
+      .tsu-list li { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 14px; line-height: 1.75; color: rgba(255, 255, 255, 0.8); }
+      .tsu-list li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+      .tsu-list strong { display: block; font-size: 16px; color: var(--accent-glow); }
+      @media (max-width: 860px) {
+        .tsu-bg { padding-bottom: 64px; }
+        .tsu-card { grid-template-columns: 1fr; gap: 32px; padding: 36px 24px; }
+        .tsu-btn { width: 100%; padding: 14px 18px; }
+      }
     </style>
   <link rel="alternate" type="application/rss+xml" title="TRUSTEP JAPAN ブログ" href="https://trustep-japan.co.jp/feed.xml">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="dns-prefetch" href="https://images.unsplash.com">
-<link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40">
+<link rel="stylesheet" href="/assets/css/industry.css?v=184fbfc5d1">
     <script src="/assets/js/meta-pixel.js?v=1e4553fc5a" defer></script>
   <!-- 集客分析（TRUSTEP JAPAN 集客分析）の計測タグ。
        このページが何回見られ、どのボタン・リンク・電話・フォームが
@@ -3217,13 +3250,14 @@
     <nav class="section-nav" id="sectionNav" aria-label="セクション一覧">
       <a href="#top" data-target="top"><span class="label">トップ</span></a>
       <a href="#empathy" data-target="empathy"><span class="label">営業の詰まり</span></a>
-      <a href="#metrics" data-target="metrics"><span class="label">成果数値</span></a>
+      <a href="#metrics" data-target="metrics"><span class="label">引き受ける範囲</span></a>
       <a href="#service" data-target="service"><span class="label">Top Seller Advanceとは</span></a>
       <a href="#reason" data-target="reason"><span class="label">選ばれる理由</span></a>
       <a href="#support" data-target="support"><span class="label">支援内容</span></a>
+      <a href="#unlock" data-target="unlock"><span class="label">営業サロン</span></a>
       <a href="#custom-system" data-target="custom-system"><span class="label">システム開発</span></a>
       <a href="#comparison" data-target="comparison"><span class="label">他社との違い</span></a>
-      <a href="#cases" data-target="cases"><span class="label">導入事例</span></a>
+      <a href="#cases" data-target="cases"><span class="label">業種別の課題と打ち手</span></a>
       <a href="#campaign" data-target="campaign"><span class="label">診断キャンペーン</span></a>
       <a href="#dekisugikun" data-target="dekisugikun"><span class="label">DEKISUGIKUN</span></a>
       <a href="#flow" data-target="flow"><span class="label">導入の流れ</span></a>
@@ -3257,8 +3291,7 @@
           <a href="#service">サービス内容</a>
           <a href="#reason">選ばれる理由</a>
           <a href="#custom-system">AIシステム開発</a>
-          <a href="#cases">導入事例</a>
-          <a href="#voices">お客様の声</a>
+          <a href="#cases">業種別の課題と打ち手</a>
           <a href="#campaign">診断キャンペーン</a>
           <a href="#franchise">FC募集</a>
           <a href="#apply" target="_blank" rel="noopener noreferrer" class="header-cta">無料相談</a>
@@ -3296,31 +3329,31 @@
         <div class="hero-badge"><span class="dot"></span>営業コンサル × 自社専用AIシステム開発｜国内唯一</div>
         <span class="hero-subtitle-small">The Only One in Japan</span>
         <h1 data-split>「売れない」は、<br><span class="hl">仕組み</span>で解決できる。</h1>
-        <!-- aio-def -->
+        <p style="max-width:700px;margin:0 auto 18px;padding:0 20px;box-sizing:border-box;font-size:13px;line-height:1.9;color:#8a93a5;">※ このページに載せている内容・費用・条件は2026年12月時点のものです。掲げている数字は、ご提供する内容や進め方を表したもので、特定の企業の実績ではありません。成果は会社ごとに異なります。</p>
+<!-- aio-def -->
 <div style="max-width:1120px;margin:28px auto;padding:0 20px;box-sizing:border-box;">
   <div style="padding:20px 22px;background:#f4f7fb;border:1px solid #dce3ec;border-left:4px solid #00a99d;border-radius:0 12px 12px 0;">
     <p style="margin:0 0 8px;font-size:16.5px;font-weight:700;line-height:1.85;color:#071a35;">Top Seller Advance とは、戦略・現場での実行・定着までを一社で担う、次世代型の営業コンサルティングです。</p>
-    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">人・AI・組織を同時に変えます。事務作業80%削減、成約率1.8倍、顧客継続率95%の実績があります。御社だけの営業システムの開発まで含みます。属人化した営業を、仕組みの営業に変えます。</p>
+    <p style="margin:0;font-size:14.4px;line-height:1.95;color:#3a4a60;">人・AI・組織を同時に変えます。トップ営業の勝ち筋を全員の型にし、生成AIで事務の時間を減らし、御社だけの営業システムの開発まで含みます。属人化した営業を、仕組みの営業に変えます。</p>
   </div>
 </div>
 <!-- /aio-def -->
-<p style="max-width:700px;margin:0 auto 18px;padding:0 20px;box-sizing:border-box;font-size:13px;line-height:1.9;color:#8a93a5;">※ このページの数値は、2026年12月時点の当社の支援実績にもとづく代表例です。成果を保証するものではなく、当社はこのサービスの提供者ですので、前提は個別にお確かめください。</p>
 <h2 style="font-size:clamp(16px,2.2vw,22px);max-width:700px;margin-left:auto;margin-right:auto;">
           戦略も、育成も、AIシステムも、全部うちがやる。<br>
-          だから<strong style="color:var(--accent-glow);">成約率1.8倍</strong>、<strong style="color:var(--accent-glow);">事務80%削減</strong>、<strong style="color:var(--accent-glow);">継続率95%</strong>。
+          だから<strong style="color:var(--accent-glow);">戦略</strong>と<strong style="color:var(--accent-glow);">現場</strong>のあいだに、段差ができません。
         </h2>
 
         <!-- Impact Numbers -->
         <div class="hero-impact-row">
           <div class="hero-impact">
-            <div class="hero-impact-num" data-count="80" data-suffix="%">0%</div>
+            <div class="hero-impact-num" data-count="3" data-suffix="つ">0</div>
             <div class="hero-impact-bar"><span style="width:80%"></span></div>
-            <div class="hero-impact-label">事務作業を削減</div>
+            <div class="hero-impact-label">人・AI・組織を同時に</div>
           </div>
           <div class="hero-impact">
-            <div class="hero-impact-num" data-count="1.8" data-suffix="倍" data-decimal="1">0</div>
+            <div class="hero-impact-num" data-count="1" data-suffix="社">0</div>
             <div class="hero-impact-bar gold"><span style="width:90%"></span></div>
-            <div class="hero-impact-label">成約率が向上</div>
+            <div class="hero-impact-label">戦略から開発まで</div>
           </div>
           <div class="hero-impact">
             <div class="hero-impact-num" data-count="2" data-suffix="週間">0</div>
@@ -3328,9 +3361,9 @@
             <div class="hero-impact-label">でAIシステム納品</div>
           </div>
           <div class="hero-impact">
-            <div class="hero-impact-num" data-count="95" data-suffix="%">0%</div>
+            <div class="hero-impact-num" data-count="0" data-suffix="円">0</div>
             <div class="hero-impact-bar"><span style="width:95%"></span></div>
-            <div class="hero-impact-label">の企業が継続</div>
+            <div class="hero-impact-label">初回のご相談</div>
           </div>
         </div>
 
@@ -3538,34 +3571,34 @@
     <section id="metrics" class="metrics-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 class="white-text" data-index="02">数字が語る、Top Seller Advanceの成果</h2>
+          <h2 class="white-text" data-index="02">Top Seller Advance が引き受ける範囲</h2>
         </div>
         <div class="section-lead white reveal-up">
           <p>
             コンサルティングは"やった気になる"時間ではありません。<br />
-            これまでのご支援先で実際に起きた変化を、定量で提示します。
+            戦略を渡して終わりにせず、現場が動くところまで引き受けます。
           </p>
         </div>
         <div class="metrics-grid">
           <div class="metric-card reveal-up">
-            <div class="metric-num" data-count="80" data-suffix="%">0<span class="suffix">%</span></div>
-            <div class="metric-label">事務作業時間の削減</div>
-            <div class="metric-sub">AI & 仕組み化による自動化</div>
+            <div class="metric-num" data-count="3" data-suffix="つ">0<span class="suffix">つ</span></div>
+            <div class="metric-label">人・AI・組織を同時に</div>
+            <div class="metric-sub">同じロードマップで回します</div>
           </div>
           <div class="metric-card reveal-up">
-            <div class="metric-num" data-count="1.5" data-suffix="倍" data-decimal="1">0<span class="suffix">倍</span></div>
-            <div class="metric-label">コア業務比率の向上</div>
-            <div class="metric-sub">提案・商談に時間が戻る</div>
+            <div class="metric-num" data-count="1" data-suffix="社">0<span class="suffix">社</span></div>
+            <div class="metric-label">戦略から開発まで完結</div>
+            <div class="metric-sub">外注の引き継ぎが起きません</div>
           </div>
           <div class="metric-card reveal-up">
-            <div class="metric-num" data-count="3" data-suffix="ヶ月">0<span class="suffix">ヶ月</span></div>
-            <div class="metric-label">平均での成果実感</div>
-            <div class="metric-sub">短期で数字に変化</div>
+            <div class="metric-num" data-count="2" data-suffix="週間">0<span class="suffix">週間</span></div>
+            <div class="metric-label">御社専用システムの納品</div>
+            <div class="metric-sub">最短でのお届けの目安です</div>
           </div>
           <div class="metric-card reveal-up">
-            <div class="metric-num" data-count="95" data-suffix="%">0<span class="suffix">%</span></div>
-            <div class="metric-label">顧客継続率</div>
-            <div class="metric-sub">伴走型で成果が続く</div>
+            <div class="metric-num" data-count="0" data-suffix="円">0<span class="suffix">円</span></div>
+            <div class="metric-label">初回のご相談</div>
+            <div class="metric-sub">課題の整理までお付き合いします</div>
           </div>
         </div>
       </div>
@@ -3603,7 +3636,7 @@
             <h3>事務ではなく、<br /><em>提案</em>に時間を使える営業へ</h3>
             <p>
               議事録・メール・提案書・資料作成・リサーチ——
-              生成AIと業務フロー改善で、営業の"作業時間"を最大80%削減。空いた時間を商談と顧客理解に回します。
+              生成AIと業務フロー改善で、営業の"作業時間"そのものを減らします。空いた時間を商談と顧客理解に回します。
             </p>
             <ul>
               <li>ChatGPT／生成AIの業務プロンプト設計</li>
@@ -3657,10 +3690,10 @@
           <div class="reason-card reveal-left"><div class="reason-num">01</div><h3>"戦略＋現場実行＋定着＋システム構築"を完全伴走</h3><p>戦略を渡して終わりではなく、現場に入り込んで、実行・改善・定着、さらに御社専用AIシステムの構築までやり切ります。</p></div>
           <div class="reason-card reveal-right"><div class="reason-num">02</div><h3>人・AI・組織を"同時に"設計する</h3><p>人材育成、AI活用、組織マネジメント。どれか一つではなく、同じロードマップで同時に動かします。"ねじれ"が起きないから、成果が積み上がる。</p></div>
           <div class="reason-card reveal-left"><div class="reason-num">03</div><h3>トップ営業の勝ち筋を"型"にする</h3><p>センスや努力任せにしない。勝ちパターンを言語化し、誰でも再現できる資料・スクリプト・運用に落とし込みます。</p></div>
-          <div class="reason-card reveal-right"><div class="reason-num">04</div><h3>AIで事務を80%削減＋御社専用システムも構築</h3><p>生成AIで議事録・提案書・リサーチを自動化。さらにコンサルの中で御社の業務にフィットするAIシステムを最短2週間で構築します。</p></div>
+          <div class="reason-card reveal-right"><div class="reason-num">04</div><h3>AIで事務を減らし、御社専用システムも構築</h3><p>生成AIで議事録・提案書・リサーチを自動化。さらにコンサルの中で御社の業務にフィットするAIシステムを最短2週間で構築します。</p></div>
           <div class="reason-card reveal-left"><div class="reason-num">05</div><h3>BtoB領域に圧倒的な強み</h3><p>IT/SaaS、人材、不動産、製造、保険金融、建設、士業、卸売など多数のBtoB企業を支援。業界と規模に合わせた打ち手をカスタム設計します。</p></div>
           <div class="reason-card reveal-right"><div class="reason-num">06</div><h3>経営 → 管理職 → 現場まで一気通貫</h3><p>経営のメッセージを管理職が翻訳し、現場が動ける状態まで。階層を貫通する改革だから、"上だけ"も"下だけ"も終わらせません。</p></div>
-          <div class="reason-card reveal-left"><div class="reason-num">07</div><h3>顧客継続率95%の伴走品質</h3><p>プロジェクト終了後も関係が続くのは、数字で成果が出て、現場と信頼関係が築けている証。短期で終わらない長期の変化に責任を持ちます。</p></div>
+          <div class="reason-card reveal-left"><div class="reason-num">07</div><h3>終わったあとも、続く伴走</h3><p>やり方を渡して終わりにしません。仕組みが現場で回り続けているか、プロジェクトのあとも一緒に見ます。短期で終わらない長期の変化に責任を持ちます。</p></div>
         </div>
       </div>
     </section>
@@ -3704,7 +3737,7 @@
           </div>
           <div class="support-grid">
             <div class="support-item reveal-up"><h3>営業コンテンツ制作</h3><p>商談で勝てる提案書・スクリプト・導入事例資料を、トップセールスの勝ち筋から設計。誰が使っても成果が出る資料へ。</p></div>
-            <div class="support-item reveal-up"><h3>生成AI業務実装</h3><p>議事録・メール下書き・提案書ドラフト・リサーチ・トーク提案まで、日常業務に生成AIを組み込み、事務時間を最大80%削減。</p></div>
+            <div class="support-item reveal-up"><h3>生成AI業務実装</h3><p>議事録・メール下書き・提案書ドラフト・リサーチ・トーク提案まで、日常業務に生成AIを組み込み、事務にかかる時間を減らします。</p></div>
             <div class="support-item reveal-up"><h3>SFA／CRM運用改善</h3><p>「入れたけど活きていない」SFA／CRMを、データ設計と運用ルールから立て直し。意思決定に直結する情報基盤に再構築します。</p></div>
             <div class="support-item reveal-up"><h3>実践型ロープレ・OJT</h3><p>研修だけで終わらせない。現場同行・ロープレ・録画レビューで、"行動が変わったか"まで確認します。</p></div>
             <div class="support-item reveal-up"><h3>インサイドセールス設計</h3><p>マーケリードから商談創出まで、アポ獲得プロセスとトークを構築。SDR/BDRの分業とKPIも併せて設計します。</p></div>
@@ -3728,6 +3761,29 @@
             <div class="support-item reveal-up"><h3>管理職・リーダー育成</h3><p>プレイング中心から、組織の成果を最大化するリーダーへ。意思決定・コミュニケーション・育成の型をインストールします。</p></div>
             <div class="support-item reveal-up"><h3>営業ダッシュボード運用</h3><p>見て終わりのレポートではなく、毎週の改善アクションに直結するダッシュボードを構築し、運用を現場に引き渡します。</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ★2026-12-24 追加：Top Seller Unlock（営業職特化型オンラインサロン）への入口。
+         サービス一覧とトップからは外し、このページに紐づけています。
+         リンクの文字の「Top Seller Unlock」を変えないこと
+         （node tools/check-seo.mjs が公開を止めます）。 -->
+    <section id="unlock" class="tsu-bg">
+      <div class="container">
+        <div class="tsu-card reveal-up">
+          <div>
+            <p class="tsu-label">営業職の方が、続けて学べる場所</p>
+            <h2><span>Top Seller Unlock</span><br><span>営業職特化型</span><span>オンラインサロン</span></h2>
+            <p class="tsu-lead">業界を越えたトップセールスから学び、実践・成果につなげる継続型の営業育成サロンです。会社の仕組みづくりは Top Seller Advance、営業一人ひとりの力を伸ばす場は Top Seller Unlock。月額制で、法人でも個人でもご参加いただけます。</p>
+            <a href="https://top-seller-unlock-lp.vercel.app/" target="_blank" rel="noopener" class="tsu-btn">Top Seller Unlock を見る <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="tsu-list">
+            <li><strong>教育</strong>動画教材と、各業界のコーチによる個別の助言</li>
+            <li><strong>実践</strong>ロールプレイングで、学んだことを試して直す</li>
+            <li><strong>成果</strong>商談数や成約率を数字で見て、次の学びへ</li>
+            <li><strong>Unlock AI</strong>営業の悩みや提案づくりを24時間サポート</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -3878,24 +3934,6 @@
               </ul>
             </div>
           </div>
-          <div class="cs-ba-metrics">
-            <div class="cs-ba-metric">
-              <div class="cs-ba-metric-val gold">80%</div>
-              <div class="cs-ba-metric-label">事務作業削減</div>
-            </div>
-            <div class="cs-ba-metric">
-              <div class="cs-ba-metric-val gold">1.8x</div>
-              <div class="cs-ba-metric-label">成約率向上</div>
-            </div>
-            <div class="cs-ba-metric">
-              <div class="cs-ba-metric-val gold">3ヶ月</div>
-              <div class="cs-ba-metric-label">新人戦力化</div>
-            </div>
-            <div class="cs-ba-metric">
-              <div class="cs-ba-metric-val gold">95%</div>
-              <div class="cs-ba-metric-label">顧客継続率</div>
-            </div>
-          </div>
         </div>
 
         <!-- ROI -->
@@ -3974,55 +4012,43 @@
     <section id="cases" class="cases-bg">
       <div class="container">
         <div class="section-title reveal-up">
-          <h2 data-index="08">導入事例</h2>
+          <h2 data-index="08">業種別のよくある課題と、私たちの打ち手</h2>
         </div>
         <div class="section-lead reveal-up">
-          <p>業界・規模が異なる3社の変化をご紹介します。</p>
+          <p>ご相談の多い3つの業種で、現場で何が起きていて、どこから手をつけるかをご紹介します。<br />※特定の企業の実績ではなく、代表的な課題と標準的な進め方の例です。効果は会社ごとに異なります。</p>
         </div>
         <div class="cases-grid">
           <div class="case-card reveal-up">
             <div class="case-hero">
               <span class="case-tag">IT / SaaS</span>
-              <div class="case-headline">属人化していたSaaSの提案を"型"にし、<br />成約率1.8倍へ</div>
+              <div class="case-headline">属人化したSaaSの提案を、<br />"型"にする</div>
             </div>
             <div class="case-body">
-              <div class="case-kpi-row">
-                <div class="case-kpi"><div class="case-kpi-num">1.8<span class="suffix">倍</span></div><div class="case-kpi-label">成約率</div></div>
-                <div class="case-kpi"><div class="case-kpi-num">-60<span class="suffix">%</span></div><div class="case-kpi-label">提案書作成時間</div></div>
-              </div>
-              <p class="case-summary"><strong>Before：</strong>提案が属人化し、エース以外は成約率が低迷。提案書作成に毎回3時間以上。</p>
-              <p class="case-summary"><strong>施策：</strong>勝ちパターンを分解→トーク・資料を整備。<em style="color:var(--accent-color);font-style:normal;">自社専用AIシステムで提案書の自動生成を実装。</em></p>
-              <p class="case-detail"><strong>After：</strong>新人の独り立ちが半年→2ヶ月に短縮。個人依存から組織力へ転換し、売上成長の再現性が確立。</p>
+              <p class="case-summary"><strong>よくある課題：</strong>提案が属人化し、エース以外は数字が伸びない。提案書づくりに毎回3時間以上かかっている。</p>
+              <p class="case-summary"><strong>打ち手：</strong>勝ちパターンを分解してトーク・資料を整備します。<em style="color:var(--accent-color);font-style:normal;">そのうえで御社専用のAIシステムをつくり、提案書の下書きを自動で出します。</em></p>
+              <p class="case-detail"><strong>目指す姿：</strong>新人が独り立ちするまでの期間を縮め、個人の力ではなく組織の仕組みで売れる状態にします。</p>
             </div>
           </div>
           <div class="case-card reveal-up">
             <div class="case-hero">
               <span class="case-tag">人材採用</span>
-              <div class="case-headline">アポ獲得プロセスを再設計し、<br />商談数1.5倍を達成</div>
+              <div class="case-headline">アポ獲得の進め方を、<br />人任せにしない</div>
             </div>
             <div class="case-body">
-              <div class="case-kpi-row">
-                <div class="case-kpi"><div class="case-kpi-num">1.5<span class="suffix">倍</span></div><div class="case-kpi-label">商談数</div></div>
-                <div class="case-kpi"><div class="case-kpi-num">+22<span class="suffix">%</span></div><div class="case-kpi-label">内定承諾率</div></div>
-              </div>
-              <p class="case-summary"><strong>Before：</strong>アポ獲得が個人の行動量頼み。リードの優先順位が曖昧で、フォロー漏れが多発。</p>
-              <p class="case-summary"><strong>施策：</strong>IS体制を再設計、KPIとトークを標準化。<em style="color:var(--accent-color);font-style:normal;">AIリードスコアリング＋議事録自動化システムを構築。</em></p>
-              <p class="case-detail"><strong>After：</strong>週次レビュー運用が定着し、数字の異常値が翌週にはアクションに変わる組織に変貌。</p>
+              <p class="case-summary"><strong>よくある課題：</strong>アポ獲得が個人の行動量頼み。見込み客の優先順位が曖昧で、追いかけ漏れが起きている。</p>
+              <p class="case-summary"><strong>打ち手：</strong>内勤営業の体制を組み直し、見るべき数字とトークをそろえます。<em style="color:var(--accent-color);font-style:normal;">見込み客の採点と議事録の自動化を、システムとしてつくります。</em></p>
+              <p class="case-detail"><strong>目指す姿：</strong>毎週の振り返りが習慣になり、数字のおかしな動きが翌週には打ち手に変わる状態にします。</p>
             </div>
           </div>
           <div class="case-card reveal-up">
             <div class="case-hero">
               <span class="case-tag">製造業</span>
-              <div class="case-headline">ベテラン依存からの脱却、<br />新規メンバーの即戦力化</div>
+              <div class="case-headline">ベテランの頭の中を、<br />みんなが使える形にする</div>
             </div>
             <div class="case-body">
-              <div class="case-kpi-row">
-                <div class="case-kpi"><div class="case-kpi-num">+18<span class="suffix">%</span></div><div class="case-kpi-label">売上回復</div></div>
-                <div class="case-kpi"><div class="case-kpi-num">-50<span class="suffix">%</span></div><div class="case-kpi-label">育成期間</div></div>
-              </div>
-              <p class="case-summary"><strong>Before：</strong>技術営業の知見がベテランの頭の中だけ。新人が独り立ちできず離職率も高い。</p>
-              <p class="case-summary"><strong>施策：</strong>暗黙知を可視化し提案ストーリー・FAQを整備。<em style="color:var(--accent-color);font-style:normal;">ナレッジ管理＋AI営業コーチシステムを構築。</em></p>
-              <p class="case-detail"><strong>After：</strong>売上が回復軌道に。属人化していた現場が、仕組みとして動く組織に変わった。</p>
+              <p class="case-summary"><strong>よくある課題：</strong>技術営業の知見がベテランの頭の中だけにある。新人が独り立ちできず、辞めてしまう。</p>
+              <p class="case-summary"><strong>打ち手：</strong>言葉になっていない知見を書き出し、提案の筋道とよくある質問を整えます。<em style="color:var(--accent-color);font-style:normal;">蓄えた知識を引ける仕組みと、AIの営業コーチをつくります。</em></p>
+              <p class="case-detail"><strong>目指す姿：</strong>人が替わっても現場が止まらない、仕組みとして動く組織にします。</p>
             </div>
           </div>
         </div>
@@ -4032,78 +4058,12 @@
     <!-- Mid CTA 3 -->
     <div class="mid-cta">
       <div class="mid-cta-inner">
-        <span class="mid-cta-text">この成果を、<em>御社でも再現</em>しませんか？</span>
+        <span class="mid-cta-text">御社の営業も、<em>仕組みに変え</em>ませんか？</span>
         <a href="#apply" target="_blank" rel="noopener noreferrer" class="mid-cta-btn">
           無料で相談する <span class="arrow">&rarr;</span>
         </a>
       </div>
     </div>
-
-    <!-- Testimonials -->
-    <section id="voices" class="voice-bg">
-      <div class="container">
-        <div class="section-title reveal-up">
-          <h2 data-index="09">お客様の声</h2>
-        </div>
-        <div class="section-lead reveal-up">
-          <p>導入企業の経営者・営業責任者から届いた、リアルな声をご紹介します。</p>
-        </div>
-        <div class="voice-grid">
-          <div class="voice-card reveal-up">
-            <div class="voice-card-head">
-              <div class="voice-avatar">A</div>
-              <div class="voice-meta">
-                <div class="voice-role">代表取締役</div>
-                <div class="voice-industry">IT / SaaS（従業員30名）</div>
-              </div>
-            </div>
-            <div class="voice-text">
-              正直、<em>最初は半信半疑</em>でした。でもトップ営業の勝ちパターンを分解して型にしてもらったら、新人が2ヶ月で初受注。さらに<em>AIシステムまで作ってもらえた</em>のは想定外の嬉しさでした。提案書が自動で出来上がるって、すごい時代ですね。
-            </div>
-            <span class="voice-result">&#x1F4C8; 成約率1.8倍 / 新人戦力化2ヶ月</span>
-          </div>
-          <div class="voice-card reveal-up">
-            <div class="voice-card-head">
-              <div class="voice-avatar">B</div>
-              <div class="voice-meta">
-                <div class="voice-role">営業部長</div>
-                <div class="voice-industry">人材 / 採用（従業員80名）</div>
-              </div>
-            </div>
-            <div class="voice-text">
-              アポ獲得が<em>属人化しきっていて</em>、退職者が出るたびに数字がガクッと落ちていました。IS体制を作り直してもらい、<em>AIのリードスコアリングシステムも構築</em>してくれた。今は人が抜けても数字が落ちない組織になりました。
-            </div>
-            <span class="voice-result">&#x1F4C8; 商談数1.5倍 / 離職後も数字維持</span>
-          </div>
-          <div class="voice-card reveal-up">
-            <div class="voice-card-head">
-              <div class="voice-avatar">C</div>
-              <div class="voice-meta">
-                <div class="voice-role">代表取締役</div>
-                <div class="voice-industry">製造業（従業員120名）</div>
-              </div>
-            </div>
-            <div class="voice-text">
-              ベテランの暗黙知をどうやって共有するかがずっと課題でした。<em>ナレッジ管理システムとAI営業コーチを作ってもらってから</em>、若手の質問が激減。育成期間が半分になったのは数字で明確に出ています。<em>コンサル費用の中でシステムまで作れる</em>のは本当にお得です。
-            </div>
-            <span class="voice-result">&#x1F4C8; 育成期間50%短縮 / 売上+18%</span>
-          </div>
-          <div class="voice-card reveal-up">
-            <div class="voice-card-head">
-              <div class="voice-avatar">D</div>
-              <div class="voice-meta">
-                <div class="voice-role">取締役 営業本部長</div>
-                <div class="voice-industry">建設 / 設備（従業員200名）</div>
-              </div>
-            </div>
-            <div class="voice-text">
-              見積もりが属人化していて、<em>担当者によって金額がバラバラ</em>。見積自動化システムと案件管理ダッシュボードを構築してもらい、業務が一気に整理されました。<em>「コンサルしながらシステムも作る」なんて、他では聞いたことがない</em>。
-            </div>
-            <span class="voice-result">&#x1F4C8; 見積作成時間70%削減 / 案件可視化</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Representative Message -->
     <section id="representative" class="rep-bg">
@@ -4339,7 +4299,7 @@
             <div class="industry-card-icon">&#x1F4BB;</div>
             <h4>IT / SaaS</h4>
             <div class="industry-card-issue">よくある課題：属人化した提案、長い商談サイクル</div>
-            <p>トーク標準化＋AIによる提案書自動生成で成約率1.8倍。自社専用の商談管理システムも構築可能。</p>
+            <p>トークをそろえ、AIで提案書の下書きを自動で出します。自社専用の商談管理システムも構築できます。</p>
           </div>
           <div class="industry-card reveal-up">
             <div class="industry-card-icon">&#x1F465;</div>
@@ -5532,7 +5492,7 @@
           answer: 'Top Seller Advanceの最大の特徴は<strong>3つ</strong>あります。<br>① 戦略→現場実行→定着まで<strong>完全伴走</strong><br>② 人・AI・組織を<strong>同時に</strong>改革<br>③ コンサル内で<strong>自社専用AIシステムを構築</strong>（国内初）<br>一般的なコンサルの「戦略を渡して終わり」とは根本的に異なります。',
           followUp: ['実績を教えて','導入の流れは？','料金は？'] },
         { keys: ['実績','成果','数字','効果','結果','事例'],
-          answer: '導入企業様で以下の成果が出ています。<br>・事務作業<strong>80%削減</strong><br>・成約率<strong>1.8倍</strong>に向上<br>・平均<strong>3ヶ月</strong>で成果実感<br>・顧客継続率<strong>95%</strong><br>IT/SaaS・人材・不動産・製造・保険金融・建設・士業・卸売など、<strong>特にBtoB領域で多数の実績</strong>があります。',
+          answer: 'ご支援の中身をお伝えします。<br>・トップ営業の勝ち筋を<strong>全員の型</strong>に<br>・生成AIで<strong>事務の時間</strong>を減らす<br>・御社専用のAIシステムを<strong>最短2週間</strong>で<br>・終わったあとも<strong>現場が回っているか</strong>を一緒に見る<br>IT/SaaS・人材・不動産・製造・保険金融・建設・士業・卸売など、<strong>BtoB領域</strong>を得意にしています。具体的な数字は、御社の状況を伺ったうえでお話しします。',
           followUp: ['うちの業種でも対応可能？','導入の流れは？','無料相談したい'] },
         { keys: ['流れ','ステップ','手順','始め','期間','進め方','どうやって'],
           answer: '導入は<strong>6ステップ</strong>で進みます。<br>① 無料相談（課題ヒアリング）<br>② 構造診断（データ分析・ボトルネック可視化）<br>③ 戦略設計（KPI・AI活用ロードマップ）<br>④ 現場実装（資料・AI・システム構築）<br>⑤ 定着・改善（週次レビュー）<br>⑥ 継続伴走<br>最短<strong>3ヶ月</strong>で成果が出始めます。',
@@ -5661,6 +5621,6 @@
     </div>
   </div>
 </div>
-<script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+<script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
 </body>
 </html>

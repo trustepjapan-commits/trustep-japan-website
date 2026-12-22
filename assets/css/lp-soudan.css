@@ -1,0 +1,12 @@
+/* LPの途中から相談へ進むボタンと、フォームに写した内容の知らせ */
+.ls-row{margin:26px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.ls-row p{margin:0;font-size:14px;line-height:1.8;color:inherit;flex:1 1 260px;max-width:46em}
+.dg-works .ls-row p{color:#e8eef7}
+.ls-btn{display:inline-block;box-sizing:border-box;min-height:48px;padding:12px 24px;border:2px solid #13233d;border-radius:8px;background:#fff;color:#13233d;font-size:15.5px;font-weight:700;line-height:1.45;text-align:center;text-decoration:none}
+.ls-btn:hover{background:#13233d;color:#fff}
+.ls-btn:focus-visible{outline:3px solid #b8963e;outline-offset:3px}
+.hw-plans article{display:flex;flex-direction:column}
+.hw-plans article .ls-btn{margin-top:auto;align-self:stretch}
+.hw-plans article ul{margin-bottom:24px}
+.ls-note{margin:8px 0 0;font-size:13.5px;line-height:1.7;font-weight:700;color:#1d5c3a}
+@media(max-width:600px){.ls-row .ls-btn{width:100%}.ls-row p{flex-basis:100%}}

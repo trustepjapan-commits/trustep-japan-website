@@ -98,8 +98,8 @@ const ld = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'AIシステム開発の紹介代理店（紹介型パートナー）の募集',
-    serviceType: '紹介代理店の募集・顧客紹介パートナー制度',
+    name: 'FDE代理店（AIシステム開発の紹介代理店）の募集',
+    serviceType: 'FDE代理店・紹介代理店の募集・顧客紹介パートナー制度',
     description:
       'お客様をTRUSTEP JAPANに引き合わせていただくだけの紹介型の代理店です。商談、契約前のデモ作成、ご契約、開発、納品後の保守はすべてTRUSTEP JAPANが行います。加盟金・保証金・システム利用料・研修費はいずれも0円、ノルマや地域の区切りもありません。紹介料は、ご契約が続く間ずっと毎月お支払いする継続型です。',
     provider: {
@@ -139,7 +139,7 @@ const secHero = () => `
   <section class="hero" id="top">
     <div class="wrap hero-in hero-in--2col">
       <div class="hero-txt">
-        <p class="eyebrow">紹介代理店 ／ ご紹介いただくだけ</p>
+        <p class="eyebrow">FDE代理店の募集 ／ ご紹介いただくだけ</p>
         <p class="ai-chip"><i aria-hidden="true"></i>AI × 社内エンジニアで開発します</p>
         <h1>${raw(hero.h1)}</h1>
         <p class="hero-sub">ご紹介いただくのは、お名前とご連絡先だけです。</p>
@@ -181,7 +181,8 @@ const secWhat = () => `
       <div class="oem-def">
         <p class="oem-def-h">ひとことで言うと</p>
         <p class="oem-def-b">
-          <b>紹介代理店とは、お客様を当社に引き合わせていただくだけの形です。</b>
+          <b>FDE代理店（紹介代理店）とは、お客様を当社に引き合わせていただくだけの形です。</b>
+          FDEは、お客様の業務に入り込み、開発から社内での定着まで支える支援のことです。
           商談も、契約前のデモの作成も、ご契約も、開発も、納品後の保守も、すべて当社が行います。
           加盟金・保証金・システムの利用料・研修費はいずれも0円で、ノルマや地域の区切りもありません。
           紹介料は一度きりではなく、ご契約が続く間ずっと毎月お支払いします。

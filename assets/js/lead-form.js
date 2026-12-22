@@ -427,6 +427,41 @@
         + '    <li><span>2</span>次のお打ち合わせで、御社専用のデモ画面をお見せします</li>'
         + '    <li><span>3</span>費用と効果を確かめてから、ご発注をご判断ください</li>';
 
+    // ホームページ・LP制作のご相談（homepage-seisaku.html）
+    if (topic === 'homepage-seisaku') {
+      steps = '    <li><span>1</span>45分のオンライン相談で、目的と見てほしい相手を伺います</li>'
+        + '    <li><span>2</span>ページの構成とお見積りをお出しします</li>'
+        + '    <li><span>3</span>内容をご確認いただいてから、ご契約をご判断ください</li>';
+    }
+
+    // AI動画制作のご相談（ai-douga-seisaku.html）
+    if (topic === 'ai-douga-seisaku') {
+      steps = '    <li><span>1</span>45分のオンライン相談で、動画の使い道と見せたい相手を伺います</li>'
+        + '    <li><span>2</span>動画の構成案とお見積りをお出しします</li>'
+        + '    <li><span>3</span>内容をご確認いただいてから、ご契約をご判断ください</li>';
+    }
+
+    // 社外Web担当のご相談（shagai-web-tantou.html）
+    if (topic === 'shagai-web-tantou') {
+      steps = '    <li><span>1</span>いまのホームページを、外から見える範囲で拝見します</li>'
+        + '    <li><span>2</span>45分のオンライン相談で、気になった所をお見せしながら伺います</li>'
+        + '    <li><span>3</span>毎月の作業と金額をお見積りします。ご確認のうえ、ご判断ください</li>';
+    }
+
+    // AI検索対策のご相談（ai-kensaku-taisaku.html）
+    if (topic === 'ai-kensaku-taisaku') {
+      steps = '    <li><span>1</span>お送りいただいた内容と、ホームページを拝見します</li>'
+        + '    <li><span>2</span>45分のオンライン相談で、AIに聞く質問を一緒に決めます</li>'
+        + '    <li><span>3</span>調べる範囲と金額をお見積りします。ご確認のうえ、ご判断ください</li>';
+    }
+
+    // システムの引き継ぎ・改修のご相談（system-hikitsugi.html）
+    if (topic === 'system-hikitsugi') {
+      steps = '    <li><span>1</span>45分のオンライン相談で、画面を見ながらお困りの所を伺います</li>'
+        + '    <li><span>2</span>秘密を守るお約束をしたうえで、中身と契約の状態を確かめます</li>'
+        + '    <li><span>3</span>直すか、作り直すか、道すじとお見積りをお出しします</li>';
+    }
+
     var note = isAcademy
       ? '<p class="tjf-thanks-sub">個別説明会は無料です。その場でご契約をお願いすることはありません。</p>'
       : '';
@@ -563,9 +598,49 @@
   function initCtaTracking() {
     // 申込・相談へ誘うボタンが押された回数（押したのに送信まで至らない人を見つけるため）
     document.addEventListener('click', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('a[href*="#contact"], [data-tj-jump], .ac-sticky a[href^="#"]') : null;
+      var a = ev.target.closest ? ev.target.closest('a[href*="#contact"], a[href$="contact.html"], [data-tj-jump], .ac-sticky a[href^="#"]') : null;
       if (a) { track('cta'); }
     }, true);
+  }
+
+  /* ================================================================== *
+   *  8c. FDE支援への案内（2026-12-25 追加）
+   *      12月の実測で、記事を読んだ272人のうちFDE支援のページへ進んだのは4人だった。
+   *      記事は「要点」のすぐ下、そのほかのページは相談フォームの前に1枚だけ出す。
+   *      ・独立／代理店／求職／研修の記事には出さない（読む人が発注する側ではないため）
+   *      ・専用LPへ案内している記事には出さない（行き先が2つになるため）
+   * ================================================================== */
+  function initFdeGuide() {
+    var path = location.pathname, copy, place, how;
+    var LPS = /(eigyo-kanri|excel-system-ka|homepage-seisaku|tenken-app|shagai-web-tantou|juchu-zaiko|ai-kensaku-taisaku|koji-genka|mitsumori-seikyu-jidoka|system-hikitsugi|haisha-system|shanai-ai-kouchiku|ai-douga-seisaku)\.html/;
+    var NOT = /dokuritsu|fukugyo|oem|odm|dairiten|franchise|shokai|shokaryo|school|manabi|kyujin|nenshu|ni-naru|gyomu-itaku|shikaku|anken|kaihatsumoto|namae-dasazu|jisha-shouhin|white-label|hashira|hatarakinagara|zaitaku|dokugaku|shouzai|madoguchi|gijutsusha-nashi|komon-nanoru|chiho-ni-itemo|ga-kakeru|shanai-fde|kenshu/;
+    var KEIEI = /hojokin|josei|komon|torishimariyaku|keiei|shikin|yushi|zeisei|chingin|kessan|shokei|keizoku|nenmatsu|denshi-chobo|neage|gbizid|hyoka|nintei/;
+    var SYS = ['その手間、御社専用のシステムなら減らせるかもしれません。', '御社の仕事に合わせて作り、社内に定着するまで伴走します。ご契約の前に、動く画面を無料でお見せします。'];
+    var MGT = ['決めたことを、続く仕組みにするところまで。', '助言だけで終わらせず、御社の仕事に合わせたシステムを作り、社内に定着するまで伴走します。ご契約の前に、動く画面を無料でお見せします。'];
+    var OTHER = { '/faq.html': SYS, '/blog.html': SYS, '/news.html': SYS, '/early-management-improvement-lp.html': MGT, '/top-seller-advance-lp.html': MGT };
+    if (path.indexOf('/blog/') === 0) {
+      var art = $('article');
+      if (!art || NOT.test(path)) return;
+      if ($$('a[href]', art).some(function (a) { return LPS.test(a.getAttribute('href')); })) return;
+      copy = KEIEI.test(path) ? MGT : SYS;
+      place = $('.callout', art); how = 'afterend';
+    } else if (OTHER[path]) {
+      copy = OTHER[path];
+      var box = $('[data-tj-formbox]') || $('form[data-tj-form]');
+      place = (box && box.closest('section')) || $('footer'); how = 'beforebegin';
+      // 記事一覧は長く、フォームの前では誰も届かないため、一覧の手前に出す
+      if ($('#blogGrid')) { place = $('#blogGrid').closest('section') || place; }
+    }
+    if (!place || $('[data-fde-guide]')) return;
+    var d = document.createElement('aside');
+    d.setAttribute('data-fde-guide', '');
+    d.setAttribute('aria-label', 'FDE支援のご案内');
+    d.style.cssText = 'box-sizing:border-box;max-width:860px;margin:34px auto;padding:24px 26px;border-radius:14px;background:#12284f;border:1px solid rgba(232,199,106,.45);text-align:left';
+    if (how === 'beforebegin') { d.style.width = 'calc(100% - 40px)'; }
+    d.innerHTML = '<p style="margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.6;color:#fff">' + copy[0] + '</p>' +
+      '<p style="margin:0 0 16px;font-size:14.5px;line-height:1.85;color:#dfe6f3">' + copy[1] + '</p>' +
+      '<a href="/fde-lp.html" style="display:inline-block;padding:13px 22px;border-radius:8px;background:#e8c76a;color:#0a1428;font-size:14.5px;font-weight:700;line-height:1.5;text-decoration:none">FDE支援の内容と料金を見る →</a>';
+    place.insertAdjacentElement(how, d);
   }
 
   /* ================================================================== *
@@ -575,6 +650,7 @@
     $$('form[data-tj-form]').forEach(initForm);
     initStickyCta();
     initJumpLinks();
+    initFdeGuide();
     track('view');
     initDepthTracking();
     initCtaTracking();

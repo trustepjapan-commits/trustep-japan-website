@@ -33,7 +33,7 @@
  * ============================================================================
  */
 
-import { mkdirSync, existsSync, rmSync, readdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, existsSync, rmSync, readdirSync, statSync, writeFileSync, readFileSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -126,16 +126,18 @@ for (const t of list) {
 
     for (const st of t.steps) {
       if (!(await clickByText(st.label, st.wait))) continue;
-      /* 月を選ぶ欄があるときは、実績の入っている月へ切り替える。
-         初期表示が当月だと、まだ実績が無く 0 ばかり並ぶため。 */
+      /* 月を選ぶ欄があるときは、撮影した日の月へ切り替える。
+         固定の月を選ぶと、時が経つほど古い画面を見せることになるため。 */
       if (st.pickMonth) {
-        const changed = await page.evaluate(() => {
+        const tsuki = new Date().getMonth() + 1; // 撮影した日の月を選ぶ（固定の月にすると、時が経つほど古い画面に見えるため）
+        const changed = await page.evaluate((m) => {
+          const kata = new RegExp('^(' + m + '|0?' + m + ')月?$');
           for (const s of document.querySelectorAll('select')) {
-            const o = [...s.options].find((x) => /^(7|07)月?$/.test(x.textContent.trim()));
+            const o = [...s.options].find((x) => kata.test(x.textContent.trim()));
             if (o) { s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); return o.textContent.trim(); }
           }
           return null;
-        });
+        }, tsuki);
         if (changed) { console.log(`    月を「${changed}」に切り替え`); await hold(2200, '数字が入る'); }
       }
       await scrollDown(520, 1200);
@@ -177,16 +179,27 @@ for (const t of list) {
   results.push({ ...t, ok: true, frames: got, sec: +(got * TICK / 1000).toFixed(1), mp4KB: kb(mp4), posterKB: kb(poster) });
 }
 
-/* 差し込む側が使えるよう、一覧を書き出す */
-const manifest = results.filter((r) => r.ok).map((r) => ({
+/* 差し込む側が使えるよう、一覧を書き出す。
+   1本だけ撮り直したときに他の記録が消えないよう、既にある一覧へ混ぜ込む */
+const toretaList = results.filter((r) => r.ok).map((r) => ({
   id: r.id, industry: r.industry, label: r.label, caption: r.caption, alt: r.alt,
   video: '/assets/videos/' + r.id + '.mp4',
   poster: '/assets/images/demo/' + r.id + '-poster.webp',
   sec: r.sec
 }));
-if (manifest.length) {
-  writeFileSync(join(__dirname, 'demo-videos.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  console.log(`\n  一覧を書き出しました: tools/demo-videos.json（${manifest.length}本）`);
+if (toretaList.length) {
+  const listPath = join(__dirname, 'demo-videos.json');
+  let manifest = [];
+  if (existsSync(listPath)) {
+    try { manifest = JSON.parse(readFileSync(listPath, 'utf8')); } catch { manifest = []; }
+    if (!Array.isArray(manifest)) manifest = [];
+  }
+  for (const sin of toretaList) {
+    const i = manifest.findIndex((m) => m.id === sin.id);
+    if (i >= 0) manifest[i] = sin; else manifest.push(sin);
+  }
+  writeFileSync(listPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  console.log(`\n  一覧を書き出しました: tools/demo-videos.json（今回 ${toretaList.length}本／全 ${manifest.length}本）`);
 }
 
 const ng = results.filter((r) => !r.ok);

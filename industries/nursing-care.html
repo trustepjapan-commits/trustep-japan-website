@@ -16,7 +16,7 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>介護・福祉の業務システム開発｜記録・シフト・加算の記録をまとめる｜TRUSTEP JAPAN</title>
+    <title>介護・福祉の業務システム開発｜記録・シフト・加算の管理</title>
     <meta name="description" content="介護・障害福祉の事業所向けに、サービス提供記録・シフト・送迎・ヒヤリハット・加算の記録を一つにまとめる自社専用システムを開発します。既存の請求ソフトへはCSVで連携。経営支援400社のTRUSTEP JAPANが現場の手順から設計します。" />
     <meta name="keywords" content="介護 記録システム 開発,訪問介護 シフト 管理システム,介護記録 アプリ 自社開発,障害福祉 個別支援計画 システム,放課後等デイサービス 管理システム,介護 送迎管理 システム,ヒヤリハット 報告 システム 介護,介護 加算 記録 管理,ケアプラン 作成 支援 システム,介護 業務システム 開発会社,介護 勤怠管理 システム,介護 BCP 記録 システム" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -28,7 +28,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRUSTEP JAPAN株式会社" />
-    <meta property="og:title" content="介護・福祉の業務システム開発｜記録・シフト・加算の記録をまとめる｜TRUSTEP JAPAN" />
+    <meta property="og:title" content="介護・福祉の業務システム開発｜記録・シフト・加算の管理" />
     <meta property="og:description" content="介護・障害福祉の事業所向けに、サービス提供記録・シフト・送迎・ヒヤリハット・加算の記録を一つにまとめる自社専用システムを開発します。既存の請求ソフトへはCSVで連携。経営支援400社のTRUSTEP JAPANが現場の手順から設計します。" />
     <meta property="og:url" content="https://trustep-japan.co.jp/industries/nursing-care.html" />
     <meta property="og:image" content="https://trustep-japan.co.jp/assets/images/og-image.png" />
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
     <!-- 版番号（?v=…）は公開時に tools/bust-asset-cache.mjs が自動で付けます -->
-    <link rel="stylesheet" href="/assets/css/industry.css?v=cb60a0dd40" />
+    <link rel="stylesheet" href="/assets/css/industry.css?v=fef25a50b4" />
 
     <!-- JavaScript が動く環境でだけ、画面に入った要素を持ち上げる。
          動かない環境ではこの1行が実行されず、本文は最初から全部見える。 -->
@@ -462,18 +462,67 @@
       <div class="tj-wrap">
         <p class="tj-eyebrow" style="color:#e8c76a">Free Demo</p>
         <h2 class="tj-h2" style="color:#fff">契約の前に、実際に動く画面をご確認いただけます。</h2>
-        <p class="tj-lead" style="color:rgba(234,240,248,.85)">下は、業種を問わずご依頼の多い<strong style="color:#e8c76a">請求書の自動発行システム</strong>を操作している画面です。企画書の絵ではなく、その場で触っていただけます。御社の業務に合わせた画面は、ご相談のうえでお作りします。</p>
+        <p class="tj-lead" style="color:rgba(234,240,248,.85)">下は、<strong style="color:#e8c76a">通所介護の記録・加算チェックシステム</strong>を操作している画面です。企画書の絵ではなく、下のボタンからその場で触っていただけます。御社の業務に合わせた画面は、ご相談のうえでお作りします。</p>
         <figure class="tj-shot">
           <span class="tj-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <video data-tj-video="/assets/videos/demo-invoice.mp4" poster="/assets/images/demo/demo-invoice-poster.webp" width="1120" height="700"
-            muted loop playsinline preload="none" aria-label="請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる"></video>
+          <video data-tj-video="/assets/videos/demo-kaigo.mp4" poster="/assets/images/demo/demo-kaigo-poster.webp" width="1120" height="700"
+            muted loop playsinline preload="none" aria-label="通所介護（デイサービス）向け記録・加算チェックシステムのデモを操作している様子。ログインしてダッシュボードを開き、本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画の各画面を順に表示している"></video>
         </figure>
-        <p class="tj-vid-note">案件の情報から請求書を自動で作成し、発行・入金の消込までをまとめて管理します。毎月の請求作業にかかる時間と、転記の間違いを減らします。<span>21秒・音は出ません</span></p>
+        <p class="tj-vid-note">記録の抜けと、算定できるのに取りこぼしている加算が最初の画面に出ます。本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画までを一つにまとめます。<span>28秒・音は出ません</span></p>
         <div style="text-align:center;margin-top:30px">
           <a class="tj-btn tj-btn--gold tj-btn--lg" href="#apply" data-tj-jump>御社専用の無料デモを相談する →</a>
         </div>
+        <!-- demo-link:start -->
+        <p style="margin:18px 0 0;text-align:center">
+          <a class="tj-btn tj-btn--ghost" style="color:#eaf0f8;border-color:rgba(255,255,255,.42)" href="https://trustep-demo-kaigo-kiroku.vercel.app" target="_blank" rel="noopener">この画面をいますぐ触ってみる（体験用）→</a>
+        </p>
+        <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.7;color:rgba(234,240,248,.78)">
+          ログインに使う体験用のアカウントは、開いた画面にそのまま出ています。登録もお申し込みも要りません。<br>
+          介護・福祉の実務を想定して作ったデモで、中のデータはすべて架空のものです。
+        </p>
+        <!-- demo-link:end -->
       </div>
     </section>
+
+    <!-- screen-mockup:start -->
+    <!-- 画面の見本 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Screen Sample</p>
+        <h2 class="tj-h2">画面には、この項目が並びます</h2>
+        <p class="tj-lead">サービス提供記録の画面です。記録を入れた時点で、取れるはずの加算が付いているかを画面の側が確かめます。</p>
+        <div class="idm">
+          <div class="idm-win">
+            <div class="idm-bar"><span class="idm-dot"></span><span class="idm-dot"></span><span class="idm-dot"></span><span class="idm-title">介護記録</span></div>
+            <div class="idm-tabs"><span class="idm-tab is-on">本日の記録</span><span class="idm-tab">ケアプラン</span><span class="idm-tab">シフト</span><span class="idm-tab">請求データ</span></div>
+            <div class="idm-body">
+              <div class="idm-sec">12月22日の提供記録</div>
+              <div class="idm-tblwrap">
+                <table class="idm-tbl">
+                  <thead><tr><th scope="col">利用者</th><th scope="col">サービス</th><th scope="col" class="num">時間</th><th scope="col">記録</th><th scope="col">加算</th><th scope="col">モニタリング</th></tr></thead>
+                  <tbody>
+          <tr><td>A 様</td><td>訪問介護（身体）</td><td class="num">09:00-10:00</td><td><span class="idm-pill is-ok">入力済</span></td><td><span class="idm-pill is-ok">特定事業所</span></td><td>01-15</td></tr>
+          <tr class="is-sel"><td>B 様</td><td>訪問介護（生活）</td><td class="num">10:30-11:30</td><td><span class="idm-pill is-warn">未入力</span></td><td><span class="idm-pill is-warn">緊急時訪問 未記録</span></td><td><b class="warn">12-28</b></td></tr>
+          <tr><td>C 様</td><td>通所介護</td><td class="num">09:30-16:00</td><td><span class="idm-pill is-ok">入力済</span></td><td><span class="idm-pill is-ok">入浴介助</span></td><td>02-03</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="idm-swipe">※ 細い画面では、表を横に動かすと残りの欄が見られます</p>
+              <div class="idm-sec">きょうの状況</div>
+              <div class="idm-cards">
+          <div class="idm-card"><span>本日のご利用</span><b>28名</b></div>
+          <div class="idm-card"><span>記録の未入力</span><b>3件</b><em>17時に担当者へ通知</em></div>
+          <div class="idm-card"><span>加算の取りこぼし</span><b>1件</b></div>
+          <div class="idm-card is-hi"><span>今月の期限（モニタリング）</span><b>5件</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="idm-note">この画面は、当社がお作りするシステムの見本です。表示している会社名・数値・担当者名は、説明のために作った例で、特定のお客様のデータではありません。画面の形は、御社の業務に合わせてお作りします。</p>
+      </div>
+    </section>
+
+<!-- screen-mockup:end -->
 
     <!-- 実績・構成例 -->
     <section class="tj-sec" id="cases">
@@ -672,7 +721,35 @@
         </p>
       </div>
     </section>
+    <!-- 1つの仕事から（業種ごとの案内） -->
+    <section class="tj-sec" id="one-job">
+      <div class="tj-wrap">
+        <h2 class="tj-h2">1つの仕事だけでも、頼めます</h2>
+        <div class="tj-grid tj-grid--3">
+          <a class="tj-card" href="/excel-system-ka.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">エクセル管理のシステム化</h3>
+            <p>1つの表 10万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+          <a class="tj-card" href="/shanai-ai-kouchiku.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">社内AIの構築</h3>
+            <p>月額 30万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+          <a class="tj-card" href="/ai-douga-seisaku.html" style="text-decoration:none;">
+            <h3 style="color:#1a2f5e;">AI動画制作</h3>
+            <p>1本 5万円〜（税別）</p>
+            <p style="margin-top:12px;font-size:13px;font-weight:700;color:#8a6a1f;">料金と見本を見る →</p>
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- FAQ -->
+<section class="tj-sec" id="iraisho" style="padding-top:0"><div class="tj-wrap"><div style="border-top:2px solid #13233d;border-bottom:1px solid #cdd5df;padding:24px 0;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between">
+  <div style="flex:1 1 420px"><h2 style="font-size:21px;font-weight:900;line-height:1.5;margin:0 0 6px;color:#13233d">頼む内容が、まだまとまらない方へ</h2><p style="margin:0;font-size:15px;line-height:1.85;color:#33445c">8つの質問に答えると、開発会社に渡せる<a href="/system-iraisho.html" style="color:#0b4a8f;text-decoration:underline;text-underline-offset:3px">システム開発の依頼書（RFP）</a>ができます。無料・登録不要。ほかの会社と比べるときにも使えます。</p></div>
+  <a href="/system-iraisho.html?w=nippo#make" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:1.5px solid #13233d;border-radius:6px;color:#13233d;font-size:16px;font-weight:800;text-decoration:none">依頼書を作る</a>
+</div></div></section>
+
     <section class="tj-sec" id="faq">
       <div class="tj-wrap tj-wrap--narrow">
         <p class="tj-eyebrow">FAQ</p>
@@ -705,11 +782,25 @@
         </div>
       </div>
     </section>
+    <!-- この業種の記事 -->
+    <section class="tj-sec tj-sec--soft">
+      <div class="tj-wrap">
+        <p class="tj-eyebrow">Related Articles</p>
+        <h2 class="tj-h2">介護・福祉の困りごとを、もっと詳しく</h2>
+        <p class="tj-lead">ご相談の前に読んでおくと、お話が早く進みます。介護・福祉でよく伺う困りごとを、手順まで書いた記事です。</p>
+        <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html"><i>📄</i><span>介護記録の二重入力をなくす進め方</span><em>→</em></a>
+          <a class="tj-ind-link" href="/blog/2026-12-11-shift-kintai-ai-raku.html"><i>📄</i><span>シフト作成と勤怠管理をAIで楽にするには</span><em>→</em></a>
+          <a class="tj-ind-link" href="/blog/2026-12-09-nippo-genba-houkoku-ai.html"><i>📄</i><span>日報や現場報告の負担をAIでなくすには</span><em>→</em></a>
+        </div>
+      </div>
+    </section>
     <!-- 締め -->
     <section class="tj-sec tj-sec--tint">
       <div class="tj-wrap tj-wrap--narrow" style="text-align:center;">
-        <h2 class="tj-h2">記録を書く場所が一つになると、現場が人を見る時間に戻ります。いまお使いの請求ソフトはそのままで、紙とExcelと打ち直しの部分だけを変えられます。どこから手をつけるかだけ、一度お話しさせてください。</h2>
+        <h2 class="tj-h2">記録を書く場所を、一つにするところから。</h2>
         <p class="tj-lead" style="margin:0 auto 28px;">
+          記録を書く場所が一つになると、現場が人を見る時間に戻ります。いまお使いの請求ソフトはそのままで、紙とExcelと打ち直しの部分だけを変えられます。どこから手をつけるかだけ、一度お話しさせてください。<br />
           まずは45分だけ、御社の業務を聞かせてください。その場でご契約をお願いすることはありません。
         </p>
         <a class="tj-btn tj-btn--gold" href="#apply" data-tj-jump>介護の無料相談を申し込む →</a>
@@ -848,6 +939,8 @@
         <h2 class="tj-h2">ほかの業種の業務システム</h2>
         <p class="tj-lead">業種が複数にまたがる場合も、まとめてご相談いただけます。一覧に無い業種でも対応しています。</p>
         <div class="tj-ind-links">
+          <a class="tj-ind-link" href="/industries/disability-welfare.html"><i>🌱</i><span>障害福祉</span><em>→</em></a>
+          <a class="tj-ind-link" href="/industries/childcare.html"><i>🧸</i><span>保育園</span><em>→</em></a>
           <a class="tj-ind-link" href="/industries/medical.html"><i>🩺</i><span>医療・クリニック</span><em>→</em></a>
           <a class="tj-ind-link" href="/industries/staffing.html"><i>🤝</i><span>人材・派遣・SES</span><em>→</em></a>
           <a class="tj-ind-link" href="/industries/professional.html"><i>⚖️</i><span>士業・会計事務所</span><em>→</em></a>
@@ -949,7 +1042,7 @@
         </div>
       </div>
     </div>
-    <script src="/assets/js/lead-form.js?v=84363094dc" defer></script>
+    <script src="/assets/js/lead-form.js?v=d0913eb842" defer></script>
     <script>
       // 画面に入った要素を少し持ち上げる（動きを好まない設定の方には何もしない）
       (function () {

@@ -238,6 +238,8 @@ body.tj-ind a { color: var(--tj-navy); }
 .tj-btn--gold { background: linear-gradient(135deg, var(--tj-gold) 0%, var(--tj-gold-hover) 100%); color: #20170a; box-shadow: 0 10px 28px rgba(184, 150, 62, 0.3); }
 .tj-btn--gold:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(184, 150, 62, 0.4); }
 .tj-btn--navy { background: var(--tj-navy); color: #fff; }
+body.tj-ind a.tj-btn--navy { color: #fff; }
+body.tj-ind a.tj-btn--ghost { color: #eaf0f8; }
 .tj-btn--navy:hover { background: var(--tj-navy-deep); transform: translateY(-2px); }
 .tj-btn--ghost { background: transparent; color: #eaf0f8; border: 1px solid rgba(255, 255, 255, 0.28); }
 .tj-btn--ghost:hover { background: rgba(255, 255, 255, 0.08); }
@@ -776,4 +778,61 @@ body:has(.tj-sticky) .chatbot-label{bottom:116px;}
 @media (max-width:900px){
   body.tj-has-sticky-cta .floating-cta{display:none;}
   body:has(.tj-sticky) .floating-cta{display:none;}
+}
+
+/* ==========================================================================
+   画面の見本（業種ページ）  tools/inject-screen-mockup.mjs が入れる節で使う
+   白地のアプリ画面を1枚置くための形。暗い背景の上でも読めるよう色を明示する。
+   ========================================================================== */
+.idm{max-width:980px;margin:0 auto}
+.idm-win{border-radius:12px;overflow:hidden;background:#f7f9fc;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.idm .idm-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#e8edf4;border-bottom:1px solid #d6deea}
+.idm .idm-dot{width:10px;height:10px;border-radius:50%;background:#c6d0dd;flex:0 0 auto}
+.idm .idm-title{margin-left:10px;font-size:13px;font-weight:700;color:#3d4a5c;letter-spacing:.04em}
+.idm .idm-tabs{display:flex;gap:2px;padding:0 10px;background:#fff;border-bottom:1px solid #e3e9f0;overflow-x:auto}
+.idm .idm-tab{padding:11px 15px;font-size:13px;color:#6b7686;white-space:nowrap;border-bottom:2px solid transparent}
+.idm .idm-tab.is-on{color:#17213a;font-weight:700;border-bottom-color:#c8a46a}
+.idm .idm-body{padding:16px 14px 20px;background:#f7f9fc}
+.idm .idm-sec{font-size:12px;font-weight:700;color:#5a6676;letter-spacing:.06em;margin:16px 2px 8px}
+.idm .idm-sec:first-child{margin-top:2px}
+.idm .idm-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e1e8f1;border-radius:8px;background:#fff}
+.idm .idm-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;margin:0}
+.idm .idm-tbl th,.idm .idm-tbl td{padding:9px 11px;text-align:left;border-bottom:1px solid #eef2f7;white-space:nowrap;color:#24303f;font-weight:400;background:transparent}
+.idm .idm-tbl thead th{background:#f2f5fa;font-size:11px;font-weight:700;color:#66717f;letter-spacing:.04em}
+.idm .idm-tbl tbody tr:last-child td{border-bottom:0}
+.idm .idm-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.idm .idm-tbl tr.is-sel{background:#fdf7ec}
+.idm .idm-tbl tr.is-sel td:first-child{box-shadow:inset 3px 0 0 #c8a46a}
+.idm .idm-tbl .warn,.idm .idm-tbl b.warn{color:#b4443a;font-weight:700}
+.idm .idm-tbl .ok{color:#2f7a52;font-weight:700}
+.idm .idm-tbl b{color:#24303f}
+.idm .idm-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#eef3fa;color:#45536b}
+.idm .idm-pill.is-warn{background:#fbeceb;color:#b4443a}
+.idm .idm-pill.is-ok{background:#e9f4ee;color:#2f7a52}
+.idm .idm-bar2{display:inline-block;width:52px;height:6px;border-radius:3px;background:#e4eaf2;margin-right:7px;vertical-align:middle;overflow:hidden}
+.idm .idm-bar2 i{display:block;height:100%;background:#5b7fb4}
+.idm .idm-bar2 i.is-warn{background:#c0564a}
+.idm .idm-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.idm .idm-card{background:#fff;border:1px solid #e1e8f1;border-radius:8px;padding:11px 12px}
+.idm .idm-card span{display:block;font-size:11px;color:#6b7686}
+.idm .idm-card b{display:block;font-size:17px;color:#17213a;margin-top:3px;font-variant-numeric:tabular-nums}
+.idm .idm-card em{display:block;font-size:11px;color:#8a94a2;font-style:normal;margin-top:2px}
+.idm .idm-card.is-hi{background:#17213a;border-color:#17213a}
+.idm .idm-card.is-hi span{color:#c5cdd9}
+.idm .idm-card.is-hi b{color:#e8c98c}
+.idm .idm-card.is-hi em{color:#9aa6b6}
+.idm-note{margin:12px auto 0;max-width:980px;font-size:12px;line-height:1.7;color:rgba(234,240,248,.6)}
+.tj-sec--soft .idm-note,.tj-sec--tint .idm-note{color:#7c8696}
+.idm-swipe{display:none;font-size:11px;color:#8a94a2;margin:6px 2px 0}
+@media (max-width:700px){
+  .idm .idm-cards{grid-template-columns:repeat(2,1fr)}
+  .idm .idm-body{padding:12px 10px 16px}
+  /* 画面の見本は、細い画面でも「表」のまま横に動かして見せる（カード型に崩さない） */
+  .idm .idm-tbl{display:table;font-size:12px}
+  .idm .idm-tbl thead{display:table-header-group}
+  .idm .idm-tbl tbody{display:table-row-group}
+  .idm .idm-tbl tr{display:table-row}
+  .idm .idm-tbl th,.idm .idm-tbl td{display:table-cell;padding:8px 9px}
+  .idm .idm-tbl td::before,.idm .idm-tbl th::before{content:none;display:none}
+  .idm-swipe{display:block}
 }

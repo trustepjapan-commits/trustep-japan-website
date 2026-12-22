@@ -35,6 +35,7 @@ export const PAGES = [
   // ==========================================================================
   {
     file: 'ai-gyomu-kaizen.html',
+    parent: { name: 'FDE支援', url: '/fde-lp.html' },
     topic: 'ai-gyomu-kaizen',
     topicLabel: 'AI業務改善のご相談',
     crumb: 'AI業務改善',
@@ -165,6 +166,7 @@ export const PAGES = [
       { href: '/fde-lp.html', label: 'AI・業務システム開発（FDE支援）' },
       { href: '/ai-komon.html', label: 'AIコンサル・AI顧問' },
       { href: '/ai-shinki-jigyo.html', label: 'AI新規事業の立ち上げ' },
+      { href: '/ax-shien.html', label: '中小企業のAX支援（2027年の補助金の見通し）' },
       { href: '/industries/', label: '業種から探す' },
     ],
   },
@@ -174,6 +176,7 @@ export const PAGES = [
   // ==========================================================================
   {
     file: 'ai-shinki-jigyo.html',
+    parent: { name: 'FDE支援', url: '/fde-lp.html' },
     topic: 'ai-shinki-jigyo',
     topicLabel: 'AI新規事業のご相談',
     crumb: 'AI新規事業',

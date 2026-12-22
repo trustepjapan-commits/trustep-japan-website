@@ -34,7 +34,9 @@ const SKIP = /(\.bak|_reference|trustep-backup|node_modules|sales-tools|agent-ev
 
 /* 検索にもAIにも出す必要がないページ（社内用・エラーページ・印刷物）は見ない。
    ここを外さないと「直すところ」が水増しされ、本当に直すべき記事が埋もれる。 */
-const NOT_FOR_SEARCH = /^(404|admin|thanks|complete|preview|test)[-.]|名刺|台帳|^TRUSTEP_GROW_/;
+/* 品質証明書・段階別到達表は、作り直すたびに「検索に出さない」印が消えるため、
+   robots.txt で塞いだうえで、ここでも名前で外しています（2026-12-14）。 */
+const NOT_FOR_SEARCH = /^(404|admin|thanks|complete|preview|test)[-.]|名刺|台帳|品質証明書|段階別到達表|^TRUSTEP_GROW_|^google[0-9a-f]{8,}\.html$/;
 
 /* ---- 調べるページを集める ------------------------------------------------ */
 const pages = [];
@@ -44,7 +46,14 @@ const walk = (dir, depth = 0) => {
     const p = dir === '.' ? e : join(dir, e);
     if (SKIP.test(p)) continue;
     if (statSync(p).isDirectory()) { if (['blog', 'industries', 'grow', 'lp'].includes(e) || depth > 0) walk(p, depth + 1); continue; }
-    if (e.endsWith('.html') && !NOT_FOR_SEARCH.test(e)) pages.push(p);
+    if (e.endsWith('.html') && !NOT_FOR_SEARCH.test(e)) {
+      /* ★2026-12-14 追加
+         「検索に出さない」と自分で指定しているページ（noindex）は、点検の対象から外す。
+         お客様にお渡しする書類（品質証明書・チラシなど）や社内の記録が
+         「直すところ」に毎回並び、本当に直すべき記事が埋もれていたため。 */
+      if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(readFileSync(p, 'utf-8').slice(0, 4000))) continue;
+      pages.push(p);
+    }
   }
 };
 walk('.');

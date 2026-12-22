@@ -2,26 +2,22 @@
   {
     "id": "demo-kensetsu",
     "industry": "建設業",
-    "page": "construction",
     "label": "建設会社の予実管理システム",
     "caption": "ログインから、ダッシュボード・案件一覧・予実管理・アラート・請求と入金まで。月を切り替えると、予算と実績の数字が入れ替わります。",
     "alt": "建設会社向け予実管理システムのデモを操作している様子。ログインしてダッシュボードを開き、案件一覧・予実管理・アラート・請求と入金の各画面を順に表示している。予実管理では対象の月を切り替えると、売上・粗利・受注の予算と実績が表示される",
     "video": "/assets/videos/demo-kensetsu.mp4",
     "poster": "/assets/images/demo/demo-kensetsu-poster.webp",
-    "sec": 25.1,
-    "kb": 650
+    "sec": 24.4
   },
   {
     "id": "demo-promox",
     "industry": "卸売・商社",
-    "page": "wholesale",
     "label": "販促品商社の営業支援AIシステム",
     "caption": "実際に納品した50画面規模のシステムです。問い合わせの受付から、通話の要約・メーカー選定・提案見積・リピートフォローまでを一元化しています。",
     "alt": "販促品・ノベルティ商社向け営業支援AIシステムのデモを操作している様子。ログインして案件・顧客・見積・分析の各画面を順に表示し、問い合わせから提案見積までの対応状況が一覧で確認できる",
     "video": "/assets/videos/demo-promox.mp4",
     "poster": "/assets/images/demo/demo-promox-poster.webp",
-    "sec": 23.5,
-    "kb": 673
+    "sec": 22.6
   },
   {
     "id": "demo-invoice",
@@ -32,7 +28,7 @@
     "alt": "請求書自動発行システムのデモを操作している様子。ログインして請求書一覧・請求登録・請求と入金の分析の各画面を順に表示し、請求先ごとの請求状況と入金予定が一覧で確認できる",
     "video": "/assets/videos/demo-invoice.mp4",
     "poster": "/assets/images/demo/demo-invoice-poster.webp",
-    "sec": 21.0,
+    "sec": 21,
     "kb": 701
   },
   {
@@ -80,7 +76,7 @@
     "alt": "経費精算・稟議ワークフローシステムのデモを操作している様子。経費申請、承認、経理処理、経費分析の各画面を順に表示し、申請ごとの承認状況が一覧で確認できる",
     "video": "/assets/videos/demo-keihi.mp4",
     "poster": "/assets/images/demo/demo-keihi-poster.webp",
-    "sec": 25.0,
+    "sec": 25,
     "kb": 328
   },
   {
@@ -118,5 +114,35 @@
     "poster": "/assets/images/demo/demo-shokunin-poster.webp",
     "sec": 24.9,
     "kb": 591
+  },
+  {
+    "id": "demo-chintai",
+    "industry": "不動産・賃貸管理",
+    "label": "賃貸管理の家賃請求・入金消込システム",
+    "caption": "ログインから、物件・部屋、入居者・契約、家賃請求、入金消込、滞納管理、オーナー送金まで。入金の消し込みと滞納の状況が一つの画面でそろいます。",
+    "alt": "賃貸管理会社向け家賃請求・入金消込システムのデモを操作している様子。ログインしてダッシュボードを開き、物件・部屋、入居者・契約、家賃請求、入金消込、滞納管理、オーナー送金の各画面を順に表示している",
+    "video": "/assets/videos/demo-chintai.mp4",
+    "poster": "/assets/images/demo/demo-chintai-poster.webp",
+    "sec": 31.6
+  },
+  {
+    "id": "demo-restaurant",
+    "industry": "飲食・宿泊業",
+    "label": "飲食店の予約・注文・売上管理システム",
+    "caption": "ログインから、ダッシュボード・予約管理・注文管理・メニュー管理・顧客管理まで。本日の予約と来店見込、直近の売上が最初の画面に出ます。",
+    "alt": "飲食店向け予約・注文・売上管理システムのデモを操作している様子。ログインしてダッシュボードを開き、本日の予約件数と来店見込・直近の売上を表示したあと、予約管理・注文管理・メニュー管理・顧客管理の各画面を順に表示している",
+    "video": "/assets/videos/demo-restaurant.mp4",
+    "poster": "/assets/images/demo/demo-restaurant-poster.webp",
+    "sec": 25.6
+  },
+  {
+    "id": "demo-kaigo",
+    "industry": "介護・福祉",
+    "label": "通所介護の記録・加算チェックシステム",
+    "caption": "ログインから、本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画まで。記録の抜けと、算定できるのに取りこぼしている加算が最初の画面に出ます。",
+    "alt": "通所介護（デイサービス）向け記録・加算チェックシステムのデモを操作している様子。ログインしてダッシュボードを開き、本日の記録・入力漏れ警告・加算チェック・利用者台帳・通所介護計画の各画面を順に表示している",
+    "video": "/assets/videos/demo-kaigo.mp4",
+    "poster": "/assets/images/demo/demo-kaigo-poster.webp",
+    "sec": 27.5
   }
 ]

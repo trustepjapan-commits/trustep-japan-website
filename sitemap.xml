@@ -1,18 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trustep-japan.co.jp/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://trustep-japan.co.jp/about.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/services.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://trustep-japan.co.jp/about.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/services.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/news.html</loc><lastmod>2026-06-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog.html</loc><lastmod>2026-10-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/contact.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/case-studies.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/contact.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/case-studies.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/faq.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/recruit.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/advisory-and-outside-director-consulting.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/ai-komon.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/ai-gyomu-kaizen.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/ai-shinki-jigyo.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/homepage-seisaku.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/ai-douga-seisaku.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/mitsumori-seikyu-jidoka.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/shagai-web-tantou.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/ai-kensaku-taisaku.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/excel-system-ka.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/system-hikitsugi.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/shanai-ai-kouchiku.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/juchu-zaiko.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/eigyo-kanri.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/tenken-app.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/koji-genka.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/haisha-system.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/zenkoku.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/system-iraisho.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/shoryokuka-hojokin.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/ax-shien.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/ai-talent-development-consulting.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/corporate-custom-ai-training.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/claude-training-lp.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -27,10 +44,10 @@
   <url><loc>https://trustep-japan.co.jp/service-subsidy-support-consulting.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/privacy-policy.html</loc><lastmod>2026-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://trustep-japan.co.jp/terms.html</loc><lastmod>2026-01-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://trustep-japan.co.jp/fde-lp.html</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://trustep-japan.co.jp/fde-partner-lp.html</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/fde-lp.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://trustep-japan.co.jp/fde-partner-lp.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/fde-engineer-lp.html</loc><lastmod>2026-12-01</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://trustep-japan.co.jp/fde-oem-lp.html</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://trustep-japan.co.jp/fde-oem-lp.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://trustep-japan.co.jp/fde-compare.html</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/grow/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trustep-japan.co.jp/grow/faq/</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -43,7 +60,7 @@
   <url><loc>https://trustep-japan.co.jp/grow/blog/fde-anken-no-torikata.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/grow/blog/fde-shunyu-no-kimarikata.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/fde-academy-lp.html</loc><lastmod>2026-11-15</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-shoryokuka-hojokin-2026.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-shoryokuka-hojokin-2026.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-it-dounyu-hojokin-2026.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-hojokin-fusaitaku-taisaku.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-seisei-ai-shanai-rule.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -55,39 +72,39 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-claude-code-hojin-kenshu.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-seisei-ai-katsuyo-idea.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-dx-consul-erabikata.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-eigyo-shikumika.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-02-keiei-shikumika-houhou.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-dx-consul-erabikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-04-eigyo-shikumika.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-02-keiei-shikumika-houhou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-01-butsuryugyou-hojokin-ai-system-dounyu.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-31-kensetsugyou-hojokin-ai-system-dounyu.html</loc><lastmod>2026-10-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-30-seizougyou-hojokin-ai-system-dounyu.html</loc><lastmod>2026-10-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-29-ibaraki-chusho-keiei-soudan.html</loc><lastmod>2026-10-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-28-hojokin-de-ai-system-dounyu.html</loc><lastmod>2026-10-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-26-fde-towa.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-26-ai-teichaku-shinai-riyu.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-26-system-kaihatsu-hiyou-souba.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-26-system-kaihatsu-hiyou-souba.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-21-hojokin-jigyo-keikakusho-kakikata.html</loc><lastmod>2026-10-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-19-kessan-mae-yarukoto.html</loc><lastmod>2026-10-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-16-ai-gyomu-tanaoroshi.html</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-14-keiei-keikaku-tsukurikata.html</loc><lastmod>2026-10-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-13-jinji-hyoka-seido-tsukurikata.html</loc><lastmod>2026-10-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-09-eigyo-kpi-kimekata.html</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-09-eigyo-kpi-kimekata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-07-nintei-shienkikan-katsuyou.html</loc><lastmod>2026-10-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-05-nenmatsu-chousei-junbi.html</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-30-seisei-ai-guideline-tsukurikata.html</loc><lastmod>2026-09-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-28-yojitsu-kanri-hajimekata.html</loc><lastmod>2026-09-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-30-seisei-ai-guideline-tsukurikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-28-yojitsu-kanri-hajimekata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-09-26-saitei-chingin-hikiage-taiou.html</loc><lastmod>2026-09-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-26-eigyo-shinjin-ikusei-90days.html</loc><lastmod>2026-09-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-26-eigyo-shinjin-ikusei-90days.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-09-18-hojokin-koufu-kettei-jisseki-houkoku.html</loc><lastmod>2026-09-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-09-customer-success-nyumon.html</loc><lastmod>2026-09-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-09-customer-success-nyumon.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-09-08-jigyo-shokei-junbi.html</loc><lastmod>2026-09-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-09-06-neage-kakaku-tenka.html</loc><lastmod>2026-09-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-05-saiyo-teichaku-joseikin.html</loc><lastmod>2026-09-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-03-chusho-dx-5step.html</loc><lastmod>2026-09-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</loc><lastmod>2026-09-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-05-saiyo-teichaku-joseikin.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-03-chusho-dx-5step.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-09-01-shikinguri-hyo-tsukurikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-08-28-denshi-chobo-hozon-check.html</loc><lastmod>2026-08-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-08-25-kessansho-yomikata-nyumon.html</loc><lastmod>2026-08-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-08-21-chatgpt-claude-tsukaiwake.html</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-08-21-chatgpt-claude-tsukaiwake.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-08-18-invoice-jitsumu-matome.html</loc><lastmod>2026-08-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-08-13-chusho-seisei-ai-katsuyou-jirei.html</loc><lastmod>2026-08-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-08-06-hojokin-2026-koki-shimekiri-calendar.html</loc><lastmod>2026-08-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -96,7 +113,7 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-06-25-eigyo-ai-katsuyou-muda.html</loc><lastmod>2026-06-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-06-11-chingin-sokushin-zeisei-guide.html</loc><lastmod>2026-06-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-05-30-ai-jinzai-ikusei-roadmap.html</loc><lastmod>2026-05-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-05-26-gijiroku-jidouka-claude.html</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-05-26-gijiroku-jidouka-claude.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-05-23-shagai-torishimariyaku-katsuyou.html</loc><lastmod>2026-05-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-05-20-ai-keiei-kaizen-keikaku.html</loc><lastmod>2026-05-20</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-05-19-sfa-katsuyou-5gensoku.html</loc><lastmod>2026-05-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -109,29 +126,41 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-05-02-maru-kei-yushi-guide.html</loc><lastmod>2026-05-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html</loc><lastmod>2026-04-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-04-28-jinzai-kaihatsu-josei-kin-guide.html</loc><lastmod>2026-04-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/construction.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/manufacturing.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/wholesale.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/logistics.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/realestate.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/nursing-care.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/medical.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/professional.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/staffing.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/retail.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/food-hospitality.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/industries/maintenance.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/construction.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/manufacturing.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/wholesale.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/logistics.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/realestate.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/nursing-care.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/medical.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/professional.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/staffing.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/retail.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/food-hospitality.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/maintenance.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/hotel-ryokan.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/barber.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/beauty-salon.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/laundry.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/ceremonial.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/auto-repair.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/building-maintenance.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/security-guard.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/food-manufacturing.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/disability-welfare.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/childcare.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/industries/agriculture.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-genkaritsu-shimete-kara.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-haisha-kousokujikan-kanri.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-haken-teishokubi-kanri.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-juhatchu-miss-nakusu.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-kaigo-kiroku-nijyu-nyuryoku.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-koji-daicho-excel-genkai.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-monshinhyo-web-ka.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-seisan-kanri-excel-sotsugyo.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-shigyo-kigen-kanri.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-tenken-houkokusho-sakusei-kouritsu.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-yachin-nyukin-shoukomi.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-10-27-zaiko-zure-genin.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-11-fde-hiyou-to-kikan.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -145,26 +174,26 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-20-gijutsusha-nashi-de-system-uru.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-20-oem-to-dairiten-dochira.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-20-system-kaihatsu-oem-toha.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-ibaraki-system-kaihatsu-kaisha.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-system-kaihatsu-gekkagaku-erabikata.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-keiyaku-kimeru-koto.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-kaisha-erabikata.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-toha.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-kaisha-erabikata.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-ai-oem-toha.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-ai-bansou-shien-toha.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-ai-gyomu-kouritsuka-doko-kara.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-ai-shien-4shurui.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-22-excel-kanri-genkai-sign.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-shanai-se-inai-system.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-fde-kyujin-tenshoku.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-fde-nenshu.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-fde-nenshu.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-fde-ni-naru-niwa.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-shanai-fde.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-23-nocode-genkai-tsukuri-naoshi.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-24-fde-shien-toha.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-24-fde-shien-toha.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-fde-gyomu-itaku.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-ai-system-dounyu-hiyou.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-system-ka-yusenjuni.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-system-ka-yusenjuni.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-ai-dounyu-poc-domari.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-shagai-komon-toha.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-gaibu-komon-toha.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-26-chusho-shagai-torishimariyaku.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -172,13 +201,13 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-gbp-naosu.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-ai-kensaku-kouka-hakaru.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-chatgpt-gemini-jisha-denai.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-google-shamei-kakikae.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-google-shamei-kakikae.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-hikaku-site-keisai-hitsuyou.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-jinzai-ikusei-gaibu-erabikata.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-shanai-system-gaichu-hiyou.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-shigoto-wo-shikumi-ni.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-11-28-shikumizukuri-tejun.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-12-01-fde-oem-toha.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-01-fde-oem-toha.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-01-kaihatsumoto-kikaretara.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-01-namae-dasazu-tsumazuki.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-01-odm-oem-chigai.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -211,7 +240,7 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-07-ai-agent-toha.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-07-gyomu-system-oadermade-saas.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-07-ibaraki-ai-system-kaihatsu-soudan.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-12-07-site-ai-chatbot-toiawase.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-07-site-ai-chatbot-toiawase.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-09-hikitsugi-ai-manual-ka.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-09-nippo-genba-houkoku-ai.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-09-paperless-ai-kami-nakusu.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -237,7 +266,91 @@
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-kokyaku-kanri-excel-dakkyaku.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-meishi-data-nyuryoku-ai.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-mitsumori-sakusei-kouritsu.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-sns-content-sakusei-ai.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-sns-content-sakusei-ai.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-tagengo-inbound-ai.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-yoyaku-kanri-system.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-ai-makasete-ikenai-shigoto.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-chatgpt-yuryo-plan-kaisha.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-fukugyo-ai-kaihatsu-tsumazuki.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-ga4-ai-assistant-wakaru-koto.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-shain-ai-tsukawanai.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-ai-de-atarashii-hashira.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-ai-kaihatsu-school-kayou-mae.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-fde-oem-erabu-riyu.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-hatarakinagara-tsukureru-made.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-kaihatsu-anken-yamezu-ni-ukeru.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-onaji-sagyo-maitsuki.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-zaitaku-kaihatsu-keiyaku-katachi.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-18-yoken-teigi-kimatte-inai.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-19-ai-system-dono-shigoto-kara.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-19-ai-system-toha.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-jisha-de-tsukureru.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-nagare.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-19-system-kaihatsu-toha.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-21-dx-soudan-ikura.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-21-koji-daicho-mihon.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-21-setsubi-tenkenhyo-mihon.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-22-claude-fde-toha.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-chusho-fde-hitsuyou.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-fde-kenshu-erabikata.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-fde-ses-chigai.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-fde-shikaku-kentei.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-fde-shippai-demerit.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-ai-douga-shouyou-riyou.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-lp-hp-chigai.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-mitsumori-seikyu-tenki.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-seisaku-gaisha-renraku.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-23-web-tantou-taishoku.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-chatgpt-gaichusaki-sagasu.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-aimitsumori.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-sagashikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-excel-douji-henshu.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-excel-hyouki-yure.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-excel-macro-wakaranai.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-system-tsukawarenai.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-access-zennin.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-kaihatsu-gaisha-tousan.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-program-kenri-dare.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-system-hoshu-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-notebooklm-kaisha.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-rag-machigai.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-shanai-ai-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-soumu-onaji-shitsumon.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-fax-chumon-ocr.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-hacchuten-keisan.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-juchu-system-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-zaiko-hyou-tsukurikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-anken-kanri-hyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-eigyo-hikitsugi-koumoku.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-eigyo-kanri-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-sfa-yameru-tsuzukeru.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-tenken-app-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-tenken-kigen-excel.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-tenken-shashin-seiri.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-tenken-shoken-bunrei.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-demen-shukei-excel.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-genka-soft-hiyou.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-jikko-yosan-tsukurikata.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-24-tsuika-koji-seikyu.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-haisha-system-ryokin.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-kosoku-jikan-excel.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-nimachi-taikiryo.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-unten-nippo-kinyurei.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-kensetsu-nippo.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-katsuyourei-shokuhin-oroshi.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-2027-yosan-ai-hojokin.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-ax-guideline.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-ax-toha.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-ax-suishin-tantou.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-kikan-system-chusho.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-torihikisaki-master.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-gaichu-merit-demerit.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-jimoto-enpou-kaihatsu.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-25-system-hacchusho.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-koutou-shinsa.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-system-kouchikuhi.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-ai-riyouryo-hojokin.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-ax-jisso-hojokin.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-catalog-chumongata.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trustep-japan.co.jp/blog/2026-12-26-shoryokuka-dai10kai.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
