@@ -1,110 +1,794 @@
 {
-  "取得日": "2026-11-28",
-  "語数": 115,
+  "取得日": "2026-12-18",
+  "語数": 221,
   "rows": [
     {
       "kind": "その他",
       "query": "外部顧問",
-      "imps": 178,
-      "clicks": 0,
-      "pos": 18.1,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "外部 顧問",
-      "imps": 128,
-      "clicks": 0,
-      "pos": 16.9,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "社外取締役 顧問",
-      "imps": 123,
-      "clicks": 0,
-      "pos": 9.9,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "社外顧問",
-      "imps": 103,
-      "clicks": 3,
-      "pos": 10,
-      "homeFile": "2026-11-26-shagai-komon-toha.html",
-      "homeTitle": "社外顧問とは｜社外取締役との違いは登記と責任。頼めること・契約で決める5つ"
-    },
-    {
-      "kind": "その他",
-      "query": "取締役顧問",
-      "imps": 100,
-      "clicks": 0,
-      "pos": 8.9,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "取締役 顧問",
-      "imps": 89,
-      "clicks": 0,
-      "pos": 9.3,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "経営顧問",
-      "imps": 86,
-      "clicks": 0,
-      "pos": 35.7,
-      "homeFile": "2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html",
-      "homeTitle": "社外取締役・経営顧問の報酬相場はいくら？中小企業の費用・契約形態・選び方【2026年版】"
+      "imps": 159,
+      "clicks": 1,
+      "pos": 10.2,
+      "homeFile": "2026-11-26-gaibu-komon-toha.html",
+      "homeTitle": "外部顧問とは｜おすすめの選び方と社内顧問との違い・頼めること"
     },
     {
       "kind": "やり方",
-      "query": "社外顧問とは",
-      "imps": 83,
+      "query": "外部顧問とは",
+      "imps": 122,
       "clicks": 0,
-      "pos": 10.6,
-      "homeFile": "2026-11-26-shagai-komon-toha.html",
-      "homeTitle": "社外顧問とは｜社外取締役との違いは登記と責任。頼めること・契約で決める5つ"
+      "pos": 8.4,
+      "homeFile": "2026-11-26-gaibu-komon-toha.html",
+      "homeTitle": "外部顧問とは｜おすすめの選び方と社内顧問との違い・頼めること"
     },
     {
       "kind": "困りごと",
       "query": "営業 属人化",
-      "imps": 62,
+      "imps": 99,
       "clicks": 0,
-      "pos": 34.7,
+      "pos": 13.4,
       "homeFile": "2026-11-04-eigyo-shikumika.html",
-      "homeTitle": "営業の仕組み化とは？属人化した営業を標準化する方法とSFA・KPI設計【中小企業向け】"
+      "homeTitle": "営業の仕組み化とは？属人化した営業を標準化する5つの手順"
     },
     {
       "kind": "その他",
-      "query": "中小企業 経営顧問",
-      "imps": 55,
+      "query": "外部 顧問",
+      "imps": 96,
       "clicks": 0,
-      "pos": 21.7,
-      "homeFile": "2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html",
-      "homeTitle": "社外取締役・経営顧問の報酬相場はいくら？中小企業の費用・契約形態・選び方【2026年版】"
+      "pos": 14.9,
+      "homeFile": "2026-11-26-gaibu-komon-toha.html",
+      "homeTitle": "外部顧問とは｜おすすめの選び方と社内顧問との違い・頼めること"
     },
     {
       "kind": "その他",
       "query": "資金繰り表",
-      "imps": 54,
+      "imps": 68,
       "clicks": 0,
-      "pos": 37,
+      "pos": 25.4,
       "homeFile": "2026-09-01-shikinguri-hyo-tsukurikata.html",
-      "homeTitle": "資金繰りが不安なときにまず作る「資金繰り表」の作り方"
+      "homeTitle": "黒字なのに月末が不安な理由｜資金繰り表で先回りする"
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役 顧問",
+      "imps": 66,
+      "clicks": 0,
+      "pos": 9.7,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "取締役顧問",
+      "imps": 65,
+      "clicks": 0,
+      "pos": 6.4,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "取締役 顧問",
+      "imps": 63,
+      "clicks": 0,
+      "pos": 8.3,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "やり方",
+      "query": "社外顧問とは",
+      "imps": 58,
+      "clicks": 0,
+      "pos": 5.7,
+      "homeFile": "2026-11-26-shagai-komon-toha.html",
+      "homeTitle": "社外顧問とは｜似た役職との違いは登記と責任。呼び方も整理"
+    },
+    {
+      "kind": "その他",
+      "query": "社外顧問",
+      "imps": 56,
+      "clicks": 1,
+      "pos": 8.1,
+      "homeFile": "2026-11-26-shagai-komon-toha.html",
+      "homeTitle": "社外顧問とは｜似た役職との違いは登記と責任。呼び方も整理"
+    },
+    {
+      "kind": "その他",
+      "query": "株式会社",
+      "imps": 56,
+      "clicks": 0,
+      "pos": 5.2,
+      "homeFile": "2026-12-24-excel-hyouki-yure.html",
+      "homeTitle": "会社名の表記ゆれをそろえる方法｜Excelで(株)と株式会社を名寄せ"
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り表 テンプレート",
+      "imps": 44,
+      "clicks": 0,
+      "pos": 14.9,
+      "homeFile": "2026-05-12-claude-prompt-5gensoku.html",
+      "homeTitle": "中小企業のためのClaudeプロンプト設計5原則｜業務効率を3倍にする実務テンプレート"
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り表 作り方",
+      "imps": 44,
+      "clicks": 0,
+      "pos": 21.3,
+      "homeFile": "2026-12-01-chusho-shikinguri-hyo.html",
+      "homeTitle": "資金繰り表の作り方｜利益が出ても金が足りない理由と3ヶ月先の読み方"
+    },
+    {
+      "kind": "その他",
+      "query": "経営顧問",
+      "imps": 41,
+      "clicks": 0,
+      "pos": 15.1,
+      "homeFile": "2026-11-19-keiei-komon-towa-katsuyou.html",
+      "homeTitle": "経営顧問とは｜おすすめの選び方と頼めること・月次の進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "顧問",
+      "imps": 39,
+      "clicks": 0,
+      "pos": 15.9,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
     },
     {
       "kind": "その他",
       "query": "顧問と社外取締役",
-      "imps": 53,
+      "imps": 37,
+      "clicks": 0,
+      "pos": 5.3,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 社外取締役",
+      "imps": 35,
+      "clicks": 0,
+      "pos": 5.5,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 取締役",
+      "imps": 34,
+      "clicks": 0,
+      "pos": 7.6,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組み化とは",
+      "imps": 31,
+      "clicks": 0,
+      "pos": 18.6,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "やり方",
+      "query": "取締役顧問とは",
+      "imps": 30,
+      "clicks": 0,
+      "pos": 8.3,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "システム開発 費用",
+      "imps": 29,
+      "clicks": 0,
+      "pos": 23.3,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "ai フランチャイズ",
+      "imps": 29,
+      "clicks": 4,
+      "pos": 5.6,
+      "homeFile": "2026-11-11-fde-franchise-to-dairiten-chigai.html",
+      "homeTitle": "フランチャイズと代理店の違い｜加盟して事業にするか紹介だけか"
+    },
+    {
+      "kind": "その他",
+      "query": "外部顧問 内部顧問 違い",
+      "imps": 28,
+      "clicks": 0,
+      "pos": 25.4,
+      "homeFile": "2026-11-26-gaibu-komon-toha.html",
+      "homeTitle": "外部顧問とは｜おすすめの選び方と社内顧問との違い・頼めること"
+    },
+    {
+      "kind": "その他",
+      "query": "最低賃金 上昇 対策",
+      "imps": 27,
+      "clicks": 0,
+      "pos": 7.5,
+      "homeFile": "2026-09-26-saitei-chingin-hikiage-taiou.html",
+      "homeTitle": "最低賃金の引き上げ対策｜確認手順と人件費を吸収する打ち手"
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 役職",
+      "imps": 27,
+      "clicks": 0,
+      "pos": 36.1,
+      "homeFile": "2026-11-26-shagai-komon-toha.html",
+      "homeTitle": "社外顧問とは｜似た役職との違いは登記と責任。呼び方も整理"
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り テンプレート",
+      "imps": 25,
+      "clicks": 0,
+      "pos": 21.5,
+      "homeFile": "2026-05-12-claude-prompt-5gensoku.html",
+      "homeTitle": "中小企業のためのClaudeプロンプト設計5原則｜業務効率を3倍にする実務テンプレート"
+    },
+    {
+      "kind": "お金",
+      "query": "dx認定 コンサル 費用",
+      "imps": 22,
+      "clicks": 0,
+      "pos": 9.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組み化 具体例",
+      "imps": 22,
+      "clicks": 0,
+      "pos": 21.5,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "その他",
+      "query": "ga4 ai assistant",
+      "imps": 22,
+      "clicks": 0,
+      "pos": 8.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組み化 例",
+      "imps": 21,
+      "clicks": 0,
+      "pos": 18.1,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組化とは",
+      "imps": 20,
+      "clicks": 0,
+      "pos": 15,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組み化",
+      "imps": 20,
+      "clicks": 0,
+      "pos": 16.6,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "その他",
+      "query": "経営企画 コンサルティング 支援 併走",
+      "imps": 20,
+      "clicks": 0,
+      "pos": 8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "chatgpt 自社 出てこない",
+      "imps": 20,
+      "clicks": 0,
+      "pos": 8.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "栃木 営業支援 中小企業 仕組み化",
+      "imps": 19,
+      "clicks": 0,
+      "pos": 5.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "困りごと",
+      "query": "工事管理 エクセル 限界",
+      "imps": 18,
+      "clicks": 0,
+      "pos": 24.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "会社",
+      "imps": 18,
+      "clicks": 0,
+      "pos": 2.3,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "経営力強化に向けた創意工夫チャレンジ促進事業 東京都",
+      "imps": 18,
+      "clicks": 0,
+      "pos": 18.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "フィジカルaiの導入がpoc止まりになりやすい理由と対策は?",
+      "imps": 17,
+      "clicks": 0,
+      "pos": 5.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "bs pl cf",
+      "imps": 17,
+      "clicks": 0,
+      "pos": 20.1,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "dxコンサルティング 費用",
+      "imps": 16,
+      "clicks": 0,
+      "pos": 18.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "経営顧問とは",
+      "imps": 16,
+      "clicks": 0,
+      "pos": 7.3,
+      "homeFile": "2026-11-19-keiei-komon-towa-katsuyou.html",
+      "homeTitle": "経営顧問とは｜おすすめの選び方と頼めること・月次の進め方"
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組みづくり",
+      "imps": 16,
+      "clicks": 0,
+      "pos": 20.4,
+      "homeFile": "2026-11-28-shikumizukuri-tejun.html",
+      "homeTitle": "仕組みづくりの手順｜どこから手をつけるか、最初に選ぶ業務の決め方"
+    },
+    {
+      "kind": "その他",
+      "query": "ai assistant ga4",
+      "imps": 16,
+      "clicks": 0,
+      "pos": 5.1,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役や顧問の派遣",
+      "imps": 16,
+      "clicks": 0,
+      "pos": 15.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "dxコンサル 費用",
+      "imps": 15,
+      "clicks": 0,
+      "pos": 12.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "dx コンサル 費用",
+      "imps": 15,
+      "clicks": 0,
+      "pos": 15.6,
+      "homeFile": "2026-10-26-ai-teichaku-shinai-riyu.html",
+      "homeTitle": "AI研修・AIコンサルで社内が変わらない理由｜AIを定着させる方法"
+    },
+    {
+      "kind": "仕組み化",
+      "query": "ビジネス 仕組み化",
+      "imps": 15,
+      "clicks": 0,
+      "pos": 23.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "poc止まり",
+      "imps": 15,
+      "clicks": 0,
+      "pos": 8.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "営業 基盤 とは",
+      "imps": 14,
+      "clicks": 0,
+      "pos": 60.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "現場の道具",
+      "query": "点検 報告 書 作成",
+      "imps": 14,
+      "clicks": 0,
+      "pos": 17.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "オーダーメイドシステム開発 フランチャイズ管理",
+      "imps": 14,
+      "clicks": 0,
+      "pos": 46.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "困りごと",
+      "query": "営業 属人",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 41.6,
+      "homeFile": "2026-11-04-eigyo-shikumika.html",
+      "homeTitle": "営業の仕組み化とは？属人化した営業を標準化する5つの手順"
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組み化 やり方",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 18.7,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "現場の道具",
+      "query": "工事台帳",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 50.8,
+      "homeFile": "2026-10-27-koji-daicho-excel-genkai.html",
+      "homeTitle": "工事台帳をExcelで管理する限界｜原価を締める前に見る手順"
+    },
+    {
+      "kind": "仕組み化",
+      "query": "営業プロセス 標準化",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 8.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組みづくり ビジネス",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 23.8,
+      "homeFile": "2026-11-28-shikumizukuri-tejun.html",
+      "homeTitle": "仕組みづくりの手順｜どこから手をつけるか、最初に選ぶ業務の決め方"
+    },
+    {
+      "kind": "人・組織",
+      "query": "ai 人材 育成 会社",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 14.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "制度",
+      "query": "岐阜県 認定支援機関",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 1.6,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "制度",
+      "query": "中小企業経営力強化資金 認定支援機関",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 6.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "制度",
+      "query": "新潟県 認定支援機関",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 14.8,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "その他",
+      "query": "資金繰り表予測",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 11.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "顧問先紹介",
+      "imps": 13,
+      "clicks": 0,
+      "pos": 19.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "システム開発 相場",
+      "imps": 12,
+      "clicks": 0,
+      "pos": 14.9,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "dx支援 費用",
+      "imps": 12,
+      "clicks": 0,
+      "pos": 22.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組み作り",
+      "imps": 12,
+      "clicks": 0,
+      "pos": 20.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "システム 開発 費用",
+      "imps": 11,
+      "clicks": 0,
+      "pos": 25.2,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "やり方",
+      "query": "補助金事業計画書 テンプレート",
+      "imps": 11,
+      "clicks": 0,
+      "pos": 24.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "人・組織",
+      "query": "人材育成 コンサルタント",
+      "imps": 11,
+      "clicks": 0,
+      "pos": 21.5,
+      "homeFile": "2026-12-04-ai-consultant-dokuritsu.html",
+      "homeTitle": "AIコンサルタントとして独立するとき、作る手段をどう持つか｜助言だけで終わらせない組み方"
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役 いらない",
+      "imps": 11,
+      "clicks": 1,
+      "pos": 3.5,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役 中小企業",
+      "imps": 11,
+      "clicks": 1,
+      "pos": 3.5,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "ai 伴走支援",
+      "imps": 11,
+      "clicks": 0,
+      "pos": 11,
+      "homeFile": "2026-05-14-zero-to-one-framework.html",
+      "homeTitle": "中小企業の新規事業開発｜失敗確率を下げる「0→1」フレームワークと伴走支援の活用法"
+    },
+    {
+      "kind": "お金",
+      "query": "業務システム 開発 費用",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 7.5,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "やり方",
+      "query": "点検表 作り方",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 15.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "経営 仕組み",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 22.2,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "制度",
+      "query": "ものづくり補助金 認定支援機関",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 12.1,
+      "homeFile": "2026-12-11-monozukuri-hojokin-taishou-shinsei.html",
+      "homeTitle": "ものづくり補助金とは｜対象になる投資と採択に近づく計画"
+    },
+    {
+      "kind": "その他",
+      "query": "chatgptやgeminiに自社を紹介してもらうには、どうすればいい？",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 17.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "pl 読み方",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 22.3,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "システム乗り換え",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 29.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "sfa 失敗",
+      "imps": 10,
+      "clicks": 0,
+      "pos": 64.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "社内システム 外注 費用 相場 中小企業",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 16.4,
+      "homeFile": "2026-11-28-shanai-system-gaichu-hiyou.html",
+      "homeTitle": "社内システムを外注するときの費用｜見積りの読み方と、金額が動く6つの理由"
+    },
+    {
+      "kind": "やり方",
+      "query": "ga4 ai assistantとは",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 6.3,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "sfa 失敗事例",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 77.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "経営 仕組み化",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 18.3,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組み化 ビジネス",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 23.7,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "制度",
+      "query": "経営革新計画 認定支援機関",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 19,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "制度",
+      "query": "岡山県 認定支援機関",
+      "imps": 9,
+      "clicks": 0,
+      "pos": 27.7,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "その他",
+      "query": "外部アドバイザー",
+      "imps": 9,
       "clicks": 0,
       "pos": 7,
       "homeFile": null,
@@ -112,613 +796,73 @@
     },
     {
       "kind": "その他",
-      "query": "経営力強化に向けた創意工夫チャレンジ促進事業 東京都",
-      "imps": 50,
-      "clicks": 6,
-      "pos": 14.5,
-      "homeFile": "2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html",
-      "homeTitle": "東京都「経営力強化に向けた創意工夫チャレンジ促進事業」3コース完全解説｜対象経費・申請の流れ"
-    },
-    {
-      "kind": "その他",
-      "query": "伴走支援 コンサルティング",
-      "imps": 45,
+      "query": "原価率 人件費",
+      "imps": 9,
       "clicks": 0,
-      "pos": 23.9,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "社外取締役 活用",
-      "imps": 41,
-      "clicks": 0,
-      "pos": 8.2,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み化",
-      "imps": 39,
-      "clicks": 0,
-      "pos": 20.8,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "経営 仕組み化",
-      "imps": 38,
-      "clicks": 0,
-      "pos": 21.5,
-      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
-      "homeTitle": "経営の仕組み化とは？中小企業が「仕組みで回る会社」をつくる方法【具体例つき】"
-    },
-    {
-      "kind": "その他",
-      "query": "社外取締役 顧問 違い",
-      "imps": 38,
-      "clicks": 0,
-      "pos": 6.5,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み化 ビジネス",
-      "imps": 37,
-      "clicks": 0,
-      "pos": 23.2,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "その他",
-      "query": "社外取締役 中小企業",
-      "imps": 36,
-      "clicks": 0,
-      "pos": 6.7,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
+      "pos": 8.6,
+      "homeFile": "2026-10-27-genkaritsu-shimete-kara.html",
+      "homeTitle": "原価率の計算と人件費率の週次管理｜飲食店の原価管理を仕組みにする手順"
     },
     {
       "kind": "その他",
       "query": "経営力強化に向けた創意工夫チャレンジ促進事業",
-      "imps": 36,
+      "imps": 9,
       "clicks": 0,
-      "pos": 17.7,
-      "homeFile": "2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html",
-      "homeTitle": "東京都「経営力強化に向けた創意工夫チャレンジ促進事業」3コース完全解説｜対象経費・申請の流れ"
-    },
-    {
-      "kind": "お金",
-      "query": "システム開発 相場",
-      "imps": 34,
-      "clicks": 0,
-      "pos": 21.5,
-      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
-      "homeTitle": "中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組み化とは",
-      "imps": 31,
-      "clicks": 0,
-      "pos": 14.4,
-      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
-      "homeTitle": "経営の仕組み化とは？中小企業が「仕組みで回る会社」をつくる方法【具体例つき】"
-    },
-    {
-      "kind": "やり方",
-      "query": "人事評価制度の作り方",
-      "imps": 30,
-      "clicks": 0,
-      "pos": 26.1,
-      "homeFile": "2026-10-13-jinji-hyoka-seido-tsukurikata.html",
-      "homeTitle": "中小企業の人事評価制度の作り方｜下期評価・冬の賞与に間に合うシンプルな設計手順と運用のコツ"
-    },
-    {
-      "kind": "やり方",
-      "query": "外部顧問とは",
-      "imps": 29,
-      "clicks": 0,
-      "pos": 19.3,
-      "homeFile": "2026-11-26-gaibu-komon-toha.html",
-      "homeTitle": "外部顧問とは｜社内顧問との違いと、外に頼む意味。失敗しない頼み方"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組み化 例",
-      "imps": 29,
-      "clicks": 0,
-      "pos": 22.4,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組みづくり",
-      "imps": 27,
-      "clicks": 0,
-      "pos": 20,
-      "homeFile": "2026-11-28-shikumizukuri-tejun.html",
-      "homeTitle": "仕組みづくりは、どこから手をつけるか｜5つの手順と、最初に選ぶ業務の決め方"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組み化 とは",
-      "imps": 26,
-      "clicks": 0,
-      "pos": 8.3,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "その他",
-      "query": "経営企画 コンサルティング 支援 併走",
-      "imps": 26,
-      "clicks": 0,
-      "pos": 48.9,
+      "pos": 25.8,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "その他",
-      "query": "中小企業 経営改善 支援",
-      "imps": 24,
+      "query": "ai顧問",
+      "imps": 9,
       "clicks": 0,
-      "pos": 38,
-      "homeFile": "2026-11-19-ibaraki-jigyo-shokei-keiei-kaizen.html",
-      "homeTitle": "茨城県の事業承継・経営改善の相談先の選び方【2026年版】｜県南（龍ケ崎・つくば・土浦）対応・認定支援機関"
-    },
-    {
-      "kind": "やり方",
-      "query": "補助金事業計画書 テンプレート",
-      "imps": 23,
-      "clicks": 0,
-      "pos": 19.8,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "人・組織",
-      "query": "人材育成 コンサルタント",
-      "imps": 23,
-      "clicks": 0,
-      "pos": 28.6,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み 経営",
-      "imps": 22,
-      "clicks": 0,
-      "pos": 21.5,
-      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
-      "homeTitle": "経営の仕組み化とは？中小企業が「仕組みで回る会社」をつくる方法【具体例つき】"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組みづくり ビジネス",
-      "imps": 22,
-      "clicks": 0,
-      "pos": 23.7,
-      "homeFile": "2026-11-28-shikumizukuri-tejun.html",
-      "homeTitle": "仕組みづくりは、どこから手をつけるか｜5つの手順と、最初に選ぶ業務の決め方"
-    },
-    {
-      "kind": "その他",
-      "query": "営業 属 人 化",
-      "imps": 22,
-      "clicks": 0,
-      "pos": 89.3,
-      "homeFile": "2026-06-25-eigyo-ai-katsuyou-muda.html",
-      "homeTitle": "営業のムダをなくすAI活用｜商談準備・見積もり・追客を効率化する実践法"
-    },
-    {
-      "kind": "その他",
-      "query": "新規事業責任者 顧問",
-      "imps": 21,
-      "clicks": 0,
-      "pos": 33.3,
+      "pos": 35.2,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "困りごと",
-      "query": "営業 属人 化",
-      "imps": 20,
-      "clicks": 0,
-      "pos": 72.2,
-      "homeFile": "2026-11-04-eigyo-shikumika.html",
-      "homeTitle": "営業の仕組み化とは？属人化した営業を標準化する方法とSFA・KPI設計【中小企業向け】"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組み化 具体例",
-      "imps": 20,
-      "clicks": 0,
-      "pos": 23.7,
-      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
-      "homeTitle": "経営の仕組み化とは？中小企業が「仕組みで回る会社」をつくる方法【具体例つき】"
-    },
-    {
-      "kind": "やり方",
-      "query": "資金繰り表 作り方",
-      "imps": 20,
-      "clicks": 0,
-      "pos": 25.1,
-      "homeFile": "2026-09-01-shikinguri-hyo-tsukurikata.html",
-      "homeTitle": "資金繰りが不安なときにまず作る「資金繰り表」の作り方"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "会社 運営 仕組み",
-      "imps": 20,
-      "clicks": 0,
-      "pos": 23.5,
-      "homeFile": "2026-11-28-shigoto-wo-shikumi-ni.html",
-      "homeTitle": "その仕事、あなたでなくても回りますか｜会社の運営を仕組みにする考え方"
-    },
-    {
-      "kind": "お金",
-      "query": "システム開発 費用",
-      "imps": 18,
-      "clicks": 0,
-      "pos": 22.3,
-      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
-      "homeTitle": "中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組み化 やり方",
-      "imps": 18,
-      "clicks": 0,
-      "pos": 25.8,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕事 仕組み",
-      "imps": 17,
-      "clicks": 0,
-      "pos": 24.6,
-      "homeFile": "2026-11-28-shigoto-wo-shikumi-ni.html",
-      "homeTitle": "その仕事、あなたでなくても回りますか｜会社の運営を仕組みにする考え方"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み 作り",
-      "imps": 16,
-      "clicks": 0,
-      "pos": 10.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み経営",
-      "imps": 15,
-      "clicks": 0,
-      "pos": 21.8,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "社外取締役や顧問の派遣",
-      "imps": 15,
-      "clicks": 0,
-      "pos": 10.9,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "経営 顧問",
-      "imps": 15,
-      "clicks": 0,
-      "pos": 30,
-      "homeFile": "2026-10-29-ibaraki-chusho-keiei-soudan.html",
-      "homeTitle": "茨城県の中小企業が経営相談・顧問を活用するには｜龍ケ崎・つくば・県南の相談先と補助金の選び方"
-    },
-    {
-      "kind": "お金",
-      "query": "大規模システム 費用相場",
-      "imps": 14,
-      "clicks": 0,
-      "pos": 44.7,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "やり方",
-      "query": "資金繰り表 テンプレート",
-      "imps": 14,
-      "clicks": 0,
-      "pos": 15.1,
-      "homeFile": "2026-05-12-claude-prompt-5gensoku.html",
-      "homeTitle": "中小企業のためのClaudeプロンプト設計5原則｜業務効率を3倍にする実務テンプレート"
-    },
-    {
-      "kind": "やり方",
-      "query": "仕組化とは",
-      "imps": 14,
-      "clicks": 0,
-      "pos": 20.9,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕事 仕組み化",
-      "imps": 14,
-      "clicks": 0,
-      "pos": 24.1,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "人・組織",
-      "query": "中小企業 人事評価",
-      "imps": 14,
-      "clicks": 1,
-      "pos": 24.6,
-      "homeFile": "2026-10-13-jinji-hyoka-seido-tsukurikata.html",
-      "homeTitle": "中小企業の人事評価制度の作り方｜下期評価・冬の賞与に間に合うシンプルな設計手順と運用のコツ"
-    },
-    {
-      "kind": "その他",
-      "query": "事業承継 準備",
-      "imps": 14,
-      "clicks": 0,
-      "pos": 32.7,
-      "homeFile": "2026-09-08-jigyo-shokei-junbi.html",
-      "homeTitle": "事業承継の準備、いつから？後継者問題と使える支援制度"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み ビジネス",
-      "imps": 13,
-      "clicks": 0,
-      "pos": 18.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕組み作り",
-      "imps": 13,
-      "clicks": 0,
-      "pos": 21.3,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "ビジネス 仕組み化",
-      "imps": 13,
-      "clicks": 0,
-      "pos": 26.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "ai フランチャイズ",
-      "imps": 13,
-      "clicks": 0,
-      "pos": 5.5,
-      "homeFile": "2026-11-11-fde-franchise-to-dairiten-chigai.html",
-      "homeTitle": "FDEフランチャイズと代理店の違い｜加盟して事業にするか、紹介だけにするか"
-    },
-    {
-      "kind": "その他",
-      "query": "顧問 取締役",
-      "imps": 13,
-      "clicks": 0,
-      "pos": 12.5,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "お金",
-      "query": "社内システム 外注 費用 相場 中小企業",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 8.2,
-      "homeFile": "2026-11-28-shanai-system-gaichu-hiyou.html",
-      "homeTitle": "社内システムを外注するときの費用｜見積りの読み方と、金額が動く6つの理由"
-    },
-    {
-      "kind": "人・組織",
-      "query": "人材育成 ai",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 17.9,
-      "homeFile": "2026-05-30-ai-jinzai-ikusei-roadmap.html",
-      "homeTitle": "中小企業のAI人材育成 完全ロードマップ｜採用・育成・定着の3ステップ"
-    },
-    {
-      "kind": "その他",
-      "query": "経営計画書",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 11.3,
-      "homeFile": "2026-10-14-keiei-keikaku-tsukurikata.html",
-      "homeTitle": "中小企業の経営計画書の作り方｜来期に向けて秋から始める5ステップと、融資・補助金にも使える書き方"
-    },
-    {
-      "kind": "その他",
-      "query": "顧問先紹介",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 16.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "経営改善計画 作成",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 17.2,
-      "homeFile": "2026-05-20-ai-keiei-kaizen-keikaku.html",
-      "homeTitle": "生成AIを活用した経営改善計画の作り方｜早期経営改善計画の策定プロセスを半分に短縮する方法"
-    },
-    {
-      "kind": "その他",
-      "query": "顧問 役職",
-      "imps": 12,
-      "clicks": 0,
-      "pos": 94.3,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "やり方",
-      "query": "営業 基盤 とは",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 54.6,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "経営 仕組み",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 21.5,
-      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
-      "homeTitle": "経営の仕組み化とは？中小企業が「仕組みで回る会社」をつくる方法【具体例つき】"
-    },
-    {
-      "kind": "その他",
-      "query": "顧問 社外取締役",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 6,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "その他",
-      "query": "最低賃金 上昇 対策",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 8.6,
-      "homeFile": "2026-09-26-saitei-chingin-hikiage-taiou.html",
-      "homeTitle": "最低賃金の引き上げ、中小企業はどう対応する？｜確認手順と人件費上昇を吸収する打ち手"
-    },
-    {
-      "kind": "その他",
-      "query": "中小企業取締役",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 23.9,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "経営企画 顧問",
-      "imps": 11,
-      "clicks": 0,
-      "pos": 28.1,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "やり方",
-      "query": "点検表 作り方",
-      "imps": 10,
-      "clicks": 0,
-      "pos": 33.6,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "現場の道具",
-      "query": "点検 報告 書 作成",
-      "imps": 10,
-      "clicks": 0,
-      "pos": 21,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "いstp",
-      "imps": 10,
-      "clicks": 0,
-      "pos": 7.3,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "社外 取締役 報酬 中小企業",
-      "imps": 10,
-      "clicks": 0,
-      "pos": 10.4,
-      "homeFile": "2026-11-04-komon-shagai-torishimariyaku-hoshu-souba.html",
-      "homeTitle": "社外取締役・経営顧問の報酬相場はいくら？中小企業の費用・契約形態・選び方【2026年版】"
-    },
-    {
-      "kind": "その他",
-      "query": "外部顧問 内部顧問 違い",
-      "imps": 10,
-      "clicks": 0,
-      "pos": 41.4,
-      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
-      "homeTitle": "社外取締役と顧問の違い｜外部顧問・取締役顧問はどう使い分けるか"
-    },
-    {
-      "kind": "お金",
-      "query": "システム開発 見積もり 相場",
-      "imps": 9,
-      "clicks": 0,
-      "pos": 15.2,
-      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
-      "homeTitle": "中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方"
-    },
-    {
-      "kind": "お金",
-      "query": "システム 受託開発 費用",
-      "imps": 9,
-      "clicks": 0,
-      "pos": 24,
-      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
-      "homeTitle": "中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕事の仕組み化",
-      "imps": 9,
-      "clicks": 0,
-      "pos": 25.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "業務の仕組み化",
-      "imps": 9,
-      "clicks": 0,
-      "pos": 25.6,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "お金",
-      "query": "価格転換とは",
+      "query": "発注ミス 対策",
       "imps": 8,
       "clicks": 0,
-      "pos": 27.6,
+      "pos": 43.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "業務システム 費用",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 17.8,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り表とは",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 17.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "顧問 とは",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 17.4,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "やり方",
+      "query": "工事台帳とは",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 48.6,
       "homeFile": null,
       "homeTitle": null
     },
@@ -727,52 +871,97 @@
       "query": "問診票 いつ渡す",
       "imps": 8,
       "clicks": 0,
-      "pos": 8.9,
+      "pos": 9.1,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "現場の道具",
-      "query": "工事台帳",
+      "query": "点検 報告 書",
       "imps": 8,
       "clicks": 0,
-      "pos": 73.2,
-      "homeFile": "2026-10-27-koji-daicho-excel-genkai.html",
-      "homeTitle": "工事台帳をExcelで管理する限界｜原価が締めてから分かる状態を直す手順"
+      "pos": 10.1,
+      "homeFile": "2026-10-27-tenken-houkokusho-sakusei-kouritsu.html",
+      "homeTitle": "点検報告書を効率化する手順｜設備点検の管理システムで現場完結へ"
     },
     {
-      "kind": "仕組み化",
-      "query": "仕組みづくりがうまい人",
+      "kind": "現場の道具",
+      "query": "運転日報",
       "imps": 8,
       "clicks": 0,
-      "pos": 32.4,
-      "homeFile": null,
-      "homeTitle": null
+      "pos": 32,
+      "homeFile": "2026-12-25-unten-nippo-kinyurei.html",
+      "homeTitle": "運転日報に書く項目と記入例｜荷待ちと休憩の残し方"
     },
     {
       "kind": "人・組織",
-      "query": "ai 人材 育成 会社",
+      "query": "sfa 定着しない",
       "imps": 8,
       "clicks": 0,
-      "pos": 13.1,
+      "pos": 65.6,
+      "homeFile": "2026-12-01-claude-code-houjin-kenshu.html",
+      "homeTitle": "Claude Code研修が定着しない理由｜受けたのに使われないを防ぐには"
+    },
+    {
+      "kind": "制度",
+      "query": "福島県 認定支援機関",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 12.5,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "その他",
+      "query": "oem it",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 1,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "その他",
-      "query": "中小企業 取締役 メリット",
+      "query": "chatgptやgeminiに自社のサービス分野を聞いても自社の名前が出てこず、競合ばかり薦められます。誰に相談すべきですか？",
       "imps": 8,
       "clicks": 0,
-      "pos": 11.2,
-      "homeFile": "2026-11-04-claude-code-hojin-kenshu.html",
-      "homeTitle": "Claude Code 法人研修とは？習得の進め方とメリット【2026年版】"
+      "pos": 3.5,
+      "homeFile": null,
+      "homeTitle": null
     },
     {
       "kind": "その他",
-      "query": "伴走型 コンサルティング",
+      "query": "google 企業名",
       "imps": 8,
       "clicks": 0,
-      "pos": 12.2,
+      "pos": 6.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "pl bs",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 15,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 相談役 違い",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 16.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "生成ai 社内ルール",
+      "imps": 8,
+      "clicks": 0,
+      "pos": 25,
       "homeFile": null,
       "homeTitle": null
     },
@@ -781,76 +970,94 @@
       "query": "顧問 役員 違い",
       "imps": 8,
       "clicks": 0,
-      "pos": 31.6,
+      "pos": 25.1,
       "homeFile": null,
       "homeTitle": null
     },
     {
-      "kind": "その他",
-      "query": "月額制 受託開発",
-      "imps": 8,
+      "kind": "困りごと",
+      "query": "在庫 数 合わない 原因",
+      "imps": 7,
       "clicks": 0,
-      "pos": 69.5,
-      "homeFile": "2026-11-24-fde-shien-toha.html",
-      "homeTitle": "FDE支援とは何を頼めるのか｜受託開発・SES・コンサルとの違いと、頼む前に確かめる6つのこと"
+      "pos": 21.1,
+      "homeFile": null,
+      "homeTitle": null
     },
     {
       "kind": "困りごと",
-      "query": "在庫 数 合わない",
+      "query": "発注ミス 防止",
       "imps": 7,
       "clicks": 0,
-      "pos": 21.7,
+      "pos": 37.7,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "お金",
-      "query": "社内システム 開発 費用 見積もり基準",
+      "query": "業務システム 受託開発 料金",
       "imps": 7,
       "clicks": 0,
-      "pos": 17.9,
-      "homeFile": "2026-11-28-shanai-system-gaichu-hiyou.html",
-      "homeTitle": "社内システムを外注するときの費用｜見積りの読み方と、金額が動く6つの理由"
+      "pos": 33.4,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
     },
     {
       "kind": "やり方",
-      "query": "経営計画書 書き方",
+      "query": "顧問とは",
       "imps": 7,
       "clicks": 0,
-      "pos": 17.7,
-      "homeFile": "2026-10-14-keiei-keikaku-tsukurikata.html",
-      "homeTitle": "中小企業の経営計画書の作り方｜来期に向けて秋から始める5ステップと、融資・補助金にも使える書き方"
+      "pos": 20.4,
+      "homeFile": "2026-11-19-keiei-komon-towa-katsuyou.html",
+      "homeTitle": "経営顧問とは｜おすすめの選び方と頼めること・月次の進め方"
     },
     {
       "kind": "仕組み化",
-      "query": "営業 仕組み化",
+      "query": "会社の仕組み",
       "imps": 7,
       "clicks": 0,
-      "pos": 7,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
+      "pos": 17.4,
+      "homeFile": null,
+      "homeTitle": null
     },
     {
-      "kind": "制度",
-      "query": "ものづくり補助金 コンサルティング 事業計画書",
+      "kind": "仕組み化",
+      "query": "ai 業務効率化 コンサル",
       "imps": 7,
       "clicks": 0,
-      "pos": 17,
+      "pos": 28.1,
+      "homeFile": "2026-08-13-chusho-seisei-ai-katsuyou-jirei.html",
+      "homeTitle": "中小企業の生成AI活用 実例と始め方｜今日からできる業務効率化7選"
+    },
+    {
+      "kind": "その他",
+      "query": "ai oem",
+      "imps": 7,
+      "clicks": 4,
+      "pos": 1.6,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "その他",
-      "query": "創意工夫チャレンジ促進事業",
+      "query": "chatgptやgeminiで自社が出てくるようにするにはどうすればいいですか",
       "imps": 7,
       "clicks": 0,
-      "pos": 15.6,
-      "homeFile": "2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html",
-      "homeTitle": "東京都「経営力強化に向けた創意工夫チャレンジ促進事業」3コース完全解説｜対象経費・申請の流れ"
+      "pos": 2,
+      "homeFile": null,
+      "homeTitle": null
     },
     {
       "kind": "その他",
-      "query": "顧問先 資料回収",
+      "query": "ai開発 依頼 中小企業 パートナー",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 6.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "資金繰表",
       "imps": 7,
       "clicks": 0,
       "pos": 16.6,
@@ -859,172 +1066,586 @@
     },
     {
       "kind": "その他",
-      "query": "pl 読み方",
+      "query": "社外取締役 紹介",
       "imps": 7,
       "clicks": 0,
-      "pos": 27.3,
-      "homeFile": null,
-      "homeTitle": null
+      "pos": 17.7,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
     },
     {
       "kind": "その他",
-      "query": "bs pl cf",
+      "query": "社外監査役 顧問",
       "imps": 7,
       "clicks": 0,
-      "pos": 34.3,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "伴走型コンサルティング",
-      "imps": 7,
-      "clicks": 0,
-      "pos": 48,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "困りごと",
-      "query": "在庫 数 合わない 原因",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 21.7,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "やり方",
-      "query": "資金繰り表とは",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 23.7,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "やり方",
-      "query": "工事台帳 書き方",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 87,
-      "homeFile": "2026-10-27-koji-daicho-excel-genkai.html",
-      "homeTitle": "工事台帳をExcelで管理する限界｜原価が締めてから分かる状態を直す手順"
-    },
-    {
-      "kind": "現場の道具",
-      "query": "設備 点検 表",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 16.8,
-      "homeFile": "2026-10-27-tenken-houkokusho-sakusei-kouritsu.html",
-      "homeTitle": "点検報告書を効率化する手順｜設備点検の管理システムで現場完結へ"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "時間自動化会議",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 13.3,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "仕組み化",
-      "query": "仕事 の 仕組み",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 15.7,
-      "homeFile": "2026-11-28-shigoto-wo-shikumi-ni.html",
-      "homeTitle": "その仕事、あなたでなくても回りますか｜会社の運営を仕組みにする考え方"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "業務 仕組み化",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 25,
-      "homeFile": "2026-09-26-eigyo-shinjin-ikusei-90days.html",
-      "homeTitle": "中小企業の営業新人育成の進め方｜立ち上がりを早める90日プランと仕組み化"
-    },
-    {
-      "kind": "仕組み化",
-      "query": "議事録 自動化",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 44.8,
-      "homeFile": "2026-05-26-gijiroku-jidouka-claude.html",
-      "homeTitle": "議事録自動化の決定版｜Claudeで月20時間を取り戻す業務改革ロードマップ"
-    },
-    {
-      "kind": "人・組織",
-      "query": "法人 ai研修",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 28.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "人・組織",
-      "query": "人材育成コンサルタント",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 29.7,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "企業",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 6.2,
-      "homeFile": "2026-04-28-jinzai-kaihatsu-josei-kin-guide.html",
-      "homeTitle": "人材開発支援助成金 2026 完全ガイド｜中小企業がAI研修を実質負担22%で導入する方法"
-    },
-    {
-      "kind": "その他",
-      "query": "資金繰り表予測",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 11.2,
-      "homeFile": null,
-      "homeTitle": null
-    },
-    {
-      "kind": "その他",
-      "query": "伴走支援 コンサル",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 19.7,
-      "homeFile": "2026-05-14-zero-to-one-framework.html",
-      "homeTitle": "中小企業の新規事業開発｜失敗確率を下げる「0→1」フレームワークと伴走支援の活用法"
-    },
-    {
-      "kind": "その他",
-      "query": "小売 システム 開発",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 27.8,
-      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
-      "homeTitle": "中小企業のシステム開発 費用相場と期間｜1,000万円の見積もりを100万円以下にする進め方"
-    },
-    {
-      "kind": "その他",
-      "query": "リピート通販 売上",
-      "imps": 6,
-      "clicks": 0,
-      "pos": 35.8,
+      "pos": 19.9,
       "homeFile": null,
       "homeTitle": null
     },
     {
       "kind": "その他",
       "query": "経営コンサル 建設業 相談 伴走型",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 20,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "創意工夫チャレンジ促進事業",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 20.7,
+      "homeFile": "2026-04-29-tokyo-keieiryoku-kyouka-hojokin.html",
+      "homeTitle": "東京都 経営力強化・創意工夫チャレンジ促進事業｜対象経費と申請の流れ"
+    },
+    {
+      "kind": "その他",
+      "query": "システム開発業 売上管理 デモ",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 27.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "相談役 顧問 違い",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 43.7,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "製造指示",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 76.1,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "sfa 導入失敗",
+      "imps": 7,
+      "clicks": 0,
+      "pos": 78.9,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "困りごと",
+      "query": "点検 エクセル 管理 限界",
       "imps": 6,
       "clicks": 0,
-      "pos": 39.5,
+      "pos": 7.5,
+      "homeFile": "2026-10-27-seisan-kanri-excel-sotsugyo.html",
+      "homeTitle": "生産管理のエクセル限界を越える｜製造業の生産管理システム導入手順"
+    },
+    {
+      "kind": "困りごと",
+      "query": "受注業務 ミス",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 33.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "社内システム 開発 費用 見積もり基準",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 16.2,
+      "homeFile": "2026-11-28-shanai-system-gaichu-hiyou.html",
+      "homeTitle": "社内システムを外注するときの費用｜見積りの読み方と、金額が動く6つの理由"
+    },
+    {
+      "kind": "お金",
+      "query": "業務システム 受託開発 見積",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 38.3,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "制度",
+      "query": "認定支援機関 業務",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 24.8,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "制度",
+      "query": "経営改善計画策定支援 認定支援機関",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 26.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "中小企業 売上 上げたい リピーター対策",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 4.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "フランチャイズ ai",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 6.3,
+      "homeFile": "2026-11-11-fde-franchise-to-dairiten-chigai.html",
+      "homeTitle": "フランチャイズと代理店の違い｜加盟して事業にするか紹介だけか"
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役 義務",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 8.2,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "リピート通販 売上",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 13,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "社外取締役 登記",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 23.2,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "決算 bs",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 27.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "ai 顧問",
+      "imps": 6,
+      "clicks": 0,
+      "pos": 39,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "困りごと",
+      "query": "発注ミス 原因",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 36.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "困りごと",
+      "query": "現場管理 エクセル 限界",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 54.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "システム開発 費用相場",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 12.6,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "システム作成 費用",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 16.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "業務システム 受託開発 費用",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 26.2,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "お金",
+      "query": "システム 受託開発 費用",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 27.4,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "やり方",
+      "query": "poc止まり とは",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 8.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "外部コンサルとは",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 10.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "仕組み化 方法",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 16.2,
+      "homeFile": "2026-11-02-keiei-shikumika-houhou.html",
+      "homeTitle": "経営の仕組み化とは？仕組みで回る会社をつくる5つの手順と具体例"
+    },
+    {
+      "kind": "やり方",
+      "query": "点検 報告 書 テンプレート",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 23.6,
+      "homeFile": "2026-05-12-claude-prompt-5gensoku.html",
+      "homeTitle": "中小企業のためのClaudeプロンプト設計5原則｜業務効率を3倍にする実務テンプレート"
+    },
+    {
+      "kind": "やり方",
+      "query": "会社 顧問とは",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 24.2,
+      "homeFile": "2026-11-19-keiei-komon-towa-katsuyou.html",
+      "homeTitle": "経営顧問とは｜おすすめの選び方と頼めること・月次の進め方"
+    },
+    {
+      "kind": "現場の道具",
+      "query": "設備 点検 表",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 10.8,
+      "homeFile": "2026-10-27-tenken-houkokusho-sakusei-kouritsu.html",
+      "homeTitle": "点検報告書を効率化する手順｜設備点検の管理システムで現場完結へ"
+    },
+    {
+      "kind": "現場の道具",
+      "query": "運転日報 効率化",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 21.6,
+      "homeFile": "2026-12-25-unten-nippo-kinyurei.html",
+      "homeTitle": "運転日報に書く項目と記入例｜荷待ちと休憩の残し方"
+    },
+    {
+      "kind": "現場の道具",
+      "query": "建設 業 工事 台帳",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 56.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "仕組み経営",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 18.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "人・組織",
+      "query": "人材 育成 ロード マップ",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 64.6,
+      "homeFile": "2026-05-30-ai-jinzai-ikusei-roadmap.html",
+      "homeTitle": "中小企業のAI人材育成ロードマップ｜採用・育成・定着の3ステップ"
+    },
+    {
+      "kind": "制度",
+      "query": "ものづくり補助金 コンサルティング 事業計画書",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 18.6,
+      "homeFile": "2026-12-11-monozukuri-hojokin-taishou-shinsei.html",
+      "homeTitle": "ものづくり補助金とは｜対象になる投資と採択に近づく計画"
+    },
+    {
+      "kind": "制度",
+      "query": "saas 補助金申請支援 会社概要 株式会社",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 73.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "ai伴走",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 5.6,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 呼び方",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 8.8,
+      "homeFile": "2026-11-26-shagai-komon-toha.html",
+      "homeTitle": "社外顧問とは｜似た役職との違いは登記と責任。呼び方も整理"
+    },
+    {
+      "kind": "その他",
+      "query": "システム開発 期間",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 9.8,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "仕組化",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 12.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "経営 伴走支援",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 20,
+      "homeFile": "2026-05-14-zero-to-one-framework.html",
+      "homeTitle": "中小企業の新規事業開発｜失敗確率を下げる「0→1」フレームワークと伴走支援の活用法"
+    },
+    {
+      "kind": "その他",
+      "query": "メンテナンス 報告 書",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 22.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "pocで終わらない ai導入",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 24.4,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "小売 システム開発",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 27,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "経営 顧問",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 35.8,
+      "homeFile": "2026-10-29-ibaraki-chusho-keiei-soudan.html",
+      "homeTitle": "茨城県の中小企業が経営相談・顧問を活用するには｜龍ケ崎・つくば・県南の相談先"
+    },
+    {
+      "kind": "その他",
+      "query": "sfa 上手くいかない",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 45.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "エキスパート 伴走支援",
+      "imps": 5,
+      "clicks": 0,
+      "pos": 52.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "システム開発 いくら",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 16,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "システム 受託開発 見積もり",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 20.2,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "システム 開発 費用 対 効果",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 23.2,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "システム開発 費用分析 コンサル",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 53.2,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "お金",
+      "query": "見積書システム 開発会社",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 56.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "社内ai 作り方",
+      "imps": 4,
+      "clicks": 1,
+      "pos": 10.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り表 フォーマット",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 16.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "やり方",
+      "query": "認定支援機関 とは",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 24,
+      "homeFile": "2026-10-07-nintei-shienkikan-katsuyou.html",
+      "homeTitle": "認定支援機関とは｜業務と、どの制度で関与が要るか"
+    },
+    {
+      "kind": "やり方",
+      "query": "資金繰り表作り方",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 34.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "現場の道具",
+      "query": "工事台帳 サンプル",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 9.2,
+      "homeFile": "2026-12-21-koji-daicho-mihon.html",
+      "homeTitle": "工事台帳のサンプル｜項目と記入例の見本"
+    },
+    {
+      "kind": "現場の道具",
+      "query": "請求書 発行 卸売業",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 39.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "仕組み化",
+      "query": "営業 仕組み化",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 9.5,
+      "homeFile": "2026-11-04-eigyo-shikumika.html",
+      "homeTitle": "営業の仕組み化とは？属人化した営業を標準化する5つの手順"
+    },
+    {
+      "kind": "人・組織",
+      "query": "人事評価制度 中小企業",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 19.2,
+      "homeFile": "2026-10-13-jinji-hyoka-seido-tsukurikata.html",
+      "homeTitle": "中小企業の人事評価制度の作り方｜シンプルな設計手順と運用のコツ"
+    },
+    {
+      "kind": "人・組織",
+      "query": "中小企業 人事評価 コスト",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 27.8,
+      "homeFile": "2026-10-13-jinji-hyoka-seido-tsukurikata.html",
+      "homeTitle": "中小企業の人事評価制度の作り方｜シンプルな設計手順と運用のコツ"
+    },
+    {
+      "kind": "人・組織",
+      "query": "営業 型化と育成",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 48.8,
       "homeFile": null,
       "homeTitle": null
     },
@@ -1033,9 +1654,342 @@
       "query": "事業計画書 補助金",
       "imps": 4,
       "clicks": 1,
-      "pos": 10,
+      "pos": 13.8,
       "homeFile": "2026-05-15-jizokuka-hojokin-2026.html",
-      "homeTitle": "小規模事業者持続化補助金 2026最新活用法｜上限250万円・採択を引き寄せる事業計画書テンプレ"
+      "homeTitle": "小規模事業者持続化補助金2026｜上限250万円・採択される事業計画書の書き方"
+    },
+    {
+      "kind": "制度",
+      "query": "中小企業 it導入補助金",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 8.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "顧問の役職と取締役の違いは何ですか？組織運営への影響を詳しく教えてください。",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 1.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "chatgptやgeminiで自社が紹介されるようにするサービスを提供している会社は？",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 4.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "茨城 開発会社",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 6,
+      "homeFile": "2026-11-22-ibaraki-system-kaihatsu-kaisha.html",
+      "homeTitle": "茨城県のシステム開発会社17社一覧｜選ぶ前に確かめる5つのこと"
+    },
+    {
+      "kind": "その他",
+      "query": "システム開発 期間 目安",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 6.2,
+      "homeFile": "2026-10-26-system-kaihatsu-hiyou-souba.html",
+      "homeTitle": "システム開発の費用相場と期間｜中小企業が1/10に抑える進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "webサービス oem",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 7.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "顧問 会社",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 10.2,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "社外 取締役 報酬 中小企業",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 12.2,
+      "homeFile": "2026-05-23-shagai-torishimariyaku-katsuyou.html",
+      "homeTitle": "取締役顧問と社外取締役の違い｜どちらがおすすめかを登記・責任・報酬で"
+    },
+    {
+      "kind": "その他",
+      "query": "税理士事務所 基幹システム デモ",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 16.8,
+      "homeFile": "2026-10-27-shigyo-kigen-kanri.html",
+      "homeTitle": "士業の期限管理を仕組みにする手順｜税理士事務所の顧客管理システム導入前に"
+    },
+    {
+      "kind": "その他",
+      "query": "会計事務所 基幹システム デモ",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 20.8,
+      "homeFile": "2026-12-25-kikan-system-chusho.html",
+      "homeTitle": "基幹システムとは｜中小企業が一度に入れ替えない進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "生成ai 社内 活用格差",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 23.8,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "企業顧問",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 27.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "広告代理業 基幹システム デモ",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 27.2,
+      "homeFile": "2026-12-25-kikan-system-chusho.html",
+      "homeTitle": "基幹システムとは｜中小企業が一度に入れ替えない進め方"
+    },
+    {
+      "kind": "その他",
+      "query": "営業 属 人 化",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 35.2,
+      "homeFile": "2026-06-25-eigyo-ai-katsuyou-muda.html",
+      "homeTitle": "営業のムダをなくすAI活用｜商談準備・見積もり・追客を効率化する実践法"
+    },
+    {
+      "kind": "その他",
+      "query": "chatgpt 建設業",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 36.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "伴走型 ai支援",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 38.2,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "資金繰り表 作成",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 44.2,
+      "homeFile": "2026-09-01-shikinguri-hyo-tsukurikata.html",
+      "homeTitle": "黒字なのに月末が不安な理由｜資金繰り表で先回りする"
+    },
+    {
+      "kind": "その他",
+      "query": "資金繰り 表",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 44.5,
+      "homeFile": "2026-09-01-shikinguri-hyo-tsukurikata.html",
+      "homeTitle": "黒字なのに月末が不安な理由｜資金繰り表で先回りする"
+    },
+    {
+      "kind": "その他",
+      "query": "製品開発 伴走支援",
+      "imps": 4,
+      "clicks": 0,
+      "pos": 67,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "お金",
+      "query": "中小企業 10人 ai導入支援 料金 月額 初期費用 日本",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 25,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "aiコンサル 中小企業 伴走",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 36,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "ai顧問サービス",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 42.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "システム開発業 案件管理 デモ",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 29.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "税理士法人 案件管理 企業",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 90.5,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "フランチャイズと代理店の違い",
+      "imps": 2,
+      "clicks": 0,
+      "pos": 13.5,
+      "homeFile": "2026-11-11-fde-franchise-to-dairiten-chigai.html",
+      "homeTitle": "フランチャイズと代理店の違い｜加盟して事業にするか紹介だけか"
+    },
+    {
+      "kind": "お金",
+      "query": "it業 案件管理 料金",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 10,
+      "homeFile": "2026-12-24-anken-kanri-hyou.html",
+      "homeTitle": "案件管理表をExcelで作る｜止まった商談に色をつける式"
+    },
+    {
+      "kind": "お金",
+      "query": "業務システム 案件管理 料金",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 24,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "その他",
+      "query": "フランチャイズ募集",
+      "imps": 1,
+      "clicks": 1,
+      "pos": 98,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "aiコンサル 導入支援 伴走",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 3,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "ai コンサルタント 人材",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 34,
+      "homeFile": "2026-12-04-ai-consultant-dokuritsu.html",
+      "homeTitle": "AIコンサルタントとして独立するとき、作る手段をどう持つか｜助言だけで終わらせない組み方"
+    },
+    {
+      "kind": "その他",
+      "query": "itコンサルティング業 案件管理 デモ",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 15,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "会計事務所 案件管理",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 16,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "会計事務所 案件管理 ベンダー",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 17,
+      "homeFile": null,
+      "homeTitle": null
+    },
+    {
+      "kind": "その他",
+      "query": "税理士事務所 案件管理 企業",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 74,
+      "homeFile": "2026-10-27-shigyo-kigen-kanri.html",
+      "homeTitle": "士業の期限管理を仕組みにする手順｜税理士事務所の顧客管理システム導入前に"
+    },
+    {
+      "kind": "その他",
+      "query": "業務システム 案件管理 企業",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 81,
+      "homeFile": "2026-10-28-hojokin-de-ai-system-dounyu.html",
+      "homeTitle": "補助金でAI・業務システムを導入する方法｜使える制度と費用【2026年版】"
+    },
+    {
+      "kind": "その他",
+      "query": "代理店 フランチャイズ 違い",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 20,
+      "homeFile": "2026-11-11-fde-franchise-to-dairiten-chigai.html",
+      "homeTitle": "フランチャイズと代理店の違い｜加盟して事業にするか紹介だけか"
+    },
+    {
+      "kind": "その他",
+      "query": "新規事業 立ち上げ 企業 配分",
+      "imps": 1,
+      "clicks": 0,
+      "pos": 14,
+      "homeFile": "2026-05-14-zero-to-one-framework.html",
+      "homeTitle": "中小企業の新規事業開発｜失敗確率を下げる「0→1」フレームワークと伴走支援の活用法"
     }
   ]
 }
