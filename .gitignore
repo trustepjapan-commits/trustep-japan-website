@@ -82,3 +82,7 @@ sales-tools/フォーム営業の準備-2026-12-05.md
 sales-tools/フォーム営業の準備-2026-12-05.pdf
 sales-tools/口コミ依頼文-20261204.md
 sales-tools/口コミ依頼文-20261204.pdf
+
+# Python の実行時にできる一時ファイル（成果物ではない）
+__pycache__/
+*.pyc
