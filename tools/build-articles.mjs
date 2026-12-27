@@ -85,6 +85,12 @@ const argOf = (name) => {
 };
 const PUB_DATE = argOf('date') || '2026-10-27';
 const PUB_DATE_DOT = PUB_DATE.replace(/-/g, '.');
+/* 記事データに "updated": "2026-12-27" と書くと、その日を「更新日」として出す。
+   書かなければ公開日のまま（これまでと同じ動き）。
+   なぜ要るか: 公開済みの記事に中身を足しても、更新した日がどこにも出ないため、
+   検索側からは「2026-12-01 に書いたきり」に見えてしまっていた。
+   公開日そのものは動かさない。動かすと、一覧の並びと記事のファイル名が食い違う。 */
+const UPDATED = (d) => (typeof d.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.updated) ? d.updated : PUB_DATE);
 const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(PUB_DATE + 'T09:00:00+09:00').getUTCDay()];
 const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+PUB_DATE.slice(5, 7) - 1];
 const PUB_RFC822 = `${WEEKDAY}, ${PUB_DATE.slice(8)} ${MONTH} ${PUB_DATE.slice(0, 4)} 09:00:00 +0900`;
@@ -435,7 +441,7 @@ function buildArticle(d, others) {
       description: d.seo_description,
       image: `${SITE}/assets/images/og-image.png`,
       datePublished: PUB_DATE,
-      dateModified: PUB_DATE,
+      dateModified: UPDATED(d),
       inLanguage: 'ja',
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       /* ★著者は個人ではなく会社にする（2026-11-11 御社のご指示）。
@@ -647,7 +653,8 @@ function buildArticle(d, others) {
   <span class="article-cat-pill cat-ai">AI / DX</span>
   <h1 class="article-title">${esc(d.title)}${d.title_sub ? `<br><em>${esc(d.title_sub)}</em>` : ''}</h1>
   <div class="article-meta">
-    <span><span class="dot">●</span> ${PUB_DATE_DOT}</span>
+    <span><span class="dot">●</span> ${PUB_DATE_DOT}</span>${UPDATED(d) !== PUB_DATE ? `
+    <span>更新：${UPDATED(d).replace(/-/g, '.')}</span>` : ''}
     <span>カテゴリ：AI・DX</span>
     <span>読了目安：約${esc(d.read_min || 8)}分</span>
     <span>筆者：TRUSTEP JAPAN株式会社</span>

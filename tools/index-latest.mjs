@@ -18,6 +18,7 @@
  *   node tools/inject-cta.mjs / add-article-oem.mjs / add-tsa-tag.mjs
  *   node tools/apply-articles.mjs      ← blog.html・feed.xml・sitemap.xml
  *   node tools/index-latest.mjs        ← ここ（トップページ）
+ *   node tools/sitemap-lastmod.mjs     ← 直した記事の更新日をサイトマップに反映
  *   node tools/llms-index.mjs
  */
 
